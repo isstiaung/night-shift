@@ -140,7 +140,11 @@ function clip(key: string): Promise<AudioBuffer | null> {
     c = fetch(`${import.meta.env.BASE_URL}voice/${key}.mp3`)
       .then((r) => (r.ok ? r.arrayBuffer() : Promise.reject()))
       .then((b) => ctx!.decodeAudioData(b))
-      .catch(() => null);
+      .catch(() => {
+        // Do not remember a failure: the next time the line comes up, try again.
+        clips.delete(key);
+        return null;
+      });
     clips.set(key, c);
   }
   return c;
@@ -150,12 +154,12 @@ function clip(key: string): Promise<AudioBuffer | null> {
 const gapAfter = (bit: string) => (/^\d$/.test(bit) ? 0.05 : 0.11);
 
 /** The recordings that make up a line, in order, and how long they take; null if it has none. */
-function recording(who: string, label: string, text: string): { keys: string[]; gaps: number[]; seconds: number } | null {
+function recording(who: string, label: string, text: string, as?: string): { keys: string[]; gaps: number[]; seconds: number } | null {
   const whole = voiceKey(label, text);
   let keys = [whole];
   let gaps = [0];
   if (!VOICES.has(whole)) {
-    const p = parts(who, label, text);
+    const p = parts(who, label, text, as);
     if (!p) return null;
     keys = p.bits.map((b) => partKey(p.voice, b));
     if (!keys.every((k) => VOICES.has(k))) return null;
@@ -168,19 +172,30 @@ function recording(who: string, label: string, text: string): { keys: string[]; 
 }
 
 /** Fetch a chapter's recordings before they are needed, so the first word is not late. */
-export function preload(lines: { who: string; label?: string; text: string }[]) {
+export function preload(lines: { who: string; label?: string; text: string; as?: string }[]) {
   if (!ctx || !enabled) return;
-  for (const l of lines) recording(l.who, l.label ?? '', l.text)?.keys.forEach((k) => void clip(k));
+  const wanted = new Set(lines.flatMap((l) => recording(l.who, l.label ?? '', l.text, l.as)?.keys ?? []));
+  // Decoded audio is large (a whole case is well over 100 MB), so keep only this chapter's
+  // whole lines. The short pieces that run-time lines are joined from stay: they are reused.
+  for (const k of clips.keys()) if (!wanted.has(k) && !QUIET.has(k)) clips.delete(k);
+  for (const k of wanted) void clip(k);
 }
 
 /** The recordings on air now, if any. `turn` goes up whenever they are cut off or replaced. */
 let speaking: { srcs: AudioBufferSourceNode[]; gain: GainNode } | null = null;
 let turn = 0;
+/** Until when (audio clock) a recording holds the floor, counting the time it takes to load. */
+let floorUntil = 0;
+const LOAD_PATIENCE = 6;
+
+/** Is a recorded line still loading or being said? The script waits for it. */
+export const talking = () => !!ctx && ctx.state === 'running' && ctx.currentTime < floorUntil;
 
 /** Cut the current speaker off: the player skipped ahead or left the chapter. */
 export function hush() {
   turn++;
   busyUntil = 0;
+  floorUntil = 0;
   if (!ctx || !speaking) return;
   const { srcs, gain } = speaking;
   speaking = null;
@@ -194,8 +209,15 @@ function speak(rec: { keys: string[]; gaps: number[]; seconds: number }) {
   const mine = turn;
   squelch(ctx.currentTime);
   busyUntil = ctx.currentTime + rec.seconds + 0.3;
+  const giveUp = ctx.currentTime + LOAD_PATIENCE;
+  floorUntil = giveUp;
   void Promise.all(rec.keys.map(clip)).then((bufs) => {
-    if (!ctx || !voiceBus || mine !== turn || !enabled || bufs.some((b) => !b)) return;
+    if (!ctx || !voiceBus || mine !== turn) return;
+    // Missing, or so late that the script has moved on: stay silent rather than talk over it.
+    if (!enabled || bufs.some((b) => !b) || ctx.currentTime > giveUp) {
+      floorUntil = 0;
+      return;
+    }
     const gain = ctx.createGain();
     gain.gain.value = 0.9;
     gain.connect(voiceBus);
@@ -209,6 +231,8 @@ function speak(rec: { keys: string[]; gaps: number[]; seconds: number }) {
       t += VOICES.get(rec.keys[i])! + rec.gaps[i];
       return src;
     });
+    floorUntil = t + 0.25;
+    busyUntil = t + 0.3;
     srcs[srcs.length - 1].onended = () => {
       if (mine !== turn || !ctx) return;
       speaking = null;
@@ -223,9 +247,9 @@ function speak(rec: { keys: string[]; gaps: number[]; seconds: number }) {
  * chatter shaped by the text, and a key-down click. Returns how many seconds of
  * speech the listener should be given before the next line, or 0 if nothing is spoken.
  */
-export function line(who: string, label: string, text: string): number {
+export function line(who: string, label: string, text: string, as?: string): number {
   if (!ctx || !voiceBus || !enabled || who === 'narrator') return 0;
-  const rec = levels.voice > 0 ? recording(who, label, text) : null;
+  const rec = levels.voice > 0 ? recording(who, label, text, as) : null;
   if (rec) {
     speak(rec);
     return rec.seconds + 0.3;

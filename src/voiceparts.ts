@@ -47,7 +47,7 @@ const OPERATOR: [RegExp, (m: RegExpMatchArray) => string[]][] = [
 ];
 
 /** The recorded pieces that make up this line, or null if it is not one we can assemble. */
-export function parts(who: string, label: string, text: string): { voice: string; bits: string[] } | null {
+export function parts(who: string, label: string, text: string, as?: string): { voice: string; bits: string[] } | null {
   if (who === 'station') {
     for (const [re, f] of OPERATOR) {
       const m = text.match(re);
@@ -56,7 +56,8 @@ export function parts(who: string, label: string, text: string): { voice: string
     return null;
   }
   if (who !== 'voice') return null;
-  const voice = cast(label, CALLERS);
+  // A case's author can say which voice their caller has; otherwise the name decides.
+  const voice = as && CALLERS.includes(as) ? as : cast(label, CALLERS);
   if (WATCH_TROUBLE.includes(text)) return { voice, bits: [text] };
   for (const [re, f] of CALLER) {
     const m = text.match(re);

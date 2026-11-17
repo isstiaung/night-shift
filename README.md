@@ -105,7 +105,7 @@ N is the same signal for every player.
 
 On the board, choose **Compose a signal**.
 
-1. Give the case a title and say who is lost.
+1. Give the case a title, say who is lost, and pick their voice on the radio.
 2. For each chapter (up to five): click the globe to choose where they are, then
    add clues. Bearing or distance from a station, sunrise, sunset, a sextant shot,
    or — from chapter 2 on — the course and distance run since the last position.

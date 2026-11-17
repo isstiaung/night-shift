@@ -23,6 +23,8 @@ export interface Line {
   who: 'voice' | 'you' | 'station' | 'narrator' | 'ghost';
   label?: string;
   text: string;
+  /** Which recorded voice says a line joined from pieces (see voiceparts.ts). */
+  as?: string;
 }
 
 export interface Chapter {
@@ -971,6 +973,7 @@ export interface Signal {
   t: string; // case title
   f: string; // callsign of whoever is lost
   by: string; // callsign of the author
+  v?: 'a' | 'b'; // the caller's recorded voice: a is a woman, b is a man
   ch: SignalChapter[];
 }
 
@@ -984,7 +987,7 @@ export function clueLines(sig: Signal, idx: number): Line[] {
   const prev = sig.ch[idx - 1];
   const day = dayOf(ch);
   const who = (sig.f || 'Unknown').toUpperCase();
-  const voice = (text: string): Line => ({ who: 'voice', label: who, text });
+  const voice = (text: string): Line => ({ who: 'voice', label: who, text, ...(sig.v ? { as: `caller-${sig.v}` } : {}) });
   return ch.c.map((c): Line => {
     if (c.k === 'b' || c.k === 'r') {
       const s = station(c.s)!;
@@ -1133,7 +1136,8 @@ export function decodeSignal(code: string): Signal | null {
       ch.push(c);
     }
     if (!ch.length) return null;
-    return { t: str(j.t, 60) || 'Untitled signal', f: str(j.f, 24), by: str(j.by, 24), ch };
+    const v = j.v === 'a' || j.v === 'b' ? { v: j.v as 'a' | 'b' } : {};
+    return { t: str(j.t, 60) || 'Untitled signal', f: str(j.f, 24), by: str(j.by, 24), ...v, ch };
   } catch {
     return null;
   }

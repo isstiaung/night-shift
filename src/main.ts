@@ -507,8 +507,13 @@ function playScript() {
     );
     box.scrollTo({ top: box.scrollHeight, behavior: 'smooth' });
     // A recorded line holds the floor until it has been said; anything else is paced for reading.
-    const spoken = skipping ? 0 : sound.line(l.who, l.label ?? '', l.text);
-    revealTimer = window.setTimeout(showNext, Math.max(900 + l.text.length * 22, spoken * 1000));
+    const spoken = skipping ? 0 : sound.line(l.who, l.label ?? '', l.text, l.as);
+    // The length is known in advance, but a recording that loads slowly starts late: wait it out.
+    const wait = () => {
+      if (!skipping && sound.talking()) revealTimer = window.setTimeout(wait, 120);
+      else showNext();
+    };
+    revealTimer = window.setTimeout(wait, Math.max(900 + l.text.length * 22, spoken * 1000));
   };
   box.classList.add('revealing');
   showNext();
@@ -905,6 +910,7 @@ function showCompose() {
   draftIdx = 0;
   draftCode = null;
   field('c-title').value = field('c-from').value = '';
+  field('c-voice').value = 'a';
   view.ready.then(() =>
     view.map.easeTo({
       zoom: innerWidth < 900 ? 0.9 : 1.6,
@@ -932,6 +938,7 @@ function readDraft() {
   const ch = draftCh();
   draft.t = field('c-title').value.trim() || 'Untitled signal';
   draft.f = field('c-from').value.trim();
+  draft.v = field('c-voice').value === 'b' ? 'b' : 'a';
   draft.by = save.profile.callsign;
   ch.t = field('c-ctitle').value.trim();
   ch.i = field('c-intro').value.trim();
@@ -1131,7 +1138,8 @@ for (const [ch, key, input] of sndFaders) {
   });
   // A sample of what the fader controls, once the thumb is let go.
   input.addEventListener('change', () => {
-    if (ch === 'voice') sound.line('station', 'RADIO CHECK', 'Radio check, how do you read.');
+    // A real recording, so the level heard is the level the story will have. Not over someone talking.
+    if (ch === 'voice' && !sound.talking()) sound.line('station', 'RADIO CHECK', 'We hear them. Bearing 219 from us.');
     else sound.plot();
   });
 }
