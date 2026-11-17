@@ -1374,3 +1374,69 @@ body[data-phase='compose'] .maplibregl-canvas {
     display: none;
   }
 }
+
+/* ---------------------------------------------------------- touch: big enough to hit */
+select {
+  -webkit-appearance: none;
+  appearance: none;
+  padding-right: 26px;
+  background-image: linear-gradient(45deg, transparent 50%, var(--ink-3) 50%), linear-gradient(135deg, var(--ink-3) 50%, transparent 50%);
+  background-position: calc(100% - 14px) 50%, calc(100% - 9px) 50%;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+}
+@media (pointer: coarse) {
+  .back,
+  .btn.xs,
+  .pin-btn,
+  .tab,
+  .plots button,
+  .notebook li button {
+    min-height: 38px;
+    min-width: 44px;
+  }
+  .back {
+    margin-bottom: 2px;
+    font-size: 13px;
+  }
+  .pin-btn {
+    padding: 0 12px;
+    font-size: 12px;
+    border-color: var(--line);
+  }
+  .who {
+    min-height: 38px;
+  }
+  .profile select,
+  .profile input,
+  select,
+  input[type='number'] {
+    height: 40px;
+    font-size: 16px; /* below 16px, iOS zooms the page when a field is focused */
+  }
+  .c-form input:not([type='time']),
+  .c-form textarea,
+  .notebook textarea {
+    font-size: 16px;
+  }
+  .profile select {
+    width: 100%;
+  }
+  .who-fields {
+    grid-column: 1 / -1;
+  }
+  .profile input {
+    width: 100%;
+  }
+}
+@media (pointer: coarse) {
+  /* Safari sizes dropdowns from their padding, not their height. */
+  select,
+  .profile select {
+    height: auto;
+    min-height: 40px;
+    padding-top: 9px;
+    padding-bottom: 9px;
+    line-height: 1.3;
+  }
+}

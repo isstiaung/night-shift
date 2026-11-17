@@ -32,7 +32,8 @@ const esc = (s: string) =>
 const fmtPos = ([lng, lat]: LngLat) =>
   `${Math.abs(lat).toFixed(1)}°${lat >= 0 ? 'N' : 'S'}  ${Math.abs(lng).toFixed(1)}°${lng >= 0 ? 'E' : 'W'}`;
 const GRADE_LABEL: Record<Grade, string> = { fix: 'Good fix', near: 'Near miss', lost: 'Wrong water' };
-const MARK_HINT = matchMedia('(pointer: coarse)').matches ? 'Tap the map to mark the position' : 'Click the map to mark the position';
+const COARSE = matchMedia('(pointer: coarse)').matches;
+const MARK_HINT = `${COARSE ? 'Tap' : 'Click'} the map to mark the position`;
 const TOOLS: Tool[] = ['bearing', 'ring', 'sun', 'sextant'];
 
 type Phase = 'title' | 'board' | 'compose' | 'play' | 'result' | 'blocked' | 'ending';
@@ -863,7 +864,7 @@ function renderCompose() {
     ...(prev && Number.isFinite(prev.p[0]) ? [{ id: 'prev', name: `Chapter ${draftIdx} position`, kind: 'place' as const, at: prev.p }] : []),
   ]);
   view.setPin(hasTruth ? ch.p : null);
-  $('#c-truth').textContent = hasTruth ? `They are at ${fmtPos(ch.p)}. Click or drag to move.` : 'Click the globe to choose where they really are';
+  $('#c-truth').textContent = hasTruth ? `They are at ${fmtPos(ch.p)}. ${COARSE ? 'Tap' : 'Click'} or drag to move.` : `${COARSE ? 'Tap' : 'Click'} the globe to choose where they really are`;
   $('#c-truth').classList.toggle('has', hasTruth);
   const lines = hasTruth ? clueLines(draft, draftIdx) : [];
   $('#c-preview').innerHTML = ch.c.length
