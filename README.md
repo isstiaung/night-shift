@@ -99,7 +99,8 @@ Each night is one generated signal, somewhere at sea. Clue types cycle through
 five tiers, two nights each, and the allowed error shrinks every ten nights. A
 good fix or a near miss moves you to the next night and extends your streak; a
 miss resets the streak and gives you a different signal for the same night. Night
-N is the same signal for every player.
+N is the same signal for every player, so the result screen has **Copy my result**:
+a three-line summary (night, distance off, streak) to paste to a friend.
 
 ### Composing, sharing and replying
 

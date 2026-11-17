@@ -1569,3 +1569,7 @@ body[data-phase='title'] .nb-toggle.snd {
   height: 18px;
   accent-color: var(--amber);
 }
+
+#brag-btn {
+  margin-top: 8px;
+}

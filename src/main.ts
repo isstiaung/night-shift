@@ -737,8 +737,10 @@ sendBtn.addEventListener('click', () => {
     label = isSolved('kestrel', 1) ? 'Back to the board' : `Take your first real call: ${storyById('kestrel').title} →`;
     go = () => (isSolved('kestrel', 1) ? showBoard() : openStory('kestrel'));
   }
+  let brag = '';
   if (story.id === 'watch') {
     const w = save.watch;
+    const night = `Night ${w.level}${w.attempt ? `, signal ${w.attempt + 1}` : ''}`;
     w.total++;
     if (grade === 'fix') w.fixes++;
     if (grade === 'lost') {
@@ -754,10 +756,15 @@ sendBtn.addEventListener('click', () => {
     }
     persist();
     go = startWatch;
+    // Everyone gets the same signal on the same night, so a result means something to a friend.
+    brag = `The Night Shift · ${night}\n${GRADE_LABEL[grade]} · ${fmtKm(km)} off${w.streak > 1 ? ` · streak ${w.streak}` : ''}\n${location.origin}${location.pathname}`;
   }
-  $('#log-foot').innerHTML = `<button class="btn primary wide" id="next-btn">${label}</button>`;
+  $('#log-foot').innerHTML =
+    `<button class="btn primary wide" id="next-btn">${label}</button>` +
+    (brag ? '<button class="btn ghost wide" id="brag-btn">Copy my result</button>' : '');
   coach();
   $('#next-btn').addEventListener('click', go);
+  $('#brag-btn')?.addEventListener('click', () => copyText(brag, $('#brag-btn'), 'Copy my result', 'Result copied'));
 });
 
 // ------------------------------------------------------------------ ending
@@ -800,13 +807,14 @@ $('#forget-btn').addEventListener('click', () => {
   showBoard();
 });
 
-async function copyLink(hash: string, btn: HTMLElement, label: string) {
-  const url = `${location.origin}${location.pathname}${hash}`;
+const copyLink = (hash: string, btn: HTMLElement, label: string) =>
+  copyText(`${location.origin}${location.pathname}${hash}`, btn, label, 'Link copied');
+async function copyText(text: string, btn: HTMLElement, label: string, done: string) {
   try {
-    await navigator.clipboard.writeText(url);
-    btn.textContent = 'Link copied';
+    await navigator.clipboard.writeText(text);
+    btn.textContent = done;
   } catch {
-    prompt('Copy this link:', url);
+    prompt('Copy this:', text);
   }
   setTimeout(() => (btn.textContent = label), 1800);
 }
