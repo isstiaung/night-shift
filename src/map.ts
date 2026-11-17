@@ -1,0 +1,277 @@
+import * as maplibregl from 'maplibre-gl';
+import type { GeoJSONSource, Map as MLMap } from 'maplibre-gl';
+import 'maplibre-gl/dist/maplibre-gl.css';
+// MapLibre v6 resolves its worker relative to its own module, which Vite's dep
+// pre-bundling breaks. Point it at the self-contained worker file explicitly.
+import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
+import {
+  darknessPolygon,
+  destination,
+  fmtKm,
+  greatCircle,
+  splitAntimeridian,
+  sunPosition,
+  type LngLat,
+} from './geo';
+import type { Chapter, Place } from './story';
+
+maplibregl.setWorkerUrl(workerUrl);
+
+export type Plot =
+  | { id: string; kind: 'bearing'; label: string; fromId: string; from: LngLat; deg: number }
+  | { id: string; kind: 'ring'; label: string; center: LngLat; km: number };
+
+export const PLOT_COLORS = ['#5ee6d0', '#ffb547', '#c9a0ff', '#ff8fa3', '#8fd3ff', '#d6f36b'];
+
+type FC = GeoJSON.FeatureCollection;
+const empty = (): FC => ({ type: 'FeatureCollection', features: [] });
+const multiLine = (parts: LngLat[][], props: Record<string, unknown> = {}): GeoJSON.Feature => ({
+  type: 'Feature',
+  properties: props,
+  geometry: { type: 'MultiLineString', coordinates: parts },
+});
+
+export class StoryMap {
+  map: MLMap;
+  ready: Promise<void>;
+  onPin: (p: LngLat) => void = () => {};
+  pinEnabled = false;
+  private placeMarkers: maplibregl.Marker[] = [];
+  private pin: maplibregl.Marker;
+  private truth: maplibregl.Marker;
+
+  constructor(container: HTMLElement) {
+    this.map = new maplibregl.Map({
+      container,
+      style: 'https://tiles.openfreemap.org/styles/dark',
+      center: [-30, 30],
+      zoom: 1.5,
+      attributionControl: { compact: true },
+      canvasContextAttributes: { antialias: true },
+      dragRotate: false,
+      pitchWithRotate: false,
+    });
+    this.map.touchZoomRotate.disableRotation();
+    this.ready = new Promise((resolve) => this.map.once('style.load', () => resolve()));
+    this.map.on('style.load', () => this.install());
+
+    const pinEl = document.createElement('div');
+    pinEl.className = 'pin';
+    pinEl.innerHTML = '<span class="pin-x"></span><span class="m-label">your fix</span>';
+    this.pin = new maplibregl.Marker({ element: pinEl, draggable: true, anchor: 'center' });
+    this.pin.on('dragend', () => {
+      const p = this.pin.getLngLat();
+      this.onPin([p.lng, p.lat]);
+    });
+    const truthEl = document.createElement('div');
+    truthEl.className = 'truth';
+    truthEl.innerHTML = '<span class="truth-dot"></span><span class="m-label">Kestrel</span>';
+    this.truth = new maplibregl.Marker({ element: truthEl, anchor: 'center' });
+
+    this.map.on('click', (e) => {
+      if (!this.pinEnabled) return;
+      const p: LngLat = [e.lngLat.lng, e.lngLat.lat];
+      this.setPin(p);
+      this.onPin(p);
+    });
+  }
+
+  private install() {
+    const m = this.map;
+    m.setProjection({ type: 'globe' });
+    m.setSky({
+      'sky-color': '#05070f',
+      'horizon-color': '#1b2550',
+      'fog-color': '#05070f',
+      'sky-horizon-blend': 0.7,
+      'horizon-fog-blend': 0.7,
+      'fog-ground-blend': 0.9,
+      'atmosphere-blend': ['interpolate', ['linear'], ['zoom'], 0, 1, 5, 1, 7, 0],
+    });
+    for (const id of ['night', 'terminator', 'subsolar', 'plots', 'error']) {
+      m.addSource(id, { type: 'geojson', data: empty() });
+    }
+    m.addLayer({
+      id: 'night',
+      type: 'fill',
+      source: 'night',
+      paint: { 'fill-color': '#00000a', 'fill-opacity': 0.42, 'fill-antialias': false },
+    });
+    m.addLayer({
+      id: 'terminator-glow',
+      type: 'line',
+      source: 'terminator',
+      paint: { 'line-color': '#ffcf6b', 'line-width': 12, 'line-opacity': 0.18, 'line-blur': 6 },
+    });
+    m.addLayer({
+      id: 'terminator',
+      type: 'line',
+      source: 'terminator',
+      paint: { 'line-color': '#ffcf6b', 'line-width': 2.2 },
+    });
+    m.addLayer({
+      id: 'plots-glow',
+      type: 'line',
+      source: 'plots',
+      layout: { 'line-cap': 'round', 'line-join': 'round' },
+      paint: { 'line-color': ['get', 'color'], 'line-width': 9, 'line-opacity': 0.16, 'line-blur': 4 },
+    });
+    m.addLayer({
+      id: 'plots',
+      type: 'line',
+      source: 'plots',
+      layout: { 'line-cap': 'round', 'line-join': 'round' },
+      paint: { 'line-color': ['get', 'color'], 'line-width': 2 },
+    });
+    m.addLayer({
+      id: 'subsolar-glow',
+      type: 'circle',
+      source: 'subsolar',
+      paint: { 'circle-radius': 26, 'circle-color': '#ffcf6b', 'circle-opacity': 0.3, 'circle-blur': 0.8 },
+    });
+    m.addLayer({
+      id: 'subsolar',
+      type: 'circle',
+      source: 'subsolar',
+      paint: { 'circle-radius': 6, 'circle-color': '#fff3c4', 'circle-stroke-color': '#ffb547', 'circle-stroke-width': 2.5 },
+    });
+    m.addLayer({
+      id: 'error',
+      type: 'line',
+      source: 'error',
+      paint: { 'line-color': '#ff5a5f', 'line-width': 2.2, 'line-dasharray': [0.4, 2] },
+      layout: { 'line-cap': 'round' },
+    });
+    m.addLayer({
+      id: 'error-label',
+      type: 'symbol',
+      source: 'error',
+      layout: {
+        'symbol-placement': 'line-center',
+        'text-field': ['get', 'label'],
+        'text-font': ['Noto Sans Regular'],
+        'text-size': 13,
+        'text-offset': [0, -1],
+        'text-allow-overlap': true,
+      },
+      paint: { 'text-color': '#ffd1d2', 'text-halo-color': '#1a0507', 'text-halo-width': 2 },
+    });
+  }
+
+  private set(id: string, data: GeoJSON.GeoJSON) {
+    (this.map.getSource(id) as GeoJSONSource | undefined)?.setData(data);
+  }
+
+  /** Remove everything a chapter put on the map. */
+  clear() {
+    this.placeMarkers.forEach((m) => m.remove());
+    this.placeMarkers = [];
+    this.pin.remove();
+    this.pin.setDraggable(true);
+    this.truth.remove();
+    this.set('error', empty());
+    this.setPlots([]);
+    this.setSun(null);
+    this.pinEnabled = false;
+  }
+
+  // -------------------------------------------------------------- chapter
+  async setChapter(ch: Chapter) {
+    await this.ready;
+    this.clear();
+    this.pinEnabled = true;
+    this.showPlaces(ch.places);
+    this.map.flyTo({ center: ch.view.center, zoom: this.fitZoom(ch.view.zoom), duration: 2200, padding: this.padding() });
+  }
+
+  /** Replace the station / place markers. */
+  showPlaces(places: Place[]) {
+    this.placeMarkers.forEach((m) => m.remove());
+    this.placeMarkers = places.map((p) => {
+      const el = document.createElement('div');
+      el.className = `place place-${p.kind}`;
+      el.innerHTML = '<span class="place-dot"></span><span class="m-label"></span>';
+      el.querySelector('.m-label')!.textContent = p.name;
+      return new maplibregl.Marker({ element: el, anchor: 'center' }).setLngLat(p.at).addTo(this.map);
+    });
+  }
+
+  /** Leave room for the logbook (left) and instruments (right / bottom). */
+  private padding() {
+    return innerWidth < 900
+      ? { top: Math.min(220, innerHeight * 0.26), bottom: innerHeight * 0.5, left: 0, right: 0 }
+      : { top: 0, bottom: 0, left: 420, right: 320 };
+  }
+  private fitZoom(z: number) {
+    return innerWidth < 900 ? z - 1 : z;
+  }
+
+  // -------------------------------------------------------------- instruments
+  setPlots(plots: Plot[]) {
+    const features = plots.map((p, i) => {
+      const color = PLOT_COLORS[i % PLOT_COLORS.length];
+      if (p.kind === 'bearing') {
+        const line: LngLat[] = [];
+        for (let km = 0; km <= 14000; km += 100) line.push(destination(p.from, p.deg, km));
+        return multiLine(splitAntimeridian(line), { color });
+      }
+      const ring: LngLat[] = [];
+      for (let b = 0; b <= 360; b += 2) ring.push(destination(p.center, b, p.km));
+      return multiLine(splitAntimeridian(ring), { color });
+    });
+    this.set('plots', { type: 'FeatureCollection', features });
+  }
+
+  setSun(when: Date | null) {
+    if (!when) {
+      this.set('night', empty());
+      this.set('terminator', empty());
+      this.set('subsolar', empty());
+      return;
+    }
+    const poly = darknessPolygon(when, 0);
+    this.set('night', { type: 'Feature', properties: {}, geometry: { type: 'Polygon', coordinates: [poly] } });
+    // The polygon's last three points just close it over the pole; the rest is the day/night line.
+    this.set('terminator', multiLine([poly.slice(0, -3)]));
+    const s = sunPosition(when);
+    this.set('subsolar', { type: 'Feature', properties: {}, geometry: { type: 'Point', coordinates: [s.lng, s.lat] } });
+  }
+
+  setPin(p: LngLat | null) {
+    if (!p) this.pin.remove();
+    else this.pin.setLngLat(p).addTo(this.map);
+  }
+
+  // -------------------------------------------------------------- reveal
+  reveal(truth: LngLat, guess: LngLat, km: number) {
+    this.pinEnabled = false;
+    this.pin.setDraggable(false);
+    this.truth.setLngLat(truth).addTo(this.map);
+    this.set('error', multiLine(splitAntimeridian(greatCircle(guess, truth, 48)), { label: `${fmtKm(km)} off` }));
+    const mid = greatCircle(guess, truth, 2)[1];
+    const span = Math.max(km * 4, 2600);
+    this.map.flyTo({
+      center: mid,
+      zoom: Math.max(1.4, Math.min(6, Math.log2(70450 / span))) - (innerWidth < 900 ? 0.6 : 0),
+      duration: 1800,
+      padding: this.padding(),
+    });
+  }
+
+  /** Title-screen drift. Returns a stop function. */
+  drift(): () => void {
+    let on = true;
+    let last = performance.now();
+    const tick = (now: number) => {
+      if (!on) return;
+      if (!this.map.isMoving()) {
+        const c = this.map.getCenter();
+        this.map.jumpTo({ center: [c.lng + (now - last) * 0.003, c.lat] });
+      }
+      last = now;
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+    return () => (on = false);
+  }
+}

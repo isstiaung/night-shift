@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="The Night Shift — linked radio dramas played on a globe. Find lost people with bearings, range rings, a sextant and the sun." />
+    <title>The Night Shift</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body data-phase="title">
+    <div id="map" aria-label="Globe"></div>
+    <div class="vignette" aria-hidden="true"></div>
+
+    <!-- Title -->
+    <section class="title" id="title">
+      <p class="kicker">Linked radio dramas on a globe</p>
+      <h1>The Night<br />Shift</h1>
+      <p class="lede">
+        People get lost in the dark half of the world. Their instruments are dead. Yours are a pencil, a radio and the sun.
+      </p>
+      <div class="title-actions">
+        <button class="btn primary" id="start-btn">Take the night shift</button>
+        <button class="btn ghost" id="erase-btn" hidden>Erase all progress</button>
+      </div>
+      <p class="fine">Five cases, an endless watch, and signals from friends. Everything saves in this browser.</p>
+    </section>
+
+    <!-- The board: case select -->
+    <section class="board" id="board">
+      <div class="profile" id="profile">
+        <div class="who-fields">
+          <label>Callsign <input id="callsign" maxlength="24" spellcheck="false" autocomplete="off" /></label>
+          <label>Level
+            <select id="level">
+              <option value="apprentice">Apprentice · forgiving</option>
+              <option value="operator">Operator · standard</option>
+              <option value="veteran">Veteran · half the margin</option>
+            </select>
+          </label>
+        </div>
+        <div class="persona">
+          <select id="home" aria-label="What your window looks out on"></select>
+          <select id="why" aria-label="Why you take the night shift"></select>
+        </div>
+        <div class="rank"><b id="rank-name"></b><span id="rank-stats"></span></div>
+        <div class="rank-bar"><i id="rank-fill"></i></div>
+      </div>
+      <p class="kicker">The board</p>
+      <h2 class="board-title">Open frequencies</h2>
+      <div class="cases" id="cases"></div>
+      <p class="kicker second">Signals from other operators</p>
+      <div class="cases" id="signals"></div>
+    </section>
+
+    <!-- Compose: build a case to send to someone -->
+    <aside class="log compose" id="compose" aria-label="Compose a signal">
+      <header class="log-head">
+        <button class="back" id="c-back">← The board</button>
+        <div class="chap-no">Compose a signal</div>
+        <h2>Get lost</h2>
+        <div class="chap-date">Pick a spot. Choose what to give away. Send the link.</div>
+      </header>
+      <div class="script c-form">
+        <label>Case title <input id="c-title" maxlength="60" placeholder="Somewhere cold" /></label>
+        <label>Who is lost? <input id="c-from" maxlength="24" placeholder="Bulbul" /></label>
+        <div class="c-tabs" id="c-tabs"></div>
+        <div class="c-ch-label" id="c-ch-label"></div>
+        <label>Chapter title <input id="c-ctitle" maxlength="60" placeholder="optional" /></label>
+        <label>Their message <textarea id="c-intro" maxlength="400" rows="3" placeholder="Engine out. I can see ice and not much else."></textarea></label>
+        <label>What they say when found <input id="c-win" maxlength="200" placeholder="Took you long enough." /></label>
+        <label>Date (UTC) <input id="c-date" type="date" /></label>
+        <div class="c-truth" id="c-truth">Click the globe to choose where they really are</div>
+        <div class="c-add">
+          <select id="c-kind" aria-label="Clue type">
+            <option value="b">Bearing from a station</option>
+            <option value="r">Distance from a station</option>
+            <option value="rise">Sunrise time</option>
+            <option value="set">Sunset time</option>
+            <option value="x">Sextant shot at…</option>
+            <option value="d">Course &amp; distance from last position</option>
+          </select>
+          <select id="c-station" aria-label="Station"></select>
+          <input id="c-time" type="time" value="12:00" aria-label="Time of sextant shot, UTC" hidden />
+          <button class="btn sm" id="c-add-btn">Add clue</button>
+        </div>
+        <div class="c-preview" id="c-preview"></div>
+      </div>
+      <footer class="log-foot c-foot">
+        <button class="btn primary" id="c-share" disabled>Copy share link</button>
+        <button class="btn" id="c-test" disabled>Play it yourself</button>
+      </footer>
+    </aside>
+
+    <!-- Logbook: the story -->
+    <aside class="log" id="log" aria-label="Logbook">
+      <header class="log-head">
+        <button class="back" id="back-btn">← The board</button>
+        <div class="chap-no" id="chap-no"></div>
+        <h2 id="chap-title"></h2>
+        <div class="chap-date" id="chap-date"></div>
+      </header>
+      <div class="script" id="script" aria-live="polite"></div>
+      <footer class="log-foot" id="log-foot"></footer>
+    </aside>
+
+    <!-- Instruments -->
+    <aside class="desk" id="desk" aria-label="Instruments">
+      <div class="desk-title">Plotting desk</div>
+
+      <section class="tool" id="tool-bearing">
+        <h3><i class="sw sw-b"></i>Bearing / course line</h3>
+        <div class="row">
+          <select id="b-from" aria-label="From"></select>
+          <input id="b-deg" type="number" min="0" max="360" step="1" placeholder="000°" inputmode="numeric" aria-label="Bearing in degrees" />
+          <button class="btn sm" id="b-add">Plot</button>
+        </div>
+      </section>
+
+      <section class="tool" id="tool-ring">
+        <h3><i class="sw sw-r"></i>Range ring</h3>
+        <div class="row">
+          <select id="r-from" aria-label="Centre"></select>
+          <input id="r-km" type="number" min="1" max="20000" step="1" placeholder="km" inputmode="numeric" aria-label="Radius in kilometres" />
+          <button class="btn sm" id="r-add">Plot</button>
+        </div>
+        <p class="tip">speed × time. 1 knot = 1.852 km/h</p>
+      </section>
+
+      <section class="tool" id="tool-sun">
+        <h3><i class="sw sw-s"></i>Sun clock <output id="s-out">off</output></h3>
+        <input id="s-time" type="range" min="0" max="1439" step="1" value="720" aria-label="Time of day, UTC" />
+        <div class="row between">
+          <label class="check"><input id="s-on" type="checkbox" /> show day / night line</label>
+          <span class="nudge">
+            <button class="btn xs" id="s-minus" aria-label="One minute earlier">−1m</button>
+            <button class="btn xs" id="s-plus" aria-label="One minute later">+1m</button>
+          </span>
+        </div>
+      </section>
+
+      <section class="tool" id="tool-sextant">
+        <h3><i class="sw sw-x"></i>Sextant</h3>
+        <div class="row">
+          <span class="x-at">sun at <b id="x-time">12:00 Z</b> was</span>
+          <input id="x-alt" type="number" min="-90" max="90" step="0.1" placeholder="0.0°" inputmode="decimal" aria-label="Sun altitude in degrees" />
+          <button class="btn sm" id="x-add">Plot</button>
+        </div>
+        <p class="tip">uses the time set on the sun clock</p>
+      </section>
+
+      <ul class="plots" id="plots"></ul>
+
+      <div class="fix">
+        <div class="fix-read" id="fix-read">Click the map to mark the position</div>
+        <button class="btn primary wide" id="send-btn" disabled>Transmit position</button>
+      </div>
+    </aside>
+
+    <!-- Notebook -->
+    <button class="nb-toggle" id="nb-toggle" aria-expanded="false" aria-controls="notebook">Notebook <kbd>N</kbd></button>
+    <aside class="notebook" id="notebook" aria-label="Notebook" hidden>
+      <header>
+        <h2>Notebook</h2>
+        <button class="btn xs" id="nb-close" aria-label="Close notebook">close</button>
+      </header>
+      <div class="nb-body">
+        <h3>Your notes</h3>
+        <textarea id="nb-notes" placeholder="Bearings, times, hunches. Saved as you type." spellcheck="false"></textarea>
+        <h3>Pinned radio traffic <span id="nb-pin-count"></span></h3>
+        <ul class="nb-pins" id="nb-pins"></ul>
+        <h3>Positions you have fixed</h3>
+        <ul class="nb-fixes" id="nb-fixes"></ul>
+      </div>
+    </aside>
+
+    <!-- Ending -->
+    <section class="ending" id="ending" hidden>
+      <p class="kicker" id="end-kicker"></p>
+      <h1 id="end-title"></h1>
+      <div id="end-text"></div>
+      <ol class="end-log" id="end-log"></ol>
+      <p class="end-new" id="end-new"></p>
+      <div class="title-actions">
+        <button class="btn primary" id="end-btn">Back to the board</button>
+        <button class="btn ghost" id="reply-btn" hidden>Copy reply link</button>
+        <button class="btn ghost" id="forget-btn" hidden>Remove from board</button>
+      </div>
+    </section>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

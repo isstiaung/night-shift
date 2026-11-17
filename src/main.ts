@@ -1,0 +1,970 @@
+import './style.css';
+import { fmtKm, hhmm, R_KM, sunPosition, type LngLat } from './geo';
+import { PLOT_COLORS, StoryMap, type Plot } from './map';
+import {
+  buildUniverse,
+  chapterSolvable,
+  clueLines,
+  decodeReply,
+  decodeSignal,
+  encodeReply,
+  encodeSignal,
+  HOMES,
+  MAX_SIGNAL_CHAPTERS,
+  gradeFix,
+  signalStory,
+  STATIONS,
+  WHYS,
+  watchStory,
+  watchTier,
+  type Chapter,
+  type Clue,
+  type Grade,
+  type Signal,
+  type SignalChapter,
+  type Story,
+  type Tool,
+} from './story';
+
+const $ = <T extends HTMLElement = HTMLElement>(sel: string) => document.querySelector(sel) as T;
+const esc = (s: string) =>
+  s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+const fmtPos = ([lng, lat]: LngLat) =>
+  `${Math.abs(lat).toFixed(1)}°${lat >= 0 ? 'N' : 'S'}  ${Math.abs(lng).toFixed(1)}°${lng >= 0 ? 'E' : 'W'}`;
+const GRADE_LABEL: Record<Grade, string> = { fix: 'Good fix', near: 'Near miss', lost: 'Wrong water' };
+const MARK_HINT = matchMedia('(pointer: coarse)').matches ? 'Tap the map to mark the position' : 'Click the map to mark the position';
+const TOOLS: Tool[] = ['bearing', 'ring', 'sun', 'sextant'];
+
+type Phase = 'title' | 'board' | 'compose' | 'play' | 'result' | 'blocked' | 'ending';
+const phase = () => document.body.dataset.phase as Phase;
+const setPhase = (p: Phase) => (document.body.dataset.phase = p);
+
+// ------------------------------------------------------------------ save
+interface Result {
+  km: number;
+  grade: Grade;
+}
+interface Progress {
+  /** Index of the next chapter to play; equals chapters.length when the case is closed. */
+  chapter: number;
+  results: Result[];
+}
+interface Pin {
+  key: string;
+  src: string;
+  label: string;
+  text: string;
+}
+interface Save {
+  v: 2;
+  stories: Record<string, Progress>;
+  notes: string;
+  pins: Pin[];
+  profile: { callsign: string; level: Level; home: string; why: string };
+  /** The endless mode: which night you are on and how it has gone. */
+  watch: { level: number; attempt: number; streak: number; best: number; fixes: number; total: number };
+  /** Encoded signals: ones you received and ones you made. */
+  signals: string[];
+  /** Ids of the signals this player composed. */
+  mine: string[];
+  /** Encoded replies: how other people did on your signals. */
+  replies: string[];
+}
+
+type Level = 'apprentice' | 'operator' | 'veteran';
+/** How much each level stretches or shrinks the allowed error. */
+const LENIENCY: Record<Level, number> = { apprentice: 1.75, operator: 1, veteran: 0.5 };
+
+const KEY = 'night-shift:v2';
+const OLD_KEY = 'dead-reckoning:v1';
+/** The built-in cases, written for this player's persona. */
+let base: Story[] = [];
+/** Built-in cases plus any shared signals. Rebuilt whenever the persona or signal list changes. */
+let universe: Story[] = [];
+const storyById = (id: string) => universe.find((s) => s.id === id)!;
+
+/** Stable id for a shared signal, so progress survives reloads. */
+function signalId(code: string): string {
+  let h = 5381;
+  for (let i = 0; i < code.length; i++) h = ((h * 33) ^ code.charCodeAt(i)) >>> 0;
+  return `sig-${h.toString(36)}`;
+}
+function rebuildUniverse() {
+  base = buildUniverse({ home: save.profile.home, why: save.profile.why });
+  const extra: Story[] = [];
+  for (const code of save.signals) {
+    const sig = decodeSignal(code);
+    if (sig) extra.push(signalStory(signalId(code), sig));
+  }
+  universe = [...base, ...extra];
+}
+
+function freshSave(): Save {
+  return {
+    v: 2,
+    stories: {},
+    notes: '',
+    pins: [],
+    profile: { callsign: '', level: 'operator', home: '', why: '' },
+    signals: [],
+    mine: [],
+    replies: [],
+    watch: { level: 1, attempt: 0, streak: 0, best: 0, fixes: 0, total: 0 },
+  };
+}
+function loadSave(): Save {
+  try {
+    const s = JSON.parse(localStorage.getItem(KEY) ?? 'null') as Save | null;
+    if (s && s.v === 2 && s.stories) {
+      const f = freshSave();
+      return { ...f, ...s, profile: { ...f.profile, ...s.profile }, watch: { ...f.watch, ...s.watch } };
+    }
+    // Carry over progress from the single-story version.
+    const old = JSON.parse(localStorage.getItem(OLD_KEY) ?? 'null') as Progress | null;
+    if (old && Array.isArray(old.results)) {
+      return { ...freshSave(), stories: { kestrel: { chapter: old.chapter, results: old.results } } };
+    }
+  } catch {
+    /* no storage — play without saving */
+  }
+  return freshSave();
+}
+let save = loadSave();
+rebuildUniverse();
+function persist() {
+  try {
+    localStorage.setItem(KEY, JSON.stringify(save));
+  } catch {
+    /* ignore */
+  }
+}
+const progress = (id: string): Progress => (save.stories[id] ??= { chapter: 0, results: [] });
+const isDone = (s: Story) => progress(s.id).chapter >= s.chapters.length;
+const isUnlocked = (s: Story) => s.unlockAfter.every((id) => isDone(storyById(id)));
+const isSolved = (storyId: string, n: number) => !!progress(storyId).results[n - 1];
+const hasProgress = () => Object.values(save.stories).some((p) => p.results.length > 0);
+/** The watch keeps its own tally, so its scratch progress entry is left out of career totals. */
+const careerResults = () =>
+  Object.entries(save.stories).flatMap(([id, p]) => (id === 'watch' ? [] : p.results.filter(Boolean)));
+
+// ------------------------------------------------------------------ session state
+const view = new StoryMap($('#map'));
+let story: Story = universe[0];
+let chapter: Chapter = story.chapters[0];
+let plots: Plot[] = [];
+let pin: LngLat | null = null;
+let revealTimer = 0;
+/** Shows any script lines not yet revealed. Set by playScript(). */
+let finishScript: () => void = () => {};
+let plotSeq = 0;
+let stopDrift: (() => void) | null = null;
+
+function idleGlobe(leftPad: number) {
+  view.ready.then(() => {
+    view.map.easeTo({
+      center: [view.map.getCenter().lng, 22],
+      zoom: innerWidth < 900 ? 0.8 : 1.7,
+      duration: 1500,
+      padding: { top: 0, bottom: 0, left: innerWidth < 900 ? 0 : leftPad, right: 0 },
+    });
+    stopDrift?.();
+    stopDrift = view.drift();
+  });
+}
+
+// ------------------------------------------------------------------ title
+function showTitle() {
+  setPhase('title');
+  $('#ending').hidden = true;
+  clearTimeout(revealTimer);
+  view.clear();
+  $('#start-btn').textContent = hasProgress() ? 'Back to the board' : 'Take the night shift';
+  $('#erase-btn').hidden = !hasProgress();
+  idleGlobe(innerWidth * 0.4);
+}
+$('#start-btn').addEventListener('click', () => (hasProgress() ? showBoard() : openStory('kestrel')));
+$('#erase-btn').addEventListener('click', () => {
+  if (!confirm('Erase every case, pinned line and note? This cannot be undone.')) return;
+  save = freshSave();
+  persist();
+  rebuildUniverse();
+  renderNotebook();
+  showTitle();
+});
+
+// ------------------------------------------------------------------ the board
+function showBoard() {
+  setPhase('board');
+  $('#ending').hidden = true;
+  clearTimeout(revealTimer);
+  view.clear();
+  renderProfile();
+  const card = (s: Story) => {
+      const p = progress(s.id);
+      const open = isUnlocked(s);
+      const done = isDone(s);
+      const dots = s.chapters
+        .map((c, i) => `<i class="dot ${p.results[i] ? `v-${p.results[i].grade}` : ''}" title="Chapter ${c.n}: ${esc(c.title)}"></i>`)
+        .join('');
+      const status = !open
+        ? `Opens after ${s.unlockAfter.map((id) => esc(storyById(id).title)).join(' and ')}`
+        : done
+          ? 'Case closed'
+          : p.results.length
+            ? `Chapter ${p.chapter + 1} of ${s.chapters.length}`
+            : 'New signal';
+      return `<button class="case ${open ? '' : 'locked'} ${done ? 'done' : ''}" data-story="${s.id}" ${open ? '' : 'disabled'}>
+        <span class="case-dates">${esc(s.dates)}</span>
+        <span class="case-title">${open ? esc(s.title) : '· · ·'}</span>
+        <span class="case-tag">${open ? esc(s.tagline) : 'No signal yet.'}</span>
+        <span class="case-foot"><span class="dots">${dots}</span><span class="case-status">${status}</span></span>
+      </button>`;
+  };
+  const w = save.watch;
+  const watchOpen = isDone(storyById('kestrel'));
+  $('#cases').innerHTML =
+    base.map(card).join('') +
+    `<button class="case watch-card ${watchOpen ? '' : 'locked'}" id="watch-btn" ${watchOpen ? '' : 'disabled'}>
+      <span class="case-dates">Endless</span>
+      <span class="case-title">The Watch</span>
+      <span class="case-tag">${watchOpen ? `A new stranger every night, and the nights get harder. Tonight: ${esc(watchTier(w.level).toLowerCase())}.` : 'No signal yet.'}</span>
+      <span class="case-foot"><span class="case-status">${watchOpen ? `streak ${w.streak} · best ${w.best}` : ''}</span><span class="case-status">${watchOpen ? `Night ${w.level}` : `Opens after ${esc(storyById('kestrel').title)}`}</span></span>
+    </button>`;
+  $('#watch-btn').addEventListener('click', startWatch);
+  const replies = save.replies.map(decodeReply).filter((r) => !!r);
+  $('#signals').innerHTML =
+    universe
+      .slice(base.length)
+      .map((s) => {
+        const mine = save.mine.includes(s.id);
+        const answers = replies
+          .filter((r) => r.id === s.id)
+          .map((r) => `${esc(r.by)}: ${r.r.map((x) => fmtKm(x.km)).join(', ')}`);
+        const note = mine
+          ? `<span class="case-note">Sent by you. ${answers.length ? `Answers — ${answers.join(' · ')}` : 'No answers yet.'}</span>`
+          : '';
+        return card(s).replace('<span class="case-foot">', `${note}<span class="case-foot">`);
+      })
+      .join('') +
+    `<button class="case compose-card" id="compose-btn">
+      <span class="case-dates">Your turn</span>
+      <span class="case-title">Compose a signal</span>
+      <span class="case-tag">Get lost somewhere on the globe, choose your clues, and send the link to someone who thinks they are good at this.</span>
+      <span class="case-foot"><span class="case-status">+ new</span></span>
+    </button>`;
+  $('#compose-btn').addEventListener('click', showCompose);
+  idleGlobe(innerWidth * 0.5);
+}
+$('#signals').addEventListener('click', (e) => {
+  const id = (e.target as HTMLElement).closest<HTMLElement>('[data-story]')?.dataset.story;
+  if (id) openStory(id);
+});
+
+// ------------------------------------------------------------------ profile
+const RANKS: [number, string][] = [
+  [0, 'Volunteer'],
+  [2, 'Operator'],
+  [5, 'Plotter'],
+  [9, 'Navigator'],
+  [13, 'Night Shift'],
+  [20, 'Lighthouse'],
+];
+const callsign = $<HTMLInputElement>('#callsign');
+callsign.addEventListener('input', () => {
+  save.profile.callsign = callsign.value.trim();
+  persist();
+});
+function renderProfile() {
+  if (document.activeElement !== callsign) callsign.value = save.profile.callsign;
+  callsign.placeholder = 'choose one';
+  $<HTMLSelectElement>('#level').value = save.profile.level;
+  $<HTMLSelectElement>('#home').value = save.profile.home;
+  $<HTMLSelectElement>('#why').value = save.profile.why;
+  const results = careerResults();
+  const fixes = results.filter((r) => r.grade === 'fix').length + save.watch.fixes;
+  const sent = results.length + save.watch.total;
+  const idx = RANKS.findLastIndex(([n]) => fixes >= n);
+  const next = RANKS[idx + 1];
+  const sorted = results.map((r) => r.km).sort((a, b) => a - b);
+  const median = sorted.length ? sorted[Math.floor(sorted.length / 2)] : null;
+  $('#rank-name').textContent = RANKS[idx][1];
+  $('#rank-stats').textContent =
+    `${fixes} good ${fixes === 1 ? 'fix' : 'fixes'} · ${sent} ${sent === 1 ? 'transmission' : 'transmissions'}` +
+    (median !== null ? ` · typical error ${fmtKm(median)}` : '') +
+    (next ? ` · ${next[0] - fixes} more for ${next[1]}` : '');
+  const span = next ? (fixes - RANKS[idx][0]) / (next[0] - RANKS[idx][0]) : 1;
+  $('#rank-fill').style.width = `${Math.round(span * 100)}%`;
+}
+$('#cases').addEventListener('click', (e) => {
+  const id = (e.target as HTMLElement).closest<HTMLElement>('[data-story]')?.dataset.story;
+  if (id) openStory(id);
+});
+$('#back-btn').addEventListener('click', showBoard);
+
+$('#level').addEventListener('change', (e) => {
+  save.profile.level = (e.target as HTMLSelectElement).value as Level;
+  persist();
+});
+
+$('#home').innerHTML =
+  '<option value="">Your window looks out on…</option>' +
+  HOMES.map((h) => `<option value="${h.id}">${esc(h.window)}</option>`).join('');
+$('#why').innerHTML =
+  '<option value="">Why the night shift?</option>' +
+  WHYS.map((w) => `<option value="${w.id}">${esc(w.label)}</option>`).join('');
+// Persona choices are written into the story text, so the cases are rebuilt.
+for (const key of ['home', 'why'] as const) {
+  $(`#${key}`).addEventListener('change', (e) => {
+    save.profile[key] = (e.target as HTMLSelectElement).value;
+    persist();
+    rebuildUniverse();
+    renderNotebook();
+  });
+}
+
+/** Tonight's generated signal. A failed night is reshuffled, not repeated. */
+function startWatch() {
+  story = watchStory(save.watch.level, save.watch.attempt);
+  watchKey = `watch-${save.watch.level}-${save.watch.attempt}`;
+  save.stories.watch = { chapter: 0, results: [] };
+  startChapter(0);
+}
+
+function openStory(id: string) {
+  story = storyById(id);
+  if (isDone(story)) showEnding(false);
+  else startChapter(progress(id).chapter);
+}
+
+// ------------------------------------------------------------------ chapter flow
+function startChapter(i: number) {
+  stopDrift?.();
+  clearTimeout(revealTimer);
+  chapter = story.chapters[i];
+  plots = [];
+  pin = null;
+  $('#ending').hidden = true;
+  $('#chap-no').textContent = `${story.title} · chapter ${chapter.n} of ${story.chapters.length}`;
+  $('#chap-title').textContent = chapter.title;
+  $('#chap-date').textContent = chapter.dateLabel;
+  $('#log-foot').innerHTML = '';
+
+  const req = chapter.requires;
+  if (req && !isSolved(req.story, req.chapter)) {
+    // This chapter leans on something learned in another case.
+    setPhase('blocked');
+    view.clear();
+    const other = storyById(req.story);
+    $('#script').innerHTML = `<div class="blocked">
+      <span>Signal incomplete</span>
+      <p>${esc(req.hint)}</p>
+      <p class="blocked-sub">Cases overlap. This one picks up again once you have solved <b>${esc(other.title)}</b>, chapter ${req.chapter}.</p>
+    </div>`;
+    $('#log-foot').innerHTML = `<button class="btn primary wide" id="goto-btn">Open ${esc(other.title)}</button>`;
+    $('#goto-btn').addEventListener('click', () => (isUnlocked(other) ? openStory(other.id) : showBoard()));
+    return;
+  }
+
+  setPhase('play');
+  view.setChapter(chapter);
+  setupDesk();
+  playScript();
+}
+
+/** Your own lines are signed with your callsign once you have one. */
+const youLabel = (l: { who: string; label?: string }) =>
+  l.who === 'you' && save.profile.callsign ? save.profile.callsign.toUpperCase() : (l.label ?? '');
+
+/** Identifies tonight's watch signal in pin keys; fixed when the night starts. */
+let watchKey = 'watch';
+const pinKey = (i: number) => `${story.id === 'watch' ? watchKey : story.id}:${chapter.n}:${i}`;
+
+/** Reveal the script one line at a time; click or Space shows the rest. */
+function playScript() {
+  const box = $('#script');
+  box.innerHTML = '';
+  // How the last chapter went colours how this one opens.
+  const prev = chapter.n > 1 ? progress(story.id).results[chapter.n - 2] : undefined;
+  if (chapter.recap && prev) {
+    box.insertAdjacentHTML('beforeend', `<p class="line line-narrator recap">${esc(chapter.recap[prev.grade])}</p>`);
+  }
+  const lines = chapter.script;
+  let i = 0;
+  const showNext = () => {
+    if (i >= lines.length) {
+      if (chapter.lesson) {
+        box.insertAdjacentHTML('beforeend', `<div class="note"><span>Field note</span>${chapter.lesson}</div>`);
+      }
+      box.classList.remove('revealing');
+      box.scrollTo({ top: box.scrollHeight, behavior: 'smooth' });
+      return;
+    }
+    const idx = i++;
+    const l = lines[idx];
+    const pinned = save.pins.some((p) => p.key === pinKey(idx));
+    const pinBtn =
+      l.who === 'narrator'
+        ? ''
+        : `<button class="pin-btn ${pinned ? 'on' : ''}" data-pin="${idx}" title="Pin to notebook" aria-pressed="${pinned}">${pinned ? 'pinned' : 'pin'}</button>`;
+    box.insertAdjacentHTML(
+      'beforeend',
+      `<p class="line line-${l.who}">${l.label ? `<span class="who">${esc(youLabel(l))}${pinBtn}</span>` : ''}${esc(l.text)}</p>`,
+    );
+    box.scrollTo({ top: box.scrollHeight, behavior: 'smooth' });
+    revealTimer = window.setTimeout(showNext, 900 + l.text.length * 22);
+  };
+  box.classList.add('revealing');
+  showNext();
+  finishScript = () => {
+    if (!box.classList.contains('revealing')) return;
+    do {
+      clearTimeout(revealTimer);
+      showNext();
+    } while (box.classList.contains('revealing'));
+    clearTimeout(revealTimer);
+  };
+}
+
+$('#script').addEventListener('click', (e) => {
+  const btn = (e.target as HTMLElement).closest<HTMLElement>('[data-pin]');
+  if (!btn) return finishScript();
+  const idx = Number(btn.dataset.pin);
+  const key = pinKey(idx);
+  const had = save.pins.some((p) => p.key === key);
+  if (had) save.pins = save.pins.filter((p) => p.key !== key);
+  else {
+    const l = chapter.script[idx];
+    save.pins.push({ key, src: `${story.title} · ch ${chapter.n}`, label: l.label ?? '', text: l.text });
+  }
+  btn.classList.toggle('on', !had);
+  btn.textContent = had ? 'pin' : 'pinned';
+  btn.setAttribute('aria-pressed', String(!had));
+  persist();
+  renderNotebook();
+});
+
+// ------------------------------------------------------------------ the plotting desk
+const bFrom = $<HTMLSelectElement>('#b-from');
+const bDeg = $<HTMLInputElement>('#b-deg');
+const rFrom = $<HTMLSelectElement>('#r-from');
+const rKm = $<HTMLInputElement>('#r-km');
+const sTime = $<HTMLInputElement>('#s-time');
+const sOn = $<HTMLInputElement>('#s-on');
+const xAlt = $<HTMLInputElement>('#x-alt');
+const sendBtn = $<HTMLButtonElement>('#send-btn');
+
+/** Instruments the player has met before this chapter, in any case. */
+function seenTools(): Set<Tool> {
+  const seen = new Set<Tool>();
+  for (const s of universe) {
+    s.chapters.forEach((c, i) => {
+      if (s === story ? i < chapter.n - 1 : !!progress(s.id).results[i]) c.tools.forEach((t) => seen.add(t));
+    });
+  }
+  return seen;
+}
+
+function setupDesk() {
+  const seen = seenTools();
+  for (const t of TOOLS) {
+    const el = $(`#tool-${t}`);
+    const has = chapter.tools.includes(t);
+    el.hidden = !has;
+    el.classList.toggle('is-new', has && !seen.has(t));
+  }
+  // Stations first: they are what bearings usually come from.
+  const ordered = [...chapter.places].sort((a, b) => Number(b.kind === 'station') - Number(a.kind === 'station'));
+  const options = ordered.map((p) => `<option value="${p.id}">${esc(p.name)}</option>`).join('');
+  bFrom.innerHTML = options;
+  rFrom.innerHTML = chapter.places.map((p) => `<option value="${p.id}">${esc(p.name)}</option>`).join('');
+  bDeg.value = rKm.value = xAlt.value = '';
+  sOn.checked = false;
+  sTime.value = '720';
+  updateSun();
+  renderPlots();
+  renderFix();
+}
+
+function renderPlots() {
+  view.setPlots(plots);
+  $('#plots').innerHTML = plots
+    .map(
+      (p, i) => `<li style="--c:${PLOT_COLORS[i % PLOT_COLORS.length]}"><i></i><span>${esc(p.label)}</span>
+        <button data-rm="${p.id}" aria-label="Remove ${esc(p.label)}">×</button></li>`,
+    )
+    .join('');
+}
+$('#plots').addEventListener('click', (e) => {
+  const id = (e.target as HTMLElement).closest<HTMLElement>('[data-rm]')?.dataset.rm;
+  if (!id) return;
+  plots = plots.filter((p) => p.id !== id);
+  renderPlots();
+});
+
+function shake(el: HTMLElement) {
+  el.classList.remove('shake');
+  void el.offsetWidth;
+  el.classList.add('shake');
+  el.focus();
+}
+const num = (el: HTMLInputElement) => (el.value.trim() === '' ? NaN : Number(el.value));
+
+function addBearing() {
+  const deg = num(bDeg);
+  const from = chapter.places.find((p) => p.id === bFrom.value);
+  if (!from || !Number.isFinite(deg) || deg < 0 || deg > 360) return shake(bDeg);
+  // One line per origin: re-plotting replaces the old one.
+  plots = plots.filter((p) => !(p.kind === 'bearing' && p.fromId === from.id));
+  plots.push({
+    id: `p${++plotSeq}`,
+    kind: 'bearing',
+    fromId: from.id,
+    label: `${from.name} ${String(Math.round(deg)).padStart(3, '0')}°`,
+    from: from.at,
+    deg,
+  });
+  bDeg.value = '';
+  renderPlots();
+}
+function addRing() {
+  const km = num(rKm);
+  const from = chapter.places.find((p) => p.id === rFrom.value);
+  if (!from || !Number.isFinite(km) || km <= 0 || km > 20000) return shake(rKm);
+  plots.push({ id: `p${++plotSeq}`, kind: 'ring', label: `${from.name} · ${fmtKm(km)}`, center: from.at, km });
+  rKm.value = '';
+  renderPlots();
+}
+const sunTime = () => new Date(chapter.day.getTime() + Number(sTime.value) * 60000);
+/** A sextant shot: everyone who sees the sun at this height stands on one circle around the point beneath it. */
+function addSextant() {
+  const alt = num(xAlt);
+  if (!Number.isFinite(alt) || alt < -90 || alt > 90) return shake(xAlt);
+  const sun = sunPosition(sunTime());
+  plots.push({
+    id: `p${++plotSeq}`,
+    kind: 'ring',
+    label: `Sun ${alt.toFixed(1)}° at ${hhmm(Number(sTime.value))} Z`,
+    center: [sun.lng, sun.lat],
+    km: ((90 - alt) * Math.PI * R_KM) / 180,
+  });
+  xAlt.value = '';
+  renderPlots();
+}
+$('#b-add').addEventListener('click', addBearing);
+$('#r-add').addEventListener('click', addRing);
+$('#x-add').addEventListener('click', addSextant);
+bDeg.addEventListener('keydown', (e) => e.key === 'Enter' && addBearing());
+rKm.addEventListener('keydown', (e) => e.key === 'Enter' && addRing());
+xAlt.addEventListener('keydown', (e) => e.key === 'Enter' && addSextant());
+
+function updateSun() {
+  const label = `${hhmm(Number(sTime.value))} Z`;
+  $('#s-out').textContent = sOn.checked ? label : 'off';
+  $('#x-time').textContent = label;
+  view.setSun(sOn.checked ? sunTime() : null);
+}
+sTime.addEventListener('input', () => {
+  sOn.checked = true;
+  updateSun();
+});
+sOn.addEventListener('change', updateSun);
+const nudge = (d: number) => {
+  sTime.value = String((Number(sTime.value) + d + 1440) % 1440);
+  sOn.checked = true;
+  updateSun();
+};
+$('#s-minus').addEventListener('click', () => nudge(-1));
+$('#s-plus').addEventListener('click', () => nudge(1));
+
+function renderFix() {
+  $('#fix-read').textContent = pin ? fmtPos(pin) : MARK_HINT;
+  $('#fix-read').classList.toggle('has', !!pin);
+  sendBtn.disabled = !pin;
+}
+view.onPin = (p) => {
+  if (phase() === 'compose') {
+    draftCh().p = [+p[0].toFixed(3), +p[1].toFixed(3)];
+    renderCompose();
+    return;
+  }
+  pin = p;
+  renderFix();
+};
+
+// ------------------------------------------------------------------ transmit
+sendBtn.addEventListener('click', () => {
+  if (!pin || phase() !== 'play') return;
+  finishScript();
+  const { km, grade } = gradeFix(chapter, pin, LENIENCY[save.profile.level]);
+  const p = progress(story.id);
+  p.results[chapter.n - 1] = { km, grade };
+  p.chapter = Math.max(p.chapter, chapter.n);
+  persist();
+  renderNotebook();
+  view.reveal(chapter.truth, pin, km);
+  setPhase('result');
+
+  const last = chapter.n === story.chapters.length;
+  const box = $('#script');
+  box.insertAdjacentHTML(
+    'beforeend',
+    `<div class="verdict v-${grade}">
+      <span class="v-badge">${GRADE_LABEL[grade]}</span>
+      <span class="v-km">${fmtKm(km)} from the true position</span>
+    </div>
+    <p class="line line-narrator outcome">${esc(chapter.outcome[grade])}</p>
+    <p class="logged">Logged in your notebook: ${esc(chapter.fixName)}, ${fmtPos(chapter.truth)}</p>`,
+  );
+  box.scrollTo({ top: box.scrollHeight, behavior: 'smooth' });
+  let label = last ? 'Close the case' : `Chapter ${chapter.n + 1} →`;
+  let go = () => (last ? showEnding(true) : startChapter(chapter.n));
+  if (story.id === 'watch') {
+    const w = save.watch;
+    w.total++;
+    if (grade === 'fix') w.fixes++;
+    if (grade === 'lost') {
+      w.streak = 0;
+      w.attempt++;
+      label = `Another signal · night ${w.level}`;
+    } else {
+      w.streak++;
+      w.best = Math.max(w.best, w.streak);
+      w.level++;
+      w.attempt = 0;
+      label = `Night ${w.level} →`;
+    }
+    persist();
+    go = startWatch;
+  }
+  $('#log-foot').innerHTML = `<button class="btn primary wide" id="next-btn">${label}</button>`;
+  $('#next-btn').addEventListener('click', go);
+});
+
+// ------------------------------------------------------------------ ending
+function showEnding(justClosed: boolean) {
+  const p = progress(story.id);
+  const end = story.ending(story.chapters.map((_, i) => p.results[i]?.grade ?? 'lost'));
+  setPhase('ending');
+  clearTimeout(revealTimer);
+  view.clear();
+  $('#end-kicker').textContent = `${story.title} · epilogue`;
+  $('#end-title').textContent = end.title;
+  $('#end-text').innerHTML = end.text.map((t) => `<p>${esc(t)}</p>`).join('');
+  $('#end-log').innerHTML = story.chapters
+    .map((c, i) => {
+      const r = p.results[i];
+      return `<li class="v-${r?.grade ?? 'lost'}"><span>${c.n}. ${esc(c.title)}</span><b>${r ? fmtKm(r.km) : '—'}</b><i>${r ? GRADE_LABEL[r.grade] : ''}</i></li>`;
+    })
+    .join('');
+  const opened = justClosed ? universe.filter((s) => s.unlockAfter.includes(story.id) && isUnlocked(s)) : [];
+  $('#end-new').textContent = opened.length ? `New on the board: ${opened.map((s) => s.title).join(', ')}.` : '';
+  // Someone else's signal: offer to send them the result.
+  $('#reply-btn').hidden = !(story.id.startsWith('sig-') && !save.mine.includes(story.id));
+  $('#forget-btn').hidden = !story.id.startsWith('sig-');
+  $('#ending').hidden = false;
+  idleGlobe(0);
+}
+$('#end-btn').addEventListener('click', showBoard);
+$('#reply-btn').addEventListener('click', () => {
+  const code = encodeReply({ id: story.id, by: save.profile.callsign || 'Someone', r: progress(story.id).results.filter(Boolean) });
+  copyLink(`#reply=${code}`, $('#reply-btn'), 'Copy reply link');
+});
+
+$('#forget-btn').addEventListener('click', () => {
+  const code = save.signals.find((c) => signalId(c) === story.id);
+  if (!code || !confirm(`Remove “${story.title}” from your board?`)) return;
+  forgetSignal(code);
+  renderNotebook();
+  showBoard();
+});
+
+async function copyLink(hash: string, btn: HTMLElement, label: string) {
+  const url = `${location.origin}${location.pathname}${hash}`;
+  try {
+    await navigator.clipboard.writeText(url);
+    btn.textContent = 'Link copied';
+  } catch {
+    prompt('Copy this link:', url);
+  }
+  setTimeout(() => (btn.textContent = label), 1800);
+}
+
+// ------------------------------------------------------------------ notebook
+const notebook = $('#notebook');
+const nbToggle = $('#nb-toggle');
+const nbNotes = $<HTMLTextAreaElement>('#nb-notes');
+
+function renderNotebook() {
+  if (document.activeElement !== nbNotes) nbNotes.value = save.notes;
+  $('#nb-pin-count').textContent = save.pins.length ? `(${save.pins.length})` : '';
+  $('#nb-pins').innerHTML = save.pins.length
+    ? save.pins
+        .map(
+          (p) => `<li><span class="nb-src">${esc(p.src)}${p.label ? ` · ${esc(p.label)}` : ''}</span>${esc(p.text)}
+            <button data-unpin="${esc(p.key)}" aria-label="Unpin">×</button></li>`,
+        )
+        .join('')
+    : '<li class="nb-empty">Nothing pinned. Use the “pin” button on any radio message.</li>';
+  const fixes = universe.flatMap((s) =>
+    s.chapters.filter((c) => isSolved(s.id, c.n)).map((c) => ({ s, c })),
+  );
+  $('#nb-fixes').innerHTML = fixes.length
+    ? fixes
+        .map(
+          ({ s, c }) =>
+            `<li><span class="nb-src">${esc(s.title)} · ch ${c.n} · ${esc(c.dateLabel)}</span><b>${esc(c.fixName)}</b><code>${fmtPos(c.truth)}</code></li>`,
+        )
+        .join('')
+    : '<li class="nb-empty">True positions appear here after each transmission.</li>';
+}
+function toggleNotebook(open = notebook.hidden) {
+  notebook.hidden = !open;
+  nbToggle.setAttribute('aria-expanded', String(open));
+  if (open) renderNotebook();
+}
+nbToggle.addEventListener('click', () => toggleNotebook());
+$('#nb-close').addEventListener('click', () => toggleNotebook(false));
+nbNotes.addEventListener('input', () => {
+  save.notes = nbNotes.value;
+  persist();
+});
+$('#nb-pins').addEventListener('click', (e) => {
+  const key = (e.target as HTMLElement).closest<HTMLElement>('[data-unpin]')?.dataset.unpin;
+  if (!key) return;
+  save.pins = save.pins.filter((p) => p.key !== key);
+  persist();
+  renderNotebook();
+  // Keep the pin button in the open transcript in step.
+  const [sid, n, idx] = key.split(':');
+  if (sid === story.id && Number(n) === chapter.n) {
+    const btn = document.querySelector<HTMLElement>(`#script [data-pin="${idx}"]`);
+    if (btn) {
+      btn.classList.remove('on');
+      btn.textContent = 'pin';
+      btn.setAttribute('aria-pressed', 'false');
+    }
+  }
+});
+
+// ------------------------------------------------------------------ keys
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && !notebook.hidden) return toggleNotebook(false);
+  // Leave keys alone when a control has focus, so Enter on a button doesn't also transmit.
+  if ((e.target as HTMLElement).matches?.('input, select, textarea, button, a')) return;
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  if ((e.key === 'n' || e.key === 'N') && phase() !== 'title') return toggleNotebook();
+  if (e.key === ' ' && phase() === 'play') {
+    e.preventDefault();
+    finishScript();
+  }
+  if (e.key === 'Enter') {
+    if (phase() === 'play' && pin) sendBtn.click();
+    else if (phase() === 'result') $('#next-btn')?.click();
+  }
+});
+
+// ------------------------------------------------------------------ compose & share
+const today = () => new Date().toISOString().slice(0, 10);
+const blankChapter = (d = today()): SignalChapter => ({ t: '', i: '', w: '', p: [NaN, NaN], d, c: [] });
+let draft: Signal = { t: '', f: '', by: '', ch: [blankChapter()] };
+/** Which chapter of the draft the form is showing. */
+let draftIdx = 0;
+/** Code of this draft as last shared or tested, so an edited re-share replaces it. */
+let draftCode: string | null = null;
+const draftCh = () => draft.ch[draftIdx];
+const cKind = $<HTMLSelectElement>('#c-kind');
+const cStation = $<HTMLSelectElement>('#c-station');
+const cTime = $<HTMLInputElement>('#c-time');
+const field = (id: string) => $<HTMLInputElement>(`#${id}`);
+cStation.innerHTML = STATIONS.map((s) => `<option value="${s.id}">${esc(s.name)}</option>`).join('');
+
+function showCompose() {
+  setPhase('compose');
+  stopDrift?.();
+  view.clear();
+  view.pinEnabled = true;
+  draft = { t: '', f: '', by: save.profile.callsign, ch: [blankChapter()] };
+  draftIdx = 0;
+  draftCode = null;
+  field('c-title').value = field('c-from').value = '';
+  view.ready.then(() =>
+    view.map.easeTo({
+      zoom: innerWidth < 900 ? 0.9 : 1.6,
+      duration: 1200,
+      padding: innerWidth < 900 ? { top: 0, bottom: innerHeight * 0.56, left: 0, right: 0 } : { top: 0, bottom: 0, left: 420, right: 0 },
+    }),
+  );
+  fillChapterForm();
+  renderCompose();
+}
+const draftReady = () => draft.ch.every(chapterSolvable);
+
+/** Put the current chapter's saved values into the form (when switching chapters). */
+function fillChapterForm() {
+  const ch = draftCh();
+  field('c-ctitle').value = ch.t;
+  field('c-intro').value = ch.i;
+  field('c-win').value = ch.w;
+  field('c-date').value = ch.d;
+  cKind.value = 'b';
+  syncClueInputs();
+}
+/** Read the form back into the draft. */
+function readDraft() {
+  const ch = draftCh();
+  draft.t = field('c-title').value.trim() || 'Untitled signal';
+  draft.f = field('c-from').value.trim();
+  draft.by = save.profile.callsign;
+  ch.t = field('c-ctitle').value.trim();
+  ch.i = field('c-intro').value.trim();
+  ch.w = field('c-win').value.trim();
+  ch.d = /^\d{4}-\d\d-\d\d$/.test(field('c-date').value) ? field('c-date').value : today();
+}
+function syncClueInputs() {
+  // "Course from last position" only makes sense after the first chapter.
+  cKind.querySelector<HTMLOptionElement>('option[value="d"]')!.hidden = draftIdx === 0;
+  if (draftIdx === 0 && cKind.value === 'd') cKind.value = 'b';
+  cStation.hidden = !(cKind.value === 'b' || cKind.value === 'r');
+  cTime.hidden = cKind.value !== 'x';
+}
+function renderCompose() {
+  readDraft();
+  const ch = draftCh();
+  const prev = draft.ch[draftIdx - 1];
+  const hasTruth = Number.isFinite(ch.p[0]);
+  $('#c-tabs').innerHTML =
+    draft.ch
+      .map(
+        (c, i) =>
+          `<button class="tab ${i === draftIdx ? 'on' : ''} ${chapterSolvable(c, i) ? 'ok' : ''}" data-tab="${i}" aria-pressed="${i === draftIdx}">${i + 1}</button>`,
+      )
+      .join('') +
+    (draft.ch.length < MAX_SIGNAL_CHAPTERS ? '<button class="tab add" data-tab="add" title="Add a chapter">+</button>' : '') +
+    (draft.ch.length > 1 ? '<button class="tab del" data-tab="del">remove this chapter</button>' : '');
+  $('#c-ch-label').textContent = draft.ch.length > 1 ? `Chapter ${draftIdx + 1} of ${draft.ch.length}` : 'One chapter. Add more with +';
+
+  const used = ch.c.flatMap((c) => (c.k === 'b' || c.k === 'r' ? [c.s] : []));
+  view.showPlaces([
+    ...STATIONS.filter((s) => used.includes(s.id)),
+    ...(prev && Number.isFinite(prev.p[0]) ? [{ id: 'prev', name: `Chapter ${draftIdx} position`, kind: 'place' as const, at: prev.p }] : []),
+  ]);
+  view.setPin(hasTruth ? ch.p : null);
+  $('#c-truth').textContent = hasTruth ? `They are at ${fmtPos(ch.p)}. Click or drag to move.` : 'Click the globe to choose where they really are';
+  $('#c-truth').classList.toggle('has', hasTruth);
+  const lines = hasTruth ? clueLines(draft, draftIdx) : [];
+  $('#c-preview').innerHTML = ch.c.length
+    ? ch.c
+        .map((_, i) => {
+          const l = lines[i];
+          return `<p class="line line-${l?.who ?? 'you'}"><span class="who">${esc(l?.label ?? 'CLUE')}<button class="pin-btn on" data-rm-clue="${i}">remove</button></span>${esc(l?.text ?? 'Pick a position to see this clue.')}</p>`;
+        })
+        .join('')
+    : `<p class="c-hint">${draftIdx ? 'Add a course from the last position, or any two other clues.' : 'Add at least two clues. Two lines that cross make a position; one line never does.'}</p>`;
+  $<HTMLButtonElement>('#c-share').disabled = $<HTMLButtonElement>('#c-test').disabled = !draftReady();
+}
+$('#c-tabs').addEventListener('click', (e) => {
+  const t = (e.target as HTMLElement).closest<HTMLElement>('[data-tab]')?.dataset.tab;
+  if (t === undefined) return;
+  readDraft();
+  if (t === 'add') {
+    draft.ch.push(blankChapter(draftCh().d));
+    draftIdx = draft.ch.length - 1;
+  } else if (t === 'del') {
+    draft.ch.splice(draftIdx, 1);
+    draftIdx = Math.min(draftIdx, draft.ch.length - 1);
+    // The new first chapter has no "last position" to reckon from.
+    draft.ch[0].c = draft.ch[0].c.filter((c) => c.k !== 'd');
+  } else draftIdx = Number(t);
+  fillChapterForm();
+  renderCompose();
+});
+cKind.addEventListener('change', syncClueInputs);
+$('#c-add-btn').addEventListener('click', () => {
+  const ch = draftCh();
+  if (ch.c.length >= 8) return;
+  const k = cKind.value;
+  let clue: Clue;
+  if (k === 'b' || k === 'r') clue = { k, s: cStation.value };
+  else if (k === 'd') clue = { k: 'd' };
+  else if (k === 'x') {
+    const [h, m] = (cTime.value || '12:00').split(':').map(Number);
+    clue = { k: 'x', m: h * 60 + m };
+  } else clue = { k: 's', w: k as 'rise' | 'set' };
+  ch.c.push(clue);
+  renderCompose();
+});
+$('#c-preview').addEventListener('click', (e) => {
+  const i = (e.target as HTMLElement).closest<HTMLElement>('[data-rm-clue]')?.dataset.rmClue;
+  if (i === undefined) return;
+  draftCh().c.splice(Number(i), 1);
+  renderCompose();
+});
+$('#compose').addEventListener('input', renderCompose);
+$('#c-back').addEventListener('click', showBoard);
+
+/** Add a signal to this player's board; returns its case id. */
+function keepSignal(code: string, mine = false): string | null {
+  if (!decodeSignal(code)) return null;
+  const id = signalId(code);
+  if (mine) {
+    if (draftCode && draftCode !== code) forgetSignal(draftCode);
+    draftCode = code;
+  }
+  if (!save.signals.includes(code)) save.signals.push(code);
+  if (mine && !save.mine.includes(id)) save.mine.push(id);
+  persist();
+  rebuildUniverse();
+  return id;
+}
+/** Take a signal off this player's board, with its progress. */
+function forgetSignal(code: string) {
+  const id = signalId(code);
+  save.signals = save.signals.filter((c) => c !== code);
+  save.mine = save.mine.filter((m) => m !== id);
+  delete save.stories[id];
+  persist();
+  rebuildUniverse();
+}
+
+$('#c-share').addEventListener('click', () => {
+  readDraft();
+  const code = encodeSignal(draft);
+  keepSignal(code, true);
+  copyLink(`#signal=${code}`, $('#c-share'), 'Copy share link');
+});
+$('#c-test').addEventListener('click', () => {
+  readDraft();
+  const id = keepSignal(encodeSignal(draft), true);
+  if (!id) return;
+  save.stories[id] = { chapter: 0, results: [] }; // testing your own signal always starts clean
+  persist();
+  openStory(id);
+});
+
+/** Handle a #signal=… (a case for you) or #reply=… (someone's result on yours) link. */
+function openSharedLink(): boolean {
+  const m = location.hash.match(/^#(signal|reply)=([\w-]+)$/);
+  if (!m) return false;
+  history.replaceState(null, '', location.pathname + location.search);
+  if (m[1] === 'signal') {
+    const id = keepSignal(m[2]);
+    if (!id) return false;
+    openStory(id);
+    return true;
+  }
+  if (!decodeReply(m[2])) return false;
+  if (!save.replies.includes(m[2])) save.replies.push(m[2]);
+  persist();
+  showBoard();
+  $('#signals').scrollIntoView({ block: 'center' });
+  return true;
+}
+window.addEventListener('hashchange', openSharedLink);
+
+// Development only: lets automated playthroughs find the true position on screen.
+if (import.meta.env.DEV) {
+  Object.assign(window, { __nightShift: { view, chapter: () => chapter, story: () => story } });
+}
+
+renderNotebook();
+if (!openSharedLink()) showTitle();

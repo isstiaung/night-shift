@@ -1,0 +1,158 @@
+# The Night Shift
+
+Linked radio dramas played on a globe.
+
+You volunteer on the night radio. People call in lost: a pilot out of Kochi flying
+the long way round, a survey ketch dismasted in the Indian Ocean, two scientists
+on drifting Arctic ice. They can only tell you what they see — a bearing, a
+sunset, a speed and a time. You work out where they are with instruments drawn on
+a real 3D map of the Earth, and transmit a position. How close you get changes
+what happens to them.
+
+There are five built-in cases (17 chapters) that share characters, days and
+clues; an endless mode that generates a new lost stranger every night; and a
+composer for making your own multi-chapter case and sending it to someone as a link.
+
+## Run it
+
+Needs Node 20+.
+
+```bash
+npm install
+npm run dev        # http://localhost:5173
+```
+
+```bash
+npm run build      # type-check + production build into dist/
+npm run preview    # serve the production build
+```
+
+No accounts, API keys or environment variables. To put it online, see
+[docs/DEPLOY.md](docs/DEPLOY.md).
+
+## The cases
+
+| Case | Who | Chapters | Opens | What it adds |
+| --- | --- | --- | --- | --- |
+| **Garuda** | Captain Meera Nair, solo pilot out of Kochi | 6 | at the start | Bearings, the sun clock, range rings. The tutorial. |
+| **The Samudra Tara** | Lakshmi Pillai, mate of a survey ketch | 3 | after Garuda | Uses a position you fixed in Garuda's story. |
+| **Dhruva Drift** | Dr. Arjun Nair (Meera's brother) and Tsering Dolma, on Arctic ice | 3 | after Garuda | The sextant. |
+| **The Numbers** | Kamala, on an atoll in the Lakshadweep Sea | 2 | after the two above | Gives you no numbers. They are in the other three cases. |
+| **Pushpak** | Kabir Sethi, balloonist | 3 | after The Numbers | Kamala is now one of your stations. The noon sight. |
+| **The Watch** | a stranger every night | endless | after Garuda | Generated signals that get harder. |
+
+The Samudra Tara and Dhruva Drift are threaded: Dhruva chapter 2 needs a time
+spoken in Samudra Tara chapter 2, and Samudra Tara chapter 3 needs a position from
+Dhruva chapter 3. A chapter that depends on something you have not heard yet says
+so and points you to the right case.
+
+Every chapter after the first opens differently depending on how the previous one
+went.
+
+## How to play
+
+Read the logbook on the left. Use the plotting desk on the right:
+
+| Instrument | Draws | When the story gives you… |
+| --- | --- | --- |
+| **Bearing / course line** | A line from a place in a direction | "Bearing 219 from us", "steering 040" |
+| **Range ring** | Every point a set distance from a place | "Four and a half hours at 250 knots" |
+| **Sun clock** | The sunrise/sunset line at a time, and the spot where the sun is overhead | "The sun is on the horizon, 18:56 Zulu" |
+| **Sextant** | Every point where the sun is a given height at the sun-clock time | "At midnight Zulu the sun stood 22.8 degrees up" |
+
+Where the lines cross is where they are. Click the map to mark it (drag to adjust),
+then **Transmit position**.
+
+- Zulu time is UTC. 1 knot = 1.852 km/h.
+- Click the logbook, or press Space, to skip the line-by-line reveal. Enter transmits.
+
+### Notebook
+
+Press **N**. It holds your own typed notes, any radio message you pinned (hover a
+message, click "pin"), and the true position of every chapter you have
+transmitted on.
+
+### Your profile
+
+At the top of the board:
+
+- **Callsign.** Signs your lines in the story and the cases you send.
+- **Rank.** Volunteer to Lighthouse. Rises with every good fix, in cases, the
+  Watch and shared signals alike.
+- **Level.** Apprentice allows 1.75× the standard error, Operator is standard,
+  Veteran allows half.
+- **Your window** and **why the night shift.** Your window is where your desk is,
+  chosen by description; the finale asks you to find it. Your reason changes the
+  opening narration and what one character knows about you.
+
+### The Watch
+
+Each night is one generated signal, somewhere at sea. Clue types cycle through
+five tiers, two nights each, and the allowed error shrinks every ten nights. A
+good fix or a near miss moves you to the next night and extends your streak; a
+miss resets the streak and gives you a different signal for the same night. Night
+N is the same signal for every player.
+
+### Composing, sharing and replying
+
+On the board, choose **Compose a signal**.
+
+1. Give the case a title and say who is lost.
+2. For each chapter (up to five): click the globe to choose where they are, then
+   add clues. Bearing or distance from a station, sunrise, sunset, a sextant shot,
+   or — from chapter 2 on — the course and distance run since the last position.
+   The game works out the numbers.
+3. **Copy share link.** Whoever opens it gets the case on their board.
+
+When someone finishes a case you sent, their ending screen has **Copy reply
+link**. Open the link they send back and their distances appear on your card.
+
+Things to know:
+
+- A link only works for other people once the game is hosted somewhere they can
+  reach.
+- The whole case, including the answer, is encoded in the link. It is a puzzle,
+  not a secret. Replies are self-reported and could be faked.
+
+## Project layout
+
+```
+index.html        screens: title, board, composer, logbook, plotting desk, notebook, ending
+src/main.ts       flow, instruments UI, notebook, profile, composer, save/load
+src/story.ts      the cases, persona, the Watch generator, the shared-case format, grading
+src/map.ts        the globe: instrument layers, markers, camera
+src/geo.ts        spherical maths: bearings, great circles, sun position
+src/style.css     all styling
+docs/             design notes
+```
+
+See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for how the pieces fit, and
+[docs/WRITING-CASES.md](docs/WRITING-CASES.md) to add chapters or whole cases.
+
+## Outside services
+
+There is no backend. At runtime the browser loads:
+
+- **Map tiles and style** from [OpenFreeMap](https://openfreemap.org) (free, no
+  key; data © OpenStreetMap contributors via OpenMapTiles). Fine for demos and
+  modest traffic. For a real launch, self-host the tiles or use a paid provider.
+- **Fonts** from Google Fonts.
+
+Everything the player does is stored in that browser's `localStorage`. Nothing is
+sent anywhere. Clearing site data erases it; so does "Erase all progress" on the
+title screen.
+
+## Known limits
+
+- The Earth is treated as a perfect sphere and sunrise/sunset ignore atmospheric
+  refraction. Clues are generated with the same maths the instruments use, so the
+  puzzles are always consistent, but times can differ from an almanac by a few
+  minutes.
+- Composed cases use a fixed list of stations and are checked only for "each
+  chapter has enough clues". Two nearly parallel lines make an unfair puzzle.
+- No accounts: a profile lives in one browser and does not sync.
+- Pinned lines keep the text they had when pinned. If a case's wording changes in
+  a later version, old pins show the old wording.
+- Phone layout has been checked in an emulated phone-sized window, not on real
+  devices. It is playable; the composer is tight.
+- No sound.
