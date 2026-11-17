@@ -49,6 +49,20 @@ export interface Chapter {
   recap?: Record<Grade, string>;
   /** A chapter in another case that must be solved first, because this one uses what it taught you. */
   requires?: { story: string; chapter: number; hint: string };
+  /**
+   * Clues that are not given: the player has to ask for them, and can only ask for
+   * `budget` of them before `seconds` run out. Used by The Watch.
+   */
+  asks?: { budget: number; seconds: number; options: Ask[] };
+}
+
+/** One question the player can put on the air, and what comes back. */
+export interface Ask {
+  /** The button. */
+  q: string;
+  /** What the player says. */
+  you: string;
+  answer: Line;
 }
 
 export interface Story {
@@ -1258,6 +1272,23 @@ export function watchStory(level: number, attempt: number): Story {
     }
     if (!clues) continue;
 
+    // The clues above pin the position down, but the player is not handed them: they are
+    // on a menu with others, and there is only battery for as many questions as it takes.
+    // What else could be asked: the next stations out, and whatever the sun offers.
+    const budget = clues.length;
+    const taken = new Set(clues.flatMap((c) => (c.k === 'b' || c.k === 'r' ? [c.s] : [])));
+    const more: Clue[] = [];
+    for (const x of near) {
+      if (more.length === 2) break;
+      if (!taken.has(x.s.id)) more.push(tier >= 3 ? { k: 'b', s: x.s.id, e: err() } : { k: 'b', s: x.s.id });
+    }
+    for (const w of sun) if (!clues.some((c) => c.k === 's' && c.w === w) && more.length < 3) more.push({ k: 's', w });
+    clues = [...clues, ...more].slice(0, 5);
+    for (let i = clues.length - 1; i > 0; i--) {
+      const j = Math.floor(rng() * (i + 1));
+      [clues[i], clues[j]] = [clues[j], clues[i]];
+    }
+
     const call = pick(WATCH_CALLS);
     const story = signalStory('watch', {
       t: 'The Watch',
@@ -1275,7 +1306,35 @@ export function watchStory(level: number, attempt: number): Story {
         },
       ],
     });
-    story.chapters[0].script[0] = { who: 'narrator', text: `Night ${level} on the watch. ${WATCH_TIERS[tier]}. Somebody new, somewhere dark.` };
+    const ch = story.chapters[0];
+    const answers = ch.script.slice(2);
+    ch.script = [
+      {
+        who: 'narrator',
+        text: `Night ${level} on the watch. Somebody new, somewhere dark, on a battery that is nearly flat. There is time for ${budget === 2 ? 'two' : 'three'} questions. Ask for lines that will cross.`,
+      },
+      ch.script[1],
+    ];
+    ch.asks = {
+      budget,
+      seconds: 60 + 35 * budget,
+      options: clues.map((c, i) => {
+        const name = c.k === 'b' || c.k === 'r' ? station(c.s)!.name : '';
+        const [q, you] =
+          c.k === 'b'
+            ? [`Ask ${name} for a bearing`, `${name}, night shift. Do you have a bearing on that carrier?`]
+            : c.k === 'r'
+              ? [`Ask how far they are from ${name}`, `${call}, how far do you make it to ${name}?`]
+              : c.k === 's'
+                ? [`Ask when the sun ${c.w === 'rise' ? 'rose' : 'set'}`, `${call}, what time did the sun ${c.w === 'rise' ? 'come up' : 'go down'}?`]
+                : c.k === 'x'
+                  ? [`Ask for their ${hhmm(c.m)} sun sight`, `${call}, read me your ${hhmm(c.m)} Zulu sun sight.`]
+                  : ['', ''];
+        return { q, you, answer: answers[i] };
+      }),
+    };
+    // Nobody sent this one, so nobody is waiting to gloat.
+    ch.outcome.lost = 'Wrong water. The search finds nothing, and the frequency stays empty for the rest of the night.';
     return story;
   }
   throw new Error(`Could not generate watch level ${level}`);

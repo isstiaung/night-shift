@@ -4,6 +4,7 @@ import { PLOT_COLORS, StoryMap, type Plot } from './map';
 import * as sound from './sound';
 import {
   buildUniverse,
+  type Line,
   chapterSolvable,
   clueLines,
   decodeReply,
@@ -65,7 +66,11 @@ interface Save {
   pins: Pin[];
   profile: { callsign: string; level: Level; home: string; why: string; sound: boolean; volVoice: number; volFx: number };
   /** The endless mode: which night you are on and how it has gone. */
-  watch: { level: number; attempt: number; streak: number; best: number; fixes: number; total: number };
+  watch: {
+    level: number; attempt: number; streak: number; best: number; fixes: number; total: number;
+    /** Tonight's questions: which were asked and how much battery is left, so leaving does not refill it. */
+    ask?: { key: string; asked: number[]; secs: number };
+  };
   /** Encoded signals: ones you received and ones you made. */
   signals: string[];
   /** Ids of the signals this player composed. */
@@ -430,6 +435,7 @@ function coach() {
 function startChapter(i: number) {
   stopDrift?.();
   clearTimeout(revealTimer);
+  clearInterval(askTimer);
   chapter = story.chapters[i];
   plots = [];
   pin = null;
@@ -492,20 +498,12 @@ function playScript() {
       box.classList.remove('revealing');
       box.scrollTo({ top: box.scrollHeight, behavior: 'smooth' });
       coach();
+      if (chapter.asks) openAsks();
       return;
     }
     const idx = i++;
     const l = lines[idx];
-    const pinned = save.pins.some((p) => p.key === pinKey(idx));
-    const pinBtn =
-      l.who === 'narrator'
-        ? ''
-        : `<button class="pin-btn ${pinned ? 'on' : ''}" data-pin="${idx}" title="Pin to notebook" aria-pressed="${pinned}">${pinned ? 'pinned' : 'pin'}</button>`;
-    box.insertAdjacentHTML(
-      'beforeend',
-      `<p class="line line-${l.who}">${l.label ? `<span class="who">${esc(youLabel(l))}${pinBtn}</span>` : ''}${esc(l.text)}</p>`,
-    );
-    box.scrollTo({ top: box.scrollHeight, behavior: 'smooth' });
+    putLine(idx);
     // A recorded line holds the floor until it has been said; anything else is paced for reading.
     const spoken = skipping ? 0 : sound.line(l.who, l.label ?? '', l.text, l.as);
     // The length is known in advance, but a recording that loads slowly starts late: wait it out.
@@ -529,6 +527,96 @@ function playScript() {
     } while (box.classList.contains('revealing'));
     clearTimeout(revealTimer);
   };
+}
+
+/** Write line `idx` of the chapter's script into the logbook. */
+function putLine(idx: number) {
+  const box = $('#script');
+  const l = chapter.script[idx];
+  const pinned = save.pins.some((p) => p.key === pinKey(idx));
+  const pinBtn =
+    l.who === 'narrator'
+      ? ''
+      : `<button class="pin-btn ${pinned ? 'on' : ''}" data-pin="${idx}" title="Pin to notebook" aria-pressed="${pinned}">${pinned ? 'pinned' : 'pin'}</button>`;
+  box.insertAdjacentHTML(
+    'beforeend',
+    `<p class="line line-${l.who}">${l.label ? `<span class="who">${esc(youLabel(l))}${pinBtn}</span>` : ''}${esc(l.text)}</p>`,
+  );
+  box.scrollTo({ top: box.scrollHeight, behavior: 'smooth' });
+}
+
+// ------------------------------------------------------------------ asking (The Watch)
+let askTimer = 0;
+/** How many questions were put tonight, for the result. */
+let askedCount = 0;
+
+/**
+ * The caller's battery is running down. The player picks which clues to ask for, a few
+ * at most, and when the battery or the questions run out that is all there is to plot.
+ */
+function openAsks() {
+  clearInterval(askTimer);
+  const mine = chapter;
+  const a = chapter.asks!;
+  const foot = $('#log-foot');
+  const total = Math.round(a.seconds * LENIENCY[save.profile.level]);
+  // Coming back to the same night picks up where it was left: the battery does not refill.
+  const kept = save.watch.ask?.key === watchKey ? save.watch.ask : undefined;
+  const state = { key: watchKey, asked: [] as number[], secs: Math.min(total, kept?.secs ?? total) };
+  save.watch.ask = state;
+  const say = (l: Line) => putLine(chapter.script.push(l) - 1);
+  const answer = (i: number) => {
+    const o = a.options[i];
+    state.asked.push(i);
+    say({ who: 'you', label: 'YOU', text: o.you });
+    say(o.answer);
+    return o.answer;
+  };
+  for (const i of kept?.asked ?? []) if (a.options[i]) answer(i);
+  askedCount = state.asked.length;
+  const left = () => a.budget - state.asked.length;
+  const close = (text: string) => {
+    clearInterval(askTimer);
+    state.secs = 0;
+    persist();
+    foot.innerHTML = '';
+    say({ who: 'narrator', text });
+  };
+  if (!left() || state.secs <= 0) {
+    foot.innerHTML = '';
+    return;
+  }
+  foot.innerHTML = `<div class="asks">
+      <div class="asks-head"><span>Their battery</span><span class="asks-bar"><i id="asks-bar"></i></span><span id="asks-left"></span></div>
+      ${a.options.map((o, i) => `<button class="btn sm ask" data-ask="${i}" ${state.asked.includes(i) ? 'disabled' : ''}>${esc(o.q)}</button>`).join('')}
+    </div>`;
+  const show = () => {
+    const bar = $('#asks-bar');
+    bar.style.width = `${(100 * state.secs) / total}%`;
+    bar.classList.toggle('low', state.secs / total < 0.25);
+    $('#asks-left').textContent = `${left()} ${left() === 1 ? 'question' : 'questions'} left`;
+  };
+  show();
+  foot.querySelectorAll<HTMLButtonElement>('[data-ask]').forEach((btn) =>
+    btn.addEventListener('click', () => {
+      if (btn.disabled || !left()) return;
+      btn.disabled = true;
+      const l = answer(Number(btn.dataset.ask));
+      askedCount = state.asked.length;
+      sound.line(l.who, l.label ?? '', l.text, l.as);
+      persist();
+      if (left()) show();
+      else close('That was the last of their battery. What you have is what you have.');
+    }),
+  );
+  askTimer = window.setInterval(() => {
+    // Gone to the board, or transmitted: the night is no longer waiting on questions.
+    if (chapter !== mine || phase() !== 'play') return clearInterval(askTimer);
+    state.secs--;
+    if (state.secs % 5 === 0) persist();
+    if (state.secs > 0) show();
+    else close('The carrier fades into the hiss. Whatever you asked in time is all you will get.');
+  }, 1000);
 }
 
 $('#script').addEventListener('click', (e) => {
@@ -757,7 +845,7 @@ sendBtn.addEventListener('click', () => {
     persist();
     go = startWatch;
     // Everyone gets the same signal on the same night, so a result means something to a friend.
-    brag = `The Night Shift · ${night}\n${GRADE_LABEL[grade]} · ${fmtKm(km)} off${w.streak > 1 ? ` · streak ${w.streak}` : ''}\n${location.origin}${location.pathname}`;
+    brag = `The Night Shift · ${night}\n${GRADE_LABEL[grade]} · ${fmtKm(km)} off${chapter.asks ? ` · ${askedCount} ${askedCount === 1 ? 'question' : 'questions'}` : ''}${w.streak > 1 ? ` · streak ${w.streak}` : ''}\n${location.origin}${location.pathname}`;
   }
   $('#log-foot').innerHTML =
     `<button class="btn primary wide" id="next-btn">${label}</button>` +

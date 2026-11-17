@@ -95,8 +95,12 @@ At the top of the board:
 
 ### The Watch
 
-Each night is one generated signal, somewhere at sea. Clue types cycle through
-five tiers, two nights each, and the allowed error shrinks every ten nights. A
+Each night is one generated signal, somewhere at sea, from someone whose battery is
+dying. You are not handed the clues: you choose which to ask for (a bearing from a
+station, a sunrise time, a sun sight) and there is only time for two or three
+questions before the battery runs out. Pick lines that will cross. Leaving and
+coming back does not refill the battery. Clue types cycle through five tiers, two
+nights each, and the allowed error shrinks every ten nights. A
 good fix or a near miss moves you to the next night and extends your streak; a
 miss resets the streak and gives you a different signal for the same night. Night
 N is the same signal for every player, so the result screen has **Copy my result**:
