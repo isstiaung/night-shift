@@ -2,10 +2,50 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="description" content="The Night Shift — linked radio dramas played on a globe. Find lost people with bearings, range rings, a sextant and the sun." />
-    <title>The Night Shift</title>
+    <title>The Night Shift — radio dramas played on a globe</title>
+    <meta name="description" content="Someone is lost in the dark half of the world. Find them on a 3D globe with radio bearings, range rings, a sextant and the sun. Five linked cases, an endless mode, and cases you can make and send to friends. Free, in your browser." />
+    <link rel="canonical" href="https://nightshift.isstiaung.me/" />
+    <meta name="theme-color" content="#070910" />
+    <meta name="color-scheme" content="dark" />
+
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <link rel="manifest" href="./site.webmanifest" />
+
+    <!-- Link previews (WhatsApp, iMessage, Slack, X, …). These need absolute URLs. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="The Night Shift" />
+    <meta property="og:title" content="The Night Shift — radio dramas played on a globe" />
+    <meta property="og:description" content="Someone is lost in the dark half of the world. Find them with a pencil, a radio and the sun." />
+    <meta property="og:url" content="https://nightshift.isstiaung.me/" />
+    <meta property="og:image" content="https://nightshift.isstiaung.me/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="The Night Shift: a globe with two bearing lines and a range ring crossing at one point." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="The Night Shift — radio dramas played on a globe" />
+    <meta name="twitter:description" content="Someone is lost in the dark half of the world. Find them with a pencil, a radio and the sun." />
+    <meta name="twitter:image" content="https://nightshift.isstiaung.me/og.png" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "VideoGame",
+        "name": "The Night Shift",
+        "url": "https://nightshift.isstiaung.me/",
+        "image": "https://nightshift.isstiaung.me/og.png",
+        "description": "Linked radio dramas played on a globe. Find lost people with radio bearings, range rings, a sextant and the sun.",
+        "genre": ["Puzzle", "Interactive fiction"],
+        "gamePlatform": "Web browser",
+        "applicationCategory": "Game",
+        "operatingSystem": "Any",
+        "inLanguage": "en",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      }
+    </script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -14,6 +54,13 @@
     />
   </head>
   <body data-phase="title">
+    <noscript>
+      <div style="max-width: 40em; margin: 15vh auto; padding: 0 24px; font: 18px/1.6 Georgia, serif; color: #ece7db">
+        <h1>The Night Shift</h1>
+        <p>Linked radio dramas played on a 3D globe. People call in lost; you find them with radio bearings, range rings, a sextant and the sun.</p>
+        <p>The game needs JavaScript to draw the globe. Please turn it on and reload.</p>
+      </div>
+    </noscript>
     <div id="map" aria-label="Globe"></div>
     <div class="vignette" aria-hidden="true"></div>
 

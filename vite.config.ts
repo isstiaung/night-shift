@@ -4,5 +4,6 @@ export default defineConfig({
   // Relative asset paths, so the build works at a domain root or in a sub-folder
   // (GitHub Pages project sites, for example) without reconfiguring.
   base: './',
+  plugins: [],
   build: { chunkSizeWarningLimit: 1500 },
 });

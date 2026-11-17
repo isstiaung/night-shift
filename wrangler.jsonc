@@ -1,0 +1,11 @@
+// Cloudflare deploy config. The game is static files only: this tells Cloudflare
+// to serve the built `dist/` folder. Having this file also stops Cloudflare's
+// automatic project setup, which tries (and fails) to rewrite vite.config.ts.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "night-shift",
+  "compatibility_date": "2026-11-16",
+  "assets": {
+    "directory": "./dist"
+  }
+}
