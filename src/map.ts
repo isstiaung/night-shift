@@ -199,7 +199,7 @@ export class StoryMap {
   /** Leave room for the logbook (left) and instruments (right / bottom). */
   private padding() {
     return innerWidth < 900
-      ? { top: Math.min(220, innerHeight * 0.26), bottom: innerHeight * 0.5, left: 0, right: 0 }
+      ? { top: 110, bottom: 70, left: 0, right: 0 } // phones show one panel at a time; leave room for the fix bar and tabs
       : { top: 0, bottom: 0, left: 420, right: 320 };
   }
   private fitZoom(z: number) {

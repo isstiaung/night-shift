@@ -336,6 +336,18 @@ function openStory(id: string) {
   else startChapter(progress(id).chapter);
 }
 
+// ------------------------------------------------------------------ phone panels
+/** On small screens only one of story / desk / map is shown at a time. */
+function setPanel(m: 'story' | 'desk' | 'map') {
+  document.body.dataset.m = m;
+  document.querySelectorAll<HTMLElement>('#mtabs [data-m]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.m === m)));
+}
+$('#mtabs').addEventListener('click', (e) => {
+  const m = (e.target as HTMLElement).closest<HTMLElement>('[data-m]')?.dataset.m;
+  if (m) setPanel(m as 'story' | 'desk' | 'map');
+});
+setPanel('story');
+
 // ------------------------------------------------------------------ chapter flow
 function startChapter(i: number) {
   stopDrift?.();
@@ -366,6 +378,7 @@ function startChapter(i: number) {
   }
 
   setPhase('play');
+  setPanel('story');
   view.setChapter(chapter);
   setupDesk();
   playScript();
@@ -603,6 +616,7 @@ sendBtn.addEventListener('click', () => {
   renderNotebook();
   view.reveal(chapter.truth, pin, km);
   setPhase('result');
+  setPanel('story');
 
   const last = chapter.n === story.chapters.length;
   const box = $('#script');

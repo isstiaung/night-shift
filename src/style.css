@@ -1273,3 +1273,104 @@ body[data-phase='compose'] .maplibregl-canvas {
     font-size: 22px;
   }
 }
+
+/* ---------------------------------------------------------- phones: one panel at a time */
+.mtabs {
+  display: none;
+}
+@media (max-width: 900px) {
+  body:is([data-phase='play'], [data-phase='result'], [data-phase='blocked']) .mtabs {
+    position: fixed;
+    left: 8px;
+    right: 8px;
+    bottom: calc(8px + env(safe-area-inset-bottom));
+    z-index: 4;
+    display: flex;
+    gap: 4px;
+    padding: 4px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--panel);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+  .mtabs button {
+    flex: 1;
+    height: 40px;
+    border: 0;
+    border-radius: 10px;
+    background: none;
+    font-weight: 600;
+    color: var(--ink-2);
+  }
+  .mtabs button[aria-pressed='true'] {
+    background: var(--amber);
+    color: #1a1203;
+  }
+  /* Story */
+  .log:not(.compose) {
+    top: 8px;
+    bottom: calc(64px + env(safe-area-inset-bottom));
+    height: auto;
+  }
+  body:not([data-m='story']) .log:not(.compose) {
+    transform: translateY(120%);
+    opacity: 0;
+    pointer-events: none;
+  }
+  /* Desk: full instruments, or just the fix bar while looking at the map */
+  .desk {
+    max-height: calc(100vh - 80px - env(safe-area-inset-bottom));
+  }
+  body[data-m='story'] .desk {
+    transform: translateY(-120%);
+    opacity: 0;
+    pointer-events: none;
+  }
+  body[data-m='map'] .desk .tool,
+  body[data-m='map'] .desk .plots {
+    display: none;
+  }
+  body[data-m='map'] .fix {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  body[data-m='map'] .fix-read {
+    flex: 1;
+    margin: 0;
+    text-align: left;
+    font-size: 12px;
+  }
+  body[data-m='map'] .fix .btn {
+    width: auto;
+    padding: 9px 14px;
+    font-size: 13px;
+  }
+  body[data-phase='result'][data-m='map'] .desk {
+    opacity: 0;
+  }
+  .nb-toggle,
+  body[data-phase='board'] .nb-toggle,
+  body[data-phase='ending'] .nb-toggle {
+    left: auto;
+    right: 12px;
+    top: auto;
+    bottom: 12px;
+    transform: none;
+  }
+  body:is([data-phase='play'], [data-phase='result'], [data-phase='blocked']) .nb-toggle {
+    bottom: calc(68px + env(safe-area-inset-bottom));
+    padding: 6px 12px;
+    font-size: 12px;
+  }
+  body[data-phase='compose'] .nb-toggle {
+    display: none;
+  }
+  .maplibregl-ctrl-bottom-right {
+    display: none;
+  }
+}

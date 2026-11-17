@@ -153,6 +153,7 @@ title screen.
 - No accounts: a profile lives in one browser and does not sync.
 - Pinned lines keep the text they had when pinned. If a case's wording changes in
   a later version, old pins show the old wording.
-- Phone layout has been checked in an emulated phone-sized window, not on real
-  devices. It is playable; the composer is tight.
+- On phones the game shows one panel at a time (Story / Desk / Map tabs). This was
+  tested in the Safari and Chrome engines with iPhone 14 and Pixel 7 profiles,
+  not on physical devices.
 - No sound.
