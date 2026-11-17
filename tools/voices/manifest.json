@@ -1,0 +1,556 @@
+{
+ "cast": {
+  "GARUDA": "Mary",
+  "SAMUDRA TARA": "Swapna",
+  "KAMALA": "Kavya",
+  "DHRUVA": "Thoma",
+  "PUSHPAK": "Kabir",
+  "PORT BLAIR": "Sneha"
+ },
+ "lines": {
+  "4c58aa75": {
+   "label": "PORT BLAIR",
+   "voice": "Sneha",
+   "score": 0.981,
+   "seconds": 11.21,
+   "text": "This is Anjali, Port Blair. Welcome to the night shift. There is a weather buoy adrift in the Bay of Bengal. It has a beacon. Find it for me.",
+   "heard": "This is Angeli Port Blair. Welcome to the night shift. There is a weather buoy, a drift in the Bay of Bengal. It has a beacon. Find it for me."
+  },
+  "15b9c9b6": {
+   "label": "PORT BLAIR",
+   "voice": "Sneha",
+   "score": 1.0,
+   "seconds": 4.03,
+   "text": "From here the beacon bears 310.",
+   "heard": "From here, the beacon bears 310."
+  },
+  "816607fd": {
+   "label": "KOCHI",
+   "voice": "Priya",
+   "score": 1.0,
+   "seconds": 5.0,
+   "text": "Kochi has it too. Bearing 052 from us.",
+   "heard": "Kochi has it too, bearing 052 from us."
+  },
+  "120d8f9b": {
+   "label": "GARUDA",
+   "voice": "Mary",
+   "score": 1.0,
+   "seconds": 14.05,
+   "text": "Any station, any station. This is Garuda, single engine, solo, out of Kochi the long way round. My tracker is dead and so is the GPS. I am over water and I do not know which water. Is anyone there?",
+   "heard": "Any station, any station. This is Garuda. Single engine, solo, out of Kochi, the long way round. My tracker is dead and so is the GPS. I am over water and I do not know which water. Is anyone there?"
+  },
+  "9cdce621": {
+   "label": "REYKJAVÍK",
+   "voice": "Jatin",
+   "score": 0.97,
+   "seconds": 4.5,
+   "text": "We have her. Bearing 219 degrees from us.",
+   "heard": "We have heart bearing 219 degrees from us."
+  },
+  "dfdc4f79": {
+   "label": "LISBON",
+   "voice": "Dinesh",
+   "score": 1.0,
+   "seconds": 2.65,
+   "text": "Weak but readable. Bearing 314.",
+   "heard": "weak but readable, bearing 3-1-4"
+  },
+  "de48ffdf": {
+   "label": "GARUDA",
+   "voice": "Mary",
+   "score": 1.0,
+   "seconds": 6.42,
+   "text": "It is all sand down there. No roads, no lights. The compass is swinging and I do not trust it.",
+   "heard": "It is all sand down there. No roads, no lights. The compass is swinging and I do not trust it."
+  },
+  "f69df11d": {
+   "label": "LISBON",
+   "voice": "Dinesh",
+   "score": 0.985,
+   "seconds": 4.26,
+   "text": "Bearing 157. That is all we have got, one line.",
+   "heard": "Bering 157. That is all we have got. One line."
+  },
+  "15af1d34": {
+   "label": "LISBON",
+   "voice": "Dinesh",
+   "score": 0.981,
+   "seconds": 9.28,
+   "text": "One more thing, and it is not her. There is a second carrier underneath, a voice reading numbers. It bears 087 from us. Probably nothing.",
+   "heard": "One more thing, and it is not her. There is a second carrier underneath, avoids reading numbers. It bears 087 from us. Probably nothing."
+  },
+  "7dfec7d5": {
+   "label": "GARUDA",
+   "voice": "Mary",
+   "score": 1.0,
+   "seconds": 6.57,
+   "text": "The sun. It is sitting right on the horizon, half gone. My watch says 18:56 Zulu.",
+   "heard": "The sun, it is sitting right on the horizon, half gone. My watch says 1856 Zulu."
+  },
+  "0ae7176a": {
+   "label": "GARUDA",
+   "voice": "Mary",
+   "score": 1.0,
+   "seconds": 7.64,
+   "text": "Wheels up from Nairobi four and a half hours ago. I have held 250 knots the whole way, more or less east.",
+   "heard": "Wheels up from Nairobi 4 and a half hours ago. I have held 250 knots the whole way, more or less east."
+  },
+  "ea083f54": {
+   "label": "GARUDA",
+   "voice": "Mary",
+   "score": 1.0,
+   "seconds": 9.03,
+   "text": "Then try this. The sun just broke the horizon dead ahead. 02:18 Zulu. And I crossed the equator going north a little while back.",
+   "heard": "Then try this, the sun just broke the horizon dead ahead, 0218 Zulu and I crossed the equator going north a little while back."
+  },
+  "f53027e3": {
+   "label": "GARUDA",
+   "voice": "Mary",
+   "score": 1.0,
+   "seconds": 5.87,
+   "text": "It is black to the south. I am getting thrown around. I need a way out and I need it soon.",
+   "heard": "It is black to the south. I am getting thrown around. I need a way out and I need it soon."
+  },
+  "0a9b5f47": {
+   "label": "PORT BLAIR",
+   "voice": "Sneha",
+   "score": 1.0,
+   "seconds": 5.75,
+   "text": "Bearing 188, give or take three degrees. The static is terrible.",
+   "heard": "Bearing 188, give or take 3 degrees. The static is terrible."
+  },
+  "c35cab29": {
+   "label": "SINGAPORE",
+   "voice": "Aakash",
+   "score": 0.96,
+   "seconds": 3.42,
+   "text": "We make it 235. Do not hold us to it.",
+   "heard": "We make it 235 not hold us to it"
+  },
+  "7559a4eb": {
+   "label": "PERTH",
+   "voice": "Vikas",
+   "score": 1.0,
+   "seconds": 3.02,
+   "text": "315, roughly. Very roughly.",
+   "heard": "3 1 5 roughly, very roughly"
+  },
+  "c4743ffd": {
+   "label": "GARUDA",
+   "voice": "Mary",
+   "score": 0.995,
+   "seconds": 9.43,
+   "text": "There is a ship down there. Two masts, running lights. I just went over her so low I could read the name. Samudra Tara. God help them in this.",
+   "heard": "There is a ship down there. Two masts running lights. I just went over her so low I could read the name. Samudrathara. God help them in this."
+  },
+  "d009a86f": {
+   "label": "GARUDA",
+   "voice": "Mary",
+   "score": 1.0,
+   "seconds": 4.6,
+   "text": "I have got nothing for you. Water. Sky. A compass I do not believe.",
+   "heard": "I have got nothing for you, water, sky, a compass I do not believe."
+  },
+  "db1c605b": {
+   "label": "GARUDA",
+   "voice": "Mary",
+   "score": 1.0,
+   "seconds": 7.51,
+   "text": "That is the strange thing. It is straight up. The wing struts are not casting any shadow at all. 23:24 Zulu.",
+   "heard": "That is the strange thing. It is straight up. The wing struts are not casting any shadow at all. 2324 Zulu"
+  },
+  "46ea490e": {
+   "label": "GARUDA",
+   "voice": "Mary",
+   "score": 1.0,
+   "seconds": 7.22,
+   "text": "Engine is gone. Oil pressure went and then everything went. I am gliding. I am going to put her in the water.",
+   "heard": "Engine is gone. Oil pressure went and then everything went. I am gliding. I am going to put her in the water."
+  },
+  "81a0f37e": {
+   "label": "GARUDA",
+   "voice": "Mary",
+   "score": 0.982,
+   "seconds": 9.37,
+   "text": "Three hours ten out of Honolulu. 230 knots. Heading south, south-east-ish. The sun is going down right now. 04:35 Zulu.",
+   "heard": "3 hours 10 out of Honolulu, 2-3-0 knots, heading south-southeast, the sun is going down right now. 0435 Zulu."
+  },
+  "7846689f": {
+   "label": "TAHITI",
+   "voice": "Tarun",
+   "score": 1.0,
+   "seconds": 7.94,
+   "text": "We have a carrier, barely. Bearing 347, could be five degrees either side.",
+   "heard": "We have a carrier barely, bearing 347 could be 5 degrees either side."
+  },
+  "08f132b9": {
+   "label": "GARUDA",
+   "voice": "Mary",
+   "score": 1.0,
+   "seconds": 4.6,
+   "text": "I can see the swells. Whoever you are. It was good to have someone out there.",
+   "heard": "I can see the swells whoever you are. It was good to have someone out there"
+  },
+  "2a1b97c9": {
+   "label": "SAMUDRA TARA",
+   "voice": "Swapna",
+   "score": 0.976,
+   "seconds": 20.74,
+   "text": "Survey ketch Samudra Tara out of Kochi, four souls, counting whales for the institute. The storm took our masthead and everything bolted to it. No GPS, no AIS. I am Lakshmi Pillai, mate. I am told someone on this channel is good with a pencil.",
+   "heard": "Survey catch Samudratara out of Kochi, 4 souls counting whales for the institute. The storm took our masthead and everything bolted to it. No GPs, no GPS, no AIS, I am Lakshmi Pillai, mate. I am told someone on this channel is good with a pencil."
+  },
+  "bf94b71b": {
+   "label": "SAMUDRA TARA",
+   "voice": "Swapna",
+   "score": 0.963,
+   "seconds": 11.69,
+   "text": "A lunatic in a single-engine plane. She came over us at dusk last night, so low she nearly took the other mast. Garuda, she called herself. Said to ask for the night shift.",
+   "heard": "Yaloni took in a single engine plane. She came over us at dusk last night. So low, she nearly took the other mast. Garuda, she called herself, said to ask for the night shift."
+  },
+  "982b81dc": {
+   "label": "SAMUDRA TARA",
+   "voice": "Swapna",
+   "score": 1.0,
+   "seconds": 9.72,
+   "text": "Since she passed over: fourteen hours under engine, eleven knots, steering 040 the whole time. That much I am sure of.",
+   "heard": "Since, she passed over 14 hours under engine, 11 knots, steering 040 the whole time. That much I am sure of."
+  },
+  "f4ca883f": {
+   "label": "SAMUDRA TARA",
+   "voice": "Swapna",
+   "score": 1.0,
+   "seconds": 8.06,
+   "text": "No engine, no steerage. We are a cork. The current has us and I cannot tell you how fast.",
+   "heard": "No engine, no steerage, we are a cork, the current has us and I cannot tell you how fast."
+  },
+  "e89a7596": {
+   "label": "PORT BLAIR",
+   "voice": "Sneha",
+   "score": 1.0,
+   "seconds": 9.06,
+   "text": "We hear her, just. Bearing 175. This is Anjali on the Andaman desk. Tell her the islands are with her.",
+   "heard": "We hear her, just, bearing 175. This is Anjali on the Andaman desk, tell her the islands are with her."
+  },
+  "b733eb82": {
+   "label": "PORT BLAIR",
+   "voice": "Sneha",
+   "score": 0.991,
+   "seconds": 11.83,
+   "text": "One more thing, and it is not her. There is a second carrier underneath, a voice reading numbers. It bears 270 from us. Probably nothing.",
+   "heard": "One more thing and it is not her, there is a second carrier underneath, a voice reading numbers, it bears 270 from us, probably be nothing."
+  },
+  "2c9e0dbf": {
+   "label": "SAMUDRA TARA",
+   "voice": "Swapna",
+   "score": 0.983,
+   "seconds": 12.19,
+   "text": "One thing I can give you exactly. Sunrise. The upper limb cleared the horizon at 23:51 Zulu. I have timed more sunrises than you have had breakfasts.",
+   "heard": "One thing I can give you exactly. Sunrise, the upper limb cleared the horizon at 2, 3, 5, 1 jlulu. I have timed more sunrises than you have had breakfast."
+  },
+  "f57eac43": {
+   "label": "SAMUDRA TARA",
+   "voice": "Swapna",
+   "score": 0.986,
+   "seconds": 10.13,
+   "text": "Night shift, I have made a friend. A glaciologist on an ice floe. We have been comparing sunrises to pass the time, like two old sailors.",
+   "heard": "Night shift, I have made a friend, a glaciologist on an ice floor. We have been comparing sunrises to pass the time like two old sailors."
+  },
+  "d771bd14": {
+   "label": "DHRUVA",
+   "voice": "Thoma",
+   "score": 1.0,
+   "seconds": 13.55,
+   "text": "Arjun here. We worked it out between us. Her noon and my noon fall at the same instant. Same meridian. From where I am standing, the Samudra Tara is due south. One-eight-zero, straight down the map.",
+   "heard": "Arjun here, we worked it out between us. Her noon and my noon fall at the same instant, same meridian, from where I am standing, the Samudratara is due south, 1-8-0, straight down the map."
+  },
+  "57bf2c68": {
+   "label": "SAMUDRA TARA",
+   "voice": "Swapna",
+   "score": 0.988,
+   "seconds": 9.03,
+   "text": "Then here is the other half. The sun went under at 11:41 Zulu. That is my last transmission. Batteries.",
+   "heard": "Then here is the other half, the sun went under at 1141 Sulu, that is my last transmission, batteries."
+  },
+  "ad720921": {
+   "label": "DHRUVA",
+   "voice": "Thoma",
+   "score": 0.966,
+   "seconds": 11.94,
+   "text": "This is drift camp Dhruva, two persons on sea ice. Doctor Arjun Nair speaking, Indian Arctic programme. Our beacon went through a crack in the floe yesterday. My sister says you find people.",
+   "heard": "This is Drift Camp Dhruva, two persons on sea ice, Dr. Arjun Nair is speaking, Indian Arctic program, our beacon went through a crack in the flow yesterday. My sister says, you find people."
+  },
+  "f451993d": {
+   "label": "DHRUVA",
+   "voice": "Thoma",
+   "score": 0.972,
+   "seconds": 9.28,
+   "text": "That sounds like Meera. Listen: there is no sunrise here to give you. It has not set in two months. But I have a sextant and I know how to use it.",
+   "heard": "That sounds like Mira, listen, there is no sunrise here to give you. It is not set in two months, but I have a sextant and I know how to use it."
+  },
+  "e83e10ce": {
+   "label": "DHRUVA",
+   "voice": "Thoma",
+   "score": 0.982,
+   "seconds": 6.79,
+   "text": "At exactly midnight Zulu, the sun stood 22.8 degrees above the horizon.",
+   "heard": "At exactly midnight Sulu, the sun stood 22.8 degrees above the horizon."
+  },
+  "939b4c14": {
+   "label": "LONGYEARBYEN",
+   "voice": "Jatin",
+   "score": 1.0,
+   "seconds": 2.93,
+   "text": "We hear him. Bearing 017.",
+   "heard": "We hear him, bearing 017."
+  },
+  "705a3b3f": {
+   "label": "LONGYEARBYEN",
+   "voice": "Jatin",
+   "score": 1.0,
+   "seconds": 12.43,
+   "text": "One more thing, and it is not her. There is a second carrier underneath, a voice reading numbers. It bears 121 from us. Probably nothing.",
+   "heard": "One more thing, and it is not her. There is a second carrier underneath, a voice reading numbers. It bears one-two-one from us probably nothing."
+  },
+  "4d8167e2": {
+   "label": "DHRUVA",
+   "voice": "Thoma",
+   "score": 1.0,
+   "seconds": 5.68,
+   "text": "Bad news. My watch has frozen solid. I shot the sun again but I cannot tell you when.",
+   "heard": "Bad news, my watch has frozen solid, I shot the sun again but I cannot tell you when."
+  },
+  "be27c65a": {
+   "label": "DHRUVA",
+   "voice": "Thoma",
+   "score": 0.978,
+   "seconds": 12.67,
+   "text": "I know. But we have had the shortwave on for company. There is a ship in trouble in the Indian Ocean, an old sailor on the radio. I heard her call her sunrise, to the minute. I took my shot on that exact word.",
+   "heard": "I know, but we have had the shortwave on for company. There is a ship in trouble in the Indian Ocean, an old sailor and the radio. I heard her call a sunrise to the minute. I took my shot on that exact word."
+  },
+  "82df5c43": {
+   "label": "DHRUVA",
+   "voice": "Thoma",
+   "score": 1.0,
+   "seconds": 5.84,
+   "text": "The sun was 22.8 degrees up. Whatever time she said, that is my time.",
+   "heard": "The sun was 22.8 degrees up, whatever time she said that is my time."
+  },
+  "ea723790": {
+   "label": "LONGYEARBYEN",
+   "voice": "Jatin",
+   "score": 1.0,
+   "seconds": 3.55,
+   "text": "Bearing 020 today. He is drifting east.",
+   "heard": "bearing 020 today. He is drifting east."
+  },
+  "65b0d2d6": {
+   "label": "DHRUVA",
+   "voice": "Thoma",
+   "score": 0.989,
+   "seconds": 10.58,
+   "text": "We are on the small half. Tsering saved the radio and the sextant. I saved the mango pickle. A helicopter can reach us from the icebreaker, once, if it knows where to go.",
+   "heard": "We're on the small half, Tissering saved the radio and the sextant, I saved the mango pickle. A helicopter can reach us from the icebreaker once if it knows where to go."
+  },
+  "38253df9": {
+   "label": "DHRUVA",
+   "voice": "Thoma",
+   "score": 0.966,
+   "seconds": 11.34,
+   "text": "Tsering has lent me her watch. Two shots. At 06:00 Zulu the sun was 28.2 degrees up. At 12:00 Zulu, 22.9.",
+   "heard": "Searing has lent me her watch, two shots, at 0600 Zulu, the sun was 28.2 degrees up and 1200 Zulu 22.9."
+  },
+  "65d829a8": {
+   "label": "LONGYEARBYEN",
+   "voice": "Jatin",
+   "score": 1.0,
+   "seconds": 4.25,
+   "text": "Nothing from us. He has dropped below our horizon.",
+   "heard": "Nothing from us, he has dropped below our horizon."
+  },
+  "a0a89f8d": {
+   "label": "DIKSON",
+   "voice": "Ravi",
+   "score": 1.0,
+   "seconds": 8.61,
+   "text": "We have something. It is faint. Bearing 011, but I would not bet on it to better than ten degrees.",
+   "heard": "We have something, it is faint, bearing 011, but I would not bet on it to better than 10 degrees."
+  },
+  "04c28178": {
+   "label": "KAMALA",
+   "voice": "Kavya",
+   "score": 0.987,
+   "seconds": 12.06,
+   "text": "Fifty-two north, thirty-six and a half west. Twenty-four north, two and a half west. Those were my numbers. Do you recognise them?",
+   "heard": "52 North, 36 and a half West, 24 North, 2 and a half West, those were my numbers. Do you recognize them?"
+  },
+  "cd5ff8c0": {
+   "label": "KAMALA",
+   "voice": "Kavya",
+   "score": 1.0,
+   "seconds": 16.77,
+   "text": "I kept this station for the wireless service for thirty years. When they closed it I stayed, and I kept listening. I plot everyone you plot. I wanted to see if you were any good. You are, mostly.",
+   "heard": "I kept this station for the wireless service for 30 years when they closed it. I stayed and I kept listening. I plot everyone you plot. I wanted to see if you were any good. You are mostly."
+  },
+  "b975e0fe": {
+   "label": "KAMALA",
+   "voice": "Kavya",
+   "score": 1.0,
+   "seconds": 23.59,
+   "text": "I am old and my transmitter reaches one person. You. So: a last exercise. I have had a loop antenna on you for a year. You bear 099 from me. And the sun came up at your window this morning at 23:36 Zulu. I know, because you yawn on the air.",
+   "heard": "I am old, and my transmitter reaches one person, you, so, a last exercise I have had a loop antenna on you for a year. You bear 099 from me, and the sun came up at your window this morning at 2336 Zulu, I know, because you yawn on the air."
+  },
+  "d588ec02": {
+   "label": "KAMALA",
+   "voice": "Kavya",
+   "score": 1.0,
+   "seconds": 3.94,
+   "text": "You have found everyone else. Tell me where you are.",
+   "heard": "You have found everyone else. Tell me where you are."
+  },
+  "b3c8eb4f": {
+   "label": "KAMALA",
+   "voice": "Kavya",
+   "score": 1.0,
+   "seconds": 6.49,
+   "text": "I have one for you. He is very high up and very calm, which worries me.",
+   "heard": "I have one for you, he is very high up and very calm, which worries me."
+  },
+  "e134d83b": {
+   "label": "PUSHPAK",
+   "voice": "Kabir",
+   "score": 0.974,
+   "seconds": 25.42,
+   "text": "Good evening. Kabir Sethi, balloon Pushpak, solo, launched from the Deccan and going round the world the slow way. A cosmic ray or something like it has killed my navigation computer. I can see the curve of the Earth. I cannot see where on it I am.",
+   "heard": "Good evening. Kabir Sethi, balloon pushback. Solo launched from the taken, and going round the world the slow way. A cosmic ray or something like it has killed my navigation computer. I can see the curve of the earth. I cannot see where on it I am."
+  },
+  "91f344b1": {
+   "label": "KAMALA",
+   "voice": "Kavya",
+   "score": 1.0,
+   "seconds": 3.09,
+   "text": "He bears 216 from my atoll.",
+   "heard": "He bears two one six from my atoll."
+  },
+  "78868c16": {
+   "label": "CAPE TOWN",
+   "voice": "Tisha",
+   "score": 0.989,
+   "seconds": 4.51,
+   "text": "Bearing 084. Is that Kamala? We thought she was a rumour.",
+   "heard": "Bearing 084 is that Kamala, we thought she was a rumor."
+  },
+  "5cff1491": {
+   "label": "KAMALA",
+   "voice": "Kavya",
+   "score": 1.0,
+   "seconds": 9.7,
+   "text": "I cannot give you a bearing I would put my name to. You will have to do this the way sailors did it for three hundred years.",
+   "heard": "I cannot give you a bearing I would put my name to. You will have to do this the way sailors did it for three hundred years."
+  },
+  "b741a930": {
+   "label": "PUSHPAK",
+   "voice": "Kabir",
+   "score": 0.989,
+   "seconds": 11.5,
+   "text": "I have been watching the sun climb all morning. It has just stopped climbing. That is noon, here, wherever here is.",
+   "heard": "I have been watching the sun climb all morning. It had just stopped climbing. That is noon. Here, wherever, here is..."
+  },
+  "1decd5c2": {
+   "label": "PUSHPAK",
+   "voice": "Kabir",
+   "score": 1.0,
+   "seconds": 11.6,
+   "text": "At its highest it stood 29.2 degrees above the horizon, due north of me. The time was 07:05 Zulu.",
+   "heard": "At its highest, it stood 29.2 degrees above the horizon. Due north of me, the time was 0705 Zulu."
+  },
+  "9da021bf": {
+   "label": "PUSHPAK",
+   "voice": "Kabir",
+   "score": 1.0,
+   "seconds": 10.95,
+   "text": "I am losing helium and therefore altitude. I will be in the sea within the hour. I should like someone to know which sea.",
+   "heard": "I am losing helium, and therefore altitude. I will be in the sea within the hour. I should like someone to know which sea."
+  },
+  "083d0922": {
+   "label": "PUSHPAK",
+   "voice": "Kabir",
+   "score": 1.0,
+   "seconds": 12.85,
+   "text": "Earlier today, at 01:00 Zulu, I shot the sun at 17.3 degrees. I have not been able to shoot it since. I am sinking through cloud.",
+   "heard": "Earlier today at 0100 Zulu, I shot the sun at 17.3 degrees. I have not been able to shoot it since. I am sinking through cloud."
+  },
+  "46a72065": {
+   "label": "HOBART",
+   "voice": "Dinesh",
+   "score": 0.96,
+   "seconds": 6.01,
+   "text": "We have him. Bearing 274, plus or minus four. It is a poor night for it.",
+   "heard": "We have him, betting 274 plus or minus 4. It is a poor night for it."
+  },
+  "fc6391cd": {
+   "label": "PUSHPAK",
+   "voice": "Kabir",
+   "score": 0.984,
+   "seconds": 7.91,
+   "text": "Below the cloud now. The sun is setting. 08:09 Zulu. It is really very beautiful.",
+   "heard": "Below the cloud now, the sun is setting 0809. Julu, it is really very beautiful."
+  },
+  "56f8661d": {
+   "label": "KAMALA",
+   "voice": "Kavya",
+   "score": 1.0,
+   "seconds": 7.94,
+   "text": "A morning shot, a bad bearing and a sunset. I have found people with less. So have you.",
+   "heard": "A morning shot, a bad bearing, and a sunset, I have found people with less, so have you."
+  },
+  "796a1d91": {
+   "label": "KAMALA",
+   "voice": "Kavya",
+   "score": 1.0,
+   "seconds": 7.14,
+   "text": "I know you do not sleep. Neither do I. It is not a tragedy. It is a schedule.",
+   "heard": "I know you do not sleep, neither do I, it is not a tragedy, it is a schedule."
+  },
+  "771e06e0": {
+   "label": "KAMALA",
+   "voice": "Kavya",
+   "score": 0.977,
+   "seconds": 7.35,
+   "text": "You were a sailor. I can hear it in the way you say \"bearing\". You say it like a promise.",
+   "heard": "You are a sailor, I can hear it in the way you say, bearing, you say it like a promise."
+  },
+  "7ffa1920": {
+   "label": "KAMALA",
+   "voice": "Kavya",
+   "score": 1.0,
+   "seconds": 6.21,
+   "text": "I know why you listen. I listen for the same reason. We will not discuss it.",
+   "heard": "I know why you listen. I listen for the same reason. We will not discuss it."
+  },
+  "cecae0fd": {
+   "label": "KAMALA",
+   "voice": "Kavya",
+   "score": 1.0,
+   "seconds": 24.72,
+   "text": "I am old and my transmitter reaches one person. You. So: a last exercise. I have had a loop antenna on you for a year. You bear 233 from me. And the sun came up at your window this morning at 08:09 Zulu. I know, because you yawn on the air.",
+   "heard": "I am old, and my transmitter reaches one person, you, so, a last exercise, I have had a loop antenna on you for a year. You bear two three three from me, and the sun came up at your window this morning, at zero eight zero nine zulu, I know because you, yawn on the air."
+  },
+  "15044f7f": {
+   "label": "KAMALA",
+   "voice": "Kavya",
+   "score": 1.0,
+   "seconds": 24.43,
+   "text": "I am old and my transmitter reaches one person. You. So: a last exercise. I have had a loop antenna on you for a year. You bear 182 from me. And the sun came up at your window this morning at 03:23 Zulu. I know, because you yawn on the air.",
+   "heard": "I am old, and my transmitter reaches one person, you, so, a last exercise, I have had a loop antenna on you for a year. You bear one, eight, two from me, and the sun came up at your window, this morning at 0323 Zulu, I know, because you yawn on the air."
+  },
+  "f9d2ca76": {
+   "label": "KAMALA",
+   "voice": "Kavya",
+   "score": 1.0,
+   "seconds": 24.36,
+   "text": "I am old and my transmitter reaches one person. You. So: a last exercise. I have had a loop antenna on you for a year. You bear 127 from me. And the sun came up at your window this morning at 15:31 Zulu. I know, because you yawn on the air.",
+   "heard": "I am old, and my transmitter reaches one person, you, so, a last exercise, I have had a loop antenna on you for a year. You bear one two seven from me, and the sun came up at your window this morning at one five three one Zulu, I know, because you yawn on the air."
+  }
+ }
+}

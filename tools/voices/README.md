@@ -1,0 +1,46 @@
+# Recording the radio voices
+
+The spoken lines in the built-in cases are recordings in `public/voice/`, one MP3 per line.
+They are made on a developer's machine with [AI4Bharat Indic Parler-TTS](https://huggingface.co/ai4bharat/indic-parler-tts)
+(Apache 2.0, Indian-English voices) and committed. The browser never runs the model.
+
+## What gets a voice
+
+- **Recorded:** every radio line in the five built-in cases and the radio check, under every profile choice.
+- **Not recorded:** narration, your own lines, the numbers station (tones), The Watch (generated nightly) and
+  cases players write. These keep the synthetic chatter in `src/sound.ts`.
+
+A recording is found by a hash of the speaker label and the exact text (`src/voicekey.ts`).
+**Changing a line's text, or a position that changes a bearing or time in it, orphans its recording**:
+the line falls back to chatter until you re-run the steps below.
+
+## Re-recording after a script change
+
+One-time setup (Python 3.11, ffmpeg, and a Hugging Face login that has accepted the model's terms):
+
+```sh
+uv venv --python 3.11 .venv-voices && source .venv-voices/bin/activate
+uv pip install "git+https://github.com/huggingface/parler-tts.git" soundfile faster-whisper "protobuf>=5"
+```
+
+Then:
+
+```sh
+npx tsx tools/voices/lines.ts            # list every recordable line -> lines.json
+python tools/voices/generate.py mps      # record what is missing (use cpu off Apple Silicon)
+```
+
+Only lines without a recording are generated; `--force` re-records and re-casts everything.
+
+## How takes are checked
+
+Nobody has to listen to every take. Each one is transcribed back with Whisper and compared with the script;
+a take that drops, adds or mangles words is discarded and retried with another seed, up to four times.
+`manifest.json` records the voice, match score and transcription of every line, so weak takes can be found
+by searching for low scores. This catches wrong words. It cannot judge accent or acting.
+
+## Casting
+
+`CAST` in `generate.py` lists candidate voices and a delivery description per character. Each lead auditions
+on their longest line and the first voice to read it cleanly keeps the part; the result is saved under
+`cast` in `manifest.json` so later runs keep the same voice.

@@ -481,7 +481,9 @@ function playScript() {
     box.insertAdjacentHTML('beforeend', `<p class="line line-narrator recap">${esc(chapter.recap[prev.grade])}</p>`);
   }
   const lines = chapter.script;
+  sound.preload(lines);
   let i = 0;
+  let skipping = false;
   const showNext = () => {
     if (i >= lines.length) {
       if (chapter.lesson) {
@@ -504,14 +506,18 @@ function playScript() {
       `<p class="line line-${l.who}">${l.label ? `<span class="who">${esc(youLabel(l))}${pinBtn}</span>` : ''}${esc(l.text)}</p>`,
     );
     box.scrollTo({ top: box.scrollHeight, behavior: 'smooth' });
-    sound.line(l.who, l.label ?? '', l.text);
-    revealTimer = window.setTimeout(showNext, 900 + l.text.length * 22);
+    // A recorded line holds the floor until it has been said; anything else is paced for reading.
+    const spoken = skipping ? 0 : sound.line(l.who, l.label ?? '', l.text);
+    revealTimer = window.setTimeout(showNext, Math.max(900 + l.text.length * 22, spoken * 1000));
   };
   box.classList.add('revealing');
   showNext();
   coach();
   finishScript = () => {
     if (!box.classList.contains('revealing')) return;
+    // Skipping ahead means reading, so the radio goes quiet.
+    skipping = true;
+    sound.hush();
     do {
       clearTimeout(revealTimer);
       showNext();

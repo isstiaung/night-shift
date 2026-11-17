@@ -1,10 +1,14 @@
 /**
- * Radio atmosphere, synthesised with the Web Audio API. No audio files.
+ * Radio sound. The atmosphere (hiss, clicks, beeps) is synthesised with the Web Audio API.
  *
- * Voices are not speech: each radio line is a burst of band-limited "chatter"
- * whose pitch and rhythm come from the speaker and the text, so different people
- * sound different and long lines sound long.
+ * Lines from the built-in cases are recordings in public/voice, made ahead of time by
+ * tools/voices. Any line without a recording (The Watch, cases players write, your own
+ * lines) falls back to band-limited "chatter" whose pitch and rhythm come from the
+ * speaker and the text, so different people sound different and long lines sound long.
  */
+import { voiceKey } from './voicekey';
+import { VOICES } from './voices.gen';
+
 let ctx: AudioContext | null = null;
 let master: GainNode | null = null;
 /** Two faders under the master: the people on the radio, and everything else. */
@@ -59,6 +63,7 @@ export function setVolume(ch: Channel, v: number) {
 
 export function setEnabled(on: boolean) {
   enabled = on;
+  if (!on) hush();
   if (ctx && master) master.gain.setTargetAtTime(on ? 0.5 : 0, ctx.currentTime, 0.05);
   if (ctx && on && ctx.state === 'suspended') void ctx.resume();
 }
@@ -88,6 +93,7 @@ export function setBed(on: boolean) {
     bed = { gain };
   }
   bed.gain.gain.setTargetAtTime(on ? 0.05 : 0, ctx.currentTime, 0.4);
+  if (!on) hush();
 }
 
 function hash(s: string): number {
@@ -125,18 +131,88 @@ function squelch(at: number, dur = 0.07, gain = 0.12) {
   src.start(at);
 }
 
-/** One radio transmission: key-up click, chatter shaped by the text, key-down click. */
-export function line(who: string, label: string, text: string) {
-  if (!ctx || !voiceBus || !enabled || who === 'narrator') return;
+const clips = new Map<string, Promise<AudioBuffer | null>>();
+function clip(key: string): Promise<AudioBuffer | null> {
+  let c = clips.get(key);
+  if (!c) {
+    c = fetch(`${import.meta.env.BASE_URL}voice/${key}.mp3`)
+      .then((r) => (r.ok ? r.arrayBuffer() : Promise.reject()))
+      .then((b) => ctx!.decodeAudioData(b))
+      .catch(() => null);
+    clips.set(key, c);
+  }
+  return c;
+}
+
+/** Fetch a chapter's recordings before they are needed, so the first word is not late. */
+export function preload(lines: { label?: string; text: string }[]) {
+  if (!ctx || !enabled) return;
+  for (const l of lines) {
+    const key = voiceKey(l.label ?? '', l.text);
+    if (VOICES.has(key)) void clip(key);
+  }
+}
+
+/** The recording on air now, if any. `turn` goes up whenever it is cut off or replaced. */
+let speaking: { src: AudioBufferSourceNode; gain: GainNode } | null = null;
+let turn = 0;
+
+/** Cut the current speaker off: the player skipped ahead or left the chapter. */
+export function hush() {
+  turn++;
+  busyUntil = 0;
+  if (!ctx || !speaking) return;
+  const { src, gain } = speaking;
+  speaking = null;
+  gain.gain.setTargetAtTime(0, ctx.currentTime, 0.03);
+  src.stop(ctx.currentTime + 0.2);
+}
+
+function speak(key: string, seconds: number) {
+  if (!ctx || !voiceBus) return;
+  hush();
+  const mine = turn;
+  squelch(ctx.currentTime);
+  busyUntil = ctx.currentTime + seconds + 0.3;
+  void clip(key).then((buf) => {
+    if (!buf || !ctx || !voiceBus || mine !== turn || !enabled) return;
+    const src = ctx.createBufferSource();
+    src.buffer = buf;
+    const gain = ctx.createGain();
+    gain.gain.value = 0.9;
+    src.connect(gain).connect(voiceBus);
+    src.onended = () => {
+      if (mine !== turn || !ctx) return;
+      speaking = null;
+      squelch(ctx.currentTime + 0.03, 0.11, 0.1);
+    };
+    src.start(ctx.currentTime + 0.06);
+    speaking = { src, gain };
+  });
+}
+
+/**
+ * One radio transmission: the recording if there is one, otherwise a key-up click,
+ * chatter shaped by the text, and a key-down click. Returns how many seconds of
+ * speech the listener should be given before the next line, or 0 if nothing is spoken.
+ */
+export function line(who: string, label: string, text: string): number {
+  if (!ctx || !voiceBus || !enabled || who === 'narrator') return 0;
+  const key = voiceKey(label, text);
+  const seconds = VOICES.get(key);
+  if (seconds && levels.voice > 0) {
+    speak(key, seconds);
+    return seconds + 0.3;
+  }
   const now = Math.max(ctx.currentTime, busyUntil);
-  if (now - ctx.currentTime > 1.2) return; // skipping ahead: do not queue a backlog
+  if (now - ctx.currentTime > 1.2) return 0; // skipping ahead: do not queue a backlog
 
   if (label === 'UNKNOWN') {
     // The numbers station: flat, evenly spaced tones.
     const n = Math.min(12, text.split('.').length);
     for (let i = 0; i < n; i++) tone(440 + ((i * 3) % 5) * 55, now + i * 0.22, 0.14, 0.05, 'sine', voiceBus);
     busyUntil = now + n * 0.22;
-    return;
+    return 0;
   }
 
   const h = hash(label || who);
@@ -175,6 +251,7 @@ export function line(who: string, label: string, text: string) {
   }
   squelch(now + dur + 0.03, 0.11, 0.1);
   busyUntil = now + dur + 0.15;
+  return 0;
 }
 
 /** A pencil line going onto the chart. */

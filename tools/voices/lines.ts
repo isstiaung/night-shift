@@ -1,0 +1,41 @@
+/**
+ * Lists every radio line that can be recorded: the built-in cases under every
+ * profile choice, plus the radio check. Run with: npx tsx tools/voices/lines.ts
+ * Add --check to report lines with no recording (and --strict to fail on them).
+ */
+import { writeFileSync } from 'node:fs';
+import { buildUniverse, drill, HOMES, WHYS } from '../../src/story.ts';
+import { voiceKey } from '../../src/voicekey.ts';
+
+const out = new Map<string, { key: string; label: string; text: string }>();
+const add = (label: string, text: string) => {
+  const key = voiceKey(label, text);
+  out.set(key, { key, label, text });
+};
+const stories = [drill().story];
+for (const home of [undefined, ...HOMES.map((h) => h.id)])
+  for (const why of [undefined, ...WHYS.map((w) => w.id)]) stories.push(...buildUniverse({ home, why }));
+for (const s of stories)
+  for (const c of s.chapters)
+    for (const l of c.script) {
+      // Narration is read, not heard; your own lines are yours; the numbers station is tones.
+      if (l.who === 'narrator' || l.who === 'you' || l.label === 'UNKNOWN' || !l.label) continue;
+      add(l.label, l.text);
+    }
+// `--check` compares the script with the recordings instead of writing the list.
+if (process.argv.includes('--check')) {
+  const { VOICES } = await import('../../src/voices.gen.ts');
+  const missing = [...out.values()].filter((l) => !VOICES.has(l.key));
+  if (missing.length) {
+    console.warn(`\n  VOICES: ${missing.length} of ${out.size} radio lines have no recording and will play as chatter:`);
+    for (const l of missing.slice(0, 8)) console.warn(`    ${l.label}: ${l.text.slice(0, 70)}`);
+    if (missing.length > 8) console.warn(`    … and ${missing.length - 8} more`);
+    console.warn('  Re-record them: see tools/voices/README.md\n');
+    process.exit(process.argv.includes('--strict') ? 1 : 0);
+  }
+  console.log(`voices: all ${out.size} radio lines have a recording`);
+  process.exit(0);
+}
+const file = new URL('./lines.json', import.meta.url);
+writeFileSync(file, JSON.stringify([...out.values()], null, 1) + '\n');
+console.log(`${out.size} lines`);
