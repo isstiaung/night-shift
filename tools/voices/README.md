@@ -6,9 +6,12 @@ They are made on a developer's machine with [AI4Bharat Indic Parler-TTS](https:/
 
 ## What gets a voice
 
-- **Recorded:** every radio line in the five built-in cases and the radio check, under every profile choice.
-- **Not recorded:** narration, your own lines, the numbers station (tones), The Watch (generated nightly) and
-  cases players write. These keep the synthetic chatter in `src/sound.ts`.
+- **Recorded whole:** every radio line in the five built-in cases and the radio check, under every profile choice.
+- **Recorded as pieces:** The Watch and the clue lines of player-made cases. Their text is built at run time
+  from set phrases, digits and station names, so each piece is recorded once per voice and the game joins them.
+  `src/voiceparts.ts` defines the pieces; labels beginning `~` in `lines.json` are pieces.
+- **Not recorded:** narration, your own lines, the numbers station (tones) and free text a player writes.
+  These keep the synthetic chatter in `src/sound.ts`.
 
 A recording is found by a hash of the speaker label and the exact text (`src/voicekey.ts`).
 **Changing a line's text, or a position that changes a bearing or time in it, orphans its recording**:

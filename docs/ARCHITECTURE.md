@@ -115,6 +115,22 @@ single-story version (`dead-reckoning:v1`) are migrated on first load.
 | `story.ts` | Cases, the signal format, grading. Pure data and functions. |
 | `map.ts` | `StoryMap` wraps MapLibre: globe projection, GeoJSON layers for plots / day-night line / subsolar point / error line, DOM markers. |
 | `main.ts` | Wires the DOM to the above. Owns all mutable state. |
+| `sound.ts` | Web Audio. A master gain (mute) feeds two faders: voices, and static/beeps. Plays recordings, falls back to synthetic chatter. |
+| `voicekey.ts` | Hash of speaker label + text: the file name of a recording. |
+| `voiceparts.ts` | The templates that break a run-time line into recorded pieces. Shared by the game and the recording tool. |
+| `voices.gen.ts` | Generated: every recording's key and length in seconds. |
+
+## Voices
+
+Radio lines are MP3s in `public/voice/`, recorded ahead of time by `tools/voices/` (see its README). `sound.line()` resolves a line in three steps:
+
+1. **Whole line.** `voiceKey(label, text)` is in `VOICES`: play that file. This covers the built-in cases and the radio check.
+2. **Joined pieces.** `parts()` in `voiceparts.ts` matches the text against the clue templates and returns a voice plus a list of pieces (set phrases, single digits, station names), which are scheduled back to back. This covers The Watch and the clue lines of player-made cases. The voice is picked by hashing the speaker's label, so a caller keeps one voice.
+3. **Chatter.** Anything else: free text, the player's own lines.
+
+`line()` returns the seconds of speech, and `playScript` in `main.ts` waits that long before revealing the next line, so text and voice stay together. Skipping ahead calls `sound.hush()`.
+
+Because step 1 keys on exact text, and clue text is computed from positions, changing wording or moving a truth orphans recordings. The templates in `voiceparts.ts` must also stay in step with `clueLines()` in `story.ts`. `npm run voices:check` catches the first; if a template drifts, those lines fall back to chatter.
 
 ## Map notes
 

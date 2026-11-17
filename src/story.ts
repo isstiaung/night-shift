@@ -1176,7 +1176,7 @@ function mulberry32(seed: number) {
 }
 
 const WATCH_CALLS = ['Bulbul', 'Koel', 'Hornbill', 'Sarus', 'Neelkanth', 'Chakor', 'Hudhud', 'Baaz', 'Papiha', 'Titar', 'Shikra', 'Mayura'];
-const WATCH_TROUBLE = [
+export const WATCH_TROUBLE = [
   'Lost the mast and the antenna with it. This handheld is all I have.',
   'Chartplotter is a black rectangle. Paper charts went overboard an hour ago.',
   'Fuel for forty minutes and no idea which way the coast is.',

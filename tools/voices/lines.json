@@ -338,5 +338,715 @@
   "key": "f9d2ca76",
   "label": "KAMALA",
   "text": "I am old and my transmitter reaches one person. You. So: a last exercise. I have had a loop antenna on you for a year. You bear 127 from me. And the sun came up at your window this morning at 15:31 Zulu. I know, because you yawn on the air."
+ },
+ {
+  "key": "965c4e2e",
+  "label": "~caller-a",
+  "text": "Lost the mast and the antenna with it. This handheld is all I have."
+ },
+ {
+  "key": "6031dcde",
+  "label": "~caller-a",
+  "text": "Chartplotter is a black rectangle. Paper charts went overboard an hour ago."
+ },
+ {
+  "key": "936dc6ac",
+  "label": "~caller-a",
+  "text": "Fuel for forty minutes and no idea which way the coast is."
+ },
+ {
+  "key": "57b3484e",
+  "label": "~caller-a",
+  "text": "Lightning took every instrument on the panel. The compass is spinning."
+ },
+ {
+  "key": "9ebce626",
+  "label": "~caller-a",
+  "text": "We hit something in the night. Taking water slowly. I need a position for the coastguard."
+ },
+ {
+  "key": "70acaf3b",
+  "label": "~caller-a",
+  "text": "I am not in trouble yet. I would like to keep it that way. Where am I?"
+ },
+ {
+  "key": "70cd25c4",
+  "label": "~caller-a",
+  "text": "Engine quit. Drifting. The crew think I know where we are. I do not."
+ },
+ {
+  "key": "16ac1afc",
+  "label": "~caller-a",
+  "text": "Solo, three weeks out, and the last of the electronics died at dawn."
+ },
+ {
+  "key": "ca87eb17",
+  "label": "~caller-a",
+  "text": "Sunrise here was at"
+ },
+ {
+  "key": "b0929832",
+  "label": "~caller-a",
+  "text": "Sunset here was at"
+ },
+ {
+  "key": "af1dbaf4",
+  "label": "~caller-a",
+  "text": "Zulu."
+ },
+ {
+  "key": "2c67a551",
+  "label": "~caller-a",
+  "text": "There is no sunrise here today."
+ },
+ {
+  "key": "69cf5f22",
+  "label": "~caller-a",
+  "text": "There is no sunset here today."
+ },
+ {
+  "key": "2c299ba1",
+  "label": "~caller-a",
+  "text": "At"
+ },
+ {
+  "key": "5fedfb7c",
+  "label": "~caller-a",
+  "text": "Zulu the sun stood"
+ },
+ {
+  "key": "f9963a0a",
+  "label": "~caller-a",
+  "text": "point"
+ },
+ {
+  "key": "b4bab102",
+  "label": "~caller-a",
+  "text": "degrees above the horizon."
+ },
+ {
+  "key": "deff6d9a",
+  "label": "~caller-a",
+  "text": "degrees below the horizon."
+ },
+ {
+  "key": "963d80be",
+  "label": "~caller-a",
+  "text": "By my reckoning I am"
+ },
+ {
+  "key": "f1788a57",
+  "label": "~caller-a",
+  "text": "Since my last position I have run"
+ },
+ {
+  "key": "0abd6e17",
+  "label": "~caller-a",
+  "text": "kilometres on a course of"
+ },
+ {
+  "key": "4b78bf1e",
+  "label": "~caller-a",
+  "text": "I have no last position to reckon from."
+ },
+ {
+  "key": "23cd1efd",
+  "label": "~caller-a",
+  "text": "kilometres from Reykjavík."
+ },
+ {
+  "key": "b28cea30",
+  "label": "~caller-a",
+  "text": "kilometres from Lisbon."
+ },
+ {
+  "key": "e96af086",
+  "label": "~caller-a",
+  "text": "kilometres from Longyearbyen."
+ },
+ {
+  "key": "61fc86e5",
+  "label": "~caller-a",
+  "text": "kilometres from Dikson."
+ },
+ {
+  "key": "7544f096",
+  "label": "~caller-a",
+  "text": "kilometres from Port Blair."
+ },
+ {
+  "key": "8a958649",
+  "label": "~caller-a",
+  "text": "kilometres from Singapore."
+ },
+ {
+  "key": "3696328e",
+  "label": "~caller-a",
+  "text": "kilometres from Perth."
+ },
+ {
+  "key": "b0487aff",
+  "label": "~caller-a",
+  "text": "kilometres from Kochi."
+ },
+ {
+  "key": "115508d4",
+  "label": "~caller-a",
+  "text": "kilometres from Colombo."
+ },
+ {
+  "key": "ef5df270",
+  "label": "~caller-a",
+  "text": "kilometres from Mumbai."
+ },
+ {
+  "key": "720ef2cb",
+  "label": "~caller-a",
+  "text": "kilometres from St. John's."
+ },
+ {
+  "key": "3968fa4e",
+  "label": "~caller-a",
+  "text": "kilometres from Dakar."
+ },
+ {
+  "key": "f988c40c",
+  "label": "~caller-a",
+  "text": "kilometres from Cape Town."
+ },
+ {
+  "key": "5f1858d1",
+  "label": "~caller-a",
+  "text": "kilometres from Nairobi."
+ },
+ {
+  "key": "7902a880",
+  "label": "~caller-a",
+  "text": "kilometres from Tahiti."
+ },
+ {
+  "key": "5493227f",
+  "label": "~caller-a",
+  "text": "kilometres from Honolulu."
+ },
+ {
+  "key": "328342f7",
+  "label": "~caller-a",
+  "text": "kilometres from Anchorage."
+ },
+ {
+  "key": "8c8e458a",
+  "label": "~caller-a",
+  "text": "kilometres from Halifax."
+ },
+ {
+  "key": "22a6f5be",
+  "label": "~caller-a",
+  "text": "kilometres from Miami."
+ },
+ {
+  "key": "bfc9d45e",
+  "label": "~caller-a",
+  "text": "kilometres from Lima."
+ },
+ {
+  "key": "d2d60c93",
+  "label": "~caller-a",
+  "text": "kilometres from Ushuaia."
+ },
+ {
+  "key": "a0f86b3d",
+  "label": "~caller-a",
+  "text": "kilometres from Recife."
+ },
+ {
+  "key": "52ce6be9",
+  "label": "~caller-a",
+  "text": "kilometres from Tokyo."
+ },
+ {
+  "key": "12b8a256",
+  "label": "~caller-a",
+  "text": "kilometres from Auckland."
+ },
+ {
+  "key": "7ff94f53",
+  "label": "~caller-a",
+  "text": "kilometres from Hobart."
+ },
+ {
+  "key": "44a47a6c",
+  "label": "~caller-a",
+  "text": "0"
+ },
+ {
+  "key": "45a47bff",
+  "label": "~caller-a",
+  "text": "1"
+ },
+ {
+  "key": "46a47d92",
+  "label": "~caller-a",
+  "text": "2"
+ },
+ {
+  "key": "47a47f25",
+  "label": "~caller-a",
+  "text": "3"
+ },
+ {
+  "key": "40a47420",
+  "label": "~caller-a",
+  "text": "4"
+ },
+ {
+  "key": "41a475b3",
+  "label": "~caller-a",
+  "text": "5"
+ },
+ {
+  "key": "42a47746",
+  "label": "~caller-a",
+  "text": "6"
+ },
+ {
+  "key": "43a478d9",
+  "label": "~caller-a",
+  "text": "7"
+ },
+ {
+  "key": "4ca48704",
+  "label": "~caller-a",
+  "text": "8"
+ },
+ {
+  "key": "4da48897",
+  "label": "~caller-a",
+  "text": "9"
+ },
+ {
+  "key": "ed0b341b",
+  "label": "~caller-b",
+  "text": "Lost the mast and the antenna with it. This handheld is all I have."
+ },
+ {
+  "key": "ef52a0ef",
+  "label": "~caller-b",
+  "text": "Chartplotter is a black rectangle. Paper charts went overboard an hour ago."
+ },
+ {
+  "key": "bae18efb",
+  "label": "~caller-b",
+  "text": "Fuel for forty minutes and no idea which way the coast is."
+ },
+ {
+  "key": "471f6f35",
+  "label": "~caller-b",
+  "text": "Lightning took every instrument on the panel. The compass is spinning."
+ },
+ {
+  "key": "eee4c2f3",
+  "label": "~caller-b",
+  "text": "We hit something in the night. Taking water slowly. I need a position for the coastguard."
+ },
+ {
+  "key": "0db15500",
+  "label": "~caller-b",
+  "text": "I am not in trouble yet. I would like to keep it that way. Where am I?"
+ },
+ {
+  "key": "ac5ef397",
+  "label": "~caller-b",
+  "text": "Engine quit. Drifting. The crew think I know where we are. I do not."
+ },
+ {
+  "key": "1c3c0a93",
+  "label": "~caller-b",
+  "text": "Solo, three weeks out, and the last of the electronics died at dawn."
+ },
+ {
+  "key": "de03afba",
+  "label": "~caller-b",
+  "text": "Sunrise here was at"
+ },
+ {
+  "key": "1809d531",
+  "label": "~caller-b",
+  "text": "Sunset here was at"
+ },
+ {
+  "key": "efeca9d5",
+  "label": "~caller-b",
+  "text": "Zulu."
+ },
+ {
+  "key": "28b5fedc",
+  "label": "~caller-b",
+  "text": "There is no sunrise here today."
+ },
+ {
+  "key": "9d174f55",
+  "label": "~caller-b",
+  "text": "There is no sunset here today."
+ },
+ {
+  "key": "b4f7386a",
+  "label": "~caller-b",
+  "text": "At"
+ },
+ {
+  "key": "faf61e4f",
+  "label": "~caller-b",
+  "text": "Zulu the sun stood"
+ },
+ {
+  "key": "3f594857",
+  "label": "~caller-b",
+  "text": "point"
+ },
+ {
+  "key": "8b84e8a9",
+  "label": "~caller-b",
+  "text": "degrees above the horizon."
+ },
+ {
+  "key": "5f5fe85d",
+  "label": "~caller-b",
+  "text": "degrees below the horizon."
+ },
+ {
+  "key": "23800771",
+  "label": "~caller-b",
+  "text": "By my reckoning I am"
+ },
+ {
+  "key": "3ea12866",
+  "label": "~caller-b",
+  "text": "Since my last position I have run"
+ },
+ {
+  "key": "b88e845e",
+  "label": "~caller-b",
+  "text": "kilometres on a course of"
+ },
+ {
+  "key": "69a62f2b",
+  "label": "~caller-b",
+  "text": "I have no last position to reckon from."
+ },
+ {
+  "key": "3a964602",
+  "label": "~caller-b",
+  "text": "kilometres from Reykjavík."
+ },
+ {
+  "key": "2fa85b05",
+  "label": "~caller-b",
+  "text": "kilometres from Lisbon."
+ },
+ {
+  "key": "212e56ff",
+  "label": "~caller-b",
+  "text": "kilometres from Longyearbyen."
+ },
+ {
+  "key": "8f3245e0",
+  "label": "~caller-b",
+  "text": "kilometres from Dikson."
+ },
+ {
+  "key": "39db78b3",
+  "label": "~caller-b",
+  "text": "kilometres from Port Blair."
+ },
+ {
+  "key": "185c705a",
+  "label": "~caller-b",
+  "text": "kilometres from Singapore."
+ },
+ {
+  "key": "292c084d",
+  "label": "~caller-b",
+  "text": "kilometres from Perth."
+ },
+ {
+  "key": "8dc696f8",
+  "label": "~caller-b",
+  "text": "kilometres from Kochi."
+ },
+ {
+  "key": "a1665cbb",
+  "label": "~caller-b",
+  "text": "kilometres from Colombo."
+ },
+ {
+  "key": "f8d3f879",
+  "label": "~caller-b",
+  "text": "kilometres from Mumbai."
+ },
+ {
+  "key": "85465c96",
+  "label": "~caller-b",
+  "text": "kilometres from St. John's."
+ },
+ {
+  "key": "1d96b965",
+  "label": "~caller-b",
+  "text": "kilometres from Dakar."
+ },
+ {
+  "key": "6159cb93",
+  "label": "~caller-b",
+  "text": "kilometres from Cape Town."
+ },
+ {
+  "key": "8adaa6f2",
+  "label": "~caller-b",
+  "text": "kilometres from Nairobi."
+ },
+ {
+  "key": "d6cbb515",
+  "label": "~caller-b",
+  "text": "kilometres from Tahiti."
+ },
+ {
+  "key": "d0d59886",
+  "label": "~caller-b",
+  "text": "kilometres from Honolulu."
+ },
+ {
+  "key": "5a918fa0",
+  "label": "~caller-b",
+  "text": "kilometres from Anchorage."
+ },
+ {
+  "key": "1a28cf81",
+  "label": "~caller-b",
+  "text": "kilometres from Halifax."
+ },
+ {
+  "key": "9db9b2ed",
+  "label": "~caller-b",
+  "text": "kilometres from Miami."
+ },
+ {
+  "key": "1a4a1d8f",
+  "label": "~caller-b",
+  "text": "kilometres from Lima."
+ },
+ {
+  "key": "821ebaec",
+  "label": "~caller-b",
+  "text": "kilometres from Ushuaia."
+ },
+ {
+  "key": "dd9892e0",
+  "label": "~caller-b",
+  "text": "kilometres from Recife."
+ },
+ {
+  "key": "f1af04b6",
+  "label": "~caller-b",
+  "text": "kilometres from Tokyo."
+ },
+ {
+  "key": "b225e5db",
+  "label": "~caller-b",
+  "text": "kilometres from Auckland."
+ },
+ {
+  "key": "7ef67546",
+  "label": "~caller-b",
+  "text": "kilometres from Hobart."
+ },
+ {
+  "key": "2042a19d",
+  "label": "~caller-b",
+  "text": "0"
+ },
+ {
+  "key": "1f42a00a",
+  "label": "~caller-b",
+  "text": "1"
+ },
+ {
+  "key": "1e429e77",
+  "label": "~caller-b",
+  "text": "2"
+ },
+ {
+  "key": "1d429ce4",
+  "label": "~caller-b",
+  "text": "3"
+ },
+ {
+  "key": "1c429b51",
+  "label": "~caller-b",
+  "text": "4"
+ },
+ {
+  "key": "1b4299be",
+  "label": "~caller-b",
+  "text": "5"
+ },
+ {
+  "key": "1a42982b",
+  "label": "~caller-b",
+  "text": "6"
+ },
+ {
+  "key": "19429698",
+  "label": "~caller-b",
+  "text": "7"
+ },
+ {
+  "key": "18429505",
+  "label": "~caller-b",
+  "text": "8"
+ },
+ {
+  "key": "17429372",
+  "label": "~caller-b",
+  "text": "9"
+ },
+ {
+  "key": "002ace19",
+  "label": "~operator-a",
+  "text": "We hear them. Bearing"
+ },
+ {
+  "key": "509c389f",
+  "label": "~operator-a",
+  "text": "from us."
+ },
+ {
+  "key": "6a64752b",
+  "label": "~operator-a",
+  "text": "Something in the static. Bearing"
+ },
+ {
+  "key": "9f5bca01",
+  "label": "~operator-a",
+  "text": "give or take three degrees."
+ },
+ {
+  "key": "a39dfdb3",
+  "label": "~operator-a",
+  "text": "0"
+ },
+ {
+  "key": "a29dfc20",
+  "label": "~operator-a",
+  "text": "1"
+ },
+ {
+  "key": "a59e00d9",
+  "label": "~operator-a",
+  "text": "2"
+ },
+ {
+  "key": "a49dff46",
+  "label": "~operator-a",
+  "text": "3"
+ },
+ {
+  "key": "a79e03ff",
+  "label": "~operator-a",
+  "text": "4"
+ },
+ {
+  "key": "a69e026c",
+  "label": "~operator-a",
+  "text": "5"
+ },
+ {
+  "key": "a99e0725",
+  "label": "~operator-a",
+  "text": "6"
+ },
+ {
+  "key": "a89e0592",
+  "label": "~operator-a",
+  "text": "7"
+ },
+ {
+  "key": "ab9e0a4b",
+  "label": "~operator-a",
+  "text": "8"
+ },
+ {
+  "key": "aa9e08b8",
+  "label": "~operator-a",
+  "text": "9"
+ },
+ {
+  "key": "616bea70",
+  "label": "~operator-b",
+  "text": "We hear them. Bearing"
+ },
+ {
+  "key": "1d86d3a4",
+  "label": "~operator-b",
+  "text": "from us."
+ },
+ {
+  "key": "d2e2c58c",
+  "label": "~operator-b",
+  "text": "Something in the static. Bearing"
+ },
+ {
+  "key": "588cca48",
+  "label": "~operator-b",
+  "text": "give or take three degrees."
+ },
+ {
+  "key": "149c2bf6",
+  "label": "~operator-b",
+  "text": "0"
+ },
+ {
+  "key": "159c2d89",
+  "label": "~operator-b",
+  "text": "1"
+ },
+ {
+  "key": "129c28d0",
+  "label": "~operator-b",
+  "text": "2"
+ },
+ {
+  "key": "139c2a63",
+  "label": "~operator-b",
+  "text": "3"
+ },
+ {
+  "key": "189c3242",
+  "label": "~operator-b",
+  "text": "4"
+ },
+ {
+  "key": "199c33d5",
+  "label": "~operator-b",
+  "text": "5"
+ },
+ {
+  "key": "169c2f1c",
+  "label": "~operator-b",
+  "text": "6"
+ },
+ {
+  "key": "179c30af",
+  "label": "~operator-b",
+  "text": "7"
+ },
+ {
+  "key": "1c9c388e",
+  "label": "~operator-b",
+  "text": "8"
+ },
+ {
+  "key": "1d9c3a21",
+  "label": "~operator-b",
+  "text": "9"
  }
 ]

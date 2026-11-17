@@ -2,12 +2,14 @@
  * Radio sound. The atmosphere (hiss, clicks, beeps) is synthesised with the Web Audio API.
  *
  * Lines from the built-in cases are recordings in public/voice, made ahead of time by
- * tools/voices. Any line without a recording (The Watch, cases players write, your own
- * lines) falls back to band-limited "chatter" whose pitch and rhythm come from the
- * speaker and the text, so different people sound different and long lines sound long.
+ * tools/voices. Lines assembled at run time (The Watch, the clues in cases players
+ * write) are joined from recorded phrases, digits and station names: see voiceparts.ts.
+ * Anything else (free text a player wrote, your own lines) falls back to band-limited
+ * "chatter" whose pitch and rhythm come from the speaker and the text.
  */
 import { voiceKey } from './voicekey';
-import { VOICES } from './voices.gen';
+import { partKey, parts } from './voiceparts';
+import { QUIET, VOICES } from './voices.gen';
 
 let ctx: AudioContext | null = null;
 let master: GainNode | null = null;
@@ -144,17 +146,35 @@ function clip(key: string): Promise<AudioBuffer | null> {
   return c;
 }
 
-/** Fetch a chapter's recordings before they are needed, so the first word is not late. */
-export function preload(lines: { label?: string; text: string }[]) {
-  if (!ctx || !enabled) return;
-  for (const l of lines) {
-    const key = voiceKey(l.label ?? '', l.text);
-    if (VOICES.has(key)) void clip(key);
+/** Pause between joined pieces: digits run together, phrases take a short breath. */
+const gapAfter = (bit: string) => (/^\d$/.test(bit) ? 0.05 : 0.11);
+
+/** The recordings that make up a line, in order, and how long they take; null if it has none. */
+function recording(who: string, label: string, text: string): { keys: string[]; gaps: number[]; seconds: number } | null {
+  const whole = voiceKey(label, text);
+  let keys = [whole];
+  let gaps = [0];
+  if (!VOICES.has(whole)) {
+    const p = parts(who, label, text);
+    if (!p) return null;
+    keys = p.bits.map((b) => partKey(p.voice, b));
+    if (!keys.every((k) => VOICES.has(k))) return null;
+    // Each piece has quiet margins. Overlap them, so the gap heard is the one chosen here:
+    // the step to the next piece is this one's length less its tail and the next one's lead-in.
+    gaps = p.bits.map((b, i) => gapAfter(b) - (QUIET.get(keys[i])?.[1] ?? 0) - (QUIET.get(keys[i + 1])?.[0] ?? 0));
   }
+  const seconds = keys.reduce((t, k, i) => t + VOICES.get(k)! + gaps[i], 0);
+  return { keys, gaps, seconds };
 }
 
-/** The recording on air now, if any. `turn` goes up whenever it is cut off or replaced. */
-let speaking: { src: AudioBufferSourceNode; gain: GainNode } | null = null;
+/** Fetch a chapter's recordings before they are needed, so the first word is not late. */
+export function preload(lines: { who: string; label?: string; text: string }[]) {
+  if (!ctx || !enabled) return;
+  for (const l of lines) recording(l.who, l.label ?? '', l.text)?.keys.forEach((k) => void clip(k));
+}
+
+/** The recordings on air now, if any. `turn` goes up whenever they are cut off or replaced. */
+let speaking: { srcs: AudioBufferSourceNode[]; gain: GainNode } | null = null;
 let turn = 0;
 
 /** Cut the current speaker off: the player skipped ahead or left the chapter. */
@@ -162,32 +182,39 @@ export function hush() {
   turn++;
   busyUntil = 0;
   if (!ctx || !speaking) return;
-  const { src, gain } = speaking;
+  const { srcs, gain } = speaking;
   speaking = null;
   gain.gain.setTargetAtTime(0, ctx.currentTime, 0.03);
-  src.stop(ctx.currentTime + 0.2);
+  for (const src of srcs) src.stop(ctx.currentTime + 0.2);
 }
 
-function speak(key: string, seconds: number) {
+function speak(rec: { keys: string[]; gaps: number[]; seconds: number }) {
   if (!ctx || !voiceBus) return;
   hush();
   const mine = turn;
   squelch(ctx.currentTime);
-  busyUntil = ctx.currentTime + seconds + 0.3;
-  void clip(key).then((buf) => {
-    if (!buf || !ctx || !voiceBus || mine !== turn || !enabled) return;
-    const src = ctx.createBufferSource();
-    src.buffer = buf;
+  busyUntil = ctx.currentTime + rec.seconds + 0.3;
+  void Promise.all(rec.keys.map(clip)).then((bufs) => {
+    if (!ctx || !voiceBus || mine !== turn || !enabled || bufs.some((b) => !b)) return;
     const gain = ctx.createGain();
     gain.gain.value = 0.9;
-    src.connect(gain).connect(voiceBus);
-    src.onended = () => {
+    gain.connect(voiceBus);
+    let t = ctx.currentTime + 0.06;
+    const srcs = bufs.map((buf, i) => {
+      const src = ctx!.createBufferSource();
+      src.buffer = buf;
+      src.connect(gain);
+      src.start(t);
+      // Use the recorded length, not the decoded one: decoders pad MP3s by differing amounts.
+      t += VOICES.get(rec.keys[i])! + rec.gaps[i];
+      return src;
+    });
+    srcs[srcs.length - 1].onended = () => {
       if (mine !== turn || !ctx) return;
       speaking = null;
       squelch(ctx.currentTime + 0.03, 0.11, 0.1);
     };
-    src.start(ctx.currentTime + 0.06);
-    speaking = { src, gain };
+    speaking = { srcs, gain };
   });
 }
 
@@ -198,11 +225,10 @@ function speak(key: string, seconds: number) {
  */
 export function line(who: string, label: string, text: string): number {
   if (!ctx || !voiceBus || !enabled || who === 'narrator') return 0;
-  const key = voiceKey(label, text);
-  const seconds = VOICES.get(key);
-  if (seconds && levels.voice > 0) {
-    speak(key, seconds);
-    return seconds + 0.3;
+  const rec = levels.voice > 0 ? recording(who, label, text) : null;
+  if (rec) {
+    speak(rec);
+    return rec.seconds + 0.3;
   }
   const now = Math.max(ctx.currentTime, busyUntil);
   if (now - ctx.currentTime > 1.2) return 0; // skipping ahead: do not queue a backlog

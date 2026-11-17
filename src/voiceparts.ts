@@ -1,0 +1,92 @@
+/**
+ * Voices for lines that are assembled at run time: The Watch and the clue lines of
+ * cases players write. Their text is not known in advance, but it is built from a few
+ * set phrases plus numbers and station names, so those pieces are recorded once per
+ * voice and joined when the line is spoken.
+ *
+ * This file is the single description of how a line breaks into pieces. The game uses
+ * it to play them; tools/voices/lines.ts uses it to list what must be recorded.
+ */
+import { STATIONS, WATCH_TROUBLE } from './story';
+import { voiceKey } from './voicekey';
+
+/** People calling in, and the operators who take bearings on them. */
+export const CALLERS = ['caller-a', 'caller-b'];
+export const OPERATORS = ['operator-a', 'operator-b'];
+
+/** The same name always gets the same voice. */
+const cast = (label: string, voices: string[]) => voices[parseInt(voiceKey(label, ''), 16) % voices.length];
+
+export const partKey = (voice: string, bit: string) => voiceKey(`~${voice}`, bit);
+
+const digits = (s: string) => s.replace(/\D/g, '').split('');
+/** A station name is recorded inside its phrase: a name on its own cannot be checked and sounds clipped. */
+const FROM_STATION = STATIONS.map((s) => `kilometres from ${s.name}.`);
+
+/** What a caller can say, as [pattern, pieces]. Captured numbers are read digit by digit. */
+const CALLER: [RegExp, (m: RegExpMatchArray) => string[]][] = [
+  [/^Sun(rise|set) here was at (\d\d:\d\d) Zulu\.$/, (m) => [`Sun${m[1]} here was at`, ...digits(m[2]), 'Zulu.']],
+  [/^There is no sun(rise|set) here today\.$/, (m) => [m[0]]],
+  [
+    /^At (\d\d:\d\d) Zulu the sun stood (\d+)\.(\d) degrees (above|below) the horizon\.$/,
+    (m) => ['At', ...digits(m[1]), 'Zulu the sun stood', ...digits(m[2]), 'point', m[3], `degrees ${m[4]} the horizon.`],
+  ],
+  [/^By my reckoning I am (\d+) kilometres from (.+)$/, (m) => ['By my reckoning I am', ...digits(m[1]), `kilometres from ${m[2]}`]],
+  [
+    /^Since my last position I have run (\d+) kilometres on a course of (\d{3})\.$/,
+    (m) => ['Since my last position I have run', ...digits(m[1]), 'kilometres on a course of', ...digits(m[2])],
+  ],
+  [/^I have no last position to reckon from\.$/, (m) => [m[0]]],
+];
+const OPERATOR: [RegExp, (m: RegExpMatchArray) => string[]][] = [
+  [/^We hear them\. Bearing (\d{3}) from us\.$/, (m) => ['We hear them. Bearing', ...digits(m[1]), 'from us.']],
+  [
+    /^Something in the static\. Bearing (\d{3}), give or take three degrees\.$/,
+    (m) => ['Something in the static. Bearing', ...digits(m[1]), 'give or take three degrees.'],
+  ],
+];
+
+/** The recorded pieces that make up this line, or null if it is not one we can assemble. */
+export function parts(who: string, label: string, text: string): { voice: string; bits: string[] } | null {
+  if (who === 'station') {
+    for (const [re, f] of OPERATOR) {
+      const m = text.match(re);
+      if (m) return { voice: cast(label, OPERATORS), bits: f(m) };
+    }
+    return null;
+  }
+  if (who !== 'voice') return null;
+  const voice = cast(label, CALLERS);
+  if (WATCH_TROUBLE.includes(text)) return { voice, bits: [text] };
+  for (const [re, f] of CALLER) {
+    const m = text.match(re);
+    if (!m) continue;
+    const bits = f(m);
+    // A distance is only sayable if it is from a station whose name was recorded.
+    return bits.every((b) => FIXED.has(b)) ? { voice, bits } : null;
+  }
+  return null;
+}
+
+const TEN = '0123456789'.split('');
+const CALLER_BITS = [
+  ...WATCH_TROUBLE,
+  'Sunrise here was at', 'Sunset here was at', 'Zulu.',
+  'There is no sunrise here today.', 'There is no sunset here today.',
+  'At', 'Zulu the sun stood', 'point', 'degrees above the horizon.', 'degrees below the horizon.',
+  'By my reckoning I am',
+  'Since my last position I have run', 'kilometres on a course of',
+  'I have no last position to reckon from.',
+  ...FROM_STATION,
+  ...TEN,
+];
+const OPERATOR_BITS = ['We hear them. Bearing', 'from us.', 'Something in the static. Bearing', 'give or take three degrees.', ...TEN];
+const FIXED = new Set(CALLER_BITS);
+
+/** Every piece that has to exist as a recording, for each voice. */
+export function allParts(): { voice: string; bit: string }[] {
+  return [
+    ...CALLERS.flatMap((voice) => CALLER_BITS.map((bit) => ({ voice, bit }))),
+    ...OPERATORS.flatMap((voice) => OPERATOR_BITS.map((bit) => ({ voice, bit }))),
+  ];
+}

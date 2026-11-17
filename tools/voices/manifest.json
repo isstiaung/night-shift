@@ -551,6 +551,1711 @@
    "seconds": 24.36,
    "text": "I am old and my transmitter reaches one person. You. So: a last exercise. I have had a loop antenna on you for a year. You bear 127 from me. And the sun came up at your window this morning at 15:31 Zulu. I know, because you yawn on the air.",
    "heard": "I am old, and my transmitter reaches one person, you, so, a last exercise, I have had a loop antenna on you for a year. You bear one two seven from me, and the sun came up at your window this morning at one five three one Zulu, I know, because you yawn on the air."
+  },
+  "965c4e2e": {
+   "label": "~caller-a",
+   "voice": "Riya",
+   "score": 0.971,
+   "seconds": 4.99,
+   "text": "Lost the mast and the antenna with it. This handheld is all I have.",
+   "heard": "Lost the mast and the antennae with this handheld is all I have.",
+   "quiet": [
+    0.0,
+    0.2
+   ]
+  },
+  "6031dcde": {
+   "label": "~caller-a",
+   "voice": "Riya",
+   "score": 0.934,
+   "seconds": 5.37,
+   "text": "Chartplotter is a black rectangle. Paper charts went overboard an hour ago.",
+   "heard": "Chart plotter is a black wrinkle, paper charts went overboard an hour ago.",
+   "quiet": [
+    0.0,
+    0.23
+   ]
+  },
+  "936dc6ac": {
+   "label": "~caller-a",
+   "voice": "Riya",
+   "score": 0.944,
+   "seconds": 3.61,
+   "text": "Fuel for forty minutes and no idea which way the coast is.",
+   "heard": "Few well for 40 minutes and no idea which way the coast is.",
+   "quiet": [
+    0.0,
+    0.22
+   ]
+  },
+  "57b3484e": {
+   "label": "~caller-a",
+   "voice": "Riya",
+   "score": 1.0,
+   "seconds": 4.34,
+   "text": "Lightning took every instrument on the panel. The compass is spinning.",
+   "heard": "Lightning took every instrument on the panel, the compass is spinning.",
+   "quiet": [
+    0.0,
+    0.2
+   ]
+  },
+  "9ebce626": {
+   "label": "~caller-a",
+   "voice": "Riya",
+   "score": 1.0,
+   "seconds": 5.96,
+   "text": "We hit something in the night. Taking water slowly. I need a position for the coastguard.",
+   "heard": "We hit something in the night, taking water slowly. I need a position for the coast guard.\"",
+   "quiet": [
+    0.0,
+    0.2
+   ]
+  },
+  "70acaf3b": {
+   "label": "~caller-a",
+   "voice": "Riya",
+   "score": 1.0,
+   "seconds": 4.75,
+   "text": "I am not in trouble yet. I would like to keep it that way. Where am I?",
+   "heard": "I am not in trouble yet, I would like to keep it that way, where am I?",
+   "quiet": [
+    0.0,
+    0.0
+   ]
+  },
+  "70cd25c4": {
+   "label": "~caller-a",
+   "voice": "Riya",
+   "score": 0.94,
+   "seconds": 4.8,
+   "text": "Engine quit. Drifting. The crew think I know where we are. I do not.",
+   "heard": "Inji quit, drifting the crew think I know where we are, I do not.",
+   "quiet": [
+    0.0,
+    0.22
+   ]
+  },
+  "16ac1afc": {
+   "label": "~caller-a",
+   "voice": "Riya",
+   "score": 1.0,
+   "seconds": 4.38,
+   "text": "Solo, three weeks out, and the last of the electronics died at dawn.",
+   "heard": "Solo, three weeks out and the last of the electronics died at dawn.",
+   "quiet": [
+    0.0,
+    0.22
+   ]
+  },
+  "ca87eb17": {
+   "label": "~caller-a",
+   "voice": "Riya",
+   "score": 1.0,
+   "seconds": 1.78,
+   "text": "Sunrise here was at",
+   "heard": "Sunrise here was at",
+   "quiet": [
+    0.0,
+    0.2
+   ]
+  },
+  "b0929832": {
+   "label": "~caller-a",
+   "voice": "Riya",
+   "score": 1.0,
+   "seconds": 1.83,
+   "text": "Sunset here was at",
+   "heard": "Sunset here was at",
+   "quiet": [
+    0.0,
+    0.2
+   ]
+  },
+  "af1dbaf4": {
+   "label": "~caller-a",
+   "voice": "Riya",
+   "score": 1.0,
+   "seconds": 0.83,
+   "text": "Zulu.",
+   "heard": "Zulu?",
+   "quiet": [
+    0.0,
+    0.2
+   ]
+  },
+  "2c67a551": {
+   "label": "~caller-a",
+   "voice": "Riya",
+   "score": 1.0,
+   "seconds": 2.24,
+   "text": "There is no sunrise here today.",
+   "heard": "There is no sunrise here today.",
+   "quiet": [
+    0.0,
+    0.21
+   ]
+  },
+  "69cf5f22": {
+   "label": "~caller-a",
+   "voice": "Riya",
+   "score": 0.979,
+   "seconds": 2.18,
+   "text": "There is no sunset here today.",
+   "heard": "There's no sunset here today.",
+   "quiet": [
+    0.0,
+    0.2
+   ]
+  },
+  "2c299ba1": {
+   "label": "~caller-a",
+   "voice": "Riya",
+   "score": 1.0,
+   "seconds": 0.68,
+   "text": "At",
+   "heard": "at",
+   "quiet": [
+    0.0,
+    0.18
+   ]
+  },
+  "5fedfb7c": {
+   "label": "~caller-a",
+   "voice": "Riya",
+   "score": 1.0,
+   "seconds": 1.55,
+   "text": "Zulu the sun stood",
+   "heard": "Zulu, the sun stood.",
+   "quiet": [
+    0.0,
+    0.21
+   ]
+  },
+  "f9963a0a": {
+   "label": "~caller-a",
+   "voice": "Riya",
+   "score": 1.0,
+   "seconds": 0.84,
+   "text": "point",
+   "heard": "point",
+   "quiet": [
+    0.0,
+    0.31
+   ]
+  },
+  "b4bab102": {
+   "label": "~caller-a",
+   "voice": "Riya",
+   "score": 1.0,
+   "seconds": 1.83,
+   "text": "degrees above the horizon.",
+   "heard": "degrees above the horizon.",
+   "quiet": [
+    0.0,
+    0.19
+   ]
+  },
+  "deff6d9a": {
+   "label": "~caller-a",
+   "voice": "Riya",
+   "score": 1.0,
+   "seconds": 1.76,
+   "text": "degrees below the horizon.",
+   "heard": "degrees below the horizon.",
+   "quiet": [
+    0.0,
+    0.21
+   ]
+  },
+  "963d80be": {
+   "label": "~caller-a",
+   "voice": "Riya",
+   "score": 1.0,
+   "seconds": 1.71,
+   "text": "By my reckoning I am",
+   "heard": "By my reckoning I am.",
+   "quiet": [
+    0.0,
+    0.2
+   ]
+  },
+  "f1788a57": {
+   "label": "~caller-a",
+   "voice": "Riya",
+   "score": 1.0,
+   "seconds": 2.45,
+   "text": "Since my last position I have run",
+   "heard": "Since my last position, I have run.",
+   "quiet": [
+    0.0,
+    0.23
+   ]
+  },
+  "0abd6e17": {
+   "label": "~caller-a",
+   "voice": "Riya",
+   "score": 1.0,
+   "seconds": 1.55,
+   "text": "kilometres on a course of",
+   "heard": "kilometers on a course of",
+   "quiet": [
+    0.0,
+    0.21
+   ]
+  },
+  "4b78bf1e": {
+   "label": "~caller-a",
+   "voice": "Riya",
+   "score": 1.0,
+   "seconds": 2.74,
+   "text": "I have no last position to reckon from.",
+   "heard": "I have no last position to reckon from.",
+   "quiet": [
+    0.0,
+    0.2
+   ]
+  },
+  "23cd1efd": {
+   "label": "~caller-a",
+   "voice": "Riya",
+   "score": 1.0,
+   "seconds": 1.66,
+   "text": "kilometres from Reykjavík.",
+   "heard": "kilometers from Reykjavik.",
+   "quiet": [
+    0.0,
+    0.24
+   ]
+  },
+  "b28cea30": {
+   "label": "~caller-a",
+   "voice": "Riya",
+   "score": 1.0,
+   "seconds": 1.65,
+   "text": "kilometres from Lisbon.",
+   "heard": "Kilometres from Lisbon.",
+   "quiet": [
+    0.0,
+    0.2
+   ]
+  },
+  "e96af086": {
+   "label": "~caller-a",
+   "voice": "Riya",
+   "score": 0.98,
+   "seconds": 2.04,
+   "text": "kilometres from Longyearbyen.",
+   "heard": "kilometers from Long Year by N.",
+   "quiet": [
+    0.0,
+    0.2
+   ]
+  },
+  "61fc86e5": {
+   "label": "~caller-a",
+   "voice": "Riya",
+   "score": 1.0,
+   "seconds": 1.5,
+   "text": "kilometres from Dikson.",
+   "heard": "kilometers from Dixon.",
+   "quiet": [
+    0.0,
+    0.19
+   ]
+  },
+  "7544f096": {
+   "label": "~caller-a",
+   "voice": "Riya",
+   "score": 1.0,
+   "seconds": 1.78,
+   "text": "kilometres from Port Blair.",
+   "heard": "kilometers from Port Blair.",
+   "quiet": [
+    0.0,
+    0.21
+   ]
+  },
+  "8a958649": {
+   "label": "~caller-a",
+   "voice": "Riya",
+   "score": 1.0,
+   "seconds": 1.81,
+   "text": "kilometres from Singapore.",
+   "heard": "kilometers from Singapore.",
+   "quiet": [
+    0.0,
+    0.22
+   ]
+  },
+  "3696328e": {
+   "label": "~caller-a",
+   "voice": "Riya",
+   "score": 1.0,
+   "seconds": 1.52,
+   "text": "kilometres from Perth.",
+   "heard": "kilometers from Perth,",
+   "quiet": [
+    0.0,
+    0.2
+   ]
+  },
+  "b0487aff": {
+   "label": "~caller-a",
+   "voice": "Riya",
+   "score": 1.0,
+   "seconds": 1.66,
+   "text": "kilometres from Kochi.",
+   "heard": "kilometers from Kochi.",
+   "quiet": [
+    0.0,
+    0.22
+   ]
+  },
+  "115508d4": {
+   "label": "~caller-a",
+   "voice": "Riya",
+   "score": 1.0,
+   "seconds": 1.69,
+   "text": "kilometres from Colombo.",
+   "heard": "kilometers from Colombo",
+   "quiet": [
+    0.0,
+    0.19
+   ]
+  },
+  "ef5df270": {
+   "label": "~caller-a",
+   "voice": "Riya",
+   "score": 1.0,
+   "seconds": 1.57,
+   "text": "kilometres from Mumbai.",
+   "heard": "kilometers from Mumbai.",
+   "quiet": [
+    0.0,
+    0.19
+   ]
+  },
+  "720ef2cb": {
+   "label": "~caller-a",
+   "voice": "Riya",
+   "score": 1.0,
+   "seconds": 1.83,
+   "text": "kilometres from St. John's.",
+   "heard": "kilometers from St. John's.",
+   "quiet": [
+    0.0,
+    0.21
+   ]
+  },
+  "3968fa4e": {
+   "label": "~caller-a",
+   "voice": "Riya",
+   "score": 0.947,
+   "seconds": 1.57,
+   "text": "kilometres from Dakar.",
+   "heard": "kilometers from Dhaka.",
+   "quiet": [
+    0.0,
+    0.19
+   ]
+  },
+  "f988c40c": {
+   "label": "~caller-a",
+   "voice": "Riya",
+   "score": 1.0,
+   "seconds": 1.82,
+   "text": "kilometres from Cape Town.",
+   "heard": "kilometers from Cape Town.",
+   "quiet": [
+    0.0,
+    0.2
+   ]
+  },
+  "5f1858d1": {
+   "label": "~caller-a",
+   "voice": "Riya",
+   "score": 1.0,
+   "seconds": 1.78,
+   "text": "kilometres from Nairobi.",
+   "heard": "kilometers from Nairobi.",
+   "quiet": [
+    0.0,
+    0.2
+   ]
+  },
+  "7902a880": {
+   "label": "~caller-a",
+   "voice": "Riya",
+   "score": 1.0,
+   "seconds": 1.66,
+   "text": "kilometres from Tahiti.",
+   "heard": "kilometers from Tahiti.",
+   "quiet": [
+    0.0,
+    0.21
+   ]
+  },
+  "5493227f": {
+   "label": "~caller-a",
+   "voice": "Riya",
+   "score": 1.0,
+   "seconds": 1.65,
+   "text": "kilometres from Honolulu.",
+   "heard": "kilometers from Honolulu.",
+   "quiet": [
+    0.0,
+    0.21
+   ]
+  },
+  "328342f7": {
+   "label": "~caller-a",
+   "voice": "Riya",
+   "score": 1.0,
+   "seconds": 2.0,
+   "text": "kilometres from Anchorage.",
+   "heard": "kilometers from anchorage.",
+   "quiet": [
+    0.0,
+    0.2
+   ]
+  },
+  "8c8e458a": {
+   "label": "~caller-a",
+   "voice": "Riya",
+   "score": 1.0,
+   "seconds": 1.82,
+   "text": "kilometres from Halifax.",
+   "heard": "kilometers from Halifax.",
+   "quiet": [
+    0.0,
+    0.2
+   ]
+  },
+  "22a6f5be": {
+   "label": "~caller-a",
+   "voice": "Riya",
+   "score": 1.0,
+   "seconds": 1.74,
+   "text": "kilometres from Miami.",
+   "heard": "kilometers from Miami.",
+   "quiet": [
+    0.0,
+    0.27
+   ]
+  },
+  "bfc9d45e": {
+   "label": "~caller-a",
+   "voice": "Riya",
+   "score": 1.0,
+   "seconds": 1.53,
+   "text": "kilometres from Lima.",
+   "heard": "kilometers from Lima.",
+   "quiet": [
+    0.0,
+    0.19
+   ]
+  },
+  "d2d60c93": {
+   "label": "~caller-a",
+   "voice": "Riya",
+   "score": 1.0,
+   "seconds": 1.81,
+   "text": "kilometres from Ushuaia.",
+   "heard": "kilometers from Ushuaia",
+   "quiet": [
+    0.0,
+    0.2
+   ]
+  },
+  "a0f86b3d": {
+   "label": "~caller-a",
+   "voice": "Riya",
+   "score": 0.872,
+   "seconds": 1.65,
+   "text": "kilometres from Recife.",
+   "heard": "kilometers from Resiv.",
+   "quiet": [
+    0.0,
+    0.21
+   ]
+  },
+  "52ce6be9": {
+   "label": "~caller-a",
+   "voice": "Riya",
+   "score": 1.0,
+   "seconds": 1.55,
+   "text": "kilometres from Tokyo.",
+   "heard": "kilometers from Tokyo.",
+   "quiet": [
+    0.0,
+    0.21
+   ]
+  },
+  "12b8a256": {
+   "label": "~caller-a",
+   "voice": "Riya",
+   "score": 1.0,
+   "seconds": 1.64,
+   "text": "kilometres from Auckland.",
+   "heard": "kilometers from Auckland.",
+   "quiet": [
+    0.0,
+    0.2
+   ]
+  },
+  "7ff94f53": {
+   "label": "~caller-a",
+   "voice": "Riya",
+   "score": 1.0,
+   "seconds": 1.68,
+   "text": "kilometres from Hobart.",
+   "heard": "kilometers from Hobart.",
+   "quiet": [
+    0.0,
+    0.21
+   ]
+  },
+  "44a47a6c": {
+   "label": "~caller-a",
+   "voice": "Riya",
+   "score": 1.0,
+   "seconds": 0.75,
+   "text": "0",
+   "heard": "0",
+   "quiet": [
+    0.0,
+    0.31
+   ]
+  },
+  "45a47bff": {
+   "label": "~caller-a",
+   "voice": "Riya",
+   "score": 1.0,
+   "seconds": 0.68,
+   "text": "1",
+   "heard": "1",
+   "quiet": [
+    0.0,
+    0.2
+   ]
+  },
+  "46a47d92": {
+   "label": "~caller-a",
+   "voice": "Riya",
+   "score": 1.0,
+   "seconds": 0.52,
+   "text": "2",
+   "heard": "to",
+   "quiet": [
+    0.0,
+    0.22
+   ]
+  },
+  "47a47f25": {
+   "label": "~caller-a",
+   "voice": "Riya",
+   "score": 1.0,
+   "seconds": 0.8,
+   "text": "3",
+   "heard": "3",
+   "quiet": [
+    0.0,
+    0.12
+   ]
+  },
+  "40a47420": {
+   "label": "~caller-a",
+   "voice": "Riya",
+   "score": 1.0,
+   "seconds": 0.75,
+   "text": "4",
+   "heard": "4",
+   "quiet": [
+    0.0,
+    0.38
+   ]
+  },
+  "41a475b3": {
+   "label": "~caller-a",
+   "voice": "Riya",
+   "score": 1.0,
+   "seconds": 0.85,
+   "text": "5",
+   "heard": "5",
+   "quiet": [
+    0.0,
+    0.42
+   ]
+  },
+  "42a47746": {
+   "label": "~caller-a",
+   "voice": "Riya",
+   "score": 1.0,
+   "seconds": 0.39,
+   "text": "6",
+   "heard": "6",
+   "quiet": [
+    0.04,
+    0.0
+   ]
+  },
+  "43a478d9": {
+   "label": "~caller-a",
+   "voice": "Riya",
+   "score": 1.0,
+   "seconds": 0.75,
+   "text": "7",
+   "heard": "7",
+   "quiet": [
+    0.01,
+    0.26
+   ]
+  },
+  "4ca48704": {
+   "label": "~caller-a",
+   "voice": "Riya",
+   "score": 1.0,
+   "seconds": 0.68,
+   "text": "8",
+   "heard": "8",
+   "quiet": [
+    0.0,
+    0.2
+   ]
+  },
+  "4da48897": {
+   "label": "~caller-a",
+   "voice": "Riya",
+   "score": 1.0,
+   "seconds": 0.66,
+   "text": "9",
+   "heard": "9",
+   "quiet": [
+    0.0,
+    0.18
+   ]
+  },
+  "ed0b341b": {
+   "label": "~caller-b",
+   "voice": "Raghav",
+   "score": 1.0,
+   "seconds": 4.91,
+   "text": "Lost the mast and the antenna with it. This handheld is all I have.",
+   "heard": "Lost the mast and the antenna with it. This handheld is all I have",
+   "quiet": [
+    0.0,
+    0.37
+   ]
+  },
+  "ef52a0ef": {
+   "label": "~caller-b",
+   "voice": "Raghav",
+   "score": 1.0,
+   "seconds": 4.52,
+   "text": "Chartplotter is a black rectangle. Paper charts went overboard an hour ago.",
+   "heard": "Chart plotter is a black rectangle. Paper charts went overboard an hour ago.",
+   "quiet": [
+    0.0,
+    0.19
+   ]
+  },
+  "bae18efb": {
+   "label": "~caller-b",
+   "voice": "Raghav",
+   "score": 1.0,
+   "seconds": 4.01,
+   "text": "Fuel for forty minutes and no idea which way the coast is.",
+   "heard": "fuel for 40 minutes and no idea which way the coast is.",
+   "quiet": [
+    0.0,
+    0.22
+   ]
+  },
+  "471f6f35": {
+   "label": "~caller-b",
+   "voice": "Raghav",
+   "score": 1.0,
+   "seconds": 4.12,
+   "text": "Lightning took every instrument on the panel. The compass is spinning.",
+   "heard": "Lightning took every instrument on the panel, the compass is spinning.",
+   "quiet": [
+    0.0,
+    0.25
+   ]
+  },
+  "eee4c2f3": {
+   "label": "~caller-b",
+   "voice": "Raghav",
+   "score": 1.0,
+   "seconds": 5.4,
+   "text": "We hit something in the night. Taking water slowly. I need a position for the coastguard.",
+   "heard": "We hit something in the night, taking water slowly. I need a position for the coast guard.",
+   "quiet": [
+    0.0,
+    0.24
+   ]
+  },
+  "0db15500": {
+   "label": "~caller-b",
+   "voice": "Raghav",
+   "score": 1.0,
+   "seconds": 4.02,
+   "text": "I am not in trouble yet. I would like to keep it that way. Where am I?",
+   "heard": "I am not in trouble yet, I would like to keep it that way, where am I?",
+   "quiet": [
+    0.0,
+    0.25
+   ]
+  },
+  "ac5ef397": {
+   "label": "~caller-b",
+   "voice": "Raghav",
+   "score": 0.943,
+   "seconds": 4.8,
+   "text": "Engine quit. Drifting. The crew think I know where we are. I do not.",
+   "heard": "engine equipped, drifting, the crew think I know where we are, I do not.",
+   "quiet": [
+    0.0,
+    0.2
+   ]
+  },
+  "1c3c0a93": {
+   "label": "~caller-b",
+   "voice": "Raghav",
+   "score": 1.0,
+   "seconds": 4.71,
+   "text": "Solo, three weeks out, and the last of the electronics died at dawn.",
+   "heard": "Solo, three weeks out and the last of the electronics died at dawn.",
+   "quiet": [
+    0.0,
+    0.29
+   ]
+  },
+  "de03afba": {
+   "label": "~caller-b",
+   "voice": "Raghav",
+   "score": 1.0,
+   "seconds": 1.64,
+   "text": "Sunrise here was at",
+   "heard": "Sunrise here was at",
+   "quiet": [
+    0.0,
+    0.18
+   ]
+  },
+  "1809d531": {
+   "label": "~caller-b",
+   "voice": "Raghav",
+   "score": 1.0,
+   "seconds": 1.47,
+   "text": "Sunset here was at",
+   "heard": "Sunset here was at",
+   "quiet": [
+    0.0,
+    0.19
+   ]
+  },
+  "efeca9d5": {
+   "label": "~caller-b",
+   "voice": "Raghav",
+   "score": 1.0,
+   "seconds": 1.0,
+   "text": "Zulu.",
+   "heard": "Zulu",
+   "quiet": [
+    0.0,
+    0.47
+   ]
+  },
+  "28b5fedc": {
+   "label": "~caller-b",
+   "voice": "Raghav",
+   "score": 1.0,
+   "seconds": 2.0,
+   "text": "There is no sunrise here today.",
+   "heard": "There is no sunrise here today.",
+   "quiet": [
+    0.0,
+    0.21
+   ]
+  },
+  "9d174f55": {
+   "label": "~caller-b",
+   "voice": "Raghav",
+   "score": 1.0,
+   "seconds": 1.83,
+   "text": "There is no sunset here today.",
+   "heard": "There is no sunset here today.",
+   "quiet": [
+    0.0,
+    0.19
+   ]
+  },
+  "b4f7386a": {
+   "label": "~caller-b",
+   "voice": "Raghav",
+   "score": 1.0,
+   "seconds": 0.77,
+   "text": "At",
+   "heard": "at",
+   "quiet": [
+    0.0,
+    0.39
+   ]
+  },
+  "faf61e4f": {
+   "label": "~caller-b",
+   "voice": "Raghav",
+   "score": 1.0,
+   "seconds": 1.45,
+   "text": "Zulu the sun stood",
+   "heard": "Zulu the Sun Stood",
+   "quiet": [
+    0.0,
+    0.23
+   ]
+  },
+  "3f594857": {
+   "label": "~caller-b",
+   "voice": "Raghav",
+   "score": 1.0,
+   "seconds": 0.63,
+   "text": "point",
+   "heard": "point",
+   "quiet": [
+    0.0,
+    0.2
+   ]
+  },
+  "8b84e8a9": {
+   "label": "~caller-b",
+   "voice": "Raghav",
+   "score": 1.0,
+   "seconds": 1.8,
+   "text": "degrees above the horizon.",
+   "heard": "degrees above the horizon.",
+   "quiet": [
+    0.0,
+    0.2
+   ]
+  },
+  "5f5fe85d": {
+   "label": "~caller-b",
+   "voice": "Raghav",
+   "score": 1.0,
+   "seconds": 1.94,
+   "text": "degrees below the horizon.",
+   "heard": "degrees below the horizon.",
+   "quiet": [
+    0.0,
+    0.29
+   ]
+  },
+  "23800771": {
+   "label": "~caller-b",
+   "voice": "Raghav",
+   "score": 1.0,
+   "seconds": 1.49,
+   "text": "By my reckoning I am",
+   "heard": "By my reckoning I am.",
+   "quiet": [
+    0.0,
+    0.25
+   ]
+  },
+  "3ea12866": {
+   "label": "~caller-b",
+   "voice": "Raghav",
+   "score": 1.0,
+   "seconds": 2.24,
+   "text": "Since my last position I have run",
+   "heard": "Since my last position I have run",
+   "quiet": [
+    0.0,
+    0.21
+   ]
+  },
+  "b88e845e": {
+   "label": "~caller-b",
+   "voice": "Raghav",
+   "score": 1.0,
+   "seconds": 1.91,
+   "text": "kilometres on a course of",
+   "heard": "kilometers on a course of",
+   "quiet": [
+    0.0,
+    0.22
+   ]
+  },
+  "69a62f2b": {
+   "label": "~caller-b",
+   "voice": "Raghav",
+   "score": 1.0,
+   "seconds": 2.56,
+   "text": "I have no last position to reckon from.",
+   "heard": "I have no last position to reckon from.",
+   "quiet": [
+    0.0,
+    0.34
+   ]
+  },
+  "3a964602": {
+   "label": "~caller-b",
+   "voice": "Raghav",
+   "score": 1.0,
+   "seconds": 1.78,
+   "text": "kilometres from Reykjavík.",
+   "heard": "kilometers from Reykjavik.",
+   "quiet": [
+    0.0,
+    0.23
+   ]
+  },
+  "2fa85b05": {
+   "label": "~caller-b",
+   "voice": "Raghav",
+   "score": 1.0,
+   "seconds": 1.59,
+   "text": "kilometres from Lisbon.",
+   "heard": "kilometres from Lisbon.",
+   "quiet": [
+    0.0,
+    0.24
+   ]
+  },
+  "212e56ff": {
+   "label": "~caller-b",
+   "voice": "Raghav",
+   "score": 0.962,
+   "seconds": 1.97,
+   "text": "kilometres from Longyearbyen.",
+   "heard": "kilometers from Longyear Bend.",
+   "quiet": [
+    0.0,
+    0.25
+   ]
+  },
+  "8f3245e0": {
+   "label": "~caller-b",
+   "voice": "Raghav",
+   "score": 1.0,
+   "seconds": 1.63,
+   "text": "kilometres from Dikson.",
+   "heard": "kilometers from Dixon.",
+   "quiet": [
+    0.0,
+    0.29
+   ]
+  },
+  "39db78b3": {
+   "label": "~caller-b",
+   "voice": "Raghav",
+   "score": 1.0,
+   "seconds": 1.78,
+   "text": "kilometres from Port Blair.",
+   "heard": "kilometers from Port Blair",
+   "quiet": [
+    0.0,
+    0.23
+   ]
+  },
+  "185c705a": {
+   "label": "~caller-b",
+   "voice": "Raghav",
+   "score": 1.0,
+   "seconds": 1.65,
+   "text": "kilometres from Singapore.",
+   "heard": "kilometers from Singapore.",
+   "quiet": [
+    0.0,
+    0.19
+   ]
+  },
+  "292c084d": {
+   "label": "~caller-b",
+   "voice": "Raghav",
+   "score": 1.0,
+   "seconds": 1.72,
+   "text": "kilometres from Perth.",
+   "heard": "kilometers from Perth",
+   "quiet": [
+    0.0,
+    0.25
+   ]
+  },
+  "8dc696f8": {
+   "label": "~caller-b",
+   "voice": "Raghav",
+   "score": 1.0,
+   "seconds": 1.58,
+   "text": "kilometres from Kochi.",
+   "heard": "kilometers from Kochi.",
+   "quiet": [
+    0.0,
+    0.25
+   ]
+  },
+  "a1665cbb": {
+   "label": "~caller-b",
+   "voice": "Raghav",
+   "score": 1.0,
+   "seconds": 1.65,
+   "text": "kilometres from Colombo.",
+   "heard": "kilometers from Colombo.",
+   "quiet": [
+    0.0,
+    0.22
+   ]
+  },
+  "f8d3f879": {
+   "label": "~caller-b",
+   "voice": "Raghav",
+   "score": 1.0,
+   "seconds": 1.55,
+   "text": "kilometres from Mumbai.",
+   "heard": "kilometres from Mumbai.",
+   "quiet": [
+    0.0,
+    0.23
+   ]
+  },
+  "85465c96": {
+   "label": "~caller-b",
+   "voice": "Raghav",
+   "score": 1.0,
+   "seconds": 2.15,
+   "text": "kilometres from St. John's.",
+   "heard": "kilometers from St. John's.",
+   "quiet": [
+    0.0,
+    0.22
+   ]
+  },
+  "1d96b965": {
+   "label": "~caller-b",
+   "voice": "Raghav",
+   "score": 1.0,
+   "seconds": 1.47,
+   "text": "kilometres from Dakar.",
+   "heard": "Kilometers from Dakar",
+   "quiet": [
+    0.0,
+    0.26
+   ]
+  },
+  "6159cb93": {
+   "label": "~caller-b",
+   "voice": "Raghav",
+   "score": 1.0,
+   "seconds": 1.9,
+   "text": "kilometres from Cape Town.",
+   "heard": "kilometers from Cape Town.",
+   "quiet": [
+    0.0,
+    0.24
+   ]
+  },
+  "8adaa6f2": {
+   "label": "~caller-b",
+   "voice": "Raghav",
+   "score": 1.0,
+   "seconds": 1.73,
+   "text": "kilometres from Nairobi.",
+   "heard": "kilometers from Nairobi.",
+   "quiet": [
+    0.0,
+    0.25
+   ]
+  },
+  "d6cbb515": {
+   "label": "~caller-b",
+   "voice": "Raghav",
+   "score": 1.0,
+   "seconds": 1.71,
+   "text": "kilometres from Tahiti.",
+   "heard": "kilometers from Tahiti.",
+   "quiet": [
+    0.0,
+    0.23
+   ]
+  },
+  "d0d59886": {
+   "label": "~caller-b",
+   "voice": "Raghav",
+   "score": 1.0,
+   "seconds": 1.84,
+   "text": "kilometres from Honolulu.",
+   "heard": "kilometers from Honolulu",
+   "quiet": [
+    0.0,
+    0.24
+   ]
+  },
+  "5a918fa0": {
+   "label": "~caller-b",
+   "voice": "Raghav",
+   "score": 1.0,
+   "seconds": 1.81,
+   "text": "kilometres from Anchorage.",
+   "heard": "kilometers from anchorage.",
+   "quiet": [
+    0.0,
+    0.22
+   ]
+  },
+  "1a28cf81": {
+   "label": "~caller-b",
+   "voice": "Raghav",
+   "score": 1.0,
+   "seconds": 1.86,
+   "text": "kilometres from Halifax.",
+   "heard": "kilometers from Halifax.",
+   "quiet": [
+    0.0,
+    0.22
+   ]
+  },
+  "9db9b2ed": {
+   "label": "~caller-b",
+   "voice": "Raghav",
+   "score": 1.0,
+   "seconds": 1.71,
+   "text": "kilometres from Miami.",
+   "heard": "kilometers from Miami.",
+   "quiet": [
+    0.0,
+    0.25
+   ]
+  },
+  "1a4a1d8f": {
+   "label": "~caller-b",
+   "voice": "Raghav",
+   "score": 1.0,
+   "seconds": 1.5,
+   "text": "kilometres from Lima.",
+   "heard": "Kilometers from Lima.",
+   "quiet": [
+    0.0,
+    0.23
+   ]
+  },
+  "821ebaec": {
+   "label": "~caller-b",
+   "voice": "Raghav",
+   "score": 1.0,
+   "seconds": 1.75,
+   "text": "kilometres from Ushuaia.",
+   "heard": "kilometers from Ushuaia.",
+   "quiet": [
+    0.0,
+    0.22
+   ]
+  },
+  "dd9892e0": {
+   "label": "~caller-b",
+   "voice": "Raghav",
+   "score": 0.95,
+   "seconds": 1.65,
+   "text": "kilometres from Recife.",
+   "heard": "kilometers from Resife.",
+   "quiet": [
+    0.0,
+    0.2
+   ]
+  },
+  "f1af04b6": {
+   "label": "~caller-b",
+   "voice": "Raghav",
+   "score": 1.0,
+   "seconds": 1.63,
+   "text": "kilometres from Tokyo.",
+   "heard": "kilometers from Tokyo.",
+   "quiet": [
+    0.0,
+    0.23
+   ]
+  },
+  "b225e5db": {
+   "label": "~caller-b",
+   "voice": "Raghav",
+   "score": 1.0,
+   "seconds": 1.78,
+   "text": "kilometres from Auckland.",
+   "heard": "Kilometers from Auckland.",
+   "quiet": [
+    0.0,
+    0.24
+   ]
+  },
+  "7ef67546": {
+   "label": "~caller-b",
+   "voice": "Raghav",
+   "score": 1.0,
+   "seconds": 1.69,
+   "text": "kilometres from Hobart.",
+   "heard": "kilometers from Hobart.",
+   "quiet": [
+    0.0,
+    0.23
+   ]
+  },
+  "2042a19d": {
+   "label": "~caller-b",
+   "voice": "Raghav",
+   "score": 1.0,
+   "seconds": 0.97,
+   "text": "0",
+   "heard": "Zero.",
+   "quiet": [
+    0.0,
+    0.48
+   ]
+  },
+  "1f42a00a": {
+   "label": "~caller-b",
+   "voice": "Raghav",
+   "score": 1.0,
+   "seconds": 0.68,
+   "text": "1",
+   "heard": "1",
+   "quiet": [
+    0.0,
+    0.23
+   ]
+  },
+  "1e429e77": {
+   "label": "~caller-b",
+   "voice": "Raghav",
+   "score": 1.0,
+   "seconds": 0.62,
+   "text": "2",
+   "heard": "2",
+   "quiet": [
+    0.0,
+    0.31
+   ],
+   "note": "prompt 'two' seed 1"
+  },
+  "1d429ce4": {
+   "label": "~caller-b",
+   "voice": "Raghav",
+   "score": 1.0,
+   "seconds": 1.35,
+   "text": "3",
+   "heard": "three",
+   "quiet": [
+    0.0,
+    0.68
+   ]
+  },
+  "1c429b51": {
+   "label": "~caller-b",
+   "voice": "Raghav",
+   "score": 1.0,
+   "seconds": 4.12,
+   "text": "4",
+   "heard": "4",
+   "quiet": [
+    0.0,
+    2.06
+   ]
+  },
+  "1b4299be": {
+   "label": "~caller-b",
+   "voice": "Raghav",
+   "score": 1.0,
+   "seconds": 0.63,
+   "text": "5",
+   "heard": "5",
+   "quiet": [
+    0.0,
+    0.2
+   ]
+  },
+  "1a42982b": {
+   "label": "~caller-b",
+   "voice": "Raghav",
+   "score": 1.0,
+   "seconds": 0.72,
+   "text": "6",
+   "heard": "6",
+   "quiet": [
+    0.0,
+    0.18
+   ]
+  },
+  "19429698": {
+   "label": "~caller-b",
+   "voice": "Raghav",
+   "score": 1.0,
+   "seconds": 0.78,
+   "text": "7",
+   "heard": "7",
+   "quiet": [
+    0.0,
+    0.2
+   ]
+  },
+  "18429505": {
+   "label": "~caller-b",
+   "voice": "Raghav",
+   "score": 1.0,
+   "seconds": 0.63,
+   "text": "8",
+   "heard": "EIGHT",
+   "quiet": [
+    0.0,
+    0.22
+   ]
+  },
+  "17429372": {
+   "label": "~caller-b",
+   "voice": "Raghav",
+   "score": 1.0,
+   "seconds": 0.72,
+   "text": "9",
+   "heard": "9",
+   "quiet": [
+    0.0,
+    0.25
+   ]
+  },
+  "002ace19": {
+   "label": "~operator-a",
+   "voice": "Aakash",
+   "score": 1.0,
+   "seconds": 2.06,
+   "text": "We hear them. Bearing",
+   "heard": "We hear them bearing",
+   "quiet": [
+    0.0,
+    0.38
+   ]
+  },
+  "509c389f": {
+   "label": "~operator-a",
+   "voice": "Aakash",
+   "score": 1.0,
+   "seconds": 1.26,
+   "text": "from us.",
+   "heard": "From Us",
+   "quiet": [
+    0.0,
+    0.36
+   ]
+  },
+  "6a64752b": {
+   "label": "~operator-a",
+   "voice": "Aakash",
+   "score": 1.0,
+   "seconds": 2.75,
+   "text": "Something in the static. Bearing",
+   "heard": "something in the static, bearing.",
+   "quiet": [
+    0.0,
+    0.44
+   ]
+  },
+  "9f5bca01": {
+   "label": "~operator-a",
+   "voice": "Aakash",
+   "score": 1.0,
+   "seconds": 2.22,
+   "text": "give or take three degrees.",
+   "heard": "Give or take 3 degrees.",
+   "quiet": [
+    0.0,
+    0.37
+   ]
+  },
+  "a39dfdb3": {
+   "label": "~operator-a",
+   "voice": "Aakash",
+   "score": 1.0,
+   "seconds": 0.43,
+   "text": "0",
+   "heard": "0",
+   "quiet": [
+    0.0,
+    0.0
+   ]
+  },
+  "a29dfc20": {
+   "label": "~operator-a",
+   "voice": "Aakash",
+   "score": 1.0,
+   "seconds": 1.02,
+   "text": "1",
+   "heard": "1",
+   "quiet": [
+    0.0,
+    0.51
+   ]
+  },
+  "a59e00d9": {
+   "label": "~operator-a",
+   "voice": "Aakash",
+   "score": 1.0,
+   "seconds": 0.81,
+   "text": "2",
+   "heard": "2",
+   "quiet": [
+    0.0,
+    0.41
+   ]
+  },
+  "a49dff46": {
+   "label": "~operator-a",
+   "voice": "Aakash",
+   "score": 1.0,
+   "seconds": 1.08,
+   "text": "3",
+   "heard": "3",
+   "quiet": [
+    0.0,
+    0.54
+   ]
+  },
+  "a79e03ff": {
+   "label": "~operator-a",
+   "voice": "Aakash",
+   "score": 1.0,
+   "seconds": 0.81,
+   "text": "4",
+   "heard": "4",
+   "quiet": [
+    0.0,
+    0.41
+   ]
+  },
+  "a69e026c": {
+   "label": "~operator-a",
+   "voice": "Aakash",
+   "score": 1.0,
+   "seconds": 1.0,
+   "text": "5",
+   "heard": "5",
+   "quiet": [
+    0.0,
+    0.5
+   ]
+  },
+  "a99e0725": {
+   "label": "~operator-a",
+   "voice": "Aakash",
+   "score": 1.0,
+   "seconds": 0.91,
+   "text": "6",
+   "heard": "6",
+   "quiet": [
+    0.0,
+    0.36
+   ]
+  },
+  "a89e0592": {
+   "label": "~operator-a",
+   "voice": "Aakash",
+   "score": 1.0,
+   "seconds": 1.01,
+   "text": "7",
+   "heard": "7.",
+   "quiet": [
+    0.0,
+    0.42
+   ]
+  },
+  "ab9e0a4b": {
+   "label": "~operator-a",
+   "voice": "Aakash",
+   "score": 1.0,
+   "seconds": 0.92,
+   "text": "8",
+   "heard": "8",
+   "quiet": [
+    0.0,
+    0.42
+   ]
+  },
+  "aa9e08b8": {
+   "label": "~operator-a",
+   "voice": "Aakash",
+   "score": 1.0,
+   "seconds": 0.94,
+   "text": "9",
+   "heard": "9",
+   "quiet": [
+    0.0,
+    0.31
+   ]
+  },
+  "616bea70": {
+   "label": "~operator-b",
+   "voice": "Nisha",
+   "score": 1.0,
+   "seconds": 1.72,
+   "text": "We hear them. Bearing",
+   "heard": "We hear them, bearing",
+   "quiet": [
+    0.0,
+    0.2
+   ]
+  },
+  "1d86d3a4": {
+   "label": "~operator-b",
+   "voice": "Nisha",
+   "score": 1.0,
+   "seconds": 1.02,
+   "text": "from us.",
+   "heard": "from us",
+   "quiet": [
+    0.0,
+    0.25
+   ]
+  },
+  "d2e2c58c": {
+   "label": "~operator-b",
+   "voice": "Nisha",
+   "score": 1.0,
+   "seconds": 2.15,
+   "text": "Something in the static. Bearing",
+   "heard": "something in the static, bearing",
+   "quiet": [
+    0.0,
+    0.18
+   ]
+  },
+  "588cca48": {
+   "label": "~operator-b",
+   "voice": "Nisha",
+   "score": 1.0,
+   "seconds": 2.0,
+   "text": "give or take three degrees.",
+   "heard": "Give or take 3 degrees.",
+   "quiet": [
+    0.0,
+    0.25
+   ]
+  },
+  "149c2bf6": {
+   "label": "~operator-b",
+   "voice": "Nisha",
+   "score": 1.0,
+   "seconds": 0.84,
+   "text": "0",
+   "heard": "0",
+   "quiet": [
+    0.0,
+    0.22
+   ]
+  },
+  "159c2d89": {
+   "label": "~operator-b",
+   "voice": "Nisha",
+   "score": 1.0,
+   "seconds": 0.62,
+   "text": "1",
+   "heard": "1",
+   "quiet": [
+    0.0,
+    0.2
+   ]
+  },
+  "129c28d0": {
+   "label": "~operator-b",
+   "voice": "Nisha",
+   "score": 1.0,
+   "seconds": 0.61,
+   "text": "2",
+   "heard": "2",
+   "quiet": [
+    0.0,
+    0.2
+   ]
+  },
+  "139c2a63": {
+   "label": "~operator-b",
+   "voice": "Nisha",
+   "score": 1.0,
+   "seconds": 0.57,
+   "text": "3",
+   "heard": "3.",
+   "quiet": [
+    0.0,
+    0.2
+   ]
+  },
+  "189c3242": {
+   "label": "~operator-b",
+   "voice": "Nisha",
+   "score": 1.0,
+   "seconds": 0.62,
+   "text": "4",
+   "heard": "for",
+   "quiet": [
+    0.0,
+    0.2
+   ]
+  },
+  "199c33d5": {
+   "label": "~operator-b",
+   "voice": "Nisha",
+   "score": 1.0,
+   "seconds": 0.62,
+   "text": "5",
+   "heard": "5.",
+   "quiet": [
+    0.0,
+    0.21
+   ]
+  },
+  "169c2f1c": {
+   "label": "~operator-b",
+   "voice": "Nisha",
+   "score": 1.0,
+   "seconds": 0.67,
+   "text": "6",
+   "heard": "6.",
+   "quiet": [
+    0.0,
+    0.18
+   ]
+  },
+  "179c30af": {
+   "label": "~operator-b",
+   "voice": "Nisha",
+   "score": 1.0,
+   "seconds": 0.7,
+   "text": "7",
+   "heard": "7.",
+   "quiet": [
+    0.01,
+    0.21
+   ]
+  },
+  "1c9c388e": {
+   "label": "~operator-b",
+   "voice": "Nisha",
+   "score": 1.0,
+   "seconds": 0.64,
+   "text": "8",
+   "heard": "8",
+   "quiet": [
+    0.0,
+    0.2
+   ]
+  },
+  "1d9c3a21": {
+   "label": "~operator-b",
+   "voice": "Nisha",
+   "score": 1.0,
+   "seconds": 0.78,
+   "text": "9",
+   "heard": "9",
+   "quiet": [
+    0.0,
+    0.22
+   ]
   }
  }
 }

@@ -55,7 +55,9 @@ A first-time player starts with the **Radio check**: a two-minute guided signal
 (one buoy, two bearings) with a coach that follows what you do. It can be skipped
 from the title screen, replayed from the board, and does not count towards rank.
 
-Sound can be switched off with the **Sound** button; the choice is remembered.
+The people on the radio speak. The **Sound** button has separate volume sliders for
+radio voices and for static and beeps, plus a mute; the settings are remembered.
+Clicking the logbook skips ahead and quiets whoever is talking.
 
 Read the logbook on the left. Use the plotting desk on the right:
 
@@ -128,7 +130,10 @@ src/main.ts       flow, instruments UI, notebook, profile, composer, save/load
 src/story.ts      the cases, persona, the Watch generator, the shared-case format, grading
 src/map.ts        the globe: instrument layers, markers, camera
 src/geo.ts        spherical maths: bearings, great circles, sun position
-src/sound.ts      radio atmosphere, synthesised with Web Audio (no audio files)
+src/sound.ts      radio sound: recorded voices, plus hiss and beeps synthesised with Web Audio
+src/voiceparts.ts how run-time lines (The Watch, player cases) break into recorded pieces
+public/voice/     the recordings, one MP3 per line or piece
+tools/voices/     how the recordings are made and checked (see its README)
 src/style.css     all styling
 docs/             design notes
 ```
@@ -163,5 +168,11 @@ title screen.
 - On phones the game shows one panel at a time (Story / Desk / Map tabs). This was
   tested in the Safari and Chrome engines with iPhone 14 and Pixel 7 profiles,
   not on physical devices.
-- Sound is synthesised radio atmosphere (static, chatter, tones). There are no
-  spoken voices.
+- The voices are machine-generated (AI4Bharat Indic Parler-TTS). Each take was checked
+  by transcribing it back, which confirms the words but not the accent or the acting;
+  nobody has listened to them all.
+- Lines in The Watch and in player-made cases are joined from recorded phrases and
+  digits, so they sound more clipped than the built-in cases. Free text a player
+  writes, and your own lines, are not spoken: they play as synthetic radio chatter.
+- Editing a line's text orphans its recording. `npm run voices:check` lists any line
+  without one; the build prints the same warning.

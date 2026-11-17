@@ -6,6 +6,7 @@
 import { writeFileSync } from 'node:fs';
 import { buildUniverse, drill, HOMES, WHYS } from '../../src/story.ts';
 import { voiceKey } from '../../src/voicekey.ts';
+import { allParts } from '../../src/voiceparts.ts';
 
 const out = new Map<string, { key: string; label: string; text: string }>();
 const add = (label: string, text: string) => {
@@ -22,6 +23,9 @@ for (const s of stories)
       if (l.who === 'narrator' || l.who === 'you' || l.label === 'UNKNOWN' || !l.label) continue;
       add(l.label, l.text);
     }
+// The phrases, digits and station names that run-time lines are joined from, per voice.
+for (const { voice, bit } of allParts()) add(`~${voice}`, bit);
+
 // `--check` compares the script with the recordings instead of writing the list.
 if (process.argv.includes('--check')) {
   const { VOICES } = await import('../../src/voices.gen.ts');
