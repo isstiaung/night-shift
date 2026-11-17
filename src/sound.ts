@@ -1,0 +1,179 @@
+/**
+ * Radio atmosphere, synthesised with the Web Audio API. No audio files.
+ *
+ * Voices are not speech: each radio line is a burst of band-limited "chatter"
+ * whose pitch and rhythm come from the speaker and the text, so different people
+ * sound different and long lines sound long.
+ */
+let ctx: AudioContext | null = null;
+let master: GainNode | null = null;
+let bed: { gain: GainNode } | null = null;
+let enabled = true;
+/** When the next radio line may start, so lines skipped quickly do not pile up. */
+let busyUntil = 0;
+
+function noiseBuffer(c: AudioContext, seconds: number): AudioBuffer {
+  const buf = c.createBuffer(1, Math.floor(c.sampleRate * seconds), c.sampleRate);
+  const d = buf.getChannelData(0);
+  for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  return buf;
+}
+
+/** Browsers only allow sound after a click or tap, so this is called from one. */
+export function unlock() {
+  if (!enabled) return;
+  if (ctx) {
+    if (ctx.state === 'suspended') void ctx.resume();
+    return;
+  }
+  const AC = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+  if (!AC) return;
+  ctx = new AC();
+  master = ctx.createGain();
+  master.gain.value = 0.5;
+  master.connect(ctx.destination);
+}
+
+export function setEnabled(on: boolean) {
+  enabled = on;
+  if (ctx && master) master.gain.setTargetAtTime(on ? 0.5 : 0, ctx.currentTime, 0.05);
+  if (ctx && on && ctx.state === 'suspended') void ctx.resume();
+}
+
+/** The hiss of an open receiver. On while a chapter is being played. */
+export function setBed(on: boolean) {
+  if (!ctx || !master) return;
+  if (!bed) {
+    const src = ctx.createBufferSource();
+    src.buffer = noiseBuffer(ctx, 3);
+    src.loop = true;
+    const band = ctx.createBiquadFilter();
+    band.type = 'bandpass';
+    band.frequency.value = 1700;
+    band.Q.value = 0.6;
+    const gain = ctx.createGain();
+    gain.gain.value = 0;
+    // Slow fading, the way shortwave drifts in and out.
+    const lfo = ctx.createOscillator();
+    lfo.frequency.value = 0.13;
+    const depth = ctx.createGain();
+    depth.gain.value = 500;
+    lfo.connect(depth).connect(band.frequency);
+    src.connect(band).connect(gain).connect(master);
+    src.start();
+    lfo.start();
+    bed = { gain };
+  }
+  bed.gain.gain.setTargetAtTime(on ? 0.05 : 0, ctx.currentTime, 0.4);
+}
+
+function hash(s: string): number {
+  let h = 2166136261;
+  for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619);
+  return h >>> 0;
+}
+
+function tone(freq: number, at: number, dur: number, gain: number, type: OscillatorType = 'sine') {
+  if (!ctx || !master) return;
+  const o = ctx.createOscillator();
+  o.type = type;
+  o.frequency.value = freq;
+  const g = ctx.createGain();
+  g.gain.setValueAtTime(0, at);
+  g.gain.linearRampToValueAtTime(gain, at + 0.01);
+  g.gain.setValueAtTime(gain, at + dur - 0.02);
+  g.gain.linearRampToValueAtTime(0, at + dur);
+  o.connect(g).connect(master);
+  o.start(at);
+  o.stop(at + dur + 0.02);
+}
+
+function squelch(at: number, dur = 0.07, gain = 0.12) {
+  if (!ctx || !master) return;
+  const src = ctx.createBufferSource();
+  src.buffer = noiseBuffer(ctx, dur);
+  const hp = ctx.createBiquadFilter();
+  hp.type = 'highpass';
+  hp.frequency.value = 1200;
+  const g = ctx.createGain();
+  g.gain.setValueAtTime(gain, at);
+  g.gain.exponentialRampToValueAtTime(0.001, at + dur);
+  src.connect(hp).connect(g).connect(master);
+  src.start(at);
+}
+
+/** One radio transmission: key-up click, chatter shaped by the text, key-down click. */
+export function line(who: string, label: string, text: string) {
+  if (!ctx || !master || !enabled || who === 'narrator') return;
+  const now = Math.max(ctx.currentTime, busyUntil);
+  if (now - ctx.currentTime > 1.2) return; // skipping ahead: do not queue a backlog
+
+  if (label === 'UNKNOWN') {
+    // The numbers station: flat, evenly spaced tones.
+    const n = Math.min(12, text.split('.').length);
+    for (let i = 0; i < n; i++) tone(440 + ((i * 3) % 5) * 55, now + i * 0.22, 0.14, 0.05);
+    busyUntil = now + n * 0.22;
+    return;
+  }
+
+  const h = hash(label || who);
+  const base = who === 'you' ? 150 : 120 + (h % 130); // each speaker has their own pitch
+  const dur = Math.min(2.2, 0.35 + text.length * 0.012);
+  const band = ctx.createBiquadFilter();
+  band.type = 'bandpass';
+  band.frequency.value = 1400;
+  band.Q.value = 1.4;
+  const out = ctx.createGain();
+  out.gain.value = who === 'you' ? 0.05 : 0.09;
+  band.connect(out).connect(master);
+
+  squelch(now);
+  // Syllables: short pitched buzzes with small gaps, rhythm taken from the text itself.
+  let t = now + 0.06;
+  let i = 0;
+  while (t < now + dur) {
+    const ch = text.charCodeAt(i++ % text.length);
+    const gap = ch === 32 || ch === 44 || ch === 46;
+    const len = 0.05 + (ch % 5) * 0.012;
+    if (!gap) {
+      const o = ctx.createOscillator();
+      o.type = 'sawtooth';
+      o.frequency.setValueAtTime(base * (1 + ((ch % 9) - 4) * 0.035), t);
+      o.frequency.linearRampToValueAtTime(base * (1 + ((ch % 7) - 3) * 0.03), t + len);
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0, t);
+      g.gain.linearRampToValueAtTime(1, t + 0.008);
+      g.gain.linearRampToValueAtTime(0, t + len);
+      o.connect(g).connect(band);
+      o.start(t);
+      o.stop(t + len + 0.01);
+    }
+    t += len + (gap ? 0.05 : 0.012);
+  }
+  squelch(now + dur + 0.03, 0.11, 0.1);
+  busyUntil = now + dur + 0.15;
+}
+
+/** A pencil line going onto the chart. */
+export function plot() {
+  if (!ctx || !enabled) return;
+  tone(880, ctx.currentTime, 0.05, 0.05, 'triangle');
+  tone(1320, ctx.currentTime + 0.05, 0.07, 0.04, 'triangle');
+}
+
+/** Sending a position, then how it landed. */
+export function transmit(grade: 'fix' | 'near' | 'lost') {
+  if (!ctx || !enabled) return;
+  const t = ctx.currentTime;
+  for (let i = 0; i < 3; i++) tone(700, t + i * 0.11, 0.07, 0.06, 'square');
+  const after = t + 0.55;
+  if (grade === 'fix') {
+    tone(523, after, 0.16, 0.07);
+    tone(784, after + 0.16, 0.3, 0.07);
+  } else if (grade === 'near') {
+    tone(523, after, 0.16, 0.06);
+    tone(587, after + 0.16, 0.26, 0.06);
+  } else {
+    tone(196, after, 0.5, 0.08, 'triangle');
+  }
+}

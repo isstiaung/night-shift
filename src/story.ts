@@ -1276,3 +1276,59 @@ export function watchStory(level: number, attempt: number): Story {
   }
   throw new Error(`Could not generate watch level ${level}`);
 }
+
+
+// =================================================================== the radio check (tutorial)
+
+/** What the coach needs to know to check the player's work. */
+export interface Drill {
+  story: Story;
+  steps: { station: string; name: string; deg: number }[];
+}
+
+/**
+ * A two-minute guided first signal: one buoy, two bearings. Nothing is at stake,
+ * and it does not count towards rank.
+ */
+export function drill(): Drill {
+  // North of both stations, so the two bearings cross at close to a right angle.
+  const buoy: LngLat = [86, 17];
+  const kochi = st('cok', 'Kochi', 76.27, 9.93);
+  const steps = [PBL, kochi].map((s) => ({ station: s.id, name: s.name, deg: Number(brg(s.at, buoy)) }));
+  const chapter: Chapter = {
+    n: 1,
+    title: 'Radio check',
+    day: utc(6, 16),
+    dateLabel: '16 June · your first night',
+    tools: ['bearing'],
+    places: [PBL, kochi],
+    truth: buoy,
+    fixName: 'Weather buoy BD-11',
+    view: { center: [85, 13], zoom: 3.5 },
+    grade: [150, 500],
+    script: [
+      { who: 'narrator', text: 'Your first night on the desk. Before anyone trusts you with a real call, the Andaman station wants to see you find something that is not in danger.' },
+      { who: 'station', label: 'PORT BLAIR', text: 'This is Anjali, Port Blair. Welcome to the night shift. There is a weather buoy adrift in the Bay of Bengal. It has a beacon. Find it for me.' },
+      { who: 'station', label: 'PORT BLAIR', text: `From here the beacon bears ${String(steps[0].deg).padStart(3, '0')}.` },
+      { who: 'station', label: 'KOCHI', text: `Kochi has it too. Bearing ${String(steps[1].deg).padStart(3, '0')} from us.` },
+      { who: 'you', label: 'YOU', text: 'Two bearings. Stand by.' },
+    ],
+    outcome: {
+      fix: '"That is our buoy," Anjali says. "Good. The real ones will be frightened and they will not give you tidy numbers. But it is always this: lines on a chart, and where they cross." A pause. "There is a pilot due over the Atlantic tomorrow night. Garuda. Listen for her."',
+      near: '"Close," Anjali says. "A boat would find it from there. Put the cross exactly where the lines meet next time; people are smaller than buoys." A pause. "There is a pilot due over the Atlantic tomorrow night. Garuda. Listen for her."',
+      lost: '"No," Anjali says, not unkindly. "Look at where your two lines cross and put the mark there. You can run this check again whenever you like." A pause. "There is a pilot due over the Atlantic tomorrow night. Garuda. Listen for her."',
+    },
+  };
+  return {
+    steps,
+    story: {
+      id: 'drill',
+      title: 'Radio check',
+      tagline: 'Two minutes, one buoy, nothing at stake. Learn the desk.',
+      dates: '16 June',
+      unlockAfter: [],
+      chapters: [chapter],
+      ending: () => ({ title: 'Radio check', text: [] }),
+    },
+  };
+}

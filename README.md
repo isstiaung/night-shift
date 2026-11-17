@@ -51,6 +51,12 @@ went.
 
 ## How to play
 
+A first-time player starts with the **Radio check**: a two-minute guided signal
+(one buoy, two bearings) with a coach that follows what you do. It can be skipped
+from the title screen, replayed from the board, and does not count towards rank.
+
+Sound can be switched off with the **Sound** button; the choice is remembered.
+
 Read the logbook on the left. Use the plotting desk on the right:
 
 | Instrument | Draws | When the story gives you… |
@@ -122,6 +128,7 @@ src/main.ts       flow, instruments UI, notebook, profile, composer, save/load
 src/story.ts      the cases, persona, the Watch generator, the shared-case format, grading
 src/map.ts        the globe: instrument layers, markers, camera
 src/geo.ts        spherical maths: bearings, great circles, sun position
+src/sound.ts      radio atmosphere, synthesised with Web Audio (no audio files)
 src/style.css     all styling
 docs/             design notes
 ```
@@ -156,4 +163,5 @@ title screen.
 - On phones the game shows one panel at a time (Story / Desk / Map tabs). This was
   tested in the Safari and Chrome engines with iPhone 14 and Pixel 7 profiles,
   not on physical devices.
-- No sound.
+- Sound is synthesised radio atmosphere (static, chatter, tones). There are no
+  spoken voices.

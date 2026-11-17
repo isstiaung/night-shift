@@ -1,12 +1,14 @@
 import './style.css';
 import { fmtKm, hhmm, R_KM, sunPosition, type LngLat } from './geo';
 import { PLOT_COLORS, StoryMap, type Plot } from './map';
+import * as sound from './sound';
 import {
   buildUniverse,
   chapterSolvable,
   clueLines,
   decodeReply,
   decodeSignal,
+  drill as buildDrill,
   encodeReply,
   encodeSignal,
   HOMES,
@@ -61,7 +63,7 @@ interface Save {
   stories: Record<string, Progress>;
   notes: string;
   pins: Pin[];
-  profile: { callsign: string; level: Level; home: string; why: string };
+  profile: { callsign: string; level: Level; home: string; why: string; sound: boolean };
   /** The endless mode: which night you are on and how it has gone. */
   watch: { level: number; attempt: number; streak: number; best: number; fixes: number; total: number };
   /** Encoded signals: ones you received and ones you made. */
@@ -106,7 +108,7 @@ function freshSave(): Save {
     stories: {},
     notes: '',
     pins: [],
-    profile: { callsign: '', level: 'operator', home: '', why: '' },
+    profile: { callsign: '', level: 'operator', home: '', why: '', sound: true },
     signals: [],
     mine: [],
     replies: [],
@@ -144,9 +146,10 @@ const isDone = (s: Story) => progress(s.id).chapter >= s.chapters.length;
 const isUnlocked = (s: Story) => s.unlockAfter.every((id) => isDone(storyById(id)));
 const isSolved = (storyId: string, n: number) => !!progress(storyId).results[n - 1];
 const hasProgress = () => Object.values(save.stories).some((p) => p.results.length > 0);
+const theDrill = buildDrill();
 /** The watch keeps its own tally, so its scratch progress entry is left out of career totals. */
 const careerResults = () =>
-  Object.entries(save.stories).flatMap(([id, p]) => (id === 'watch' ? [] : p.results.filter(Boolean)));
+  Object.entries(save.stories).flatMap(([id, p]) => (id === 'watch' || id === 'drill' ? [] : p.results.filter(Boolean)));
 
 // ------------------------------------------------------------------ session state
 const view = new StoryMap($('#map'));
@@ -181,9 +184,19 @@ function showTitle() {
   view.clear();
   $('#start-btn').textContent = hasProgress() ? 'Back to the board' : 'Take the night shift';
   $('#erase-btn').hidden = !hasProgress();
+  $('#skip-btn').hidden = hasProgress();
+  sound.setBed(false);
   idleGlobe(innerWidth * 0.4);
 }
-$('#start-btn').addEventListener('click', () => (hasProgress() ? showBoard() : openStory('kestrel')));
+// First visit goes through the guided radio check; it can be skipped.
+$('#start-btn').addEventListener('click', () => {
+  sound.unlock();
+  hasProgress() ? showBoard() : startDrill();
+});
+$('#skip-btn').addEventListener('click', () => {
+  sound.unlock();
+  openStory('kestrel');
+});
 $('#erase-btn').addEventListener('click', () => {
   if (!confirm('Erase every case, pinned line and note? This cannot be undone.')) return;
   save = freshSave();
@@ -223,7 +236,15 @@ function showBoard() {
   };
   const w = save.watch;
   const watchOpen = isDone(storyById('kestrel'));
+  sound.setBed(false);
+  $('#coach').hidden = true;
   $('#cases').innerHTML =
+    `<button class="case drill-card" id="drill-btn">
+      <span class="case-dates">Practice</span>
+      <span class="case-title">Radio check</span>
+      <span class="case-tag">${esc(theDrill.story.tagline)}</span>
+      <span class="case-foot"><span class="case-status"></span><span class="case-status">${save.stories.drill?.results.length ? 'Done · run it again' : '2 minutes'}</span></span>
+    </button>` +
     base.map(card).join('') +
     `<button class="case watch-card ${watchOpen ? '' : 'locked'}" id="watch-btn" ${watchOpen ? '' : 'disabled'}>
       <span class="case-dates">Endless</span>
@@ -232,6 +253,7 @@ function showBoard() {
       <span class="case-foot"><span class="case-status">${watchOpen ? `streak ${w.streak} · best ${w.best}` : ''}</span><span class="case-status">${watchOpen ? `Night ${w.level}` : `Opens after ${esc(storyById('kestrel').title)}`}</span></span>
     </button>`;
   $('#watch-btn').addEventListener('click', startWatch);
+  $('#drill-btn').addEventListener('click', startDrill);
   const replies = save.replies.map(decodeReply).filter((r) => !!r);
   $('#signals').innerHTML =
     universe
@@ -323,6 +345,13 @@ for (const key of ['home', 'why'] as const) {
   });
 }
 
+/** The guided practice signal. Always starts clean. */
+function startDrill() {
+  story = theDrill.story;
+  save.stories.drill = { chapter: 0, results: [] };
+  startChapter(0);
+}
+
 /** Tonight's generated signal. A failed night is reshuffled, not repeated. */
 function startWatch() {
   story = watchStory(save.watch.level, save.watch.attempt);
@@ -346,8 +375,56 @@ function setPanel(m: 'story' | 'desk' | 'map') {
 $('#mtabs').addEventListener('click', (e) => {
   const m = (e.target as HTMLElement).closest<HTMLElement>('[data-m]')?.dataset.m;
   if (m) setPanel(m as 'story' | 'desk' | 'map');
+  coach();
 });
 setPanel('story');
+
+// ------------------------------------------------------------------ tutorial coach
+/**
+ * During the radio check, one line of guidance that follows what the player has
+ * actually done: it reads the plots, the pin and the phase rather than counting clicks.
+ */
+function coach() {
+  const el = $('#coach');
+  if (story.id !== 'drill' || !['play', 'result'].includes(phase())) {
+    el.hidden = true;
+    return;
+  }
+  const phone = innerWidth < 900;
+  const tap = COARSE ? 'Tap' : 'Click';
+  const [a, b] = theDrill.steps;
+  const plotted = (s: { station: string; deg: number }) =>
+    plots.find((p) => p.kind === 'bearing' && p.fromId === s.station) as Extract<Plot, { kind: 'bearing' }> | undefined;
+  const right = (s: { station: string; deg: number }) => Math.abs((plotted(s)?.deg ?? -999) - s.deg) <= 1;
+  const d3 = (n: number) => String(n).padStart(3, '0');
+  let step = 1;
+  let text: string;
+  if ($('#script').classList.contains('revealing')) {
+    text = `This is the logbook. Radio traffic arrives here a line at a time. ${tap} it to hurry things along.`;
+  } else if (!right(a) || !right(b)) {
+    step = right(a) ? 3 : 2;
+    const s = right(a) ? b : a;
+    const wrong = plotted(s) && !right(s);
+    const where = phone && document.body.dataset.m !== 'desk' ? 'Open the Desk tab. ' : '';
+    text = wrong
+      ? `That is not the number ${s.name} gave. It is in the logbook: ${d3(s.deg)}. Plot it again and the line will be replaced.`
+      : step === 2
+        ? `${where}${s.name} gave a bearing. On the plotting desk choose ${s.name}, type ${d3(s.deg)}, and press Plot. A line appears on the globe.`
+        : `${where}One line is a direction, not a position. Now plot ${s.name}: ${d3(s.deg)}.`;
+  } else if (phase() === 'play' && !pin) {
+    step = 4;
+    text = `${phone && document.body.dataset.m !== 'map' ? 'Open the Map tab. ' : ''}The buoy is where the two lines cross. ${tap} that spot on the globe.`;
+  } else if (phase() === 'play') {
+    step = 5;
+    text = 'Drag the cross if it is not quite on the crossing. Then press Transmit position.';
+  } else {
+    step = 6;
+    text = 'That distance is your error. Under 150 km is a good fix. Every case is this, with stranger clues. Press N any time for your notebook.';
+  }
+  $('#coach-step').textContent = `${step} / 6`;
+  $('#coach-text').textContent = text;
+  el.hidden = false;
+}
 
 // ------------------------------------------------------------------ chapter flow
 function startChapter(i: number) {
@@ -380,6 +457,7 @@ function startChapter(i: number) {
 
   setPhase('play');
   setPanel('story');
+  sound.setBed(true);
   view.setChapter(chapter);
   setupDesk();
   playScript();
@@ -411,6 +489,7 @@ function playScript() {
       }
       box.classList.remove('revealing');
       box.scrollTo({ top: box.scrollHeight, behavior: 'smooth' });
+      coach();
       return;
     }
     const idx = i++;
@@ -425,10 +504,12 @@ function playScript() {
       `<p class="line line-${l.who}">${l.label ? `<span class="who">${esc(youLabel(l))}${pinBtn}</span>` : ''}${esc(l.text)}</p>`,
     );
     box.scrollTo({ top: box.scrollHeight, behavior: 'smooth' });
+    sound.line(l.who, l.label ?? '', l.text);
     revealTimer = window.setTimeout(showNext, 900 + l.text.length * 22);
   };
   box.classList.add('revealing');
   showNext();
+  coach();
   finishScript = () => {
     if (!box.classList.contains('revealing')) return;
     do {
@@ -501,6 +582,7 @@ function setupDesk() {
 
 function renderPlots() {
   view.setPlots(plots);
+  coach();
   $('#plots').innerHTML = plots
     .map(
       (p, i) => `<li style="--c:${PLOT_COLORS[i % PLOT_COLORS.length]}"><i></i><span>${esc(p.label)}</span>
@@ -538,6 +620,7 @@ function addBearing() {
     deg,
   });
   bDeg.value = '';
+  sound.plot();
   renderPlots();
 }
 function addRing() {
@@ -546,6 +629,7 @@ function addRing() {
   if (!from || !Number.isFinite(km) || km <= 0 || km > 20000) return shake(rKm);
   plots.push({ id: `p${++plotSeq}`, kind: 'ring', label: `${from.name} · ${fmtKm(km)}`, center: from.at, km });
   rKm.value = '';
+  sound.plot();
   renderPlots();
 }
 const sunTime = () => new Date(chapter.day.getTime() + Number(sTime.value) * 60000);
@@ -562,6 +646,7 @@ function addSextant() {
     km: ((90 - alt) * Math.PI * R_KM) / 180,
   });
   xAlt.value = '';
+  sound.plot();
   renderPlots();
 }
 $('#b-add').addEventListener('click', addBearing);
@@ -603,6 +688,7 @@ view.onPin = (p) => {
   }
   pin = p;
   renderFix();
+  coach();
 };
 
 // ------------------------------------------------------------------ transmit
@@ -618,6 +704,8 @@ sendBtn.addEventListener('click', () => {
   view.reveal(chapter.truth, pin, km);
   setPhase('result');
   setPanel('story');
+  sound.transmit(grade);
+  sound.setBed(false);
 
   const last = chapter.n === story.chapters.length;
   const box = $('#script');
@@ -633,6 +721,11 @@ sendBtn.addEventListener('click', () => {
   box.scrollTo({ top: box.scrollHeight, behavior: 'smooth' });
   let label = last ? 'Close the case' : `Chapter ${chapter.n + 1} →`;
   let go = () => (last ? showEnding(true) : startChapter(chapter.n));
+  if (story.id === 'drill') {
+    persist();
+    label = isSolved('kestrel', 1) ? 'Back to the board' : `Take your first real call: ${storyById('kestrel').title} →`;
+    go = () => (isSolved('kestrel', 1) ? showBoard() : openStory('kestrel'));
+  }
   if (story.id === 'watch') {
     const w = save.watch;
     w.total++;
@@ -652,11 +745,14 @@ sendBtn.addEventListener('click', () => {
     go = startWatch;
   }
   $('#log-foot').innerHTML = `<button class="btn primary wide" id="next-btn">${label}</button>`;
+  coach();
   $('#next-btn').addEventListener('click', go);
 });
 
 // ------------------------------------------------------------------ ending
 function showEnding(justClosed: boolean) {
+  $('#coach').hidden = true;
+  sound.setBed(false);
   const p = progress(story.id);
   const end = story.ending(story.chapters.map((_, i) => p.results[i]?.grade ?? 'lost'));
   setPhase('ending');
@@ -795,6 +891,7 @@ cStation.innerHTML = STATIONS.map((s) => `<option value="${s.id}">${esc(s.name)}
 
 function showCompose() {
   setPhase('compose');
+  $('#coach').hidden = true;
   stopDrift?.();
   view.clear();
   view.pinEnabled = true;
@@ -980,6 +1077,23 @@ window.addEventListener('hashchange', openSharedLink);
 if (import.meta.env.DEV) {
   Object.assign(window, { __nightShift: { view, chapter: () => chapter, story: () => story } });
 }
+
+// ------------------------------------------------------------------ sound
+const sndBtn = $('#snd-toggle');
+function renderSound() {
+  sndBtn.textContent = save.profile.sound ? 'Sound on' : 'Sound off';
+  sndBtn.setAttribute('aria-pressed', String(save.profile.sound));
+  sound.setEnabled(save.profile.sound);
+}
+sndBtn.addEventListener('click', () => {
+  save.profile.sound = !save.profile.sound;
+  persist();
+  renderSound();
+  sound.unlock();
+});
+renderSound();
+// Browsers only start audio from a click or tap; the first one anywhere will do.
+document.addEventListener('pointerdown', () => sound.unlock(), { once: true });
 
 renderNotebook();
 if (!openSharedLink()) showTitle();

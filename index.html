@@ -73,6 +73,7 @@
       </p>
       <div class="title-actions">
         <button class="btn primary" id="start-btn">Take the night shift</button>
+        <button class="btn ghost" id="skip-btn" hidden>Skip the radio check</button>
         <button class="btn ghost" id="erase-btn" hidden>Erase all progress</button>
       </div>
       <p class="fine">Five cases, an endless watch, and signals from friends. Everything saves in this browser.</p>
@@ -216,7 +217,11 @@
       <button data-m="map" aria-pressed="false">Map</button>
     </nav>
 
+    <!-- Tutorial coach -->
+    <div class="coach" id="coach" hidden aria-live="polite"><span class="coach-step" id="coach-step"></span><span id="coach-text"></span></div>
+
     <!-- Notebook -->
+    <button class="nb-toggle snd" id="snd-toggle" aria-pressed="true">Sound on</button>
     <button class="nb-toggle" id="nb-toggle" aria-expanded="false" aria-controls="notebook">Notebook <kbd>N</kbd></button>
     <aside class="notebook" id="notebook" aria-label="Notebook" hidden>
       <header>
