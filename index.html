@@ -221,7 +221,12 @@
     <div class="coach" id="coach" hidden aria-live="polite"><span class="coach-step" id="coach-step"></span><span id="coach-text"></span></div>
 
     <!-- Notebook -->
-    <button class="nb-toggle snd" id="snd-toggle" aria-pressed="true">Sound on</button>
+    <button class="nb-toggle snd" id="snd-toggle" aria-expanded="false" aria-controls="snd-panel">Sound</button>
+    <div class="snd-panel" id="snd-panel" role="group" aria-label="Sound" hidden>
+      <label class="snd-row"><span>Radio voices</span><input id="snd-voice" type="range" min="0" max="100" step="1" value="80" /></label>
+      <label class="snd-row"><span>Static and beeps</span><input id="snd-fx" type="range" min="0" max="100" step="1" value="80" /></label>
+      <label class="snd-mute"><input id="snd-mute" type="checkbox" /> Mute everything</label>
+    </div>
     <button class="nb-toggle" id="nb-toggle" aria-expanded="false" aria-controls="notebook">Notebook <kbd>N</kbd></button>
     <aside class="notebook" id="notebook" aria-label="Notebook" hidden>
       <header>

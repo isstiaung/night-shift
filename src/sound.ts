@@ -7,6 +7,11 @@
  */
 let ctx: AudioContext | null = null;
 let master: GainNode | null = null;
+/** Two faders under the master: the people on the radio, and everything else. */
+let voiceBus: GainNode | null = null;
+let fxBus: GainNode | null = null;
+const levels = { voice: 0.8, fx: 0.8 };
+export type Channel = keyof typeof levels;
 let bed: { gain: GainNode } | null = null;
 let enabled = true;
 /** When the next radio line may start, so lines skipped quickly do not pile up. */
@@ -32,6 +37,24 @@ export function unlock() {
   master = ctx.createGain();
   master.gain.value = 0.5;
   master.connect(ctx.destination);
+  voiceBus = ctx.createGain();
+  voiceBus.gain.value = curve(levels.voice);
+  voiceBus.connect(master);
+  fxBus = ctx.createGain();
+  fxBus.gain.value = curve(levels.fx);
+  fxBus.connect(master);
+}
+
+/** Sliders are linear; ears are not. Squaring makes the middle of the slider feel like half. */
+function curve(v: number): number {
+  return v * v * 1.5;
+}
+
+/** Set one fader, 0 to 1. Safe to call before the audio has been unlocked. */
+export function setVolume(ch: Channel, v: number) {
+  levels[ch] = Math.min(1, Math.max(0, v));
+  const bus = ch === 'voice' ? voiceBus : fxBus;
+  if (ctx && bus) bus.gain.setTargetAtTime(curve(levels[ch]), ctx.currentTime, 0.03);
 }
 
 export function setEnabled(on: boolean) {
@@ -42,7 +65,7 @@ export function setEnabled(on: boolean) {
 
 /** The hiss of an open receiver. On while a chapter is being played. */
 export function setBed(on: boolean) {
-  if (!ctx || !master) return;
+  if (!ctx || !fxBus) return;
   if (!bed) {
     const src = ctx.createBufferSource();
     src.buffer = noiseBuffer(ctx, 3);
@@ -59,7 +82,7 @@ export function setBed(on: boolean) {
     const depth = ctx.createGain();
     depth.gain.value = 500;
     lfo.connect(depth).connect(band.frequency);
-    src.connect(band).connect(gain).connect(master);
+    src.connect(band).connect(gain).connect(fxBus);
     src.start();
     lfo.start();
     bed = { gain };
@@ -73,8 +96,8 @@ function hash(s: string): number {
   return h >>> 0;
 }
 
-function tone(freq: number, at: number, dur: number, gain: number, type: OscillatorType = 'sine') {
-  if (!ctx || !master) return;
+function tone(freq: number, at: number, dur: number, gain: number, type: OscillatorType = 'sine', dest: GainNode | null = fxBus) {
+  if (!ctx || !dest) return;
   const o = ctx.createOscillator();
   o.type = type;
   o.frequency.value = freq;
@@ -83,13 +106,13 @@ function tone(freq: number, at: number, dur: number, gain: number, type: Oscilla
   g.gain.linearRampToValueAtTime(gain, at + 0.01);
   g.gain.setValueAtTime(gain, at + dur - 0.02);
   g.gain.linearRampToValueAtTime(0, at + dur);
-  o.connect(g).connect(master);
+  o.connect(g).connect(dest);
   o.start(at);
   o.stop(at + dur + 0.02);
 }
 
 function squelch(at: number, dur = 0.07, gain = 0.12) {
-  if (!ctx || !master) return;
+  if (!ctx || !voiceBus) return;
   const src = ctx.createBufferSource();
   src.buffer = noiseBuffer(ctx, dur);
   const hp = ctx.createBiquadFilter();
@@ -98,20 +121,20 @@ function squelch(at: number, dur = 0.07, gain = 0.12) {
   const g = ctx.createGain();
   g.gain.setValueAtTime(gain, at);
   g.gain.exponentialRampToValueAtTime(0.001, at + dur);
-  src.connect(hp).connect(g).connect(master);
+  src.connect(hp).connect(g).connect(voiceBus);
   src.start(at);
 }
 
 /** One radio transmission: key-up click, chatter shaped by the text, key-down click. */
 export function line(who: string, label: string, text: string) {
-  if (!ctx || !master || !enabled || who === 'narrator') return;
+  if (!ctx || !voiceBus || !enabled || who === 'narrator') return;
   const now = Math.max(ctx.currentTime, busyUntil);
   if (now - ctx.currentTime > 1.2) return; // skipping ahead: do not queue a backlog
 
   if (label === 'UNKNOWN') {
     // The numbers station: flat, evenly spaced tones.
     const n = Math.min(12, text.split('.').length);
-    for (let i = 0; i < n; i++) tone(440 + ((i * 3) % 5) * 55, now + i * 0.22, 0.14, 0.05);
+    for (let i = 0; i < n; i++) tone(440 + ((i * 3) % 5) * 55, now + i * 0.22, 0.14, 0.05, 'sine', voiceBus);
     busyUntil = now + n * 0.22;
     return;
   }
@@ -125,7 +148,7 @@ export function line(who: string, label: string, text: string) {
   band.Q.value = 1.4;
   const out = ctx.createGain();
   out.gain.value = who === 'you' ? 0.05 : 0.09;
-  band.connect(out).connect(master);
+  band.connect(out).connect(voiceBus);
 
   squelch(now);
   // Syllables: short pitched buzzes with small gaps, rhythm taken from the text itself.

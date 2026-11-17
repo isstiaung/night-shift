@@ -63,7 +63,7 @@ interface Save {
   stories: Record<string, Progress>;
   notes: string;
   pins: Pin[];
-  profile: { callsign: string; level: Level; home: string; why: string; sound: boolean };
+  profile: { callsign: string; level: Level; home: string; why: string; sound: boolean; volVoice: number; volFx: number };
   /** The endless mode: which night you are on and how it has gone. */
   watch: { level: number; attempt: number; streak: number; best: number; fixes: number; total: number };
   /** Encoded signals: ones you received and ones you made. */
@@ -108,7 +108,7 @@ function freshSave(): Save {
     stories: {},
     notes: '',
     pins: [],
-    profile: { callsign: '', level: 'operator', home: '', why: '', sound: true },
+    profile: { callsign: '', level: 'operator', home: '', why: '', sound: true, volVoice: 0.8, volFx: 0.8 },
     signals: [],
     mine: [],
     replies: [],
@@ -1080,16 +1080,65 @@ if (import.meta.env.DEV) {
 
 // ------------------------------------------------------------------ sound
 const sndBtn = $('#snd-toggle');
+const sndPanel = $('#snd-panel');
+const sndMute = $<HTMLInputElement>('#snd-mute');
+const sndFaders: [sound.Channel, 'volVoice' | 'volFx', HTMLInputElement][] = [
+  ['voice', 'volVoice', $<HTMLInputElement>('#snd-voice')],
+  ['fx', 'volFx', $<HTMLInputElement>('#snd-fx')],
+];
+/** Saved levels come from localStorage, so never trust them to be numbers in range. */
+function level(v: unknown): number {
+  return typeof v === 'number' && isFinite(v) ? Math.min(1, Math.max(0, v)) : 0.8;
+}
 function renderSound() {
-  sndBtn.textContent = save.profile.sound ? 'Sound on' : 'Sound off';
-  sndBtn.setAttribute('aria-pressed', String(save.profile.sound));
-  sound.setEnabled(save.profile.sound);
+  const on = save.profile.sound;
+  sndBtn.textContent = on ? 'Sound' : 'Sound off';
+  sndMute.checked = !on;
+  sound.setEnabled(on);
+  for (const [ch, key, input] of sndFaders) {
+    const v = level(save.profile[key]);
+    input.value = String(Math.round(v * 100));
+    input.disabled = !on;
+    sound.setVolume(ch, v);
+  }
+}
+function toggleSoundPanel(open = sndPanel.hidden) {
+  sndPanel.hidden = !open;
+  sndBtn.setAttribute('aria-expanded', String(open));
+  if (open) sndMute.focus();
 }
 sndBtn.addEventListener('click', () => {
-  save.profile.sound = !save.profile.sound;
+  sound.unlock();
+  toggleSoundPanel();
+});
+sndMute.addEventListener('change', () => {
+  save.profile.sound = !sndMute.checked;
   persist();
   renderSound();
   sound.unlock();
+});
+for (const [ch, key, input] of sndFaders) {
+  input.addEventListener('input', () => {
+    save.profile[key] = level(Number(input.value) / 100);
+    sound.setVolume(ch, save.profile[key]);
+    persist();
+  });
+  // A sample of what the fader controls, once the thumb is let go.
+  input.addEventListener('change', () => {
+    if (ch === 'voice') sound.line('station', 'RADIO CHECK', 'Radio check, how do you read.');
+    else sound.plot();
+  });
+}
+// Click away or press Escape to close.
+document.addEventListener('pointerdown', (e) => {
+  const t = e.target as Node;
+  if (!sndPanel.hidden && !sndPanel.contains(t) && !sndBtn.contains(t)) toggleSoundPanel(false);
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && !sndPanel.hidden) {
+    toggleSoundPanel(false);
+    sndBtn.focus();
+  }
 });
 renderSound();
 // Browsers only start audio from a click or tap; the first one anywhere will do.
