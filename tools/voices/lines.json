@@ -1048,5 +1048,105 @@
   "key": "1d9c3a21",
   "label": "~operator-b",
   "text": "9"
+ },
+ {
+  "key": "beb78def",
+  "label": "~caller-a",
+  "text": "All quiet here. The sea is flat and the tea is hot."
+ },
+ {
+  "key": "b1993a27",
+  "label": "~caller-b",
+  "text": "Cook says it is fish curry again. Third night running."
+ },
+ {
+  "key": "16044991",
+  "label": "~operator-a",
+  "text": "Passing a line of fishing boats to starboard. Lights everywhere."
+ },
+ {
+  "key": "02411556",
+  "label": "~operator-b",
+  "text": "The barometer is dropping. I do not like the look of that sky."
+ },
+ {
+  "key": "1eb8252b",
+  "label": "~caller-b",
+  "text": "Engine room reports all normal. Steady as she goes."
+ },
+ {
+  "key": "66937a7a",
+  "label": "~operator-a",
+  "text": "Has anybody got the cricket score? We lost the signal at tea."
+ },
+ {
+  "key": "4611fafe",
+  "label": "~caller-a",
+  "text": "Routine check. All well on board, nothing to report."
+ },
+ {
+  "key": "cf9874df",
+  "label": "~operator-b",
+  "text": "The swell is building from the south west. We are securing the deck."
+ },
+ {
+  "key": "3d985b11",
+  "label": "~caller-a",
+  "text": "We have dolphins on the bow. The whole crew is out watching."
+ },
+ {
+  "key": "ef9c0aa6",
+  "label": "~operator-a",
+  "text": "The moon is up. You could read a chart by it tonight."
+ },
+ {
+  "key": "dcc17649",
+  "label": "~caller-b",
+  "text": "Changing the watch now. Good night to anyone listening."
+ },
+ {
+  "key": "c238efce",
+  "label": "~operator-b",
+  "text": "Rain is coming through in sheets. We cannot see a thing."
+ },
+ {
+  "key": "6857cb24",
+  "label": "~operator-a",
+  "text": "Radar shows weather ahead. We are altering course to go around it."
+ },
+ {
+  "key": "8f3360ea",
+  "label": "~caller-a",
+  "text": "Somebody tell the chief his music is too loud again."
+ },
+ {
+  "key": "b6327239",
+  "label": "~caller-b",
+  "text": "Cargo is secure. We are making good speed for home."
+ },
+ {
+  "key": "17ed521d",
+  "label": "~operator-b",
+  "text": "Is that lightning to the north? I am counting the seconds."
+ },
+ {
+  "key": "e8de8ef3",
+  "label": "~caller-a",
+  "text": "Night shift, this is a friendly ship. Just saying hello."
+ },
+ {
+  "key": "dbac1669",
+  "label": "~operator-a",
+  "text": "We are out of milk powder. Morale is suffering."
+ },
+ {
+  "key": "cdc30f98",
+  "label": "~operator-b",
+  "text": "The stars are out. The second mate is practising with the sextant."
+ },
+ {
+  "key": "5d1aca6e",
+  "label": "~caller-b",
+  "text": "Nothing out here but us and the dark. All well."
  }
 ]

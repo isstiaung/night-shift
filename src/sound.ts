@@ -374,17 +374,48 @@ export function hissLoop(): Loop | null {
   });
 }
 
-/** One of the recorded caller phrases, said over and over: someone calling into the dark. */
-export function voiceLoop(voice: string, bit: string): Loop | null {
+/**
+ * One recorded phrase, said over and over with `gap` seconds of silence between:
+ * someone calling into the dark, or a ship's ordinary chatter. Starts part-way
+ * through, so that many of them do not speak in step.
+ */
+export function voiceLoop(voice: string, bit: string, gap = 0.6): Loop | null {
   if (!ctx || !voiceBus) return null;
   return steered(voiceBus, async (into) => {
     const buf = await clip(partKey(voice, bit));
     if (!buf || !ctx) return null;
+    const padded = ctx.createBuffer(1, buf.length + Math.floor(gap * buf.sampleRate), buf.sampleRate);
+    padded.copyToChannel(buf.getChannelData(0), 0);
     const src = ctx.createBufferSource();
-    src.buffer = buf;
+    src.buffer = padded;
     src.loop = true;
     src.connect(into);
-    src.start();
+    src.start(0, Math.random() * padded.duration);
+    return src;
+  });
+}
+
+/** Lightning on the receiver: irregular bursts of crackle. */
+export function crackleLoop(): Loop | null {
+  if (!ctx || !fxBus) return null;
+  return steered(fxBus, async (into) => {
+    const c = ctx!;
+    const buf = c.createBuffer(1, c.sampleRate * 5, c.sampleRate);
+    const d = buf.getChannelData(0);
+    for (let n = 0; n < 16; n++) {
+      const at = Math.floor(Math.random() * (d.length - c.sampleRate * 0.3));
+      const len = Math.floor(c.sampleRate * (0.03 + Math.random() * 0.18));
+      const loud = 0.3 + Math.random() * 0.7;
+      for (let i = 0; i < len; i++) d[at + i] += (Math.random() * 2 - 1) * loud * (1 - i / len) ** 2;
+    }
+    const src = c.createBufferSource();
+    src.buffer = buf;
+    src.loop = true;
+    const hp = c.createBiquadFilter();
+    hp.type = 'highpass';
+    hp.frequency.value = 700;
+    src.connect(hp).connect(into);
+    src.start(0, Math.random() * 5);
     return src;
   });
 }

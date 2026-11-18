@@ -10,6 +10,8 @@ They are made on a developer's machine with [AI4Bharat Indic Parler-TTS](https:/
 - **Recorded as pieces:** The Watch and the clue lines of player-made cases. Their text is built at run time
   from set phrases, digits and station names, so each piece is recorded once per voice and the game joins them.
   `src/voiceparts.ts` defines the pieces; labels beginning `~` in `lines.json` are pieces.
+- **Ship chatter:** the twenty lines of ordinary traffic in Open water (`CHATTER` in `src/voiceparts.ts`),
+  recorded once each in one of the four piece voices.
 - **Not recorded:** narration, your own lines, the numbers station (tones) and free text a player writes.
   These keep the synthetic chatter in `src/sound.ts`.
 

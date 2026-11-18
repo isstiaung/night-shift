@@ -118,6 +118,14 @@ A ship that sails into a storm goes quiet and starts to drift.
 3. Do the same from a second station, then click the map where the lines cross.
 4. Launch a search plane. If the ship has drifted, mark again and turn the plane.
 
+The band is busy. Every ship that is fine is talking about something ordinary, so
+the antenna picks up routine traffic as it sweeps, and storms crackle from their own
+direction. A distress call is louder and the readout names it as distress.
+
+Storms get in your way too. A station with a storm overhead hears only lightning. A
+plane inside a storm flies slower and cannot be turned until it comes out; the launch
+buttons show the flying time with that counted in.
+
 Each ship's battery lasts a couple of minutes, and several can be quiet at once.
 Speeds are not realistic: a day passes in six minutes.
 

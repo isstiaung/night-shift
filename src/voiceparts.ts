@@ -84,10 +84,38 @@ const CALLER_BITS = [
 const OPERATOR_BITS = ['We hear them. Bearing', 'from us.', 'Something in the static. Bearing', 'give or take three degrees.', ...TEN];
 const FIXED = new Set(CALLER_BITS);
 
+/**
+ * Ordinary radio traffic for Open water: what a ship says when nothing is wrong.
+ * Each line belongs to one voice and is recorded once.
+ */
+export const CHATTER: [voice: string, text: string][] = [
+  ['caller-a', 'All quiet here. The sea is flat and the tea is hot.'],
+  ['caller-b', 'Cook says it is fish curry again. Third night running.'],
+  ['operator-a', 'Passing a line of fishing boats to starboard. Lights everywhere.'],
+  ['operator-b', 'The barometer is dropping. I do not like the look of that sky.'],
+  ['caller-b', 'Engine room reports all normal. Steady as she goes.'],
+  ['operator-a', 'Has anybody got the cricket score? We lost the signal at tea.'],
+  ['caller-a', 'Routine check. All well on board, nothing to report.'],
+  ['operator-b', 'The swell is building from the south west. We are securing the deck.'],
+  ['caller-a', 'We have dolphins on the bow. The whole crew is out watching.'],
+  ['operator-a', 'The moon is up. You could read a chart by it tonight.'],
+  ['caller-b', 'Changing the watch now. Good night to anyone listening.'],
+  ['operator-b', 'Rain is coming through in sheets. We cannot see a thing.'],
+  ['operator-a', 'Radar shows weather ahead. We are altering course to go around it.'],
+  ['caller-a', 'Somebody tell the chief his music is too loud again.'],
+  ['caller-b', 'Cargo is secure. We are making good speed for home.'],
+  ['operator-b', 'Is that lightning to the north? I am counting the seconds.'],
+  ['caller-a', 'Night shift, this is a friendly ship. Just saying hello.'],
+  ['operator-a', 'We are out of milk powder. Morale is suffering.'],
+  ['operator-b', 'The stars are out. The second mate is practising with the sextant.'],
+  ['caller-b', 'Nothing out here but us and the dark. All well.'],
+];
+
 /** Every piece that has to exist as a recording, for each voice. */
 export function allParts(): { voice: string; bit: string }[] {
   return [
     ...CALLERS.flatMap((voice) => CALLER_BITS.map((bit) => ({ voice, bit }))),
     ...OPERATORS.flatMap((voice) => OPERATOR_BITS.map((bit) => ({ voice, bit }))),
+    ...CHATTER.map(([voice, bit]) => ({ voice, bit })),
   ];
 }

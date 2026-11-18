@@ -11,6 +11,7 @@ import { bearing, destination, distanceKm, fmtKm, greatCircle, hhmm, splitAntime
 import { PLOT_COLORS, type StoryMap } from './map';
 import * as sound from './sound';
 import { STATIONS, WATCH_TROUBLE, type Place } from './story';
+import { CHATTER } from './voiceparts';
 
 // ---- how the world runs. Distances are real; speeds are not, so that six minutes holds a day.
 const GAME_MIN_PER_SEC = 4;
@@ -24,6 +25,8 @@ const BEAM_KM = 7000;
 const LOBE_DEG = 8;
 const BATTERY_S = 140;
 const LOCK_FADES_S = 70;
+/** A plane inside a storm flies at this fraction of its speed, and cannot be reached by radio. */
+const STORM_DRAG = 0.6;
 /** When each ship goes quiet, in seconds into the shift. */
 const CALLS_AT = [10, 62, 108, 150, 190, 228, 262];
 /** Stations north of this hear nothing while a solar flare is on. */
@@ -102,11 +105,13 @@ interface Ship {
   drift?: number;
   color?: string;
   loop?: sound.Loop | null;
+  /** What this ship says when nothing is wrong. */
+  chat?: sound.Loop | null;
   /** The storm this ship is sailing into. */
   doomed?: Storm;
 }
 interface Storm { c: LngLat; r: number; full: number; hdg: number; age: number; life: number; kmh: number }
-interface Plane { home: Place; pos: LngLat; target: LngLat; state: 'idle' | 'out' | 'back'; flown: number }
+interface Plane { home: Place; pos: LngLat; target: LngLat; state: 'idle' | 'out' | 'back'; flown: number; dark?: boolean }
 interface Lock { from: LngLat; deg: number; age: number; color: string }
 
 /** What carries over from one shift to the next. Kept in the save file. */
@@ -195,7 +200,7 @@ function install(view: StoryMap) {
     layout: { 'text-field': ['get', 'name'], 'text-font': ['Noto Sans Regular'], 'text-size': 10.5, 'text-offset': [0, 1.1] },
     paint: { 'text-color': '#9aa3b8', 'text-halo-color': '#05070f', 'text-halo-width': 1.5 },
   });
-  m.addLayer({ id: 'lv-planes', type: 'circle', source: 'lv-planes', paint: { 'circle-radius': 5, 'circle-color': '#5ee6d0', 'circle-stroke-color': '#eafffb', 'circle-stroke-width': 1.5 } });
+  m.addLayer({ id: 'lv-planes', type: 'circle', source: 'lv-planes', paint: { 'circle-radius': 5, 'circle-color': '#5ee6d0', 'circle-opacity': ['get', 'o'], 'circle-stroke-color': '#eafffb', 'circle-stroke-width': 1.5, 'circle-stroke-opacity': ['get', 'o'] } });
 }
 
 export function startLive(host: LiveHost): void {
@@ -273,6 +278,17 @@ export function startLive(host: LiveHost): void {
   let mark: LngLat | null = null;
   let strength = 0;
   let hearing: Ship | null = null;
+  /** The loudest ordinary traffic on the beam, and the crackle of storms. */
+  let traffic = 0;
+  let chatting: Ship | null = null;
+  let crackling = 0;
+  const inStorm = (p: LngLat) => storms.some((st) => st.r > 60 && distanceKm(st.c, p) < st.r);
+  /** A station with a storm overhead hears nothing but lightning. */
+  const stormed = (s: Place) => inStorm(s.at);
+  const chatter = (s: Ship, i: number) => {
+    const [voice, text] = CHATTER[i % CHATTER.length];
+    s.chat = sound.voiceLoop(voice, text, 3 + Math.random() * 5);
+  };
   const feed: string[] = [];
   const say = (text: string) => {
     feed.unshift(text);
@@ -328,6 +344,8 @@ export function startLive(host: LiveHost): void {
     say(`${clock()} Z · A storm is building right over the convoy.`);
   }
   function goQuiet(s: Ship) {
+    s.chat?.stop();
+    s.chat = null;
     s.state = 'quiet';
     s.lastKnown = s.pos;
     s.quietAt = t;
@@ -350,6 +368,7 @@ export function startLive(host: LiveHost): void {
       // Found: back on the lane, from about where the plane found them.
       s.km = Math.max(0, Math.min(s.len, distanceKm(s.from, s.pos)));
       s.doomed = undefined;
+      chatter(s, ships.indexOf(s));
     } else {
       s.state = 'gone';
       lost++;
@@ -417,7 +436,12 @@ export function startLive(host: LiveHost): void {
     for (const p of planes) {
       if (p.state === 'idle') continue;
       const left = distanceKm(p.pos, p.target);
-      const go = PLANE_KMH * hours;
+      const dark = inStorm(p.pos);
+      if (dark !== !!p.dark) {
+        p.dark = dark;
+        if (p.state === 'out') say(`${clock()} Z · ${p.home.name} plane ${dark ? 'has flown into the storm. No contact.' : 'is through the storm.'}`);
+      }
+      const go = PLANE_KMH * hours * (dark ? STORM_DRAG : 1);
       if (go < left) {
         p.pos = destination(p.pos, bearing(p.pos, p.target), go);
         p.flown += go;
@@ -447,21 +471,36 @@ export function startLive(host: LiveHost): void {
     locks = locks.filter((l) => (l.age += dt) < LOCK_FADES_S);
 
     // What the antenna hears.
-    strength = 0;
-    hearing = null;
-    for (const s of quiet()) {
-      let sig = 0;
-      if (station && !deaf(station)) {
-        const reach = Math.max(0, Math.min(1, 1.25 - distanceKm(station.at, s.pos) / HEAR_KM));
-        sig = Math.exp(-((angle(deg, bearing(station.at, s.pos)) / LOBE_DEG) ** 2)) * reach;
-      }
-      s.loop?.set(sig ** 1.5 * 1.4);
-      if (sig > strength) {
-        strength = sig;
-        hearing = s;
+    strength = traffic = crackling = 0;
+    hearing = chatting = null;
+    const st = station;
+    const open = st && !deaf(st) && !stormed(st);
+    /** How well the beam picks up something at `p`: 1 dead ahead and close, 0 off the beam or out of range. */
+    const pickup = (p: LngLat, lobe = LOBE_DEG) =>
+      open ? Math.exp(-((angle(deg, bearing(st.at, p)) / lobe) ** 2)) * Math.max(0, Math.min(1, 1.25 - distanceKm(st.at, p) / HEAR_KM)) : 0;
+    for (const s of ships) {
+      if (s.state === 'quiet') {
+        const sig = pickup(s.pos);
+        s.loop?.set(sig ** 1.5 * 1.4);
+        if (sig > strength) {
+          strength = sig;
+          hearing = s;
+        }
+      } else if (s.state !== 'gone') {
+        // Everyone else is just talking. Quieter than a distress call, and it gives way to one.
+        const sig = pickup(s.pos);
+        s.chat?.set(sig ** 1.5 * 0.6);
+        if (sig > traffic) {
+          traffic = sig;
+          chatting = s;
+        }
       }
     }
-    hiss?.set(!station ? 0.12 : deaf(station) ? 0.75 : 0.5 - 0.4 * strength);
+    // Storms are heard as crackle from their own direction, and deafeningly from underneath.
+    for (const storm of storms) if (storm.r > 60) crackling = Math.max(crackling, pickup(storm.c, 16));
+    if (st && stormed(st)) crackling = 1;
+    crackle?.set(crackling * 0.55);
+    hiss?.set(!st ? 0.12 : deaf(st) ? 0.75 : 0.5 - 0.4 * Math.max(strength, traffic * 0.6));
 
     if (!over && t > SHIFT_S && !quiet().length && !ships.some((s) => s.doomed && s.state === 'ok')) finish();
   }
@@ -503,8 +542,9 @@ export function startLive(host: LiveHost): void {
     set('lv-locks', locks.map((l) => line(ray(l.from, l.deg), { color: l.color, fade: Math.max(0.12, 1 - l.age / LOCK_FADES_S) })));
     set('lv-beam', station ? [line(ray(station.at, deg), { w: 1.5 + 5 * strength, o: 0.35 + 0.6 * strength })] : []);
     const flying = planes.filter((p) => p.state !== 'idle');
-    set('lv-planes', flying.map((p) => point(p.pos)));
-    set('lv-routes', flying.map((p) => line(greatCircle(p.pos, p.target, 24))));
+    set('lv-planes', flying.map((p) => point(p.pos, { o: p.dark ? 0.35 : 1 })));
+    // No contact, no track: a plane inside a storm is flying on its last orders.
+    set('lv-routes', flying.filter((p) => !p.dark).map((p) => line(greatCircle(p.pos, p.target, 24))));
   }
 
   // ---------------------------------------------------------------- the desk
@@ -519,7 +559,7 @@ export function startLive(host: LiveHost): void {
     const centre = view.map.getCenter();
     markers.forEach((m, i) => {
       const el = m.getElement();
-      el.classList.toggle('deaf', deaf(STATIONS[i]));
+      el.classList.toggle('deaf', deaf(STATIONS[i]) || stormed(STATIONS[i]));
       el.style.display = distanceKm([centre.lng, centre.lat], STATIONS[i].at) < 8600 ? '' : 'none';
     });
     $('#lv-score').textContent = `${saved} found · ${lost} lost`;
@@ -536,24 +576,30 @@ export function startLive(host: LiveHost): void {
     $('#lv-station').textContent = station ? station.name : 'No station';
     $('#lv-deg').textContent = station ? `${String(Math.round(deg) % 360).padStart(3, '0')}°` : '---';
     $('#lv-needle').style.transform = `rotate(${deg}deg)`;
-    const shown = Math.max(0, Math.min(1, strength + (station ? (Math.random() - 0.5) * 0.05 : 0)));
+    const shown = Math.max(0, Math.min(1, Math.max(strength, traffic * 0.5) + (station ? (Math.random() - 0.5) * 0.05 : 0)));
     $('#lv-meter').style.width = `${shown * 100}%`;
     $('#lv-hear').textContent = !station
       ? ''
       : deaf(station)
         ? 'Deaf. Nothing but the flare.'
-        : strength > 0.55 && hearing
-          ? `That is ${hearing.name}.`
-          : strength > 0.2
-            ? 'Something there…'
-            : 'Static.';
+        : stormed(station)
+          ? 'Lightning overhead. Nothing but crackle.'
+          : strength > 0.55 && hearing
+            ? `Distress: ${hearing.name}.`
+            : strength > 0.2
+              ? 'Something faint, and frightened…'
+              : traffic > 0.5 && chatting
+                ? `Routine traffic: ${chatting.name}.`
+                : crackling > 0.4
+                  ? 'Storm crackle.'
+                  : 'Static.';
     ($('#lv-lock') as HTMLButtonElement).disabled = !station;
 
     const fresh = locks.filter((l) => l.age < LOCK_FADES_S);
     $('#lv-hint').textContent = !quiet().length
       ? 'Watch the lanes. Storms are where ships go quiet.'
-      : !station || deaf(station)
-        ? `Pick a station near the ring where the ship was last seen${flare ? ', south of the flare' : ''}.`
+      : !station || deaf(station) || stormed(station)
+        ? `Pick a station near the ring where the ship was last seen${flare ? ', south of the flare' : station && stormed(station) ? ', clear of the storm' : ''}.`
         : fresh.length === 0
           ? 'Swing the antenna until the voice is loudest, then lock the bearing.'
           : fresh.length === 1
@@ -573,11 +619,19 @@ export function startLive(host: LiveHost): void {
         .filter((x) => x.km < PLANE_RANGE_KM / 2)
         .sort((a, b) => a.km - b.km)
         .slice(0, 3);
-      const out = planes.filter((p) => p.state === 'out' && p.flown + distanceKm(p.pos, m) + distanceKm(m, p.home.at) < PLANE_RANGE_KM);
-      const eta = (km: number) => `${Math.max(1, Math.round((km / PLANE_KMH) * (60 / GAME_MIN_PER_SEC)))} s`;
+      // A plane inside a storm cannot be told anything.
+      const out = planes.filter((p) => p.state === 'out' && !p.dark && p.flown + distanceKm(p.pos, m) + distanceKm(m, p.home.at) < PLANE_RANGE_KM);
+      /** Flying time from a to the mark, counting how much of the way lies under storms as they stand now. */
+      const eta = (a: LngLat) => {
+        const path = greatCircle(a, m, 24);
+        const km = distanceKm(a, m);
+        const slow = path.filter(inStorm).length / path.length;
+        const secs = ((km * (1 - slow) + (km * slow) / STORM_DRAG) / PLANE_KMH) * (60 / GAME_MIN_PER_SEC);
+        return `${Math.max(1, Math.round(secs))} s${slow > 0.25 ? ' · through the storm' : ''}`;
+      };
       sendHtml =
-        out.map((p) => `<button class="btn sm" data-plane="${p.home.id}">Turn the ${esc(p.home.name)} plane · ${eta(distanceKm(p.pos, m))}</button>`).join('') +
-        idle.map((x) => `<button class="btn sm" data-plane="${x.p.home.id}">Launch from ${esc(x.p.home.name)} · ${eta(x.km)}</button>`).join('');
+        out.map((p) => `<button class="btn sm" data-plane="${p.home.id}">Turn the ${esc(p.home.name)} plane · ${eta(p.pos)}</button>`).join('') +
+        idle.map((x) => `<button class="btn sm" data-plane="${x.p.home.id}">Launch from ${esc(x.p.home.name)} · ${eta(x.p.home.at)}</button>`).join('');
       if (!sendHtml) sendHtml = '<p class="lv-none">No plane can reach that mark.</p>';
     }
     if (sendHtml !== lastSend) send$.innerHTML = lastSend = sendHtml;
@@ -642,6 +696,8 @@ export function startLive(host: LiveHost): void {
   view.pinEnabled = true;
   view.onPin = (p) => (mark = p);
   const hiss = sound.hissLoop();
+  const crackle = sound.crackleLoop();
+  ships.forEach(chatter);
   sound.setBed(false);
   $('#lv-end').hidden = true;
   $('#lv-night').textContent = night.name;
@@ -702,7 +758,11 @@ export function startLive(host: LiveHost): void {
     cancelAnimationFrame(raf);
     listeners.abort();
     hiss?.stop();
-    ships.forEach((s) => s.loop?.stop());
+    crackle?.stop();
+    ships.forEach((s) => {
+      s.loop?.stop();
+      s.chat?.stop();
+    });
     markers.forEach((m) => m.remove());
     for (const id of SOURCES) set(id, []);
     view.onPin = oldPin;

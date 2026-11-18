@@ -2256,6 +2256,246 @@
     0.0,
     0.22
    ]
+  },
+  "beb78def": {
+   "label": "~caller-a",
+   "voice": "Riya",
+   "score": 1.0,
+   "seconds": 3.35,
+   "text": "All quiet here. The sea is flat and the tea is hot.",
+   "heard": "All quiet here, the sea is flat and the tea is hot.",
+   "quiet": [
+    0.0,
+    0.2
+   ]
+  },
+  "b1993a27": {
+   "label": "~caller-b",
+   "voice": "Raghav",
+   "score": 1.0,
+   "seconds": 3.54,
+   "text": "Cook says it is fish curry again. Third night running.",
+   "heard": "Cook says it is fish curry again, third night running.",
+   "quiet": [
+    0.0,
+    0.24
+   ]
+  },
+  "16044991": {
+   "label": "~operator-a",
+   "voice": "Aakash",
+   "score": 1.0,
+   "seconds": 4.81,
+   "text": "Passing a line of fishing boats to starboard. Lights everywhere.",
+   "heard": "passing a line of fishing boats to starboard, lights everywhere.",
+   "quiet": [
+    0.0,
+    0.38
+   ]
+  },
+  "02411556": {
+   "label": "~operator-b",
+   "voice": "Nisha",
+   "score": 0.989,
+   "seconds": 4.01,
+   "text": "The barometer is dropping. I do not like the look of that sky.",
+   "heard": "The brometer is dropping. I do not like the look of that sky.",
+   "quiet": [
+    0.0,
+    0.21
+   ]
+  },
+  "1eb8252b": {
+   "label": "~caller-b",
+   "voice": "Raghav",
+   "score": 1.0,
+   "seconds": 3.37,
+   "text": "Engine room reports all normal. Steady as she goes.",
+   "heard": "Engine room reports all normal, steady as she goes.",
+   "quiet": [
+    0.0,
+    0.24
+   ]
+  },
+  "66937a7a": {
+   "label": "~operator-a",
+   "voice": "Aakash",
+   "score": 0.979,
+   "seconds": 4.39,
+   "text": "Has anybody got the cricket score? We lost the signal at tea.",
+   "heard": "Has anybody got the cricket score? We lost the signal at T",
+   "quiet": [
+    0.0,
+    0.43
+   ]
+  },
+  "4611fafe": {
+   "label": "~caller-a",
+   "voice": "Riya",
+   "score": 0.976,
+   "seconds": 3.81,
+   "text": "Routine check. All well on board, nothing to report.",
+   "heard": "Routing check, all well on board, nothing to report.",
+   "quiet": [
+    0.0,
+    0.21
+   ]
+  },
+  "cf9874df": {
+   "label": "~operator-b",
+   "voice": "Nisha",
+   "score": 1.0,
+   "seconds": 4.33,
+   "text": "The swell is building from the south west. We are securing the deck.",
+   "heard": "The swell is building from the southwest. We are securing the deck.",
+   "quiet": [
+    0.0,
+    0.2
+   ]
+  },
+  "3d985b11": {
+   "label": "~caller-a",
+   "voice": "Riya",
+   "score": 0.933,
+   "seconds": 4.05,
+   "text": "We have dolphins on the bow. The whole crew is out watching.",
+   "heard": "VF dolphins on the bow, the whole crew is out watching.",
+   "quiet": [
+    0.0,
+    0.2
+   ]
+  },
+  "ef9c0aa6": {
+   "label": "~operator-a",
+   "voice": "Aakash",
+   "score": 1.0,
+   "seconds": 3.89,
+   "text": "The moon is up. You could read a chart by it tonight.",
+   "heard": "The moon is up you could read a chart by it tonight",
+   "quiet": [
+    0.0,
+    0.38
+   ]
+  },
+  "dcc17649": {
+   "label": "~caller-b",
+   "voice": "Raghav",
+   "score": 1.0,
+   "seconds": 3.66,
+   "text": "Changing the watch now. Good night to anyone listening.",
+   "heard": "Changing the watch now. Good night to anyone listening.",
+   "quiet": [
+    0.0,
+    0.24
+   ]
+  },
+  "c238efce": {
+   "label": "~operator-b",
+   "voice": "Nisha",
+   "score": 1.0,
+   "seconds": 3.81,
+   "text": "Rain is coming through in sheets. We cannot see a thing.",
+   "heard": "Rain is coming through in sheets. We cannot see a thing.",
+   "quiet": [
+    0.0,
+    0.19
+   ]
+  },
+  "6857cb24": {
+   "label": "~operator-a",
+   "voice": "Aakash",
+   "score": 1.0,
+   "seconds": 4.74,
+   "text": "Radar shows weather ahead. We are altering course to go around it.",
+   "heard": "Radar shows weather ahead. We are altering course to go around it.",
+   "quiet": [
+    0.0,
+    0.49
+   ]
+  },
+  "8f3360ea": {
+   "label": "~caller-a",
+   "voice": "Riya",
+   "score": 1.0,
+   "seconds": 3.88,
+   "text": "Somebody tell the chief his music is too loud again.",
+   "heard": "Somebody tell the chief his music is too loud again.",
+   "quiet": [
+    0.0,
+    0.21
+   ]
+  },
+  "b6327239": {
+   "label": "~caller-b",
+   "voice": "Raghav",
+   "score": 1.0,
+   "seconds": 3.19,
+   "text": "Cargo is secure. We are making good speed for home.",
+   "heard": "Cargo is secure. We are making good speed for home.",
+   "quiet": [
+    0.0,
+    0.24
+   ]
+  },
+  "17ed521d": {
+   "label": "~operator-b",
+   "voice": "Nisha",
+   "score": 1.0,
+   "seconds": 3.46,
+   "text": "Is that lightning to the north? I am counting the seconds.",
+   "heard": "Is that lightning to the north? I am counting the seconds.",
+   "quiet": [
+    0.0,
+    0.24
+   ]
+  },
+  "e8de8ef3": {
+   "label": "~caller-a",
+   "voice": "Riya",
+   "score": 1.0,
+   "seconds": 3.61,
+   "text": "Night shift, this is a friendly ship. Just saying hello.",
+   "heard": "Night shift, this is a friendly ship, just saying hello.",
+   "quiet": [
+    0.0,
+    0.2
+   ]
+  },
+  "dbac1669": {
+   "label": "~operator-a",
+   "voice": "Aakash",
+   "score": 1.0,
+   "seconds": 3.88,
+   "text": "We are out of milk powder. Morale is suffering.",
+   "heard": "We are out of milk powder, morale is suffering.",
+   "quiet": [
+    0.0,
+    0.46
+   ]
+  },
+  "cdc30f98": {
+   "label": "~operator-b",
+   "voice": "Nisha",
+   "score": 0.981,
+   "seconds": 4.34,
+   "text": "The stars are out. The second mate is practising with the sextant.",
+   "heard": "The stars are out. The second mate is practicing with the sextant.",
+   "quiet": [
+    0.0,
+    0.19
+   ]
+  },
+  "5d1aca6e": {
+   "label": "~caller-b",
+   "voice": "Raghav",
+   "score": 1.0,
+   "seconds": 3.02,
+   "text": "Nothing out here but us and the dark. All well.",
+   "heard": "Nothing out here but us and the dark, all well.",
+   "quiet": [
+    0.0,
+    0.28
+   ]
   }
  }
 }
