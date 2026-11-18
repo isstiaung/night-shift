@@ -148,3 +148,15 @@ Because step 1 keys on exact text, and clue text is computed from positions, cha
 - MapLibre v6 loads its web worker relative to its own module, which Vite's
   dependency pre-bundling breaks. `map.ts` imports the worker file with `?url`
   and calls `setWorkerUrl()`. Don't remove that.
+
+## Open water (`src/live.ts`)
+
+A self-contained real-time mode with its own screen (`#live`, phase `live`). `main.ts`
+only hands it the map and takes back the score. One `requestAnimationFrame` loop steps a
+small simulation (ships along great-circle lanes, storms, planes, drifting casualties) and
+redraws GeoJSON layers prefixed `lv-`. Each call is scheduled: a storm blooms on a chosen
+ship's course a few seconds before that ship goes quiet, and ships are chosen so that two
+stations can take crossing bearings. The antenna is a gain curve: each quiet ship's looped
+voice gets louder as the beam's bearing nears the ship's true bearing, and fainter with
+range (`voiceLoop` and `hissLoop` in `sound.ts`). The signal bar shows the same number, so
+the mode is playable muted. Nothing is saved mid-shift; only the best score is kept.

@@ -327,3 +327,64 @@ export function transmit(grade: 'fix' | 'near' | 'lost') {
     tone(196, after, 0.5, 0.08, 'triangle');
   }
 }
+
+// ------------------------------------------------------------------ steered sound (the antenna)
+
+/** A sound that keeps playing while something else steers how loud it is. */
+export interface Loop {
+  set(level: number): void;
+  stop(): void;
+}
+
+function steered(dest: GainNode, start: (into: GainNode) => Promise<AudioScheduledSourceNode | null>): Loop {
+  const g = ctx!.createGain();
+  g.gain.value = 0;
+  g.connect(dest);
+  let src: AudioScheduledSourceNode | null = null;
+  let stopped = false;
+  void start(g).then((s) => {
+    if (stopped) s?.stop();
+    else src = s;
+  });
+  return {
+    set: (level) => ctx && g.gain.setTargetAtTime(Math.max(0, level), ctx.currentTime, 0.04),
+    stop: () => {
+      stopped = true;
+      if (!ctx) return;
+      g.gain.setTargetAtTime(0, ctx.currentTime, 0.05);
+      src?.stop(ctx.currentTime + 0.3);
+    },
+  };
+}
+
+/** Receiver hiss whose level follows the antenna. Null until sound has been unlocked. */
+export function hissLoop(): Loop | null {
+  if (!ctx || !fxBus) return null;
+  return steered(fxBus, async (into) => {
+    const src = ctx!.createBufferSource();
+    src.buffer = noiseBuffer(ctx!, 2);
+    src.loop = true;
+    const band = ctx!.createBiquadFilter();
+    band.type = 'bandpass';
+    band.frequency.value = 1900;
+    band.Q.value = 0.5;
+    src.connect(band).connect(into);
+    src.start();
+    return src;
+  });
+}
+
+/** One of the recorded caller phrases, said over and over: someone calling into the dark. */
+export function voiceLoop(voice: string, bit: string): Loop | null {
+  if (!ctx || !voiceBus) return null;
+  return steered(voiceBus, async (into) => {
+    const buf = await clip(partKey(voice, bit));
+    if (!buf || !ctx) return null;
+    const src = ctx.createBufferSource();
+    src.buffer = buf;
+    src.loop = true;
+    src.connect(into);
+    src.start();
+    return src;
+  });
+}

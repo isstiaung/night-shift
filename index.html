@@ -246,6 +246,43 @@
       </div>
     </aside>
 
+    <!-- Open water: the live shift -->
+    <section class="live" id="live" hidden aria-label="Open water">
+      <div class="lv-top">
+        <button class="back" id="lv-back">← The board</button>
+        <div class="lv-row"><b class="lv-title">Open water</b><span id="lv-clock"></span><span id="lv-score"></span></div>
+        <div class="lv-bar"><i id="lv-shift"></i></div>
+        <ul class="lv-calls" id="lv-calls"></ul>
+        <ul class="lv-feed" id="lv-feed" aria-live="polite"></ul>
+      </div>
+      <div class="lv-desk">
+        <div class="lv-dial" id="lv-dial" role="slider" aria-label="Antenna bearing" tabindex="0">
+          <span class="lv-n">N</span><i id="lv-needle"></i>
+        </div>
+        <div class="lv-read">
+          <div class="lv-row"><b id="lv-station"></b><span class="lv-deg" id="lv-deg"></span></div>
+          <div class="lv-bar sig"><i id="lv-meter"></i></div>
+          <div class="lv-hear" id="lv-hear"></div>
+          <div class="lv-row">
+            <button class="btn xs" id="lv-minus" aria-label="One degree left">−1°</button>
+            <button class="btn xs" id="lv-plus" aria-label="One degree right">+1°</button>
+            <button class="btn sm primary" id="lv-lock">Lock bearing</button>
+          </div>
+        </div>
+        <p class="lv-hint" id="lv-hint"></p>
+        <div class="lv-send" id="lv-send"></div>
+      </div>
+      <div class="lv-end" id="lv-end" hidden>
+        <p class="kicker">Open water · end of shift</p>
+        <h1 id="lv-end-title"></h1>
+        <p id="lv-end-text"></p>
+        <div class="title-actions">
+          <button class="btn primary" id="lv-again">Another shift</button>
+          <button class="btn ghost" id="lv-end-back">Back to the board</button>
+        </div>
+      </div>
+    </section>
+
     <!-- Ending -->
     <section class="ending" id="ending" hidden>
       <p class="kicker" id="end-kicker"></p>

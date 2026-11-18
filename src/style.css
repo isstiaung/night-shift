@@ -1613,3 +1613,235 @@ body[data-phase='title'] .nb-toggle.snd {
   opacity: 0.35;
   text-decoration: line-through;
 }
+
+/* ---------------------------------------------------------- open water (live shift) */
+body:not([data-phase='live']) .live {
+  display: none;
+}
+.live {
+  position: fixed;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+}
+.lv-top,
+.lv-desk,
+.lv-end {
+  position: absolute;
+  pointer-events: auto;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--panel);
+  backdrop-filter: blur(14px);
+}
+.lv-top {
+  top: 16px;
+  left: 16px;
+  width: min(340px, calc(100vw - 32px));
+  padding: 14px 16px;
+  display: grid;
+  gap: 10px;
+}
+.lv-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 500 12px var(--mono);
+  color: var(--ink-2);
+}
+.lv-row > :last-child {
+  margin-left: auto;
+}
+.lv-title {
+  font: 500 20px var(--serif);
+  font-style: italic;
+  color: var(--ink);
+}
+.lv-bar {
+  height: 5px;
+  border-radius: 3px;
+  background: var(--line);
+  overflow: hidden;
+}
+.lv-bar i {
+  display: block;
+  height: 100%;
+  background: var(--ink-3);
+}
+.lv-bar.sig {
+  height: 10px;
+}
+.lv-bar.sig i {
+  background: linear-gradient(90deg, var(--teal), var(--amber));
+}
+.lv-calls,
+.lv-feed {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.lv-calls li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 500 13px var(--mono);
+  color: var(--c);
+}
+.lv-batt {
+  flex: 1;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--line);
+  overflow: hidden;
+}
+.lv-batt i {
+  display: block;
+  height: 100%;
+  background: var(--c);
+}
+.lv-batt i.low {
+  background: var(--red);
+}
+.lv-none {
+  color: var(--ink-3);
+  font: 12px var(--mono);
+  margin: 0;
+}
+.lv-feed li {
+  font-size: 12.5px;
+  color: var(--ink-2);
+}
+.lv-feed li:first-child {
+  color: var(--ink);
+}
+.lv-desk {
+  left: 50%;
+  bottom: 64px;
+  transform: translateX(-50%);
+  width: min(430px, calc(100vw - 24px));
+  padding: 14px;
+  display: grid;
+  grid-template-columns: 112px 1fr;
+  gap: 10px 14px;
+  align-items: center;
+}
+.lv-dial {
+  position: relative;
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  border: 2px solid var(--line);
+  background: radial-gradient(circle, rgba(94, 230, 208, 0.08), transparent 70%);
+  cursor: grab;
+  touch-action: none;
+}
+.lv-dial:active {
+  cursor: grabbing;
+}
+.lv-n {
+  position: absolute;
+  top: 3px;
+  left: 50%;
+  transform: translateX(-50%);
+  font: 500 10px var(--mono);
+  color: var(--ink-3);
+}
+.lv-dial i {
+  position: absolute;
+  left: calc(50% - 1.5px);
+  bottom: 50%;
+  width: 3px;
+  height: 46%;
+  border-radius: 2px;
+  background: #fff3c4;
+  box-shadow: 0 0 10px rgba(255, 207, 107, 0.7);
+  transform-origin: 50% 100%;
+}
+.lv-read {
+  display: grid;
+  gap: 8px;
+}
+.lv-read b {
+  color: var(--ink);
+  font: 600 14px var(--sans);
+}
+.lv-deg {
+  font: 500 20px var(--mono);
+  color: var(--amber);
+}
+.lv-hear {
+  min-height: 16px;
+  font: 12px var(--mono);
+  color: var(--ink-2);
+}
+.lv-hint,
+.lv-send {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+.lv-hint {
+  font-size: 13px;
+  color: var(--ink-2);
+}
+.lv-send {
+  display: grid;
+  gap: 6px;
+}
+.lv-send .btn {
+  width: 100%;
+  text-align: left;
+}
+.lv-end {
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(460px, calc(100vw - 32px));
+  padding: 28px;
+  text-align: center;
+}
+.lv-end[hidden] {
+  display: none;
+}
+.lv-st {
+  cursor: pointer;
+  pointer-events: auto;
+}
+.lv-st.sel .place-dot {
+  background: var(--amber);
+  box-shadow: 0 0 0 5px rgba(255, 181, 71, 0.25);
+}
+body[data-phase='live'] .maplibregl-canvas {
+  cursor: crosshair;
+}
+@media (max-width: 899px) {
+  .lv-top {
+    top: 8px;
+    left: 8px;
+    right: 8px;
+    width: auto;
+    padding: 10px 12px;
+    gap: 6px;
+  }
+  .lv-feed li:not(:first-child) {
+    display: none;
+  }
+  .lv-desk {
+    bottom: calc(8px + env(safe-area-inset-bottom));
+    grid-template-columns: 92px 1fr;
+  }
+  .lv-dial {
+    width: 92px;
+    height: 92px;
+  }
+}
+
+@media (min-width: 900px) {
+  .lv-desk {
+    left: auto;
+    right: 16px;
+    bottom: 16px;
+    transform: none;
+  }
+}

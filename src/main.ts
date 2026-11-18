@@ -1,6 +1,7 @@
 import './style.css';
 import { fmtKm, hhmm, R_KM, sunPosition, type LngLat } from './geo';
 import { PLOT_COLORS, StoryMap, type Plot } from './map';
+import { startLive } from './live';
 import * as sound from './sound';
 import {
   buildUniverse,
@@ -39,7 +40,7 @@ const COARSE = matchMedia('(pointer: coarse)').matches;
 const MARK_HINT = `${COARSE ? 'Tap' : 'Click'} the map to mark the position`;
 const TOOLS: Tool[] = ['bearing', 'ring', 'sun', 'sextant'];
 
-type Phase = 'title' | 'board' | 'compose' | 'play' | 'result' | 'blocked' | 'ending';
+type Phase = 'title' | 'board' | 'compose' | 'play' | 'result' | 'blocked' | 'ending' | 'live';
 const phase = () => document.body.dataset.phase as Phase;
 const setPhase = (p: Phase) => (document.body.dataset.phase = p);
 
@@ -71,6 +72,8 @@ interface Save {
     /** Tonight's questions: which were asked and how much battery is left, so leaving does not refill it. */
     ask?: { key: string; asked: number[]; secs: number };
   };
+  /** Open water: most ships found in one shift. */
+  live?: { best: number };
   /** Encoded signals: ones you received and ones you made. */
   signals: string[];
   /** Ids of the signals this player composed. */
@@ -256,7 +259,14 @@ function showBoard() {
       <span class="case-title">The Watch</span>
       <span class="case-tag">${watchOpen ? `A new stranger every night, and the nights get harder. Tonight: ${esc(watchTier(w.level).toLowerCase())}.` : 'No signal yet.'}</span>
       <span class="case-foot"><span class="case-status">${watchOpen ? `streak ${w.streak} · best ${w.best}` : ''}</span><span class="case-status">${watchOpen ? `Night ${w.level}` : `Opens after ${esc(storyById('kestrel').title)}`}</span></span>
+    </button>` +
+    `<button class="case live-card" id="live-btn">
+      <span class="case-dates">Live · six minutes</span>
+      <span class="case-title">Open water</span>
+      <span class="case-tag">The whole ocean, in real time. Ships sail into storms and go quiet. Swing the antenna to find them and send the planes.</span>
+      <span class="case-foot"><span class="case-status">${save.live?.best ? `best shift: ${save.live.best} found` : 'new'}</span><span class="case-status">▶</span></span>
     </button>`;
+  $('#live-btn').addEventListener('click', startOpenWater);
   $('#watch-btn').addEventListener('click', startWatch);
   $('#drill-btn').addEventListener('click', startDrill);
   const replies = save.replies.map(decodeReply).filter((r) => !!r);
@@ -355,6 +365,23 @@ function startDrill() {
   story = theDrill.story;
   save.stories.drill = { chapter: 0, results: [] };
   startChapter(0);
+}
+
+/** The live shift. It runs itself; this only hands it the map and takes back the score. */
+function startOpenWater() {
+  sound.unlock();
+  stopDrift?.();
+  setPhase('live');
+  startLive({
+    view,
+    leniency: LENIENCY[save.profile.level],
+    best: save.live?.best ?? 0,
+    finished: (found) => {
+      save.live = { best: Math.max(save.live?.best ?? 0, found) };
+      persist();
+    },
+    exit: showBoard,
+  });
 }
 
 /** Tonight's generated signal. A failed night is reshuffled, not repeated. */

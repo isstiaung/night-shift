@@ -106,6 +106,21 @@ miss resets the streak and gives you a different signal for the same night. Nigh
 N is the same signal for every player, so the result screen has **Copy my result**:
 a three-line summary (night, distance off, streak) to paste to a friend.
 
+### Open water
+
+A live shift of about six minutes, open from the start. The globe runs on its own
+clock: ships work the lanes, storms bloom and drift, the night line sweeps round.
+A ship that sails into a storm goes quiet and starts to drift.
+
+1. Click a listening station near the ring where the ship was last seen.
+2. Drag the antenna dial (or use the arrow keys). The voice comes out of the static
+   and the signal bar rises as the beam crosses the ship. **Lock bearing** (Space).
+3. Do the same from a second station, then click the map where the lines cross.
+4. Launch a search plane. If the ship has drifted, mark again and turn the plane.
+
+Each ship's battery lasts a couple of minutes, and several can be quiet at once.
+Speeds are not realistic: a day passes in six minutes.
+
 ### Composing, sharing and replying
 
 On the board, choose **Compose a signal**.
@@ -135,6 +150,7 @@ src/main.ts       flow, instruments UI, notebook, profile, composer, save/load
 src/story.ts      the cases, persona, the Watch generator, the shared-case format, grading
 src/map.ts        the globe: instrument layers, markers, camera
 src/geo.ts        spherical maths: bearings, great circles, sun position
+src/live.ts       Open water: the real-time shift (ships, storms, antenna, planes)
 src/sound.ts      radio sound: recorded voices, plus hiss and beeps synthesised with Web Audio
 src/voiceparts.ts how run-time lines (The Watch, player cases) break into recorded pieces
 public/voice/     the recordings, one MP3 per line or piece
