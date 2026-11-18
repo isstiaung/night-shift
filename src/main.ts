@@ -410,6 +410,7 @@ $('#mtabs').addEventListener('click', (e) => {
   coach();
 });
 setPanel('story');
+$('#ask-pill').addEventListener('click', () => setPanel('story'));
 
 // ------------------------------------------------------------------ tutorial coach
 /**
@@ -463,6 +464,7 @@ function startChapter(i: number) {
   stopDrift?.();
   clearTimeout(revealTimer);
   clearInterval(askTimer);
+  $('#ask-pill').hidden = true;
   chapter = story.chapters[i];
   plots = [];
   pin = null;
@@ -602,8 +604,10 @@ function openAsks() {
   for (const i of kept?.asked ?? []) if (a.options[i]) answer(i);
   askedCount = state.asked.length;
   const left = () => a.budget - state.asked.length;
+  const pill = $('#ask-pill');
   const close = (text: string) => {
     clearInterval(askTimer);
+    pill.hidden = true;
     state.secs = 0;
     persist();
     foot.innerHTML = '';
@@ -622,6 +626,12 @@ function openAsks() {
     bar.style.width = `${(100 * state.secs) / total}%`;
     bar.classList.toggle('low', state.secs / total < 0.25);
     $('#asks-left').textContent = `${left()} ${left() === 1 ? 'question' : 'questions'} left`;
+    // The same reading for phones, where plotting means leaving the logbook.
+    pill.hidden = false;
+    const pbar = $('#ask-pill-bar');
+    pbar.style.width = bar.style.width;
+    pbar.classList.toggle('low', state.secs / total < 0.25);
+    $('#ask-pill-left').textContent = `${left()} left · ask`;
   };
   show();
   foot.querySelectorAll<HTMLButtonElement>('[data-ask]').forEach((btn) =>
@@ -638,7 +648,10 @@ function openAsks() {
   );
   askTimer = window.setInterval(() => {
     // Gone to the board, or transmitted: the night is no longer waiting on questions.
-    if (chapter !== mine || phase() !== 'play') return clearInterval(askTimer);
+    if (chapter !== mine || phase() !== 'play') {
+      pill.hidden = true;
+      return clearInterval(askTimer);
+    }
     state.secs--;
     if (state.secs % 5 === 0) persist();
     if (state.secs > 0) show();
