@@ -121,6 +121,14 @@ A ship that sails into a storm goes quiet and starts to drift.
 Each ship's battery lasts a couple of minutes, and several can be quiet at once.
 Speeds are not realistic: a day passes in six minutes.
 
+Nights differ. Your first four shifts are an ordinary night, a hurricane (one huge
+storm over a busy basin), a convoy (four ships that go quiet together) and a solar
+flare (stations north of 35° go deaf for a while); after that the night is random.
+
+The ocean remembers. A ship you found is drawn in teal and says good evening on a
+later shift. A ship nobody reached is marked where it was lost, and a new ship
+takes its lane.
+
 ### Composing, sharing and replying
 
 On the board, choose **Compose a signal**.

@@ -1,7 +1,7 @@
 import './style.css';
 import { fmtKm, hhmm, R_KM, sunPosition, type LngLat } from './geo';
 import { PLOT_COLORS, StoryMap, type Plot } from './map';
-import { startLive } from './live';
+import { freshMemory, startLive, type LiveMemory } from './live';
 import * as sound from './sound';
 import {
   buildUniverse,
@@ -72,8 +72,8 @@ interface Save {
     /** Tonight's questions: which were asked and how much battery is left, so leaving does not refill it. */
     ask?: { key: string; asked: number[]; secs: number };
   };
-  /** Open water: most ships found in one shift. */
-  live?: { best: number };
+  /** Open water: best shift, and the ships that carry over between shifts. */
+  live?: Partial<LiveMemory>;
   /** Encoded signals: ones you received and ones you made. */
   signals: string[];
   /** Ids of the signals this player composed. */
@@ -372,14 +372,14 @@ function startOpenWater() {
   sound.unlock();
   stopDrift?.();
   setPhase('live');
+  // Older saves only have the best score; fill in the rest.
+  const memory: LiveMemory = { ...freshMemory(), ...save.live };
+  save.live = memory;
   startLive({
     view,
     leniency: LENIENCY[save.profile.level],
-    best: save.live?.best ?? 0,
-    finished: (found) => {
-      save.live = { best: Math.max(save.live?.best ?? 0, found) };
-      persist();
-    },
+    memory,
+    remember: persist,
     exit: showBoard,
   });
 }

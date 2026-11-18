@@ -7,7 +7,7 @@
  */
 import type { GeoJSONSource } from 'maplibre-gl';
 import * as maplibregl from 'maplibre-gl';
-import { bearing, destination, distanceKm, fmtKm, greatCircle, hhmm, splitAntimeridian, type LngLat } from './geo';
+import { bearing, destination, distanceKm, fmtKm, greatCircle, hhmm, splitAntimeridian, sunAltitude, type LngLat } from './geo';
 import { PLOT_COLORS, type StoryMap } from './map';
 import * as sound from './sound';
 import { STATIONS, WATCH_TROUBLE, type Place } from './story';
@@ -26,6 +26,25 @@ const BATTERY_S = 140;
 const LOCK_FADES_S = 70;
 /** When each ship goes quiet, in seconds into the shift. */
 const CALLS_AT = [10, 62, 108, 150, 190, 228, 262];
+/** Stations north of this hear nothing while a solar flare is on. */
+const FLARE_LAT = 35;
+const FLARE_FROM = 70;
+const FLARE_TO = 210;
+
+/** Not every night is the same night. The first four shifts meet each kind once. */
+const NIGHTS = [
+  { id: 'calm', name: 'An ordinary night', blurb: 'Storms come and go. Ships go quiet one at a time.' },
+  { id: 'hurricane', name: 'Hurricane night', blurb: 'One enormous storm, and every ship near it is in trouble.' },
+  { id: 'convoy', name: 'Convoy night', blurb: 'Four ships are sailing together. If they go quiet, they go together.' },
+  { id: 'flare', name: 'Solar flare', blurb: 'The sun is restless. The northern stations will go deaf for a while.' },
+] as const;
+/** Where a hurricane sits, and the lanes (by index) that run under it. */
+const BASINS: { c: LngLat; lanes: number[] }[] = [
+  { c: [-42, 36], lanes: [0, 1, 2] },
+  { c: [96, -26], lanes: [7, 8, 11] },
+];
+/** Lanes long and open enough for a convoy. */
+const CONVOY_LANES = [1, 7, 8, 12, 17];
 const SHIFT_S = 330;
 const STORM_WARNING_S = 16;
 
@@ -44,10 +63,29 @@ const LANES: [string, string][] = [
   ['tyo', 'hnl'], ['hnl', 'ppt'], ['hnl', 'anc'], ['ppt', 'akl'], ['akl', 'hob'], ['lim', 'ppt'], ['hnl', 'lim'], ['akl', 'hnl'],
 ];
 const NAMES = ['Bulbul', 'Koel', 'Hornbill', 'Sarus', 'Neelkanth', 'Chakor', 'Hudhud', 'Baaz', 'Papiha', 'Titar', 'Shikra', 'Mayura', 'Maina', 'Cheel', 'Bagula', 'Tota', 'Garud', 'Saras', 'Kabutar', 'Lalmunia'];
+/** Names for ships that replace ones that were lost, and for extra ships on busy nights. */
+const MORE_NAMES = ['Chatak', 'Dhanesh', 'Kastura', 'Tithiri', 'Bater', 'Dayal', 'Harial', 'Munia', 'Ghughu', 'Sarang', 'Kokil', 'Hansa', 'Shama', 'Doyel', 'Basant', 'Lavwa'];
 const AIRFIELDS = STATIONS.filter((s) => s.id !== 'cmb');
+const GEOMAGNETIC_POLES: LngLat[] = [[-72.7, 80.7], [107.3, -80.7]];
+/** Big cities, for lights on the night side. */
+const CITIES: LngLat[] = [
+  [-74, 40.7], [-118.2, 34.1], [-87.6, 41.9], [-95.4, 29.8], [-79.4, 43.7], [-99.1, 19.4], [-80.2, 25.8], [-122.4, 37.8], [-123.1, 49.3], [-77, 38.9],
+  [-46.6, -23.5], [-43.2, -22.9], [-58.4, -34.6], [-77, -12], [-74.1, 4.7], [-70.7, -33.4], [-66.9, 10.5], [-38.5, -12.9], [-82.4, 23.1],
+  [-0.1, 51.5], [2.35, 48.9], [13.4, 52.5], [-3.7, 40.4], [12.5, 41.9], [37.6, 55.8], [28.98, 41], [23.7, 38], [4.9, 52.4], [18.1, 59.3], [30.5, 50.5], [-9.1, 38.7], [16.4, 48.2], [21, 52.2],
+  [31.2, 30], [3.4, 6.5], [28, -26.2], [36.8, -1.3], [18.4, -33.9], [-7.6, 33.6], [38.7, 9], [32.6, 15.6], [13.2, -8.8], [39.3, -6.8], [-17.5, 14.7], [-0.2, 5.6],
+  [72.9, 19.1], [77.2, 28.6], [88.4, 22.6], [80.3, 13.1], [77.6, 13], [78.5, 17.4], [67, 24.9], [74.3, 31.5], [90.4, 23.8], [79.9, 6.9], [85.3, 27.7],
+  [51.4, 35.7], [44.4, 33.3], [46.7, 24.7], [55.3, 25.3], [69.2, 41.3], [76.9, 43.2],
+  [116.4, 39.9], [121.5, 31.2], [113.3, 23.1], [114.2, 22.3], [104.1, 30.7], [139.7, 35.7], [135.5, 34.7], [127, 37.6], [121.5, 25], [120.98, 14.6], [106.8, -6.2], [103.8, 1.35], [100.5, 13.75], [106.7, 10.8], [101.7, 3.1], [96.2, 16.8],
+  [151.2, -33.9], [144.96, -37.8], [115.9, -31.95], [153, -27.5], [174.8, -36.85], [-157.9, 21.3], [-149.9, 61.2],
+];
 
 interface Ship {
   name: string;
+  /** Index into LANES for the ship that belongs to a lane; -1 for extras on a busy night. */
+  lane: number;
+  convoy?: boolean;
+  /** When a doomed ship goes quiet, in seconds into the shift. */
+  dueAt?: number;
   from: LngLat;
   course: number;
   len: number;
@@ -59,22 +97,38 @@ interface Ship {
   lastKnown?: LngLat;
   quietAt?: number;
   battery?: number;
+  /** What the battery started at. */
+  full?: number;
   drift?: number;
   color?: string;
   loop?: sound.Loop | null;
   /** The storm this ship is sailing into. */
   doomed?: Storm;
 }
-interface Storm { c: LngLat; r: number; full: number; hdg: number; age: number; life: number }
+interface Storm { c: LngLat; r: number; full: number; hdg: number; age: number; life: number; kmh: number }
 interface Plane { home: Place; pos: LngLat; target: LngLat; state: 'idle' | 'out' | 'back'; flown: number }
 interface Lock { from: LngLat; deg: number; age: number; color: string }
+
+/** What carries over from one shift to the next. Kept in the save file. */
+export interface LiveMemory {
+  best: number;
+  shifts: number;
+  /** Lane index to the name of the ship now working it, where the first ship was lost. */
+  fleet: Record<number, string>;
+  /** Ships you found, who say good evening. */
+  friends: string[];
+  /** Ships nobody reached, and where they were. */
+  lost: { name: string; at: LngLat }[];
+}
+export const freshMemory = (): LiveMemory => ({ best: 0, shifts: 0, fleet: {}, friends: [], lost: [] });
 
 export interface LiveHost {
   view: StoryMap;
   /** 1 is standard; more is more forgiving. */
   leniency: number;
-  best: number;
-  finished(saved: number, calls: number): void;
+  memory: LiveMemory;
+  /** Write the memory to disk: something worth remembering just happened. */
+  remember(): void;
   exit(): void;
 }
 
@@ -94,23 +148,38 @@ const ray = (from: LngLat, deg: number) => {
   return pts;
 };
 /** A circle on the ground. Longitudes are kept continuous so it can straddle the date line. */
-function disc(c: LngLat, km: number): GeoJSON.Feature {
+function disc(c: LngLat, km: number, props: Record<string, unknown> = {}): GeoJSON.Feature {
   const ring: LngLat[] = [];
   for (let b = 0; b <= 360; b += 10) {
     const [lng, lat] = destination(c, b, km);
     ring.push([lng + (lng - c[0] > 180 ? -360 : lng - c[0] < -180 ? 360 : 0), lat]);
   }
-  return { type: 'Feature', properties: {}, geometry: { type: 'Polygon', coordinates: [ring] } };
+  return { type: 'Feature', properties: props, geometry: { type: 'Polygon', coordinates: [ring] } };
 }
 
-const SOURCES = ['lv-lanes', 'lv-storms', 'lv-locks', 'lv-beam', 'lv-routes', 'lv-ghosts', 'lv-ships', 'lv-planes'];
+const SOURCES = ['lv-cities', 'lv-aurora', 'lv-lanes', 'lv-wakes', 'lv-storms', 'lv-flash', 'lv-lost', 'lv-locks', 'lv-beam', 'lv-routes', 'lv-ghosts', 'lv-ships', 'lv-planes'];
 function install(view: StoryMap) {
   const m = view.map;
   if (m.getSource('lv-ships')) return;
   for (const id of SOURCES) m.addSource(id, { type: 'geojson', data: fc([]) });
+  m.addLayer({
+    id: 'lv-cities', type: 'circle', source: 'lv-cities',
+    paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 1, 1.4, 4, 3], 'circle-color': '#ffd58a', 'circle-opacity': 0.8, 'circle-blur': 0.5 },
+  });
+  m.addLayer({ id: 'lv-aurora-glow', type: 'line', source: 'lv-aurora', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': ['get', 'color'], 'line-width': ['interpolate', ['linear'], ['zoom'], 1, 22, 4, 70], 'line-blur': ['interpolate', ['linear'], ['zoom'], 1, 16, 4, 50], 'line-opacity': ['get', 'glow'] } });
+  m.addLayer({ id: 'lv-aurora', type: 'line', source: 'lv-aurora', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': ['get', 'color'], 'line-width': 5, 'line-blur': 5, 'line-opacity': ['get', 'core'] } });
   m.addLayer({ id: 'lv-lanes', type: 'line', source: 'lv-lanes', paint: { 'line-color': '#8fd3ff', 'line-width': 1, 'line-opacity': 0.13, 'line-dasharray': [2, 3] } });
-  m.addLayer({ id: 'lv-storms', type: 'fill', source: 'lv-storms', paint: { 'fill-color': '#b9a6ff', 'fill-opacity': 0.2 } });
-  m.addLayer({ id: 'lv-storms-edge', type: 'line', source: 'lv-storms', paint: { 'line-color': '#d9ceff', 'line-width': 1.5, 'line-opacity': 0.55, 'line-blur': 2 } });
+  m.addLayer({ id: 'lv-wakes', type: 'line', source: 'lv-wakes', layout: { 'line-cap': 'round' }, paint: { 'line-color': '#dfe6f5', 'line-width': 1.6, 'line-opacity': 0.3, 'line-blur': 1 } });
+  // A storm is drawn as nested discs, so it is thickest at the heart.
+  m.addLayer({ id: 'lv-storms', type: 'fill', source: 'lv-storms', paint: { 'fill-color': '#b9a6ff', 'fill-opacity': 0.13 } });
+  m.addLayer({ id: 'lv-storms-edge', type: 'line', source: 'lv-storms', filter: ['==', ['get', 'edge'], true], paint: { 'line-color': '#d9ceff', 'line-width': 1.5, 'line-opacity': 0.5, 'line-blur': 2 } });
+  m.addLayer({ id: 'lv-flash', type: 'circle', source: 'lv-flash', paint: { 'circle-radius': ['get', 'r'], 'circle-color': '#f4f0ff', 'circle-blur': 1, 'circle-opacity': ['get', 'o'] } });
+  m.addLayer({ id: 'lv-lost', type: 'circle', source: 'lv-lost', paint: { 'circle-radius': 3, 'circle-color': 'rgba(0,0,0,0)', 'circle-stroke-color': '#ff8f93', 'circle-stroke-width': 1.2, 'circle-stroke-opacity': 0.6 } });
+  m.addLayer({
+    id: 'lv-lost-names', type: 'symbol', source: 'lv-lost', minzoom: 2,
+    layout: { 'text-field': ['get', 'label'], 'text-font': ['Noto Sans Regular'], 'text-size': 10, 'text-offset': [0, 1.1] },
+    paint: { 'text-color': '#b98a8c', 'text-halo-color': '#05070f', 'text-halo-width': 1.5 },
+  });
   m.addLayer({ id: 'lv-locks', type: 'line', source: 'lv-locks', layout: { 'line-cap': 'round' }, paint: { 'line-color': ['get', 'color'], 'line-width': 2, 'line-opacity': ['get', 'fade'] } });
   m.addLayer({ id: 'lv-beam', type: 'line', source: 'lv-beam', layout: { 'line-cap': 'round' }, paint: { 'line-color': '#fff3c4', 'line-width': ['get', 'w'], 'line-opacity': ['get', 'o'], 'line-blur': 1 } });
   m.addLayer({ id: 'lv-routes', type: 'line', source: 'lv-routes', paint: { 'line-color': '#5ee6d0', 'line-width': 1.4, 'line-opacity': 0.6, 'line-dasharray': [1, 2] } });
@@ -135,14 +204,62 @@ export function startLive(host: LiveHost): void {
   const day = Date.UTC(2026, 10, 18, 17, 0);
 
   // ---------------------------------------------------------------- the world
-  const ships: Ship[] = LANES.map(([a, b], i) => {
-    const from = P[a];
-    const len = distanceKm(from, P[b]);
-    const km = len * (0.12 + 0.76 * Math.random());
-    const course = bearing(from, P[b]);
-    return { name: NAMES[i % NAMES.length], from, course, len, km, dir: Math.random() < 0.5 ? 1 : -1, pos: destination(from, course, km), state: 'ok' };
-  });
+  const mem = host.memory;
+  const along = (s: Ship, km: number) => destination(s.from, s.course, km);
+  // In development, ?night=flare (or hurricane, convoy, calm) picks the night, for testing.
+  const asked = import.meta.env.DEV ? NIGHTS.find((n) => n.id === new URLSearchParams(location.search).get('night')) : undefined;
+  const night = asked ?? NIGHTS[mem.shifts < NIGHTS.length ? mem.shifts : Math.floor(Math.random() * NIGHTS.length)];
+  const ship = (lane: number, name: string, at = 0.12 + 0.76 * Math.random(), dir: 1 | -1 = Math.random() < 0.5 ? 1 : -1): Ship => {
+    const from = P[LANES[lane][0]];
+    const len = distanceKm(from, P[LANES[lane][1]]);
+    const course = bearing(from, P[LANES[lane][1]]);
+    return { name, lane, from, course, len, km: len * at, dir, pos: destination(from, course, len * at), state: 'ok' };
+  };
+  const ships: Ship[] = LANES.map((_, i) => ship(i, mem.fleet[i] ?? NAMES[i]));
+  /** A name no ship has, for a newcomer. */
+  const spare = () => {
+    const used = new Set([...ships.map((s) => s.name), ...Object.values(mem.fleet), ...mem.lost.map((l) => l.name)]);
+    return [...MORE_NAMES, ...NAMES].find((n) => !used.has(n)) ?? `${NAMES[Math.floor(Math.random() * NAMES.length)]} II`;
+  };
   const storms: Storm[] = [];
+  let hurricane: Storm | null = null;
+  if (night.id === 'hurricane') {
+    const basin = BASINS[Math.floor(Math.random() * BASINS.length)];
+    hurricane = { c: basin.c, r: 0, full: 1500, hdg: Math.random() * 360, age: 0, life: 1e6, kmh: 18 };
+    storms.push(hurricane);
+    // A busy basin: a second ship on each lane under the storm.
+    for (const lane of basin.lanes) {
+      // Both ships start near where their lane passes closest to the storm.
+      const first = ships[lane];
+      let closest = 0.5;
+      for (let f = 0.1; f <= 0.9; f += 0.04) if (distanceKm(along(first, first.len * f), basin.c) < distanceKm(along(first, first.len * closest), basin.c)) closest = f;
+      first.km = first.len * Math.max(0.08, closest - 350 / first.len);
+      first.pos = along(first, first.km);
+      const extra = ship(lane, spare(), Math.min(0.92, closest + 350 / first.len));
+      extra.lane = -1;
+      ships.push(extra);
+    }
+  }
+  if (night.id === 'convoy') {
+    const lane = CONVOY_LANES[Math.floor(Math.random() * CONVOY_LANES.length)];
+    const lead = ships[lane];
+    lead.km = lead.len * 0.3;
+    lead.dir = 1;
+    lead.convoy = true;
+    for (let i = 1; i < 4; i++) {
+      const next = ship(lane, spare(), 0.3 - (i * 170) / lead.len, 1);
+      next.lane = -1;
+      next.convoy = true;
+      ships.push(next);
+    }
+  }
+  /** When trouble starts, and whether it is the convoy's turn. */
+  const schedule: { at: number; convoy?: boolean }[] =
+    night.id === 'convoy' ? [{ at: 10 }, { at: 62, convoy: true }, { at: 205 }, { at: 265 }] : CALLS_AT.map((at) => ({ at }));
+  let flare = false;
+  const deaf = (s: Place) => flare && s.at[1] > FLARE_LAT;
+  const flashes: { p: LngLat; life: number; r: number }[] = [];
+  const greeters = ships.filter((s) => mem.friends.includes(s.name)).slice(0, 2);
   const planes: Plane[] = AIRFIELDS.map((home) => ({ home, pos: home.at, target: home.at, state: 'idle', flown: 0 }));
   let locks: Lock[] = [];
   let t = 0; // seconds into the shift
@@ -162,34 +279,60 @@ export function startLive(host: LiveHost): void {
     feed.length = Math.min(feed.length, 4);
   };
   const quiet = () => ships.filter((s) => s.state === 'quiet');
-  const along = (s: Ship, km: number) => destination(s.from, s.course, km);
   const clock = () => hhmm(Math.floor(((day / 60000) % 1440) + t * GAME_MIN_PER_SEC) % 1440);
 
   /** Can two stations take usefully different bearings on this spot? */
   const fixable = (p: LngLat) => {
-    const near = STATIONS.filter((s) => distanceKm(s.at, p) < HEAR_KM * 0.8);
+    // On a flare night, only count stations that will still be able to hear.
+    const near = STATIONS.filter((s) => distanceKm(s.at, p) < HEAR_KM * 0.8 && (night.id !== 'flare' || s.at[1] <= FLARE_LAT));
     return near.some((a) => near.some((b) => a !== b && Math.min(angle(bearing(p, a.at), bearing(p, b.at)), 180 - angle(bearing(p, a.at), bearing(p, b.at))) > 30));
   };
 
   /** A storm blooms on a ship's course a little before that ship is due to go quiet. */
   function brew() {
     const ahead = (STORM_WARNING_S * GAME_MIN_PER_SEC * SHIP_KMH) / 60;
-    const ok = ships.filter((s) => s.state === 'ok' && !s.doomed);
+    const ok = ships.filter((s) => s.state === 'ok' && !s.doomed && !s.convoy);
+    if (hurricane) {
+      // The hurricane takes whoever is deepest inside it.
+      const h = hurricane;
+      const inside = ok.map((s) => ({ s, km: distanceKm(s.pos, h.c) })).filter((x) => x.km < h.full * 1.1).sort((a, b) => a.km - b.km)[0];
+      if (inside) {
+        inside.s.doomed = h;
+        inside.s.dueAt = t + STORM_WARNING_S;
+        return;
+      }
+    }
     const pool = ok.filter((s) => {
       const km = s.km + s.dir * ahead;
       return km > 200 && km < s.len - 200 && fixable(along(s, km));
     });
-    const ship = (pool.length ? pool : ok)[Math.floor(Math.random() * (pool.length || ok.length))];
+    const ship = (pool.length ? pool : ok)[Math.floor(Math.random() * (pool.length || ok.length))] as Ship | undefined;
     if (!ship) return;
     const c = along(ship, Math.max(0, Math.min(ship.len, ship.km + ship.dir * ahead)));
-    ship.doomed = { c: destination(c, Math.random() * 360, 120), r: 0, full: 520 + Math.random() * 320, hdg: Math.random() * 360, age: 0, life: 150 };
+    ship.doomed = { c: destination(c, Math.random() * 360, 120), r: 0, full: 520 + Math.random() * 320, hdg: Math.random() * 360, age: 0, life: 150, kmh: 45 };
+    ship.dueAt = t + STORM_WARNING_S;
     storms.push(ship.doomed);
+  }
+  /** One storm over the whole convoy; they drop off the air within seconds of each other. */
+  function brewConvoy() {
+    const group = ships.filter((s) => s.convoy && s.state === 'ok');
+    if (!group.length) return brew();
+    const ahead = (STORM_WARNING_S * GAME_MIN_PER_SEC * SHIP_KMH) / 60;
+    const mid = group[Math.floor(group.length / 2)];
+    const storm: Storm = { c: along(mid, mid.km + ahead), r: 0, full: 950, hdg: Math.random() * 360, age: 0, life: 190, kmh: 30 };
+    storms.push(storm);
+    group.forEach((s, i) => {
+      s.doomed = storm;
+      s.dueAt = t + STORM_WARNING_S + i * 2.5;
+    });
+    say(`${clock()} Z · A storm is building right over the convoy.`);
   }
   function goQuiet(s: Ship) {
     s.state = 'quiet';
     s.lastKnown = s.pos;
     s.quietAt = t;
-    s.battery = BATTERY_S * host.leniency;
+    s.battery = BATTERY_S * host.leniency * (s.convoy ? 1.6 : 1);
+    s.full = s.battery;
     s.drift = Math.random() * 360;
     s.color = PLOT_COLORS[calls % PLOT_COLORS.length];
     s.loop = sound.voiceLoop(calls % 2 ? 'caller-b' : 'caller-a', WATCH_TROUBLE[calls % WATCH_TROUBLE.length]);
@@ -203,30 +346,55 @@ export function startLive(host: LiveHost): void {
     if (ok) {
       s.state = 'saved';
       saved++;
+      if (!mem.friends.includes(s.name)) mem.friends = [...mem.friends, s.name].slice(-14);
       // Found: back on the lane, from about where the plane found them.
       s.km = Math.max(0, Math.min(s.len, distanceKm(s.from, s.pos)));
       s.doomed = undefined;
     } else {
       s.state = 'gone';
       lost++;
+      // Remembered where they were, and a new ship takes the lane next shift.
+      mem.lost = [...mem.lost, { name: s.name, at: s.pos }].slice(-6);
+      mem.friends = mem.friends.filter((n) => n !== s.name);
+      if (s.lane >= 0) mem.fleet[s.lane] = spare();
     }
+    host.remember();
   }
 
   function step(dt: number) {
     t += dt;
     const hours = (dt * GAME_MIN_PER_SEC) / 60;
-    while (nextCall < CALLS_AT.length && t >= CALLS_AT[nextCall] - STORM_WARNING_S) {
-      brew();
+    while (nextCall < schedule.length && t >= schedule[nextCall].at - STORM_WARNING_S) {
+      if (schedule[nextCall].convoy) brewConvoy();
+      else brew();
       nextCall++;
+    }
+    if (night.id === 'flare' && flare !== (t >= FLARE_FROM && t < FLARE_TO)) {
+      flare = !flare;
+      say(flare ? `${clock()} Z · Solar flare. Every station north of ${FLARE_LAT}° has gone deaf.` : `${clock()} Z · The flare has passed. The northern stations can hear again.`);
+      sound.plot();
+    }
+    // People you found on other nights say good evening.
+    while (greeters.length && t >= 6 + 26 * (2 - greeters.length)) {
+      const g = greeters.shift()!;
+      if (g.state !== 'ok') continue;
+      const text = `${g.name} to night shift: good evening. Still afloat, thanks to you.`;
+      say(text);
+      sound.line('voice', g.name.toUpperCase(), text);
     }
     for (const st of storms) {
       st.age += dt;
-      st.c = destination(st.c, st.hdg, 45 * hours);
+      st.c = destination(st.c, st.hdg, st.kmh * hours);
+      // Lightning, more of it in a bigger storm.
+      if (st.r > 120 && Math.random() < dt * 2.2 * (st.r / 600)) {
+        flashes.push({ p: destination(st.c, Math.random() * 360, st.r * 0.85 * Math.sqrt(Math.random())), life: 0.16, r: 8 + Math.random() * 14 });
+      }
       const grow = Math.min(1, st.age / STORM_WARNING_S);
       const fade = Math.min(1, Math.max(0, (st.life - st.age) / 25));
       st.r = st.full * grow * fade;
     }
     for (let i = storms.length - 1; i >= 0; i--) if (storms[i].age > storms[i].life) storms.splice(i, 1);
+    for (let i = flashes.length - 1; i >= 0; i--) if ((flashes[i].life -= dt) <= 0) flashes.splice(i, 1);
     for (const s of ships) {
       if (s.state === 'ok' || s.state === 'saved') {
         s.km += s.dir * SHIP_KMH * hours;
@@ -235,7 +403,7 @@ export function startLive(host: LiveHost): void {
           s.km = Math.max(0, Math.min(s.len, s.km));
         }
         s.pos = along(s, s.km);
-        if (s.doomed && s.state === 'ok' && s.doomed.age >= STORM_WARNING_S) goQuiet(s);
+        if (s.doomed && s.state === 'ok' && t >= s.dueAt!) goQuiet(s);
       } else if (s.state === 'quiet') {
         s.pos = destination(s.pos, s.drift!, DRIFT_KMH * hours);
         s.battery! -= dt;
@@ -283,7 +451,7 @@ export function startLive(host: LiveHost): void {
     hearing = null;
     for (const s of quiet()) {
       let sig = 0;
-      if (station) {
+      if (station && !deaf(station)) {
         const reach = Math.max(0, Math.min(1, 1.25 - distanceKm(station.at, s.pos) / HEAR_KM));
         sig = Math.exp(-((angle(deg, bearing(station.at, s.pos)) / LOBE_DEG) ** 2)) * reach;
       }
@@ -293,18 +461,45 @@ export function startLive(host: LiveHost): void {
         hearing = s;
       }
     }
-    hiss?.set(station ? 0.5 - 0.4 * strength : 0.12);
+    hiss?.set(!station ? 0.12 : deaf(station) ? 0.75 : 0.5 - 0.4 * strength);
 
     if (!over && t > SHIFT_S && !quiet().length && !ships.some((s) => s.doomed && s.state === 'ok')) finish();
   }
 
   // ---------------------------------------------------------------- drawing
+  let litAt = -10;
   function draw() {
-    view.setSun(new Date(day + t * GAME_MIN_PER_SEC * 60000));
-    set('lv-ships', ships.filter((s) => s.state === 'ok' || s.state === 'saved').map((s) => point(s.pos, { name: s.name, color: s.state === 'saved' ? '#5ee6d0' : '#dfe6f5' })));
+    const now = new Date(day + t * GAME_MIN_PER_SEC * 60000);
+    view.setSun(now);
+    // City lights come on as the night line passes; no need to look every frame.
+    if (t - litAt > 1.5) {
+      litAt = t;
+      set('lv-cities', CITIES.filter((c) => sunAltitude(now, c) < -3).map((c) => point(c)));
+    }
+    // Aurora: a wavering ring round each magnetic pole, where it is dark. A flare pushes it out and turns it red.
+    const reach = flare ? 3300 : 2300;
+    set(
+      'lv-aurora',
+      GEOMAGNETIC_POLES.flatMap((pole, k) => {
+        const runs: LngLat[][] = [[]];
+        for (let b = 0; b <= 360; b += 5) {
+          const rad = (b * Math.PI) / 180;
+          const p = destination(pole, b, reach + 190 * Math.sin(rad * 3 + t * 0.35 + k) + 90 * Math.sin(rad * 7 - t * 0.5));
+          if (sunAltitude(now, p) < -5) runs[runs.length - 1].push(p);
+          else if (runs[runs.length - 1].length) runs.push([]);
+        }
+        const pulse = 0.75 + 0.25 * Math.sin(t * 1.3 + k);
+        return runs
+          .filter((r) => r.length > 1)
+          .map((r) => line(r, { color: flare ? '#ff8fb8' : '#7dffb5', glow: (flare ? 0.5 : 0.36) * pulse, core: (flare ? 0.6 : 0.35) * pulse }));
+      }),
+    );
+    set('lv-wakes', ships.filter((s) => s.state === 'ok' || s.state === 'saved').map((s) => line([along(s, Math.max(0, Math.min(s.len, s.km - s.dir * 260))), s.pos])));
+    set('lv-flash', flashes.map((f) => point(f.p, { r: f.r, o: Math.min(1, f.life / 0.08) * 0.9 })));
+    set('lv-lost', mem.lost.map((l) => point(l.at, { label: `${l.name}, lost` })));
+    set('lv-ships', ships.filter((s) => s.state === 'ok' || s.state === 'saved').map((s) => point(s.pos, { name: s.name, color: s.state === 'saved' || mem.friends.includes(s.name) ? '#5ee6d0' : '#dfe6f5' })));
     set('lv-ghosts', quiet().map((s) => point(s.lastKnown!, { color: s.color, label: `${s.name} · last seen` })));
-    const flicker = 0.75 + 0.25 * Math.sin(t * 9);
-    set('lv-storms', storms.filter((s) => s.r > 20).map((s) => disc(s.c, s.r * (0.97 + 0.03 * flicker))));
+    set('lv-storms', storms.filter((s) => s.r > 20).flatMap((s) => [disc(s.c, s.r, { edge: true }), disc(s.c, s.r * 0.62), disc(s.c, s.r * 0.3)]));
     set('lv-locks', locks.map((l) => line(ray(l.from, l.deg), { color: l.color, fade: Math.max(0.12, 1 - l.age / LOCK_FADES_S) })));
     set('lv-beam', station ? [line(ray(station.at, deg), { w: 1.5 + 5 * strength, o: 0.35 + 0.6 * strength })] : []);
     const flying = planes.filter((p) => p.state !== 'idle');
@@ -320,12 +515,19 @@ export function startLive(host: LiveHost): void {
   let lastSend = '';
   function hud() {
     $('#lv-clock').textContent = `${clock()} Z`;
+    // Stations round the back of the globe are hidden, so they cannot be seen or clicked through it.
+    const centre = view.map.getCenter();
+    markers.forEach((m, i) => {
+      const el = m.getElement();
+      el.classList.toggle('deaf', deaf(STATIONS[i]));
+      el.style.display = distanceKm([centre.lng, centre.lat], STATIONS[i].at) < 8600 ? '' : 'none';
+    });
     $('#lv-score').textContent = `${saved} found · ${lost} lost`;
     $('#lv-shift').style.width = `${Math.min(100, (100 * t) / SHIFT_S)}%`;
     const html =
       quiet()
         .map(
-          (s) => `<li style="--c:${s.color}"><b>${esc(s.name)}</b><span class="lv-batt"><i class="${s.battery! < 35 ? 'low' : ''}" style="width:${(100 * s.battery!) / (BATTERY_S * host.leniency)}%"></i></span></li>`,
+          (s) => `<li style="--c:${s.color}"><b>${esc(s.name)}</b><span class="lv-batt"><i class="${s.battery! < 35 ? 'low' : ''}" style="width:${(100 * s.battery!) / s.full!}%"></i></span></li>`,
         )
         .join('') || '<li class="lv-none">All ships answering.</li>';
     if (html !== lastCalls) calls$.innerHTML = lastCalls = html;
@@ -336,14 +538,22 @@ export function startLive(host: LiveHost): void {
     $('#lv-needle').style.transform = `rotate(${deg}deg)`;
     const shown = Math.max(0, Math.min(1, strength + (station ? (Math.random() - 0.5) * 0.05 : 0)));
     $('#lv-meter').style.width = `${shown * 100}%`;
-    $('#lv-hear').textContent = !station ? '' : strength > 0.55 && hearing ? `That is ${hearing.name}.` : strength > 0.2 ? 'Something there…' : 'Static.';
+    $('#lv-hear').textContent = !station
+      ? ''
+      : deaf(station)
+        ? 'Deaf. Nothing but the flare.'
+        : strength > 0.55 && hearing
+          ? `That is ${hearing.name}.`
+          : strength > 0.2
+            ? 'Something there…'
+            : 'Static.';
     ($('#lv-lock') as HTMLButtonElement).disabled = !station;
 
     const fresh = locks.filter((l) => l.age < LOCK_FADES_S);
     $('#lv-hint').textContent = !quiet().length
       ? 'Watch the lanes. Storms are where ships go quiet.'
-      : !station
-        ? 'Pick a station near the ring where the ship was last seen.'
+      : !station || deaf(station)
+        ? `Pick a station near the ring where the ship was last seen${flare ? ', south of the flare' : ''}.`
         : fresh.length === 0
           ? 'Swing the antenna until the voice is loudest, then lock the bearing.'
           : fresh.length === 1
@@ -400,10 +610,16 @@ export function startLive(host: LiveHost): void {
 
   function finish() {
     over = true;
-    host.finished(saved, calls);
-    const best = Math.max(host.best, saved);
+    const before = mem.best;
+    mem.best = Math.max(mem.best, saved);
+    mem.shifts++;
+    host.remember();
+    const best = Math.max(before, saved);
     $('#lv-end-title').textContent = saved === calls ? 'Everyone came home' : saved ? 'Sunrise' : 'A bad night';
-    $('#lv-end-text').textContent = `${calls} ships went quiet on your shift. You found ${saved}.${best > saved ? ` Your best is ${best}.` : saved ? ' That is your best shift.' : ''}`;
+    $('#lv-end-text').textContent =
+      `${night.name}. ${calls} ships went quiet on your shift and you found ${saved}.` +
+      (best > saved ? ` Your best is ${best}.` : saved ? ' That is your best shift.' : '') +
+      (lost ? ' The ones nobody reached are marked on the map, and new ships will take their lanes.' : '');
     $('#lv-end').hidden = false;
   }
 
@@ -417,12 +633,10 @@ export function startLive(host: LiveHost): void {
     el.innerHTML = '<span class="place-dot"></span><span class="m-label"></span>';
     el.querySelector('.m-label')!.textContent = s.name;
     el.addEventListener('click', (e) => {
-      // Round the back of the globe a station is hidden, and a click there is a click on the sea.
-      if (el.style.opacity !== '' && Number(el.style.opacity) < 0.5) return;
       e.stopPropagation();
       pick(s);
     });
-    return new maplibregl.Marker({ element: el, anchor: 'center', opacityWhenCovered: '0' }).setLngLat(s.at).addTo(view.map);
+    return new maplibregl.Marker({ element: el, anchor: 'center' }).setLngLat(s.at).addTo(view.map);
   });
   const oldPin = view.onPin;
   view.pinEnabled = true;
@@ -430,6 +644,8 @@ export function startLive(host: LiveHost): void {
   const hiss = sound.hissLoop();
   sound.setBed(false);
   $('#lv-end').hidden = true;
+  $('#lv-night').textContent = night.name;
+  say(night.blurb);
   root.hidden = false;
   view.map.easeTo({ zoom: innerWidth < 900 ? 0.9 : 1.9, duration: 1200, padding: { top: 0, bottom: innerWidth < 900 ? 200 : 0, left: 0, right: 0 } });
 
@@ -464,7 +680,7 @@ export function startLive(host: LiveHost): void {
   }, on);
 
   // For the browser tests, which cannot hear: a way to see what the antenna should find.
-  if (import.meta.env.DEV) (window as unknown as { __live: unknown }).__live = { ships, planes, storms, map: view.map, clock: () => t };
+  if (import.meta.env.DEV) (window as unknown as { __live: unknown }).__live = { ships, planes, storms, mem, map: view.map, clock: () => t };
   let raf = 0;
   let last = performance.now();
   let drawn = 0;
@@ -495,5 +711,5 @@ export function startLive(host: LiveHost): void {
   };
   $('#lv-back').addEventListener('click', () => { stop(); host.exit(); }, on);
   $('#lv-end-back').addEventListener('click', () => { stop(); host.exit(); }, on);
-  $('#lv-again').addEventListener('click', () => { stop(); startLive({ ...host, best: Math.max(host.best, saved) }); }, on);
+  $('#lv-again').addEventListener('click', () => { stop(); startLive(host); }, on);
 }

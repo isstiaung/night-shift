@@ -160,3 +160,11 @@ stations can take crossing bearings. The antenna is a gain curve: each quiet shi
 voice gets louder as the beam's bearing nears the ship's true bearing, and fainter with
 range (`voiceLoop` and `hissLoop` in `sound.ts`). The signal bar shows the same number, so
 the mode is playable muted. Nothing is saved mid-shift; only the best score is kept.
+
+The kind of night (`NIGHTS`) changes the setup and the schedule, not the rules: a
+hurricane is one long-lived storm that dooms whoever is deepest inside it, a convoy is
+four ships on one lane doomed by one storm, a flare makes `deaf()` true for northern
+stations during a window. In development, `?night=flare` forces one. `LiveMemory`
+(in the save file under `live`) holds what carries over: best score, shift count, found
+ships, lost ships and the names of their replacements. City lights, aurora, lightning
+and wakes are decoration computed from the same clock and drawn as `lv-` layers.
