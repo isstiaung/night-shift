@@ -72,7 +72,12 @@ def spoken(text: str) -> str:
     text = re.sub(r"\b\d{3}\b", lambda m: each(m[0]), text)
     if re.fullmatch(r"\d", text): text = DIGITS[int(text)].capitalize() + "."
     # The model stumbles on the accented letter; the plain spelling is said the same way.
-    return text.replace("AIS", "A I S").replace("Reykjavík", "Reykjavik")
+    text = text.replace("AIS", "A I S").replace("Reykjavík", "Reykjavik")
+    # Names the model mispronounces, respelled for it. SAY_AS="Recife=Reh-see-fee" tries one out with --retake.
+    for pair in filter(None, os.environ.get("SAY_AS", "").split(",")):
+        ours, theirs = pair.split("=", 1)
+        text = text.replace(ours, theirs)
+    return text
 
 
 WORD_NUM = {w: str(i) for i, w in enumerate(DIGITS)} | {w: str(i + 10) for i, w in enumerate(TEENS)} | {

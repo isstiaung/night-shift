@@ -1115,20 +1115,22 @@ export const encodeSignal = (sig: Signal) => pack(sig);
 function readChapter(j: any, idx: number): SignalChapter | null {
   const [lng, lat] = Array.isArray(j?.p) ? j.p.map(Number) : [NaN, NaN];
   if (!Number.isFinite(lng) || !Number.isFinite(lat) || Math.abs(lat) > 90 || Math.abs(lng) > 180) return null;
-  if (typeof j.d !== 'string' || !/^\d{4}-\d\d-\d\d$/.test(j.d) || Number.isNaN(Date.parse(`${j.d}T00:00:00Z`))) return null;
+  if (typeof j.d !== 'string' || !/^\d{4}-\d\d-\d\d$/.test(j.d)) return null;
+  // A real day: some browsers quietly turn 31 February into 3 March, others refuse it.
+  const when = new Date(`${j.d}T00:00:00Z`);
+  if (Number.isNaN(when.getTime()) || when.toISOString().slice(0, 10) !== j.d) return null;
   const clues: Clue[] = [];
   for (const c of Array.isArray(j.c) ? j.c.slice(0, 8) : []) {
     if (c?.k === 'b' && station(c.s)) {
       const e = Number(c.e);
-      clues.push(Number.isFinite(e) && e !== 0 && Math.abs(e) <= 6 ? { k: 'b', s: c.s, e } : { k: 'b', s: c.s });
+      clues.push(Number.isFinite(e) && e !== 0 && Math.abs(e) <= 3 ? { k: 'b', s: c.s, e } : { k: 'b', s: c.s });
     } else if (c?.k === 'r' && station(c.s)) clues.push({ k: 'r', s: c.s });
     else if (c?.k === 's' && (c.w === 'rise' || c.w === 'set')) clues.push({ k: 's', w: c.w });
     else if (c?.k === 'x' && Number.isInteger(c.m) && c.m >= 0 && c.m < 1440) clues.push({ k: 'x', m: c.m });
     else if (c?.k === 'd' && idx > 0) clues.push({ k: 'd' });
   }
-  if (!clues.length) return null;
   const g = Number(j.g);
-  return {
+  const chapter: SignalChapter = {
     t: str(j.t, 60),
     i: str(j.i, 400),
     w: str(j.w, 200),
@@ -1137,6 +1139,8 @@ function readChapter(j: any, idx: number): SignalChapter | null {
     c: clues,
     ...(Number.isFinite(g) ? { g: Math.max(50, Math.min(600, g)) } : {}),
   };
+  // The composer will not share a chapter that cannot be solved; a hand-made link should not get one in either.
+  return chapterSolvable(chapter, idx) ? chapter : null;
 }
 
 export function decodeSignal(code: string): Signal | null {

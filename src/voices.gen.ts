@@ -152,7 +152,7 @@ export const VOICES = new Map<string, number>([
   ['9ebce626', 5.96],
   ['9f5bca01', 2.22],
   ['a0a89f8d', 8.61],
-  ['a0f86b3d', 1.65],
+  ['a0f86b3d', 1.71],
   ['a1665cbb', 1.65],
   ['a29dfc20', 1.02],
   ['a39dfdb3', 0.43],

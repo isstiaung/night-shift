@@ -49,3 +49,12 @@ by searching for low scores. This catches wrong words. It cannot judge accent or
 `CAST` in `generate.py` lists candidate voices and a delivery description per character. Each lead auditions
 on their longest line and the first voice to read it cleanly keeps the part; the result is saved under
 `cast` in `manifest.json` so later runs keep the same voice.
+
+## Names the model mispronounces
+
+`SAY_AS="Recife=Resifay"` respells a word for the voice model only; the take is still
+scored against the real text. Use it with `--retake=<key>` to try spellings:
+
+```bash
+SAY_AS="Recife=Resifay" python tools/voices/generate.py mps --retake=a0f86b3d
+```

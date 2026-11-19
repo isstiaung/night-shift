@@ -1278,7 +1278,10 @@ function openSharedLink(): boolean {
   if (phase() === 'live') $('#lv-back').click();
   if (m[1] === 'signal') {
     const id = keepSignal(m[2]);
-    if (!id) return false;
+    if (!id) {
+      alert('That link is damaged or incomplete, so there is no signal to open.');
+      return false;
+    }
     openStory(id);
     return true;
   }

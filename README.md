@@ -213,8 +213,8 @@ title screen.
   chapter has enough clues". Two nearly parallel lines make an unfair puzzle.
 - No accounts: a profile lives in one browser and does not sync. Two tabs in the same
   browser share one save and pick up each other's changes.
-- One recorded phrase is known to be poor: "kilometres from Recife" in the woman's
-  caller voice comes out closer to "Resiv". Ten retakes were no better.
+- Place names are the weakest recordings. "Recife" in both caller voices is heard back
+  as "Resife", after respelling it for the voice model.
 - Pinned lines keep the text they had when pinned. If a case's wording changes in
   a later version, old pins show the old wording.
 - On phones the game shows one panel at a time (Story / Desk / Map tabs). This was
