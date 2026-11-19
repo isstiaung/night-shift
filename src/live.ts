@@ -11,7 +11,7 @@ import { bearing, destination, distanceKm, fmtKm, greatCircle, hhmm, splitAntime
 import { PLOT_COLORS, type StoryMap } from './map';
 import * as sound from './sound';
 import { STATIONS, WATCH_TROUBLE, type Place } from './story';
-import { CHATTER } from './voiceparts';
+import { CHATTER, NEAR } from './voiceparts';
 
 // ---- how the world runs. Distances are real; speeds are not, so that six minutes holds a day.
 const GAME_MIN_PER_SEC = 4;
@@ -20,6 +20,10 @@ const PLANE_KMH = 900;
 const DRIFT_KMH = 30;
 const PLANE_RANGE_KM = 6500;
 const SEARCH_KM = 220;
+/** How far off a caller can hear a plane's engine, and so knows to fire a flare. */
+const EAR_KM = 450;
+/** Seconds a flare burns: the time you have to tap it. */
+const FLARE_S = 7;
 const HEAR_KM = 6000;
 const BEAM_KM = 7000;
 const LOBE_DEG = 8;
@@ -105,13 +109,18 @@ interface Ship {
   drift?: number;
   color?: string;
   loop?: sound.Loop | null;
+  voice?: string;
+  /** They have heard a plane, and said so. */
+  heard?: boolean;
   /** What this ship says when nothing is wrong. */
   chat?: sound.Loop | null;
   /** The storm this ship is sailing into. */
   doomed?: Storm;
 }
 interface Storm { c: LngLat; r: number; full: number; hdg: number; age: number; life: number; kmh: number }
-interface Plane { home: Place; pos: LngLat; target: LngLat; state: 'idle' | 'out' | 'back'; flown: number; dark?: boolean }
+interface Plane { home: Place; pos: LngLat; target: LngLat; state: 'idle' | 'out' | 'circling' | 'back'; flown: number; dark?: boolean }
+/** Fired by a caller who can hear a plane that has not found them. Tap it and the plane turns in. */
+interface Flare { ship: Ship; plane: Plane; life: number; marker: maplibregl.Marker }
 interface Lock { from: LngLat; deg: number; age: number; color: string }
 
 /** What carries over from one shift to the next. Kept in the save file. */
@@ -267,6 +276,7 @@ export function startLive(host: LiveHost): void {
   const greeters = ships.filter((s) => mem.friends.includes(s.name)).slice(0, 2);
   const planes: Plane[] = AIRFIELDS.map((home) => ({ home, pos: home.at, target: home.at, state: 'idle', flown: 0 }));
   let locks: Lock[] = [];
+  const flares: Flare[] = [];
   let t = 0; // seconds into the shift
   let nextCall = 0;
   let saved = 0;
@@ -325,7 +335,9 @@ export function startLive(host: LiveHost): void {
     const ship = (pool.length ? pool : ok)[Math.floor(Math.random() * (pool.length || ok.length))] as Ship | undefined;
     if (!ship) return;
     const c = along(ship, Math.max(0, Math.min(ship.len, ship.km + ship.dir * ahead)));
-    ship.doomed = { c: destination(c, Math.random() * 360, 120), r: 0, full: 520 + Math.random() * 320, hdg: Math.random() * 360, age: 0, life: 150, kmh: 45 };
+    // The ship is somewhere under the storm, not at its eye: the storm alone does not give the position away.
+    const full = 620 + Math.random() * 280;
+    ship.doomed = { c: destination(c, Math.random() * 360, 470 + Math.random() * (full * 0.8 - 470)), r: 0, full, hdg: Math.random() * 360, age: 0, life: 150, kmh: 45 };
     ship.dueAt = t + STORM_WARNING_S;
     storms.push(ship.doomed);
   }
@@ -335,7 +347,7 @@ export function startLive(host: LiveHost): void {
     if (!group.length) return brew();
     const ahead = (STORM_WARNING_S * GAME_MIN_PER_SEC * SHIP_KMH) / 60;
     const mid = group[Math.floor(group.length / 2)];
-    const storm: Storm = { c: along(mid, mid.km + ahead), r: 0, full: 950, hdg: Math.random() * 360, age: 0, life: 190, kmh: 30 };
+    const storm: Storm = { c: destination(along(mid, mid.km + ahead), mid.course + (Math.random() < 0.5 ? 90 : -90), 480), r: 0, full: 950, hdg: Math.random() * 360, age: 0, life: 190, kmh: 30 };
     storms.push(storm);
     group.forEach((s, i) => {
       s.doomed = storm;
@@ -347,13 +359,17 @@ export function startLive(host: LiveHost): void {
     s.chat?.stop();
     s.chat = null;
     s.state = 'quiet';
-    s.lastKnown = s.pos;
+    // Last seen is their last routine report, a while back up the lane: a place to start listening, not a place to search.
+    const back = s.km - s.dir * (700 + Math.random() * 500);
+    s.lastKnown = along(s, back < 0 ? -back : back > s.len ? 2 * s.len - back : back);
     s.quietAt = t;
     s.battery = BATTERY_S * host.leniency * (s.convoy ? 1.6 : 1);
     s.full = s.battery;
     s.drift = Math.random() * 360;
     s.color = PLOT_COLORS[calls % PLOT_COLORS.length];
-    s.loop = sound.voiceLoop(calls % 2 ? 'caller-b' : 'caller-a', WATCH_TROUBLE[calls % WATCH_TROUBLE.length]);
+    s.voice = calls % 2 ? 'caller-b' : 'caller-a';
+    s.heard = false;
+    s.loop = sound.voiceLoop(s.voice, WATCH_TROUBLE[calls % WATCH_TROUBLE.length]);
     calls++;
     sound.plot();
     say(`${clock()} Z · ${s.name} has gone quiet in the storm.`);
@@ -378,6 +394,44 @@ export function startLive(host: LiveHost): void {
       if (s.lane >= 0) mem.fleet[s.lane] = spare();
     }
     host.remember();
+  }
+
+  /** The caller shouts over the top of everything: this is heard whatever the antenna is doing. */
+  const shout = (s: Ship, text: string) => sound.line('voice', s.name, text, s.voice);
+  function fire(s: Ship, p: Plane) {
+    const el = document.createElement('div');
+    el.className = 'lv-flare';
+    el.style.setProperty('--burn', `${FLARE_S * host.leniency}s`);
+    el.innerHTML = '<span class="lv-flare-star"></span><span class="m-label">flare · tap it</span>';
+    const f: Flare = { ship: s, plane: p, life: FLARE_S * host.leniency, marker: new maplibregl.Marker({ element: el, anchor: 'center' }).setLngLat(s.pos).addTo(view.map) };
+    el.addEventListener('click', (e) => {
+      e.stopPropagation();
+      spot(f);
+    });
+    flares.push(f);
+    p.state = 'circling';
+    say(`${clock()} Z · ${s.name} can hear the ${p.home.name} plane and has fired a flare. Tap it!`);
+    shout(s, NEAR.flare);
+    sound.plot();
+    // Bring it into view if it went up somewhere you are not looking.
+    const at = view.map.project(s.pos);
+    const phone = innerWidth < 900;
+    const c = view.map.getCenter();
+    if (at.x < 60 || at.x > innerWidth - 60 || at.y < (phone ? 110 : 60) || at.y > innerHeight - (phone ? 260 : 60) || distanceKm([c.lng, c.lat], s.pos) > 7000)
+      view.map.easeTo({ center: s.pos, duration: 500 });
+  }
+  function douse(f: Flare) {
+    f.marker.remove();
+    flares.splice(flares.indexOf(f), 1);
+  }
+  /** You saw it: the plane turns for the light. */
+  function spot(f: Flare) {
+    if (!flares.includes(f) || over) return;
+    douse(f);
+    f.plane.state = 'out';
+    f.plane.target = f.ship.pos;
+    say(`${clock()} Z · ${f.plane.home.name} plane has the flare in sight and is turning in.`);
+    sound.plot();
   }
 
   function step(dt: number) {
@@ -433,8 +487,28 @@ export function startLive(host: LiveHost): void {
         }
       }
     }
+    for (const f of [...flares]) {
+      const live = f.ship.state === 'quiet';
+      if (live && (f.life -= dt) > 0) continue;
+      douse(f);
+      if (live) {
+        sound.transmit('near');
+        say(`${clock()} Z · ${f.ship.name}'s flare has burned out. The ${f.plane.home.name} plane never saw it.`);
+      }
+      f.plane.state = 'back';
+      f.plane.target = f.plane.home.at;
+    }
     for (const p of planes) {
-      if (p.state === 'idle') continue;
+      if (p.state === 'idle' || p.state === 'circling') continue;
+      if (p.state === 'out') {
+        for (const s of quiet()) {
+          // Only a plane that is coming their way: an engine heard is a flare promised.
+          if (s.heard || Math.max(distanceKm(s.pos, p.pos), distanceKm(s.pos, p.target)) > EAR_KM * host.leniency) continue;
+          s.heard = true;
+          say(`${clock()} Z · ${s.name}: "I can hear an engine!"`);
+          shout(s, NEAR.engine);
+        }
+      }
       const left = distanceKm(p.pos, p.target);
       const dark = inStorm(p.pos);
       if (dark !== !!p.dark) {
@@ -455,15 +529,24 @@ export function startLive(host: LiveHost): void {
       }
       const found = quiet().filter((s) => distanceKm(s.pos, p.pos) < SEARCH_KM * host.leniency);
       if (found.length) {
+        shout(found[0], NEAR.over);
         for (const s of found) {
           resolve(s, true);
           say(`${clock()} Z · The ${p.home.name} plane has ${s.name} in sight. All safe.`);
         }
         sound.transmit('fix');
       } else {
-        const nearest = quiet().map((s) => distanceKm(s.pos, p.pos)).sort((a, b) => a - b)[0];
+        // Close enough to be heard: the caller sends up a flare, and the plane circles while it burns.
+        const near = quiet()
+          .filter((s) => !flares.some((f) => f.ship === s))
+          .map((s) => ({ s, km: distanceKm(s.pos, p.pos) }))
+          .sort((a, b) => a.km - b.km)[0];
+        if (near && near.km < EAR_KM * host.leniency) {
+          fire(near.s, p);
+          continue;
+        }
         sound.transmit('near');
-        say(`${clock()} Z · ${p.home.name} plane: nothing here.${nearest !== undefined && nearest < 900 ? ` Something faint, maybe ${fmtKm(Math.round(nearest / 50) * 50)} off.` : ''}`);
+        say(`${clock()} Z · ${p.home.name} plane: nothing here.${near && near.km < 1500 ? ` Something faint, maybe ${fmtKm(Math.round(near.km / 50) * 50)} off.` : ''}`);
       }
       p.state = 'back';
       p.target = p.home.at;
@@ -562,6 +645,7 @@ export function startLive(host: LiveHost): void {
       el.classList.toggle('deaf', deaf(STATIONS[i]) || stormed(STATIONS[i]));
       el.style.display = distanceKm([centre.lng, centre.lat], STATIONS[i].at) < 8600 ? '' : 'none';
     });
+    for (const f of flares) f.marker.getElement().style.display = distanceKm([centre.lng, centre.lat], f.ship.pos) < 8600 ? '' : 'none';
     $('#lv-score').textContent = `${saved} found · ${lost} lost`;
     $('#lv-shift').style.width = `${Math.min(100, (100 * t) / SHIFT_S)}%`;
     const html =
@@ -596,7 +680,9 @@ export function startLive(host: LiveHost): void {
     ($('#lv-lock') as HTMLButtonElement).disabled = !station;
 
     const fresh = locks.filter((l) => l.age < LOCK_FADES_S);
-    $('#lv-hint').textContent = !quiet().length
+    $('#lv-hint').textContent = flares.length
+      ? 'A flare is up. Tap it on the map before it burns out.'
+      : !quiet().length
       ? 'Watch the lanes. Storms are where ships go quiet.'
       : !station || deaf(station) || stormed(station)
         ? `Pick a station near the ring where the ship was last seen${flare ? ', south of the flare' : station && stormed(station) ? ', clear of the storm' : ''}.`
@@ -736,7 +822,7 @@ export function startLive(host: LiveHost): void {
   }, on);
 
   // For the browser tests, which cannot hear: a way to see what the antenna should find.
-  if (import.meta.env.DEV) (window as unknown as { __live: unknown }).__live = { ships, planes, storms, mem, map: view.map, clock: () => t };
+  if (import.meta.env.DEV) (window as unknown as { __live: unknown }).__live = { ships, planes, storms, flares, mem, map: view.map, clock: () => t };
   let raf = 0;
   let last = performance.now();
   let drawn = 0;
@@ -764,6 +850,7 @@ export function startLive(host: LiveHost): void {
       s.chat?.stop();
     });
     markers.forEach((m) => m.remove());
+    flares.forEach((f) => f.marker.remove());
     for (const id of SOURCES) set(id, []);
     view.onPin = oldPin;
     view.clear();

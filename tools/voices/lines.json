@@ -380,6 +380,21 @@
   "text": "Solo, three weeks out, and the last of the electronics died at dawn."
  },
  {
+  "key": "c5f4a6e5",
+  "label": "~caller-a",
+  "text": "I can hear an engine. I can hear an engine!"
+ },
+ {
+  "key": "96af8da1",
+  "label": "~caller-a",
+  "text": "Flare away. Look for our flare!"
+ },
+ {
+  "key": "8533d864",
+  "label": "~caller-a",
+  "text": "You are right over us. We can see you!"
+ },
+ {
   "key": "ca87eb17",
   "label": "~caller-a",
   "text": "Sunrise here was at"
@@ -663,6 +678,21 @@
   "key": "1c3c0a93",
   "label": "~caller-b",
   "text": "Solo, three weeks out, and the last of the electronics died at dawn."
+ },
+ {
+  "key": "8af09fec",
+  "label": "~caller-b",
+  "text": "I can hear an engine. I can hear an engine!"
+ },
+ {
+  "key": "6f1126c4",
+  "label": "~caller-b",
+  "text": "Flare away. Look for our flare!"
+ },
+ {
+  "key": "ae81e8bb",
+  "label": "~caller-b",
+  "text": "You are right over us. We can see you!"
  },
  {
   "key": "de03afba",

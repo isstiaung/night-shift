@@ -126,6 +126,14 @@ Storms get in your way too. A station with a storm overhead hears only lightning
 plane inside a storm flies slower and cannot be turned until it comes out; the launch
 buttons show the flying time with that counted in.
 
+The ring marks a ship's last routine report, which can be a thousand kilometres
+back up its lane, and the ship is somewhere under its storm, not at the eye. Neither
+is close enough to search: you need the bearings.
+
+A plane finds a ship within about 220 km of your mark. If it arrives further off but
+within about 450 km, the caller hears the engine and fires a flare. Tap the flare on
+the map within seven seconds and the plane turns in; miss it and the plane goes home.
+
 Each ship's battery lasts a couple of minutes, and several can be quiet at once.
 Speeds are not realistic: a day passes in six minutes.
 

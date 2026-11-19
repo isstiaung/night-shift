@@ -161,6 +161,14 @@ voice gets louder as the beam's bearing nears the ship's true bearing, and faint
 range (`voiceLoop` and `hissLoop` in `sound.ts`). The signal bar shows the same number, so
 the mode is playable muted. Nothing is saved mid-shift; only the best score is kept.
 
+A plane that reaches its mark finds any quiet ship within `SEARCH_KM`. Failing that, a
+ship within `EAR_KM` fires a flare: a DOM marker (not a layer, so it can take a tap
+without placing a pin) that lives `FLARE_S` seconds while the plane waits in state
+`circling`. `spot()` sends the plane to the ship; expiry sends it home. The caller's
+three shouted lines are `NEAR` in `voiceparts.ts`. The last-seen ring and the storm's
+centre are both kept further than `EAR_KM` from the ship, so neither can be searched
+instead of taking bearings.
+
 The kind of night (`NIGHTS`) changes the setup and the schedule, not the rules: a
 hurricane is one long-lived storm that dooms whoever is deepest inside it, a convoy is
 four ships on one lane doomed by one storm, a flare makes `deaf()` true for northern

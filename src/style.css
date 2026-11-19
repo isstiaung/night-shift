@@ -1852,6 +1852,48 @@ body[data-phase='live'] .maplibregl-canvas {
   text-transform: uppercase;
   color: var(--amber);
 }
+/* A caller's flare: a big target, because there are only seconds to hit it. */
+.lv-flare {
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  pointer-events: auto;
+  z-index: 5;
+}
+.lv-flare-star {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff4e0;
+  box-shadow: 0 0 10px 4px #ff5a3c, 0 0 34px 14px rgba(255, 90, 60, 0.55);
+  animation: lv-flare-pulse 0.5s ease-in-out infinite alternate, lv-flare-burn var(--burn, 7s) linear forwards;
+}
+.lv-flare .m-label {
+  position: absolute;
+  top: 100%;
+  white-space: nowrap;
+  color: #ffb39f;
+}
+@keyframes lv-flare-pulse {
+  to {
+    transform: scale(1.5);
+  }
+}
+@keyframes lv-flare-burn {
+  70% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.25;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lv-flare-star {
+    animation: none;
+  }
+}
 .lv-st.deaf {
   filter: grayscale(1) brightness(0.55);
 }

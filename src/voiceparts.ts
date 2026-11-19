@@ -58,7 +58,7 @@ export function parts(who: string, label: string, text: string, as?: string): { 
   if (who !== 'voice') return null;
   // A case's author can say which voice their caller has; otherwise the name decides.
   const voice = as && CALLERS.includes(as) ? as : cast(label, CALLERS);
-  if (WATCH_TROUBLE.includes(text)) return { voice, bits: [text] };
+  if (WATCH_TROUBLE.includes(text) || Object.values(NEAR).includes(text)) return { voice, bits: [text] };
   for (const [re, f] of CALLER) {
     const m = text.match(re);
     if (!m) continue;
@@ -69,9 +69,17 @@ export function parts(who: string, label: string, text: string, as?: string): { 
   return null;
 }
 
+/** Open water: what a caller says as a search plane closes in. */
+export const NEAR = {
+  engine: 'I can hear an engine. I can hear an engine!',
+  flare: 'Flare away. Look for our flare!',
+  over: 'You are right over us. We can see you!',
+};
+
 const TEN = '0123456789'.split('');
 const CALLER_BITS = [
   ...WATCH_TROUBLE,
+  ...Object.values(NEAR),
   'Sunrise here was at', 'Sunset here was at', 'Zulu.',
   'There is no sunrise here today.', 'There is no sunset here today.',
   'At', 'Zulu the sun stood', 'point', 'degrees above the horizon.', 'degrees below the horizon.',
