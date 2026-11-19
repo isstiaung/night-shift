@@ -243,7 +243,9 @@ for i, l in enumerate(lines, 1):
     if old and dest.exists() and key not in RETAKE: continue
     if label in PART_CAST: voice, style = PART_CAST[label]
     elif label in CAST: voice, style = manifest["cast"][label], CAST[label][1]
-    else: voice, style = STATION_VOICES.get(label, "Dinesh"), OPERATOR
+    else:
+        if label not in STATION_VOICES: print(f"  WARNING: no voice set for {label}; using the default operator. Add it to CAST or STATION_VOICES.", flush=True)
+        voice, style = STATION_VOICES.get(label, "Dinesh"), OPERATOR
     a, s, heard = best_take(voice, style, text)
     if old and dest.exists() and key in RETAKE and s <= old["score"]:
         print(f"[{i}/{len(lines)}] {label} retake no better ({s:.2f} vs {old['score']:.2f}), kept the old one  «{heard}»", flush=True)

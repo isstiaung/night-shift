@@ -241,7 +241,7 @@
       </header>
       <div class="nb-body">
         <h3>Your notes</h3>
-        <textarea id="nb-notes" placeholder="Bearings, times, hunches. Saved as you type." spellcheck="false"></textarea>
+        <textarea id="nb-notes" aria-label="Your notes" placeholder="Bearings, times, hunches. Saved as you type." spellcheck="false"></textarea>
         <h3>Pinned radio traffic <span id="nb-pin-count"></span></h3>
         <ul class="nb-pins" id="nb-pins"></ul>
         <h3>Positions you have fixed</h3>
@@ -260,7 +260,7 @@
         <ul class="lv-feed" id="lv-feed" aria-live="polite"></ul>
       </div>
       <div class="lv-desk">
-        <div class="lv-dial" id="lv-dial" role="slider" aria-label="Antenna bearing" tabindex="0">
+        <div class="lv-dial" id="lv-dial" role="slider" aria-label="Antenna bearing, degrees" aria-valuemin="0" aria-valuemax="359" aria-valuenow="0" tabindex="0">
           <span class="lv-n">N</span><i id="lv-needle"></i>
         </div>
         <div class="lv-read">

@@ -2356,10 +2356,10 @@
   "3d985b11": {
    "label": "~caller-a",
    "voice": "Riya",
-   "score": 0.933,
-   "seconds": 4.05,
+   "score": 1.0,
+   "seconds": 4.09,
    "text": "We have dolphins on the bow. The whole crew is out watching.",
-   "heard": "VF dolphins on the bow, the whole crew is out watching.",
+   "heard": "We have dolphins on the bow. The whole crew is out watching.",
    "quiet": [
     0.0,
     0.2

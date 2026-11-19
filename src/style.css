@@ -3,7 +3,7 @@
   --panel: rgba(10, 13, 22, 0.86);
   --ink: #ece7db;
   --ink-2: #b3b0a8;
-  --ink-3: #74778a;
+  --ink-3: #8b8ea1;
   --line: rgba(236, 231, 219, 0.13);
   --amber: #ffb547;
   --teal: #5ee6d0;
@@ -662,7 +662,7 @@ body[data-phase='play'] .maplibregl-canvas {
 }
 
 /* ---------------------------------------------------------- small screens */
-@media (max-width: 900px) {
+@media (max-width: 899px) {
   .log {
     top: auto;
     left: 8px;
@@ -966,7 +966,7 @@ kbd {
   font: 700 10.5px var(--mono);
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #7a6f58;
+  color: #655b47;
 }
 .notebook textarea {
   width: 100%;
@@ -993,7 +993,7 @@ kbd {
 .nb-src {
   display: block;
   font-size: 10.5px;
-  color: #7a6f58;
+  color: #655b47;
 }
 .nb-fixes b {
   display: block;
@@ -1004,7 +1004,7 @@ kbd {
   white-space: pre;
 }
 .nb-empty {
-  color: #7a6f58;
+  color: #655b47;
   font-family: var(--sans) !important;
   border: 0 !important;
 }
@@ -1014,14 +1014,14 @@ kbd {
   top: 6px;
   border: 0;
   background: none;
-  color: #7a6f58;
+  color: #655b47;
   font-size: 16px;
   cursor: pointer;
 }
 .notebook li button:hover {
   color: #b3261e;
 }
-@media (max-width: 900px) {
+@media (max-width: 899px) {
   .nb-toggle {
     left: auto;
     right: 12px;
@@ -1261,7 +1261,7 @@ body[data-phase='compose'] .maplibregl-canvas {
   color: var(--ink-3);
 }
 
-@media (max-width: 900px) {
+@media (max-width: 899px) {
   .log.compose {
     height: 56vh;
   }
@@ -1278,7 +1278,7 @@ body[data-phase='compose'] .maplibregl-canvas {
 .mtabs {
   display: none;
 }
-@media (max-width: 900px) {
+@media (max-width: 899px) {
   body:is([data-phase='play'], [data-phase='result'], [data-phase='blocked']) .mtabs {
     position: fixed;
     left: 8px;
@@ -1392,8 +1392,12 @@ select {
   .tab,
   .plots button,
   .notebook li button {
-    min-height: 38px;
+    min-height: 40px;
     min-width: 44px;
+  }
+  .btn.sm,
+  .check {
+    min-height: 40px;
   }
   .back {
     margin-bottom: 2px;
@@ -1486,7 +1490,7 @@ body[data-phase='title'] .nb-toggle.snd {
 .drill-card {
   border-color: rgba(255, 181, 71, 0.4);
 }
-@media (max-width: 900px) {
+@media (max-width: 899px) {
   .coach {
     left: 8px;
     right: 8px;
@@ -1949,4 +1953,23 @@ body[data-phase='live'] .maplibregl-canvas {
     letter-spacing: 0.08em;
     text-transform: uppercase;
   }
+}
+
+/* Notched phones held sideways: keep the panels out from under the cutout. */
+@media (max-width: 899px) {
+  .log,
+  .desk,
+  .lv-top {
+    left: max(8px, env(safe-area-inset-left));
+    right: max(8px, env(safe-area-inset-right));
+  }
+  body[data-phase='board'] .nb-toggle,
+  body[data-phase='ending'] .nb-toggle {
+    bottom: calc(12px + env(safe-area-inset-bottom));
+  }
+}
+.lv-st:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 6px;
+  border-radius: 50%;
 }

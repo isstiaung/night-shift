@@ -42,7 +42,15 @@ const TOOLS: Tool[] = ['bearing', 'ring', 'sun', 'sextant'];
 
 type Phase = 'title' | 'board' | 'compose' | 'play' | 'result' | 'blocked' | 'ending' | 'live';
 const phase = () => document.body.dataset.phase as Phase;
-const setPhase = (p: Phase) => (document.body.dataset.phase = p);
+const setPhase = (p: Phase) => {
+  document.body.dataset.phase = p;
+  // Panels that are slid off screen must not take keyboard focus.
+  const story = p === 'play' || p === 'result' || p === 'blocked';
+  document.querySelector('#log')?.toggleAttribute('inert', !story);
+  document.querySelector('#desk')?.toggleAttribute('inert', !story);
+  document.querySelector('#compose')?.toggleAttribute('inert', p !== 'compose');
+};
+setPhase('title');
 
 // ------------------------------------------------------------------ save
 interface Result {
@@ -80,6 +88,8 @@ interface Save {
   mine: string[];
   /** Encoded replies: how other people did on your signals. */
   replies: string[];
+  /** Earlier versions of signals you re-shared, by id, pointing at the current one: their replies still count. */
+  was?: Record<string, string>;
 }
 
 type Level = 'apprentice' | 'operator' | 'veteran';
@@ -149,6 +159,25 @@ function persist() {
     /* ignore */
   }
 }
+// Another tab saved. Take all of it if this tab is idle; if a chapter is open here, keep
+// this tab's own state and take only what the other one added, so neither erases the other.
+window.addEventListener('storage', (e) => {
+  if (e.key !== KEY || !e.newValue) return;
+  const other = loadSave();
+  if (phase() === 'title' || phase() === 'board') {
+    save = other;
+    rebuildUniverse();
+    if (phase() === 'board') showBoard();
+    return;
+  }
+  const union = (a: string[], b: string[]) => [...new Set([...a, ...b])];
+  save.signals = union(save.signals, other.signals);
+  save.mine = union(save.mine, other.mine);
+  save.replies = union(save.replies, other.replies);
+  save.was = { ...other.was, ...save.was };
+  for (const [id, p] of Object.entries(other.stories)) if (!(id in save.stories)) save.stories[id] = p;
+  rebuildUniverse();
+});
 const progress = (id: string): Progress => (save.stories[id] ??= { chapter: 0, results: [] });
 const isDone = (s: Story) => progress(s.id).chapter >= s.chapters.length;
 const isUnlocked = (s: Story) => s.unlockAfter.every((id) => isDone(storyById(id)));
@@ -276,7 +305,7 @@ function showBoard() {
       .map((s) => {
         const mine = save.mine.includes(s.id);
         const answers = replies
-          .filter((r) => r.id === s.id)
+          .filter((r) => r.id === s.id || save.was?.[r.id] === s.id)
           .map((r) => `${esc(r.by)}: ${r.r.map((x) => fmtKm(x.km)).join(', ')}`);
         const note = mine
           ? `<span class="case-note">Sent by you. ${answers.length ? `Answers — ${answers.join(' · ')}` : 'No answers yet.'}</span>`
@@ -581,6 +610,8 @@ function putLine(idx: number) {
 
 // ------------------------------------------------------------------ asking (The Watch)
 let askTimer = 0;
+/** When you walked away from a caller with battery left: it kept draining while you were gone. */
+let askAway: { key: string; at: number } | null = null;
 /** How many questions were put tonight, for the result. */
 let askedCount = 0;
 
@@ -596,7 +627,9 @@ function openAsks() {
   const total = Math.round(a.seconds * LENIENCY[save.profile.level]);
   // Coming back to the same night picks up where it was left: the battery does not refill.
   const kept = save.watch.ask?.key === watchKey ? save.watch.ask : undefined;
-  const state = { key: watchKey, asked: [] as number[], secs: Math.min(total, kept?.secs ?? total) };
+  const gone = kept && askAway?.key === watchKey ? Math.floor((Date.now() - askAway.at) / 1000) : 0;
+  askAway = null;
+  const state = { key: watchKey, asked: [] as number[], secs: Math.max(0, Math.min(total, kept?.secs ?? total) - gone) };
   save.watch.ask = state;
   const say = (l: Line) => putLine(chapter.script.push(l) - 1);
   const answer = (i: number) => {
@@ -655,6 +688,8 @@ function openAsks() {
     // Gone to the board, or transmitted: the night is no longer waiting on questions.
     if (chapter !== mine || phase() !== 'play') {
       pill.hidden = true;
+      // Off to the board to think: the battery does not wait. (Transmitting ends the night, so nothing to drain.)
+      if (phase() !== 'result' && state.secs > 0) askAway = { key: state.key, at: Date.now() };
       return clearInterval(askTimer);
     }
     // Nobody is listening while the tab is hidden, so the battery waits, as it does on the board.
@@ -1190,7 +1225,14 @@ function keepSignal(code: string, mine = false): string | null {
   if (!decodeSignal(code)) return null;
   const id = signalId(code);
   if (mine) {
-    if (draftCode && draftCode !== code) forgetSignal(draftCode);
+    if (draftCode && draftCode !== code) {
+      // Someone may still answer the link you sent before the edit.
+      const old = signalId(draftCode);
+      const was = (save.was ??= {});
+      for (const k of Object.keys(was)) if (was[k] === old) was[k] = id;
+      was[old] = id;
+      forgetSignal(draftCode);
+    }
     draftCode = code;
   }
   if (!save.signals.includes(code)) save.signals.push(code);

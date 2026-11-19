@@ -101,7 +101,7 @@ station, a sunrise time, a sun sight) and there is only time for two or three
 questions before the battery runs out. Pick lines that will cross. Every night is
 checked when it is generated: its intended clues meet in one place, close enough to
 count as a fix at any level. Leaving and
-coming back does not refill the battery. Clue types cycle through five tiers, two
+coming back does not refill the battery, and it keeps draining while you are on the board. Clue types cycle through five tiers, two
 nights each, and the allowed error shrinks every ten nights. A
 good fix or a near miss moves you to the next night and extends your streak; a
 miss resets the streak and gives you a different signal for the same night. Night
@@ -211,7 +211,10 @@ title screen.
   minutes.
 - Composed cases use a fixed list of stations and are checked only for "each
   chapter has enough clues". Two nearly parallel lines make an unfair puzzle.
-- No accounts: a profile lives in one browser and does not sync.
+- No accounts: a profile lives in one browser and does not sync. Two tabs in the same
+  browser share one save and pick up each other's changes.
+- One recorded phrase is known to be poor: "kilometres from Recife" in the woman's
+  caller voice comes out closer to "Resiv". Ten retakes were no better.
 - Pinned lines keep the text they had when pinned. If a case's wording changes in
   a later version, old pins show the old wording.
 - On phones the game shows one panel at a time (Story / Desk / Map tabs). This was

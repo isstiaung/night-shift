@@ -113,11 +113,14 @@ was asked and the seconds left are saved in `save.watch.ask`, keyed by night and
 One `localStorage` key, `night-shift:v2`:
 
 ```
-{ v, stories: { [id]: { chapter, results[] } }, notes, pins[], profile, signals[], mine[], replies[], watch, live }
+{ v, stories: { [id]: { chapter, results[] } }, notes, pins[], profile, signals[], mine[], replies[], was, watch, live }
 ```
 
 Rank, the notebook's "positions you have fixed" and chapter gating are all derived
-from `results`, plus `watch.fixes` for rank. Saves from the earlier
+from `results`, plus `watch.fixes` for rank. `was` maps the id of a signal you edited
+and re-shared to its current id, so a reply to the earlier link still shows. A
+`storage` listener keeps two tabs from erasing each other: an idle tab adopts the
+other's save, a tab with a chapter open merges in what the other added. Saves from the earlier
 single-story version (`dead-reckoning:v1`) are migrated on first load.
 
 ## Modules

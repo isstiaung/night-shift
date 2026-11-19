@@ -34,7 +34,8 @@ function noiseBuffer(c: AudioContext, seconds: number): AudioBuffer {
 export function unlock() {
   if (!enabled) return;
   if (ctx) {
-    if (ctx.state === 'suspended') void ctx.resume();
+    // 'interrupted' is Safari's state after a phone call or app switch.
+    if (ctx.state !== 'running') void ctx.resume();
     return;
   }
   const AC = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
@@ -67,7 +68,7 @@ export function setEnabled(on: boolean) {
   enabled = on;
   if (!on) hush();
   if (ctx && master) master.gain.setTargetAtTime(on ? 0.5 : 0, ctx.currentTime, 0.05);
-  if (ctx && on && ctx.state === 'suspended') void ctx.resume();
+  if (ctx && on && ctx.state !== 'running') void ctx.resume();
 }
 
 /** The hiss of an open receiver. On while a chapter is being played. */

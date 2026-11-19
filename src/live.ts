@@ -690,6 +690,7 @@ export function startLive(host: LiveHost): void {
     $('#lv-station').textContent = station ? station.name : 'No station';
     $('#lv-deg').textContent = station ? `${String(Math.round(deg) % 360).padStart(3, '0')}°` : '---';
     $('#lv-needle').style.transform = `rotate(${deg}deg)`;
+    $('#lv-dial').setAttribute('aria-valuenow', String(Math.round(deg) % 360));
     const shown = Math.max(0, Math.min(1, Math.max(strength, traffic * 0.5) + (station ? (Math.random() - 0.5) * 0.05 : 0)));
     $('#lv-meter').style.width = `${shown * 100}%`;
     $('#lv-hear').textContent = !station
@@ -805,6 +806,16 @@ export function startLive(host: LiveHost): void {
     el.innerHTML = '<span class="place-dot"></span><span class="m-label"></span>';
     el.querySelector('.m-label')!.textContent = s.name;
     el.addEventListener('click', (e) => {
+      e.stopPropagation();
+      pick(s);
+    });
+    // Reachable without a mouse.
+    el.tabIndex = 0;
+    el.setAttribute('role', 'button');
+    el.setAttribute('aria-label', `Listen from ${s.name}`);
+    el.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      e.preventDefault();
       e.stopPropagation();
       pick(s);
     });
