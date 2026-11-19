@@ -15,7 +15,7 @@ composer for making your own multi-chapter case and sending it to someone as a l
 
 ## Run it
 
-Needs Node 20+.
+Needs Node 22.12 or newer (20.19+ also works).
 
 ```bash
 npm install
@@ -90,7 +90,7 @@ At the top of the board:
 - **Level.** Apprentice allows 1.75× the standard error, Operator is standard,
   Veteran allows half.
 - **Your window** and **why the night shift.** Your window is where your desk is,
-  chosen by description; the finale asks you to find it. Your reason changes the
+  chosen by description; the last chapter of The Numbers asks you to find it. Your reason changes the
   opening narration and what one character knows about you.
 
 ### The Watch
@@ -98,7 +98,9 @@ At the top of the board:
 Each night is one generated signal, somewhere at sea, from someone whose battery is
 dying. You are not handed the clues: you choose which to ask for (a bearing from a
 station, a sunrise time, a sun sight) and there is only time for two or three
-questions before the battery runs out. Pick lines that will cross. Leaving and
+questions before the battery runs out. Pick lines that will cross. Every night is
+checked when it is generated: its intended clues meet in one place, close enough to
+count as a fix at any level. Leaving and
 coming back does not refill the battery. Clue types cycle through five tiers, two
 nights each, and the allowed error shrinks every ten nights. A
 good fix or a near miss moves you to the next night and extends your streak; a
@@ -112,7 +114,8 @@ A live shift of about six minutes, open from the start. The globe runs on its ow
 clock: ships work the lanes, storms bloom and drift, the night line sweeps round.
 A ship that sails into a storm goes quiet and starts to drift.
 
-1. Click a listening station near the ring where the ship was last seen.
+1. Click a listening station near the ring where the ship was last seen. (Sound is
+   at the top of the screen in this mode.)
 2. Drag the antenna dial (or use the arrow keys). The voice comes out of the static
    and the signal bar rises as the beam crosses the ship. **Lock bearing** (Space).
 3. Do the same from a second station, then click the map where the lines cross.
@@ -126,9 +129,9 @@ Storms get in your way too. A station with a storm overhead hears only lightning
 plane inside a storm flies slower and cannot be turned until it comes out; the launch
 buttons show the flying time with that counted in.
 
-The ring marks a ship's last routine report, which can be a thousand kilometres
-back up its lane, and the ship is somewhere under its storm, not at the eye. Neither
-is close enough to search: you need the bearings.
+The ring marks where a ship dropped off the air. By the time you notice, the storm
+has carried it 500 to 950 km from there in a direction nobody knows, so the ring is a
+place to start listening and not a place to search: you need the bearings.
 
 A plane finds a ship within about 220 km of your mark. If it arrives further off but
 within about 450 km, the caller hears the engine and fires a flare. Tap the flare on
@@ -175,6 +178,7 @@ src/story.ts      the cases, persona, the Watch generator, the shared-case forma
 src/map.ts        the globe: instrument layers, markers, camera
 src/geo.ts        spherical maths: bearings, great circles, sun position
 src/live.ts       Open water: the real-time shift (ships, storms, antenna, planes)
+src/land.gen.ts   a one-degree land/sea table, so a drifting ship is never put ashore
 src/sound.ts      radio sound: recorded voices, plus hiss and beeps synthesised with Web Audio
 src/voiceparts.ts how run-time lines (The Watch, player cases) break into recorded pieces
 public/voice/     the recordings, one MP3 per line or piece

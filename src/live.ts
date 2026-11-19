@@ -8,6 +8,7 @@
 import type { GeoJSONSource } from 'maplibre-gl';
 import * as maplibregl from 'maplibre-gl';
 import { bearing, destination, distanceKm, fmtKm, greatCircle, hhmm, splitAntimeridian, sunAltitude, type LngLat } from './geo';
+import { isLand } from './land.gen';
 import { PLOT_COLORS, type StoryMap } from './map';
 import * as sound from './sound';
 import { STATIONS, WATCH_TROUBLE, type Place } from './story';
@@ -24,6 +25,8 @@ const SEARCH_KM = 220;
 const EAR_KM = 450;
 /** Seconds a flare burns: the time you have to tap it. */
 const FLARE_S = 7;
+/** How far the storm carries a ship from where it was last seen. More than EAR_KM, so the ring is not worth searching. */
+const ADRIFT_KM = [520, 950];
 const HEAR_KM = 6000;
 const BEAM_KM = 7000;
 const LOBE_DEG = 8;
@@ -110,6 +113,7 @@ interface Ship {
   color?: string;
   loop?: sound.Loop | null;
   voice?: string;
+  trouble?: string;
   /** They have heard a plane, and said so. */
   heard?: boolean;
   /** What this ship says when nothing is wrong. */
@@ -321,7 +325,7 @@ export function startLive(host: LiveHost): void {
     if (hurricane) {
       // The hurricane takes whoever is deepest inside it.
       const h = hurricane;
-      const inside = ok.map((s) => ({ s, km: distanceKm(s.pos, h.c) })).filter((x) => x.km < h.full * 1.1).sort((a, b) => a.km - b.km)[0];
+      const inside = ok.filter((s) => reachable(s.pos, 1000)).map((s) => ({ s, km: distanceKm(s.pos, h.c) })).filter((x) => x.km < h.full * 1.1).sort((a, b) => a.km - b.km)[0];
       if (inside) {
         inside.s.doomed = h;
         inside.s.dueAt = t + STORM_WARNING_S;
@@ -330,9 +334,12 @@ export function startLive(host: LiveHost): void {
     }
     const pool = ok.filter((s) => {
       const km = s.km + s.dir * ahead;
-      return km > 200 && km < s.len - 200 && fixable(along(s, km));
+      return km > 200 && km < s.len - 200 && fixable(along(s, km)) && reachable(along(s, km), 1000);
     });
-    const ship = (pool.length ? pool : ok)[Math.floor(Math.random() * (pool.length || ok.length))] as Ship | undefined;
+    // Never a ship that no plane could get to, even if that means one that is awkward to fix.
+    const safe = ok.filter((s) => reachable(s.pos, 1100));
+    const from = pool.length ? pool : safe.length ? safe : ok;
+    const ship = from[Math.floor(Math.random() * from.length)] as Ship | undefined;
     if (!ship) return;
     const c = along(ship, Math.max(0, Math.min(ship.len, ship.km + ship.dir * ahead)));
     // The ship is somewhere under the storm, not at its eye: the storm alone does not give the position away.
@@ -355,13 +362,33 @@ export function startLive(host: LiveHost): void {
     });
     say(`${clock()} Z · A storm is building right over the convoy.`);
   }
+  const reachable = (p: LngLat, margin = 300) => AIRFIELDS.some((a) => distanceKm(a.at, p) < PLANE_RANGE_KM / 2 - margin);
+  const atSea = (p: LngLat) => [p, ...[0, 90, 180, 270].map((b) => destination(p, b, 160))].every((q) => !isLand(q[0], q[1]));
+  /** A convoy is blown the same way, so it stays a convoy. */
+  let convoyDrift: [deg: number, km: number] | null = null;
+  /** Where a ship has got to by the time anyone notices it is quiet: open sea, 500 to 950 km off, where a plane can reach. */
+  function adrift(s: Ship): LngLat {
+    if (s.convoy && convoyDrift) {
+      const q = destination(s.pos, ...convoyDrift);
+      if (atSea(q)) return q;
+    }
+    const tries = Array.from({ length: 60 }, () => [Math.random() * 360, ADRIFT_KM[0] + Math.random() * (ADRIFT_KM[1] - ADRIFT_KM[0])] as [number, number]);
+    for (const good of [(q: LngLat) => reachable(q) && fixable(q), reachable, () => true]) {
+      const hit = tries.find((v) => atSea(destination(s.pos, ...v)) && good(destination(s.pos, ...v)));
+      if (!hit) continue;
+      if (s.convoy) convoyDrift = hit;
+      return destination(s.pos, ...hit);
+    }
+    return s.pos;
+  }
   function goQuiet(s: Ship) {
     s.chat?.stop();
     s.chat = null;
     s.state = 'quiet';
-    // Last seen is their last routine report, a while back up the lane: a place to start listening, not a place to search.
-    const back = s.km - s.dir * (700 + Math.random() * 500);
-    s.lastKnown = along(s, back < 0 ? -back : back > s.len ? 2 * s.len - back : back);
+    // The ring is where they dropped off the air. The storm has since carried them somewhere
+    // else, so neither the ring nor the lane says where to search: only the antenna does.
+    s.lastKnown = s.pos;
+    s.pos = adrift(s);
     s.quietAt = t;
     s.battery = BATTERY_S * host.leniency * (s.convoy ? 1.6 : 1);
     s.full = s.battery;
@@ -369,7 +396,8 @@ export function startLive(host: LiveHost): void {
     s.color = PLOT_COLORS[calls % PLOT_COLORS.length];
     s.voice = calls % 2 ? 'caller-b' : 'caller-a';
     s.heard = false;
-    s.loop = sound.voiceLoop(s.voice, WATCH_TROUBLE[calls % WATCH_TROUBLE.length]);
+    s.trouble = WATCH_TROUBLE[calls % WATCH_TROUBLE.length];
+    s.loop = sound.voiceLoop(s.voice, s.trouble);
     calls++;
     sound.plot();
     say(`${clock()} Z · ${s.name} has gone quiet in the storm.`);
@@ -377,6 +405,8 @@ export function startLive(host: LiveHost): void {
   function resolve(s: Ship, ok: boolean) {
     s.loop?.stop();
     s.loop = null;
+    // Bearings taken on this ship are finished with.
+    locks = locks.filter((l) => l.color !== s.color);
     if (ok) {
       s.state = 'saved';
       saved++;
@@ -750,6 +780,8 @@ export function startLive(host: LiveHost): void {
 
   function finish() {
     over = true;
+    for (const f of [...flares]) douse(f);
+    for (const p of planes) if (p.state === 'circling') p.state = 'back';
     const before = mem.best;
     mem.best = Math.max(mem.best, saved);
     mem.shifts++;
@@ -781,9 +813,21 @@ export function startLive(host: LiveHost): void {
   const oldPin = view.onPin;
   view.pinEnabled = true;
   view.onPin = (p) => (mark = p);
-  const hiss = sound.hissLoop();
-  const crackle = sound.crackleLoop();
+  let hiss = sound.hissLoop();
+  let crackle = sound.crackleLoop();
   ships.forEach(chatter);
+  // Sound switched on part-way through a shift: start whatever could not start before.
+  const retune = window.setInterval(() => {
+    hiss ??= sound.hissLoop();
+    crackle ??= sound.crackleLoop();
+    ships.forEach((s, i) => {
+      if ((s.state === 'ok' || s.state === 'saved') && !s.chat) chatter(s, i);
+      if (s.state === 'quiet' && !s.loop && s.voice) s.loop = sound.voiceLoop(s.voice, s.trouble!);
+    });
+  }, 1500);
+  // The map's own arrow keys would pan and spin the globe while they turn the antenna.
+  view.map.keyboard.disable();
+  send$.innerHTML = calls$.innerHTML = '';
   sound.setBed(false);
   $('#lv-end').hidden = true;
   $('#lv-night').textContent = night.name;
@@ -840,8 +884,18 @@ export function startLive(host: LiveHost): void {
   };
   raf = requestAnimationFrame(frame);
 
+  // A hidden tab stops the clock, so it should stop the voices too.
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) return;
+    hiss?.set(0);
+    crackle?.set(0);
+    ships.forEach((s) => (s.loop?.set(0), s.chat?.set(0)));
+  }, on);
+
   const stop = () => {
     cancelAnimationFrame(raf);
+    clearInterval(retune);
+    view.map.keyboard.enable();
     listeners.abort();
     hiss?.stop();
     crackle?.stop();

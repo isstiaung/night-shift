@@ -290,7 +290,8 @@ function showBoard() {
       <span class="case-tag">Get lost somewhere on the globe, choose your clues, and send the link to someone who thinks they are good at this.</span>
       <span class="case-foot"><span class="case-status">+ new</span></span>
     </button>`;
-  $('#compose-btn').addEventListener('click', showCompose);
+  // A draft you went off to play is still there when you come back.
+  $('#compose-btn').addEventListener('click', () => showCompose(testing));
   idleGlobe(innerWidth * 0.5);
 }
 $('#signals').addEventListener('click', (e) => {
@@ -478,6 +479,10 @@ function startChapter(i: number) {
   if (req && !isSolved(req.story, req.chapter)) {
     // This chapter leans on something learned in another case.
     setPhase('blocked');
+    // Nothing here to skip ahead through, whatever the last chapter was doing when it was left.
+    $('#script').classList.remove('revealing');
+    clearTimeout(revealTimer);
+    finishScript = () => {};
     view.clear();
     const other = storyById(req.story);
     $('#script').innerHTML = `<div class="blocked">
@@ -652,6 +657,8 @@ function openAsks() {
       pill.hidden = true;
       return clearInterval(askTimer);
     }
+    // Nobody is listening while the tab is hidden, so the battery waits, as it does on the board.
+    if (document.hidden) return;
     state.secs--;
     if (state.secs % 5 === 0) persist();
     if (state.secs > 0) show();
@@ -994,7 +1001,7 @@ $('#nb-pins').addEventListener('click', (e) => {
   renderNotebook();
   // Keep the pin button in the open transcript in step.
   const [sid, n, idx] = key.split(':');
-  if (sid === story.id && Number(n) === chapter.n) {
+  if (key === pinKey(Number(idx)) && sid && n) {
     const btn = document.querySelector<HTMLElement>(`#script [data-pin="${idx}"]`);
     if (btn) {
       btn.classList.remove('on');
@@ -1015,7 +1022,8 @@ window.addEventListener('keydown', (e) => {
     e.preventDefault();
     finishScript();
   }
-  if (e.key === 'Enter') {
+  // A held key must not transmit and then dismiss the verdict in one press.
+  if (e.key === 'Enter' && !e.repeat) {
     if (phase() === 'play' && pin) sendBtn.click();
     else if (phase() === 'result') $('#next-btn')?.click();
   }
@@ -1029,6 +1037,8 @@ let draft: Signal = { t: '', f: '', by: '', ch: [blankChapter()] };
 let draftIdx = 0;
 /** Code of this draft as last shared or tested, so an edited re-share replaces it. */
 let draftCode: string | null = null;
+/** You are trying out your own unshared draft: the composer keeps it for your return. */
+let testing = false;
 const draftCh = () => draft.ch[draftIdx];
 const cKind = $<HTMLSelectElement>('#c-kind');
 const cStation = $<HTMLSelectElement>('#c-station');
@@ -1036,17 +1046,21 @@ const cTime = $<HTMLInputElement>('#c-time');
 const field = (id: string) => $<HTMLInputElement>(`#${id}`);
 cStation.innerHTML = STATIONS.map((s) => `<option value="${s.id}">${esc(s.name)}</option>`).join('');
 
-function showCompose() {
+function showCompose(keep = false) {
   setPhase('compose');
   $('#coach').hidden = true;
   stopDrift?.();
   view.clear();
   view.pinEnabled = true;
-  draft = { t: '', f: '', by: save.profile.callsign, ch: [blankChapter()] };
-  draftIdx = 0;
-  draftCode = null;
-  field('c-title').value = field('c-from').value = '';
-  field('c-voice').value = 'a';
+  if (!keep) {
+    draft = { t: '', f: '', by: save.profile.callsign, ch: [blankChapter()] };
+    draftIdx = 0;
+    draftCode = null;
+    shared = false;
+  }
+  field('c-title').value = keep ? draft.t : '';
+  field('c-from').value = keep ? draft.f : '';
+  field('c-voice').value = (keep && draft.v) || 'a';
   view.ready.then(() =>
     view.map.easeTo({
       zoom: innerWidth < 900 ? 0.9 : 1.6,
@@ -1161,7 +1175,15 @@ $('#c-preview').addEventListener('click', (e) => {
   renderCompose();
 });
 $('#compose').addEventListener('input', renderCompose);
-$('#c-back').addEventListener('click', showBoard);
+$('#c-back').addEventListener('click', () => {
+  readDraft();
+  const started = draft.ch.some((ch) => ch.c.length || ch.i || ch.t) || field('c-title').value.trim() || draft.f;
+  if (started && !shared && !confirm('Leave without copying the share link? This draft will be lost.')) return;
+  testing = false;
+  showBoard();
+});
+/** The draft as it stands has had its link copied. */
+let shared = false;
 
 /** Add a signal to this player's board; returns its case id. */
 function keepSignal(code: string, mine = false): string | null {
@@ -1191,12 +1213,15 @@ $('#c-share').addEventListener('click', () => {
   readDraft();
   const code = encodeSignal(draft);
   keepSignal(code, true);
+  shared = true;
+  testing = false;
   copyLink(`#signal=${code}`, $('#c-share'), 'Copy share link');
 });
 $('#c-test').addEventListener('click', () => {
   readDraft();
   const id = keepSignal(encodeSignal(draft), true);
   if (!id) return;
+  testing = !shared;
   save.stories[id] = { chapter: 0, results: [] }; // testing your own signal always starts clean
   persist();
   openStory(id);
@@ -1207,6 +1232,8 @@ function openSharedLink(): boolean {
   const m = location.hash.match(/^#(signal|reply)=([\w-]+)$/);
   if (!m) return false;
   history.replaceState(null, '', location.pathname + location.search);
+  // A link pasted mid-shift: leave Open water properly first, so its clock, sound and map handlers stop.
+  if (phase() === 'live') $('#lv-back').click();
   if (m[1] === 'signal') {
     const id = keepSignal(m[2]);
     if (!id) return false;

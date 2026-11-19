@@ -212,7 +212,8 @@ export class StoryMap {
       const color = PLOT_COLORS[i % PLOT_COLORS.length];
       if (p.kind === 'bearing') {
         const line: LngLat[] = [];
-        for (let km = 0; km <= 14000; km += 100) line.push(destination(p.from, p.deg, km));
+        // Nearly to the far side of the world: a caller can be further off than any one hemisphere.
+        for (let km = 0; km <= 19500; km += 100) line.push(destination(p.from, p.deg, km));
         return multiLine(splitAntimeridian(line), { color });
       }
       const ring: LngLat[] = [];

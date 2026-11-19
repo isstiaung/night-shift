@@ -1808,6 +1808,33 @@ body:not([data-phase='live']) .live {
   cursor: pointer;
   pointer-events: auto;
 }
+/* A finger-sized target round a small dot, without moving the dot or its label. */
+.lv-st::before {
+  content: '';
+  position: absolute;
+  inset: -15px;
+}
+/* In Open water the antenna desk owns the bottom of the screen: Sound moves up beside the header, and the notebook has no use. */
+body[data-phase='live'] #nb-toggle {
+  display: none;
+}
+body[data-phase='live'] #snd-toggle {
+  z-index: 7;
+  top: 20px;
+  bottom: auto;
+  left: 372px;
+  right: auto;
+  transform: none;
+}
+@media (max-width: 899px) {
+  body[data-phase='live'] #snd-toggle {
+    top: 14px;
+    left: auto;
+    right: 18px;
+    padding: 5px 10px;
+    font-size: 11px;
+  }
+}
 .lv-st.sel .place-dot {
   background: var(--amber);
   box-shadow: 0 0 0 5px rgba(255, 181, 71, 0.25);

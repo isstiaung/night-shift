@@ -55,7 +55,7 @@ spoken in Samudra Tara chapter 2.
 ## Persona
 
 `buildUniverse(persona)` takes the player's chosen home and reason. The home sets
-the true position of the finale's last chapter; the reason swaps a few lines of
+the true position of the last chapter of The Numbers; the reason swaps a few lines of
 narration and dialogue. Changing either on the board rebuilds the cases. Internal
 case ids (`kestrel`, `marguerite`, `vega`, `numbers`, `halcyon`) predate the
 current titles and are kept so saved progress keeps working.
@@ -88,6 +88,12 @@ distance + sun, noisy bearings, sextant shots), retrying until the geometry is
 usable: stations in range, lines that cross at a decent angle, a sun that actually
 rises. It reuses the shared-signal machinery, so there is one clue generator.
 
+A candidate night is kept only if `pinsDown()` agrees that its intended clues, plotted
+as the player hears them (rounded, and with rough bearings as a three-degree wedge),
+meet in exactly one place within 45% of the fix radius; three rough bearings are judged
+by `middleOf()`. Changing the generator changes every night's puzzle, which breaks
+comparison with results copied earlier, so do it rarely and release it in one go.
+
 A Watch chapter carries `asks`: the clues are a menu, not part of the script. The
 generator first builds a set that pins the position down (as before), adds the next
 stations out and any spare sun event as alternatives, and shuffles. `openAsks()` in
@@ -107,11 +113,11 @@ was asked and the seconds left are saved in `save.watch.ask`, keyed by night and
 One `localStorage` key, `night-shift:v2`:
 
 ```
-{ v, stories: { [id]: { chapter, results[] } }, notes, pins[], profile, signals[], mine[], replies[], watch }
+{ v, stories: { [id]: { chapter, results[] } }, notes, pins[], profile, signals[], mine[], replies[], watch, live }
 ```
 
 Rank, the notebook's "positions you have fixed" and chapter gating are all derived
-from `results`; nothing else is stored about progress. Saves from the earlier
+from `results`, plus `watch.fixes` for rank. Saves from the earlier
 single-story version (`dead-reckoning:v1`) are migrated on first load.
 
 ## Modules
@@ -159,15 +165,20 @@ ship's course a few seconds before that ship goes quiet, and ships are chosen so
 stations can take crossing bearings. The antenna is a gain curve: each quiet ship's looped
 voice gets louder as the beam's bearing nears the ship's true bearing, and fainter with
 range (`voiceLoop` and `hissLoop` in `sound.ts`). The signal bar shows the same number, so
-the mode is playable muted. Nothing is saved mid-shift; only the best score is kept.
+the mode is playable muted. The shift itself is not saved mid-way; what carries over
+(`LiveMemory`, below) is written whenever a ship is found or lost.
 
 A plane that reaches its mark finds any quiet ship within `SEARCH_KM`. Failing that, a
 ship within `EAR_KM` fires a flare: a DOM marker (not a layer, so it can take a tap
 without placing a pin) that lives `FLARE_S` seconds while the plane waits in state
 `circling`. `spot()` sends the plane to the ship; expiry sends it home. The caller's
-three shouted lines are `NEAR` in `voiceparts.ts`. The last-seen ring and the storm's
-centre are both kept further than `EAR_KM` from the ship, so neither can be searched
-instead of taking bearings.
+three shouted lines are `NEAR` in `voiceparts.ts`.
+
+Nothing drawn on the map says where a quiet ship is. Its dot vanishes where it went
+quiet (the ring), and `adrift()` then moves it `ADRIFT_KM` away in a random direction,
+always further than `EAR_KM`. The new position must be open sea (`isLand` in
+`land.gen.ts`, a one-degree mask made from Natural Earth), within launch range of an
+airfield, and where two stations can cross bearings. A convoy shares one drift.
 
 The kind of night (`NIGHTS`) changes the setup and the schedule, not the rules: a
 hurricane is one long-lived storm that dooms whoever is deepest inside it, a convoy is

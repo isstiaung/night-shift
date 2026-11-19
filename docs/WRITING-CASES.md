@@ -6,7 +6,7 @@ Cases live in `buildUniverse()` in `src/story.ts`. Each case is an array of
 ## A chapter
 
 1. **Pick the true position.** Either a fixed `[lng, lat]`, or derive it so a clue
-   comes out as round numbers, e.g. `destination(nairobi.at, 80, 4.5 * 250 * KT)`.
+   comes out as round numbers, e.g. `destination(nbo.at, 80, 4.5 * knots * KT)`.
    If another case will refer to it, declare it in the "shared truths" block at
    the top of `buildUniverse()`.
 2. **Declare places.** `st(id, name, lng, lat)` for radio stations, `pl(id, name, at)`

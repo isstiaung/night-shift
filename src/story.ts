@@ -662,7 +662,7 @@ export function buildUniverse(persona: Persona = {}): Story[] {
       places: [pl('ghost', 'The voice', GHOST), LIS, PBL],
       truth: HOME,
       fixName: 'You',
-      view: { center: [(GHOST[0] + HOME[0]) / 2, -8], zoom: 1.7 },
+      view: { center: destination(GHOST, bearing(GHOST, HOME), distanceKm(GHOST, HOME) / 2), zoom: 1.7 },
       grade: [150, 500],
       script: [
         { who: 'narrator', text: 'The voice, when it finally speaks in sentences, is a woman’s, dry and unhurried.' },
@@ -1032,7 +1032,8 @@ export function clueLines(sig: Signal, idx: number): Line[] {
 
 /** Is this chapter pinned down? Two lines that cross, or a course and distance from a known point. */
 export const chapterSolvable = (ch: SignalChapter, idx: number) =>
-  Number.isFinite(ch.p[0]) && (ch.c.length >= 2 || (idx > 0 && ch.c.some((c) => c.k === 'd')));
+  // The same clue twice is still one line on the map.
+  Number.isFinite(ch.p[0]) && (new Set(ch.c.map((c) => JSON.stringify({ ...c, e: 0 }))).size >= 2 || (idx > 0 && ch.c.some((c) => c.k === 'd')));
 
 export function signalStory(id: string, sig: Signal): Story {
   const who = (sig.f || 'Unknown').toUpperCase();
@@ -1219,6 +1220,83 @@ const OPEN_WATER: [number, number, number, number][] = [
   [-170, -85, -50, -8], // South Pacific
   [155, 165, -42, -30], // Tasman Sea
 ];
+/**
+ * How far (km) a point is from where a clue, plotted as the player hears it, says the
+ * caller is. A rough bearing is a wedge three degrees either side of what was said.
+ */
+function clueMiss(c: Clue, truth: LngLat, day: Date, wedge = true): (q: LngLat) => number {
+  const R = 6371;
+  if (c.k === 'b') {
+    const from = station(c.s)!.at;
+    const said = Math.round(bearing(from, truth) + (c.e ?? 0));
+    return (q) => {
+      const off = Math.abs(((bearing(from, q) - said + 540) % 360) - 180);
+      if (off > 90) return 1e6;
+      const across = (deg: number) => Math.abs(Math.asin(Math.sin(distanceKm(from, q) / R) * Math.sin((deg * Math.PI) / 180))) * R;
+      return c.e && wedge ? (off <= 3 ? 0 : across(off - 3)) : across(off);
+    };
+  }
+  if (c.k === 'r') {
+    const from = station(c.s)!.at;
+    const said = Math.round(distanceKm(from, truth));
+    return (q) => Math.abs(distanceKm(from, q) - said);
+  }
+  if (c.k === 's') {
+    const when = at(day, sunEventMinute(day, truth, c.w));
+    return (q) => Math.abs(sunAltitude(when, q)) * 111.2;
+  }
+  if (c.k === 'x') {
+    const when = at(day, c.m);
+    const said = +sunAltitude(when, truth).toFixed(1);
+    return (q) => Math.abs(sunAltitude(when, q) - said) * 111.2;
+  }
+  return () => 0;
+}
+/**
+ * Would a careful player, plotting exactly these clues, land within `within` km of the
+ * truth and nowhere else? Catches second crossings, lines that meet at a shallow angle,
+ * and rounding or static that moves the crossing too far.
+ */
+function pinsDown(clues: Clue[], truth: LngLat, day: Date, within: number): boolean {
+  const tests = clues.map((c) => clueMiss(c, truth, day));
+  const miss = (q: LngLat) => Math.max(...tests.map((t) => t(q)));
+  // Near the truth: everything that fits must be close to it, and something must fit.
+  let fits = 0;
+  for (let n = -400; n <= 400; n += 10)
+    for (let e = -400; e <= 400; e += 10) {
+      const q = destination(destination(truth, 0, n), 90, e);
+      if (miss(q) > 8) continue;
+      fits++;
+      if (distanceKm(q, truth) > within) return false;
+    }
+  if (!fits) return false;
+  // Anywhere else on the globe: no second place that fits.
+  for (let lat = -84; lat <= 84; lat += 3)
+    for (let lng = -180; lng < 180; lng += 3) {
+      const c: LngLat = [lng, lat];
+      if (distanceKm(c, truth) < 420 || miss(c) > 260) continue;
+      for (let n = -260; n <= 260; n += 20)
+        for (let e = -260; e <= 260; e += 20) {
+          const q = destination(destination(c, 0, n), 90, e);
+          if (distanceKm(q, truth) > within + 60 && miss(q) < 12) return false;
+        }
+    }
+  return true;
+}
+/** Where three rough bearings, taken at their word, come closest to meeting. */
+function middleOf(clues: Clue[], truth: LngLat, day: Date): LngLat {
+  const tests = clues.map((c) => clueMiss(c, truth, day, false));
+  let best = truth;
+  let least = Infinity;
+  for (let n = -500; n <= 500; n += 10)
+    for (let e = -500; e <= 500; e += 10) {
+      const q = destination(destination(truth, 0, n), 90, e);
+      const sum = tests.reduce((a, t) => a + t(q) ** 2, 0);
+      if (sum < least) [least, best] = [sum, q];
+    }
+  return best;
+}
+
 const WATCH_TIERS = ['Two clean bearings', 'A bearing and the sun', 'A distance and the sun', 'Three bearings through static', 'Sextant and a rough bearing'];
 
 export const watchTier = (level: number) => WATCH_TIERS[Math.floor((level - 1) / 2) % WATCH_TIERS.length];
@@ -1252,23 +1330,41 @@ export function watchStory(level: number, attempt: number): Story {
     });
     const err = () => +((rng() < 0.5 ? -1 : 1) * (1 + rng() * 2)).toFixed(1);
     let clues: Clue[] | null = null;
+    const g = Math.max(tier === 3 ? 120 : 70, Math.round((tier === 3 || tier === 4 ? 220 : 150) * 0.85 ** cycle));
+    const ok = 0.45 * g;
 
+    // Every night is checked the way a careful player would plot it: the clues must meet in
+    // one place, close enough to count as a fix even at the strictest level.
+    const fair = (cs: Clue[]) => pinsDown(cs, p, d, ok);
     if (tier === 0 || tier === 3) {
       // Through static, a small bearing error grows with range, so keep those stations closer.
       const pool = tier === 3 ? near.filter((x) => x.km < 4500) : near;
       const a = pool[0]?.s;
       const b = pool.find((x) => a && x.s !== a && spread(a, x.s) > 35)?.s;
       const c = pool.find((x) => a && b && x.s !== a && x.s !== b && spread(a, x.s) > 20 && spread(b, x.s) > 20)?.s;
-      if (tier === 0 && a && b) clues = [{ k: 'b', s: a.id }, { k: 'b', s: b.id }];
-      if (tier === 3 && a && b && c) clues = [a, b, c].map((s) => ({ k: 'b' as const, s: s.id, e: err() }));
-    } else if ((tier === 1 || tier === 2) && near.length && sun.length) {
-      clues = [{ k: tier === 1 ? 'b' : 'r', s: near[0].s.id }, { k: 's', w: pick(sun) }];
+      if (tier === 0 && a && b) {
+        const two: Clue[] = [{ k: 'b', s: a.id }, { k: 'b', s: b.id }];
+        if (fair(two)) clues = two;
+      }
+      // Static that leaves the middle of the three lines too far from the caller is no use to anyone.
+      for (let n = 0; tier === 3 && a && b && c && !clues && n < 40; n++) {
+        const three: Clue[] = [a, b, c].map((s) => ({ k: 'b' as const, s: s.id, e: +((rng() < 0.5 ? -1 : 1) * (0.5 + rng() * 2.5)).toFixed(1) }));
+        if (distanceKm(middleOf(three, p, d), p) < ok) clues = three;
+      }
+    } else if (tier === 1 || tier === 2) {
+      // A ring meets a sun line twice, so a distance comes with a rough bearing to say which.
+      for (const x of near.slice(0, 4))
+        for (const w of sun) {
+          const cs: Clue[] = tier === 1 ? [{ k: 'b', s: x.s.id }, { k: 's', w }] : [{ k: 'r', s: x.s.id }, { k: 's', w }, { k: 'b', s: x.s.id, e: err() }];
+          if (!clues && fair(cs)) clues = cs;
+        }
     } else if (tier === 4 && near.length) {
       // Two shots at least five hours apart, both with the sun comfortably up.
       const up = [...Array(48).keys()].map((i) => i * 30).filter((m) => sunAltitude(at(d, m), p) > 8);
       const m1 = up[0];
       const m2 = up.find((m) => m - m1 >= 300);
-      if (m1 !== undefined && m2 !== undefined) clues = [{ k: 'x', m: m1 }, { k: 'x', m: m2 }, { k: 'b', s: near[0].s.id, e: err() }];
+      const cs: Clue[] = m1 !== undefined && m2 !== undefined ? [{ k: 'x', m: m1 }, { k: 'x', m: m2 }, { k: 'b', s: near[0].s.id, e: err() }] : [];
+      if (cs.length && fair(cs)) clues = cs;
     }
     if (!clues) continue;
 
@@ -1302,7 +1398,7 @@ export function watchStory(level: number, attempt: number): Story {
           p,
           d: date,
           c: clues,
-          g: Math.max(70, Math.round((tier === 3 || tier === 4 ? 220 : 150) * 0.85 ** cycle)),
+          g,
         },
       ],
     });
