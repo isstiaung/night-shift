@@ -161,8 +161,11 @@ kept in the repo so that its layers cannot change underneath the override; the t
 it points to still come from OpenFreeMap. The override finds border layers by what they draw (line
 layers on the `boundary` data), not by name, and logs an error if it finds none.
 
-`voicelab/test/t10.mjs` and `t12.mjs` (not committed) are the checks used: one lists every base-map
-border still drawn inside the two regions at seven zoom levels, the other takes tinted screenshots.
+Both files are built by `python3 tools/borders/build.py`, which downloads Natural Earth and rewrites them.
+
+To check a change here, list the base map's border features still drawn inside Jammu and Kashmir and
+Arunachal Pradesh at several zoom levels (`map.queryRenderedFeatures` over the `boundary` layers): there
+should be none. The first version of this passed by eye when zoomed in and failed that test zoomed out.
 
 ## Near the poles
 
