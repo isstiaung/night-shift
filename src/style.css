@@ -2384,3 +2384,7 @@ button.term:focus-visible {
 .g-credits .linkish {
   color: #7a4b00;
 }
+.credits-by {
+  margin: 0 0 14px;
+  font: italic 400 19px/1.4 var(--serif);
+}

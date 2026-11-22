@@ -245,6 +245,8 @@ title screen.
 
 The game shows these under **Credits**, on the title screen and in the Guide.
 
+Made by [Sainath](https://isstiaung.me), while he was on a flight back to India.
+
 - **Built with** [Claude](https://claude.com), by Anthropic: the code, the writing and the puzzles.
 - **The narrator, the cast and the callers:** [Sarvam AI](https://www.sarvam.ai), Bulbul v4.
 - **The station operators abroad:** [ElevenLabs](https://elevenlabs.io), Eleven v4, with voices from its Voice Library.
