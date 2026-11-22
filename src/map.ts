@@ -14,6 +14,7 @@ import {
   type LngLat,
 } from './geo';
 import type { Chapter, Craft, Place } from './story';
+import { BOX, INDIA_VIEW } from './borders.gen';
 
 maplibregl.setWorkerUrl(workerUrl);
 
@@ -61,7 +62,9 @@ export class StoryMap {
   constructor(container: HTMLElement) {
     this.map = new maplibregl.Map({
       container,
-      style: 'https://tiles.openfreemap.org/styles/dark',
+      // Our own copy of OpenFreeMap's dark style, so its layers cannot change underneath the border override below.
+      // The tiles, fonts and icons it points to still come from OpenFreeMap.
+      style: `${import.meta.env.BASE_URL}map-style.json`,
       center: [-30, 30],
       zoom: 1.5,
       attributionControl: { compact: true },
@@ -106,6 +109,7 @@ export class StoryMap {
       'fog-ground-blend': 0.9,
       'atmosphere-blend': ['interpolate', ['linear'], ['zoom'], 0, 1, 5, 1, 7, 0],
     });
+    this.indiaView();
     for (const id of ['night', 'terminator', 'subsolar', 'trail', 'trail-pts', 'plots', 'error']) {
       m.addSource(id, { type: 'geojson', data: empty() });
     }
@@ -201,6 +205,72 @@ export class StoryMap {
       },
       paint: { 'text-color': '#ffd1d2', 'text-halo-color': '#1a0507', 'text-halo-width': 2 },
     });
+  }
+
+  /**
+   * Borders the way India recognises them: Jammu and Kashmir and Ladakh whole, with Aksai Chin,
+   * and Arunachal Pradesh, all inside India's boundary. No line of control, no line of actual
+   * control, nobody else's claim lines. The base map draws those, so its borders are replaced.
+   *
+   * Zoomed out (below CLOSE) the base map packs a whole tile's borders into one feature, which
+   * cannot be hidden in part. So its country borders are switched off altogether and the world's
+   * are drawn from Natural Earth, India's view (public/borders-world.json): the same data the
+   * base map uses at that distance, minus the lines India does not recognise.
+   *
+   * Zoomed in, the base map's borders are separate pieces. Those inside a box round South Asia
+   * are hidden and replaced with the finer India-view set in src/borders.gen.ts.
+   */
+  private indiaView() {
+    const m = this.map;
+    const [w, s, e, n] = BOX;
+    const box = { type: 'Polygon', coordinates: [[[w, s], [e, s], [e, n], [w, n], [w, s]]] };
+    // The disputed north-west: state lines and region names there follow the lines of control too.
+    const northWest = { type: 'Polygon', coordinates: [[[71.5, 31.5], [81, 31.5], [81, 38], [71.5, 38], [71.5, 31.5]]] };
+    const not = (area: object) => ['!', ['within', area]];
+    const narrow = (id: string, extra: unknown) => {
+      const was = m.getFilter(id) as unknown;
+      m.setFilter(id, (was ? ['all', was, extra] : extra) as unknown as maplibregl.FilterSpecification);
+    };
+    // Found by what they draw, not by what they are called: every line layer fed by the map's boundary data.
+    const layers = m.getStyle().layers;
+    const borders = layers.filter((l) => l.type === 'line' && 'source-layer' in l && l['source-layer'] === 'boundary');
+    // A state-level layer says so in its filter (admin_level 4); everything else draws country borders.
+    const isState = (l: (typeof layers)[number]) => /"admin_level",?\s*\]?,?\s*4\b/.test(JSON.stringify('filter' in l ? l.filter : ''));
+    const base = borders.filter((l) => !isState(l));
+    const CLOSE = 5;
+    for (const l of borders) {
+      if (isState(l)) {
+        // State lines follow the lines of control too. Far out they cannot be hidden in part, so they wait for CLOSE.
+        m.setLayerZoomRange(l.id, Math.max(CLOSE, l.minzoom ?? 0), l.maxzoom ?? 24);
+        narrow(l.id, not(northWest));
+      } else if ((l.maxzoom ?? 24) <= CLOSE) {
+        m.setLayoutProperty(l.id, 'visibility', 'none');
+      } else {
+        m.setLayerZoomRange(l.id, Math.max(CLOSE, l.minzoom ?? 0), l.maxzoom ?? 24);
+        narrow(l.id, not(box));
+      }
+    }
+    // Names of regions that India does not recognise as such, wherever the map labels places.
+    const names = ['Gilgit-Baltistan', 'Gilgit Baltistan', 'Azad Kashmir', 'Azad Jammu and Kashmir', 'Aksai Chin', 'Northern Areas', 'South Tibet'];
+    const unnamed = ['all', ...['name', 'name_en', 'name:latin'].map((k) => ['!', ['in', ['coalesce', ['get', k], ''], ['literal', names]]])];
+    for (const l of layers) if (l.type === 'symbol' && 'source-layer' in l && l['source-layer'] === 'place') narrow(l.id, unnamed);
+    if (!base.length) {
+      // The map no longer has border layers we recognise. Do not pass that off as fine: say so, and still draw India's boundary.
+      console.error('Border override: no country-border layers found in the map style. The base map may be drawing borders this code cannot hide. Check public/map-style.json.');
+    }
+    const like = base[base.length - 1];
+    const after = like ? layers[layers.findIndex((l) => l.id === like.id) + 1]?.id : layers.find((l) => l.type === 'symbol')?.id;
+    // Drawn exactly like the base map's own country borders, so the join does not show.
+    const paint = {
+      'line-color': (like && m.getPaintProperty(like.id, 'line-color')) ?? 'hsl(0,0%,23%)',
+      'line-width': (like && m.getPaintProperty(like.id, 'line-width')) ?? ['interpolate', ['exponential', 1.1], ['zoom'], 3, 1, 22, 20],
+      'line-blur': (like && m.getPaintProperty(like.id, 'line-blur')) ?? 0.4,
+    };
+    const layout = { 'line-cap': 'round', 'line-join': 'round' } as const;
+    m.addSource('borders-world', { type: 'geojson', data: `${import.meta.env.BASE_URL}borders-world.json` });
+    m.addLayer({ id: 'borders-world', type: 'line', source: 'borders-world', maxzoom: CLOSE, layout, paint } as maplibregl.LayerSpecification, after);
+    m.addSource('india-view', { type: 'geojson', data: INDIA_VIEW });
+    m.addLayer({ id: 'india-view', type: 'line', source: 'india-view', minzoom: CLOSE, layout, paint } as maplibregl.LayerSpecification, after);
   }
 
   private set(id: string, data: GeoJSON.GeoJSON) {

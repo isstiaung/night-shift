@@ -234,6 +234,8 @@ try {
 } catch (e) {
   noGlobe(e);
 }
+// For looking at the map from a test or the console while developing.
+if (import.meta.env.DEV) (window as unknown as { __map: unknown }).__map = view.map;
 let story: Story = universe[0];
 let chapter: Chapter = story.chapters[0];
 let plots: Plot[] = [];

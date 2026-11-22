@@ -218,10 +218,15 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for how the pieces fit, and
 
 There is no backend. At runtime the browser loads:
 
-- **Map tiles and style** from [OpenFreeMap](https://openfreemap.org) (free, no
+- **Map tiles** from [OpenFreeMap](https://openfreemap.org) (free, no
   key; data © OpenStreetMap contributors via OpenMapTiles). Fine for demos and
   modest traffic. For a real launch, self-host the tiles or use a paid provider.
 - **Fonts** from Google Fonts.
+
+The map's design is a copy kept in this repo (`public/map-style.json`), and country borders are
+drawn from [Natural Earth](https://www.naturalearthdata.com) (public domain) following India's
+official view: all of Jammu and Kashmir, Ladakh and Arunachal Pradesh are shown inside India, with
+no lines of control. See "Borders" in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 Everything the player does is stored in that browser's `localStorage`. Nothing is
 sent anywhere. Clearing site data erases it; so does "Erase all progress" on the

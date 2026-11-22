@@ -137,6 +137,33 @@ single-story version (`dead-reckoning:v1`) are migrated on first load.
 | `voiceparts.ts` | The templates that break a run-time line into recorded pieces. Shared by the game and the recording tool. |
 | `voices.gen.ts` | Generated: every recording's key and length in seconds. |
 
+## Borders
+
+The game shows India's borders the way India recognises them: Jammu and Kashmir and Ladakh whole,
+including Aksai Chin, and Arunachal Pradesh, all inside India's boundary. The base map (OpenStreetMap
+data) draws lines of control instead, so `StoryMap.indiaView()` in `map.ts` replaces its borders.
+
+- **Zoomed out (below zoom 5).** The base map packs a tile's borders into one feature that cannot be
+  hidden in part, so its country-border layers are switched off and the world's borders are drawn from
+  `public/borders-world.json`. State lines are held back until zoom 5 for the same reason.
+- **Zoomed in.** Base borders inside a box round South Asia are filtered out with `within`, and
+  `src/borders.gen.ts` is drawn there instead. State lines and a handful of region names India does not
+  recognise (Gilgit-Baltistan, Azad Kashmir, Aksai Chin) are hidden in the north-west.
+
+Both data files come from Natural Earth's boundary lines (public domain), which record how each
+country classifies each line. A line is drawn if India's class for it (`FCLASS_IN`) is an international
+boundary; where India has no separate view, ordinary land borders are drawn and other countries' claim
+lines are not. So no Line of Control, no Line of Actual Control, and no Chinese, Pakistani or Nepali
+claim lines.
+
+The map design is our own copy, `public/map-style.json`, taken from OpenFreeMap's dark style. It is
+kept in the repo so that its layers cannot change underneath the override; the tiles, fonts and icons
+it points to still come from OpenFreeMap. The override finds border layers by what they draw (line
+layers on the `boundary` data), not by name, and logs an error if it finds none.
+
+`voicelab/test/t10.mjs` and `t12.mjs` (not committed) are the checks used: one lists every base-map
+border still drawn inside the two regions at seven zoom levels, the other takes tinted screenshots.
+
 ## Voices
 
 Radio lines are MP3s in `public/voice/`, recorded ahead of time by `tools/voices/` (see its README). `sound.line()` resolves a line in three steps:
