@@ -6,14 +6,14 @@ Cases live in `buildUniverse()` in `src/story.ts`. Each case is an array of
 ## A chapter
 
 1. **Pick the true position.** Either a fixed `[lng, lat]`, or derive it so a clue
-   comes out as round numbers, e.g. `destination(nbo.at, 80, 4.5 * knots * KT)`.
+   comes out as round numbers, e.g. `destination(krt.at, 80, 4.5 * kmh)`.
    If another case will refer to it, declare it in the "shared truths" block at
    the top of `buildUniverse()`.
 2. **Declare places.** `st(id, name, lng, lat)` for radio stations, `pl(id, name, at)`
    for anything else, including positions fixed in earlier chapters or other cases.
 3. **Compute clues and write them into the script:**
    - `brg(from, truth)` → three-digit bearing. A third argument adds receiver error.
-   - `sunClue(day, truth, 'set' | 'rise')` → minute of the UTC day; format with `hhmm()`.
+   - `sunClue(day, truth, 'set' | 'rise')` → minute of the GMT day; format with `hhmm()`.
    - `shot(at(day, minute), truth)` → sextant altitude to 0.1°.
 4. **Write the script.** Each line has a `who`: `narrator` (serif prose), `voice`
    (the lost party), `station`, `ghost` or `you`.
@@ -21,6 +21,9 @@ Cases live in `buildUniverse()` in `src/story.ts`. Each case is an array of
 6. **Set `grade`**: `[fixKm, nearKm]`. Loosen it when clues are noisy.
 7. **Write three outcomes**: `fix`, `near`, `lost`.
 8. **Set `fixName`**: how the position appears in the player's notebook.
+   If the case follows someone across the map, give the story `track: { from: place }` (or `track: {}`)
+   and list on each chapter the places they passed through since the last one as `via: [place, …]`.
+   The game draws the path through the start, each stop and each earlier true position.
 9. **Optionally add `recap`**: three one-line openings (`fix`, `near`, `lost`)
    chosen by how the previous chapter in the case went.
 
@@ -40,7 +43,7 @@ There are three ways, in increasing order of commitment:
   has that fix.
 - **A carried number.** Compute a clue from another chapter's time or position,
   but do not print it; make the player remember it or find it in their notebook.
-  Also add `requires`. (Example: Dhruva Drift chapter 2.)
+  Also add `requires`. (Example: Himadri Drift chapter 2.)
 
 Keep dependency chains acyclic: if A2 needs B2 and B3 needs A3, check there is an
 order the player can actually follow.
@@ -54,3 +57,10 @@ order the player can actually follow.
 - `view` should frame the stations and the answer without pointing at the answer.
 
 After editing, play the chapter through once: `npm run dev`.
+
+## Plain words
+
+Write for someone who has never been on a boat. Times are GMT, speeds are kilometres an hour, and
+a radio signal is a signal. The only instrument words are bearing, fix, heading and sextant, and the
+Guide explains each. If a line needs a new term, add it to `TERMS` in `src/guide.ts`.
+People have a first name only.

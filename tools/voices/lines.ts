@@ -8,6 +8,8 @@ import { buildUniverse, drill, HOMES, WHYS } from '../../src/story.ts';
 import { voiceKey } from '../../src/voicekey.ts';
 import { allParts } from '../../src/voiceparts.ts';
 
+const NARRATOR = 'NARRATOR'; // the same label src/sound.ts looks narration up under
+
 const out = new Map<string, { key: string; label: string; text: string }>();
 const add = (label: string, text: string) => {
   const key = voiceKey(label, text);
@@ -18,11 +20,16 @@ for (const home of [undefined, ...HOMES.map((h) => h.id)])
   for (const why of [undefined, ...WHYS.map((w) => w.id)]) stories.push(...buildUniverse({ home, why }));
 for (const s of stories)
   for (const c of s.chapters)
+  {
     for (const l of c.script) {
-      // Narration is read, not heard; your own lines are yours; the numbers station is tones.
+      if (l.who === 'narrator') add(NARRATOR, l.text);
+      // Your own lines are yours; the numbers station is tones.
       if (l.who === 'narrator' || l.who === 'you' || l.label === 'UNKNOWN' || !l.label) continue;
       add(l.label, l.text);
     }
+    // The narrator also opens a chapter with how the last one went, and closes it with what happened.
+    for (const t of [...Object.values(c.recap ?? {}), ...Object.values(c.outcome)]) add(NARRATOR, t);
+  }
 // The phrases, digits and station names that run-time lines are joined from, per voice.
 for (const { voice, bit } of allParts()) add(`~${voice}`, bit);
 

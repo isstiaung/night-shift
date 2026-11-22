@@ -25,16 +25,16 @@ const FROM_STATION = STATIONS.map((s) => `kilometres from ${s.name}.`);
 
 /** What a caller can say, as [pattern, pieces]. Captured numbers are read digit by digit. */
 const CALLER: [RegExp, (m: RegExpMatchArray) => string[]][] = [
-  [/^Sun(rise|set) here was at (\d\d:\d\d) Zulu\.$/, (m) => [`Sun${m[1]} here was at`, ...digits(m[2]), 'Zulu.']],
+  [/^Sun(rise|set) here was at (\d\d:\d\d) GMT\.$/, (m) => [`Sun${m[1]} here was at`, ...digits(m[2]), 'GMT.']],
   [/^There is no sun(rise|set) here today\.$/, (m) => [m[0]]],
   [
-    /^At (\d\d:\d\d) Zulu the sun stood (\d+)\.(\d) degrees (above|below) the horizon\.$/,
-    (m) => ['At', ...digits(m[1]), 'Zulu the sun stood', ...digits(m[2]), 'point', m[3], `degrees ${m[4]} the horizon.`],
+    /^At (\d\d:\d\d) GMT the sun stood (\d+)\.(\d) degrees (above|below) the horizon\.$/,
+    (m) => ['At', ...digits(m[1]), 'GMT the sun stood', ...digits(m[2]), 'point', m[3], `degrees ${m[4]} the horizon.`],
   ],
-  [/^By my reckoning I am (\d+) kilometres from (.+)$/, (m) => ['By my reckoning I am', ...digits(m[1]), `kilometres from ${m[2]}`]],
+  [/^By my estimate I am (\d+) kilometres from (.+)$/, (m) => ['By my estimate I am', ...digits(m[1]), `kilometres from ${m[2]}`]],
   [
-    /^Since my last position I have run (\d+) kilometres on a course of (\d{3})\.$/,
-    (m) => ['Since my last position I have run', ...digits(m[1]), 'kilometres on a course of', ...digits(m[2])],
+    /^Since my last position I have run (\d+) kilometres on a heading of (\d{3})\.$/,
+    (m) => ['Since my last position I have run', ...digits(m[1]), 'kilometres on a heading of', ...digits(m[2])],
   ],
   [/^I have no last position to reckon from\.$/, (m) => [m[0]]],
 ];
@@ -71,7 +71,7 @@ export function parts(who: string, label: string, text: string, as?: string): { 
 
 /** Open water: what a caller says as a search plane closes in. */
 export const NEAR = {
-  engine: 'I can hear an engine. I can hear an engine!',
+  engine: 'I can hear the plane. I can hear the plane!',
   flare: 'Flare away. Look for our flare!',
   over: 'You are right over us. We can see you!',
 };
@@ -80,11 +80,11 @@ const TEN = '0123456789'.split('');
 const CALLER_BITS = [
   ...WATCH_TROUBLE,
   ...Object.values(NEAR),
-  'Sunrise here was at', 'Sunset here was at', 'Zulu.',
+  'Sunrise here was at', 'Sunset here was at', 'GMT.',
   'There is no sunrise here today.', 'There is no sunset here today.',
-  'At', 'Zulu the sun stood', 'point', 'degrees above the horizon.', 'degrees below the horizon.',
-  'By my reckoning I am',
-  'Since my last position I have run', 'kilometres on a course of',
+  'At', 'GMT the sun stood', 'point', 'degrees above the horizon.', 'degrees below the horizon.',
+  'By my estimate I am',
+  'Since my last position I have run', 'kilometres on a heading of',
   'I have no last position to reckon from.',
   ...FROM_STATION,
   ...TEN,

@@ -33,11 +33,12 @@ SEED0 = 5 if RETAKE else 1
 CLEAR = " The recording is very clear and close, with no background noise."
 # Each character: voices to audition (the first to read cleanly is cast), and how they speak.
 CAST = {
-    "GARUDA": (["Mary"], "{n} speaks in a low, tense, slightly fast voice, a pilot under strain who stays in control."),
-    "SAMUDRA TARA": (["Swapna", "Gauri", "Nisha"], "{n} speaks slowly in a low, dry, weathered voice, an old sailor who is never in a hurry."),
+    "KINGFISHER": (["Mary"], "{n} speaks in a low, tense, slightly fast voice, a pilot under strain who stays in control."),
+    "MALABAR STAR": (["Swapna", "Gauri", "Nisha"], "{n} speaks slowly in a low, dry, weathered voice, an old sailor who is never in a hurry."),
     "KAMALA": (["Kavya", "Meera", "Priya"], "{n} speaks slowly and deliberately in a low, calm, slightly amused voice, an elderly woman."),
-    "DHRUVA": (["Thoma", "Raghav", "Ravi"], "{n} speaks in a warm, precise, good-humoured voice at a moderate pace, a scientist."),
-    "PUSHPAK": (["Kabir", "Vikas", "Tarun"], "{n} speaks slowly in a very calm, gentle, unhurried voice, almost serene."),
+    "HIMADRI": (["Thoma", "Raghav", "Ravi"], "{n} speaks in a warm, precise, good-humoured voice at a moderate pace, a scientist."),
+    "MARIGOLD": (["Kabir", "Vikas", "Tarun"], "{n} speaks slowly in a very calm, gentle, unhurried voice, almost serene."),
+    "NARRATOR": (["Meera", "Gauri", "Thoiba"], "{n} speaks at a slightly fast, natural pace in a calm, low, warm voice, a storyteller reading aloud late at night."),
     "PORT BLAIR": (["Sneha", "Riya", "Tisha"], "{n} speaks in a bright, brisk, friendly voice at a moderate pace, a radio operator."),
 }
 OPERATOR = "{n} speaks in a flat, calm, professional voice at a moderate pace, a radio operator reading out an instrument."
@@ -49,7 +50,7 @@ PART_CAST = {
     "~operator-b": ("Nisha", OPERATOR),
 }
 STATION_VOICES = {
-    "LISBON": "Dinesh", "REYKJAVÍK": "Jatin", "SINGAPORE": "Aakash", "PERTH": "Vikas", "TAHITI": "Tarun",
+    "LISBON": "Dinesh", "REYKJAVÍK": "Jatin", "SINGAPORE": "Aakash", "PERTH": "Vikas", "SAN FRANCISCO": "Tarun",
     "LONGYEARBYEN": "Jatin", "DIKSON": "Ravi", "CAPE TOWN": "Tisha", "HOBART": "Dinesh", "KOCHI": "Priya",
 }
 
@@ -180,13 +181,15 @@ TRIM = ("silenceremove=start_periods=1:start_threshold=-45dB,areverse,"
 LEVEL = -18.0  # mean dB that loudnorm's -17 LUFS works out to for these voices; pieces are matched to it
 
 
-def radio(a, dest: Path, piece=False):
-    """Band-limit, compress and level each take so every voice sits the same on the air."""
+def radio(a, dest: Path, piece=False, clean=False):
+    """Band-limit, compress and level each take so every voice sits the same on the air. The narrator is not on the air: clean."""
     wav = tmp / "final.wav"
     sf.write(wav, a, SR)
     enc = ["-ar", "22050", "-ac", "1", "-b:a", "40k", str(dest)]
     ff = ["ffmpeg", "-v", "error", "-y", "-i", str(wav), "-af"]
-    if not piece:
+    if clean:
+        subprocess.run(ff + [f"{TRIM},highpass=f=70,loudnorm=I=-19:TP=-1.5:LRA=9"] + enc, check=True)
+    elif not piece:
         subprocess.run(ff + [f"{TRIM},{SHAPE},loudnorm=I=-17:TP=-1.5:LRA=7"] + enc, check=True)
     else:
         # loudnorm needs a few seconds to measure, and a piece can be one word: set the gain by hand.
@@ -255,7 +258,7 @@ for i, l in enumerate(lines, 1):
     if old and dest.exists() and key in RETAKE and s <= old["score"]:
         print(f"[{i}/{len(lines)}] {label} retake no better ({s:.2f} vs {old['score']:.2f}), kept the old one  «{heard}»", flush=True)
         continue
-    dur = radio(a, dest, piece=label in PART_CAST)
+    dur = radio(a, dest, piece=label in PART_CAST, clean=label == "NARRATOR")
     manifest["lines"][key] = {"label": label, "voice": voice, "score": round(s, 3), "seconds": round(dur, 2), "text": text, "heard": heard}
     if label in PART_CAST:
         manifest["lines"][key]["quiet"] = quiet_ends(dest, dur)

@@ -11,6 +11,8 @@ import {
 
 export type Tool = 'bearing' | 'ring' | 'sun' | 'sextant';
 export type Grade = 'fix' | 'near' | 'lost';
+/** What the person you are looking for is in, or what the thing is. Drawn at the true position once you transmit. */
+export type Craft = 'plane' | 'boat' | 'camp' | 'balloon' | 'buoy' | 'mast' | 'home';
 
 export interface Place {
   id: string;
@@ -39,6 +41,10 @@ export interface Chapter {
   tools: Tool[];
   places: Place[];
   truth: LngLat;
+  /** If this chapter is looking for something other than the case's usual craft. */
+  craft?: Craft;
+  /** Places they are known to have passed through since the last chapter, in order. Drawn as their path. */
+  via?: Place[];
   /** Name under which this fix is logged in the notebook. */
   fixName: string;
   view: { center: LngLat; zoom: number };
@@ -73,10 +79,12 @@ export interface Story {
   /** Case ids that must be finished before this one appears as open. */
   unlockAfter: string[];
   chapters: Chapter[];
+  craft?: Craft;
+  /** Draw the way they have come: the start, each stop and each earlier position. */
+  track?: { from?: Place };
   ending: (grades: Grade[]) => { title: string; text: string[] };
 }
 
-const KT = 1.852; // km/h per knot
 
 // ---------------------------------------------------------------- persona
 /** Where the player's desk is. Chosen by description, named only in the finale. */
@@ -112,19 +120,19 @@ export const WHYS = [
   {
     id: 'sleep',
     label: 'I stopped sleeping properly years ago',
-    opening: 'Night shift. You volunteer on the amateur bands because you stopped sleeping properly years ago, and static is better company than a ceiling.',
+    opening: 'Night shift. You volunteer on the distress radio because you stopped sleeping properly years ago, and static is better company than a ceiling.',
     halima: 'I know you do not sleep. Neither do I. It is not a tragedy. It is a schedule.',
   },
   {
     id: 'sea',
     label: 'Thirty years at sea; houses keep too still',
-    opening: 'Night shift. You volunteer on the amateur bands because you spent thirty years at sea and cannot get used to a house that keeps still.',
+    opening: 'Night shift. You volunteer on the distress radio because you spent thirty years at sea and cannot get used to a house that keeps still.',
     halima: 'You were a sailor. I can hear it in the way you say "bearing". You say it like a promise.',
   },
   {
     id: 'lost',
     label: 'Someone once called and nobody was listening',
-    opening: 'Night shift. You volunteer on the amateur bands because once, a long time ago, somebody you knew called for help on a night when nobody was listening.',
+    opening: 'Night shift. You volunteer on the distress radio because once, a long time ago, somebody you knew called for help on a night when nobody was listening.',
     halima: 'I know why you listen. I listen for the same reason. We will not discuss it.',
   },
 ] as const;
@@ -152,6 +160,9 @@ function sunClue(day: Date, p: LngLat, kind: 'rise' | 'set'): number {
 
 // Stations that recur across cases. Same people, same antennas.
 const LIS = st('lis', 'Lisbon', -9.14, 38.72);
+const STJ = st('stj', "St. John's", -52.71, 47.56);
+const COK = st('cok', 'Kochi', 76.27, 9.93);
+const BOM = st('bom', 'Mumbai', 72.88, 19.08);
 const REY = st('rey', 'Reykjavík', -21.94, 64.15);
 const PBL = st('pbl', 'Port Blair', 92.73, 11.67);
 const SIN = st('sin', 'Singapore', 103.82, 1.35);
@@ -171,20 +182,20 @@ export function buildUniverse(persona: Persona = {}): Story[] {
   const GHOST: LngLat = [72.3, 10.9];
   /** Where you have been sitting this whole time. */
   const HOME: LngLat = home.at;
-  const KESTREL_STORM: LngLat = [91, -7];
-  const MARG_1 = destination(KESTREL_STORM, 40, 14 * 11 * KT);
-  const MARG_2: LngLat = [94.2, -3.1];
-  const MARG_2_DAY = utc(6, 22);
+  const KESTREL_STORM: LngLat = [71.6, 15.0];
+  const MARG_1 = destination(KESTREL_STORM, 220, 14 * 20);
+  const MARG_2: LngLat = [71.4, 12.7];
+  const MARG_2_DAY = utc(6, 23);
   const MARG_2_SUNRISE = sunClue(MARG_2_DAY, MARG_2, 'rise');
   const VEGA_1: LngLat = [80, 86.5];
   const VEGA_2: LngLat = [84, 86];
-  const VEGA_3: LngLat = [96, 85.2];
-  const MARG_3: LngLat = [VEGA_3[0], 0.8];
+  const VEGA_3: LngLat = [73.2, 85.2];
+  const MARG_3: LngLat = [VEGA_3[0], 12.4];
 
-  const ghostLine = (from: Place): Line => ({
+  const ghostLine = (from: Place, them = 'her'): Line => ({
     who: 'station',
     label: from.name.toUpperCase(),
-    text: `One more thing, and it is not her. There is a second carrier underneath, a voice reading numbers. It bears ${brg(from.at, GHOST)} from us. Probably nothing.`,
+    text: `One more thing, and it is not ${them}. There is a second signal underneath, a voice reading numbers. Its bearing is ${brg(from.at, GHOST)} from us. Probably nothing.`,
   });
 
   // =================================================================== KESTREL
@@ -195,28 +206,30 @@ export function buildUniverse(persona: Persona = {}): Story[] {
       n: 1,
       title: 'Any station',
       day: utc(6, 17),
-      dateLabel: '17 June · 23:40 Zulu',
+      dateLabel: '17 June · 23:40 GMT',
       tools: ['bearing'],
       lesson:
         'A radio station can tell which <b>direction</b> a signal came from, but not how far. Plot two bearings and she is where the lines cross.',
-      places: [REY, LIS, st('stj', "St. John's", -52.71, 47.56)],
+      places: [REY, LIS, STJ],
+      via: [pl('bkk', 'Bangkok', [100.5, 13.75]), pl('mnl', 'Manila', [121.0, 14.6]), pl('tyo', 'Tokyo', [139.65, 35.68]), pl('adk', 'Adak', [-176.6, 51.9]), pl('anc', 'Anchorage', [-149.9, 61.22]), pl('ywg', 'Winnipeg', [-97.14, 49.9]), STJ],
       truth,
-      fixName: 'Garuda, mid-Atlantic',
+      fixName: 'Kingfisher, mid-Atlantic',
       view: { center: [-30, 50], zoom: 2.6 },
       grade: [150, 500],
       script: [
-        { who: 'narrator', text: why ? `${why.opening} Mostly it is fishermen.` : 'Night shift. You volunteer on the amateur bands because nobody else will take the hours. Mostly it is static and fishermen.' },
-        { who: 'narrator', text: 'Then, under the noise, a voice.' },
-        { who: 'voice', label: 'GARUDA', text: 'Any station, any station. This is Garuda, single engine, solo, out of Kochi the long way round. My tracker is dead and so is the GPS. I am over water and I do not know which water. Is anyone there?' },
-        { who: 'you', label: 'YOU', text: 'Garuda, I hear you. Keep transmitting. I will get you a position.' },
-        { who: 'narrator', text: 'You phone the two stations who owe you favours and ask which way their antennas are pointing.' },
+        { who: 'narrator', text: why ? `${why.opening} Mostly, they tell you, it is fishermen.` : 'Night shift. You volunteer on the distress radio because nobody else will take the hours. Mostly, they tell you, it is static and fishermen.' },
+        { who: 'narrator', text: 'Nine days ago a pilot called Meera took off from Kochi, heading east, to fly round the world alone. Her plane is small, with one engine, and the passenger seats taken out to make room for extra fuel tanks. She has crossed Asia, the Pacific and Canada. Tonight she left Newfoundland for Ireland.' },
+        { who: 'narrator', text: 'Three hours later, under the noise, a voice.' },
+        { who: 'voice', label: 'KINGFISHER', text: 'Any station. Any station! This is Kingfisher. Single engine, solo, out of Kochi, flying round the world. Three hours out of Newfoundland, for Ireland. My tracker is dead. So is the GPS. I am over the Atlantic, and I do not know which part of it! Is anyone there? Please. Is anyone there?' },
+        { who: 'you', label: 'YOU', text: 'Kingfisher, I hear you. Keep transmitting. I will get you a position.' },
+        { who: 'narrator', text: 'You phone two listening stations and ask which way their antennas are pointing.' },
         { who: 'station', label: 'REYKJAVÍK', text: `We have her. Bearing ${brg(REY.at, truth)} degrees from us.` },
         { who: 'station', label: 'LISBON', text: `Weak but readable. Bearing ${brg(LIS.at, truth)}.` },
       ],
       outcome: {
-        fix: 'You read her the coordinates. A long silence, then a laugh you can hear the relief in. "That puts the Azores on my nose. Whoever you are, stay on this frequency."',
-        near: 'Your position is off, but it gets her pointed at the right ocean. She finds the Azores with twenty minutes of fuel to spare and does not mention it.',
-        lost: 'She flies your heading for an hour before a fishing boat corrects her. She lands in the Azores on fumes. "Next time," she says, "check your working."',
+        fix: 'You read her the coordinates. A long silence, then a laugh you can hear the relief in. "That puts Ireland dead ahead. Whoever you are, stay on this frequency."',
+        near: 'Your position is off, but it gets her pointed at the right coast. She finds Ireland with twenty minutes of fuel to spare and does not mention it.',
+        lost: 'She flies your heading for an hour before a fishing boat corrects her. She lands in Ireland on fumes. "Next time," she says, "check your working."',
       },
     });
   }
@@ -228,9 +241,9 @@ export function buildUniverse(persona: Persona = {}): Story[] {
       n: 2,
       title: 'The edge of the day',
       recap: {
-        fix: 'She made the Azores with fuel to spare, slept four hours, and took off again before anyone could stop her.',
-        near: 'She made the Azores, just. She slept four hours and took off again before anyone could stop her.',
-        lost: 'She reached the Azores on fumes and has not forgiven you. She took off again anyway.',
+        fix: 'She made Ireland with fuel to spare, slept four hours, and took off again before anyone could stop her.',
+        near: 'She made Ireland, just. She slept four hours and took off again before anyone could stop her.',
+        lost: 'She reached Ireland on fumes and has not forgiven you. She took off again anyway.',
       },
       day,
       dateLabel: '18 June · evening',
@@ -238,172 +251,177 @@ export function buildUniverse(persona: Persona = {}): Story[] {
       lesson:
         'At any instant, sunset is happening along one <b>line</b> across the Earth. Set the sun clock to the time she gives and she is somewhere on that line.',
       places: [LIS, st('dkr', 'Dakar', -17.47, 14.72)],
+      via: [pl('snn', 'Shannon', [-8.92, 52.7])],
       truth,
-      fixName: 'Garuda, Sahara',
+      fixName: 'Kingfisher, Sahara',
       view: { center: [-5, 28], zoom: 2.8 },
       grade: [150, 500],
       script: [
-        { who: 'narrator', text: 'She should have waited in the Azores for a new tracker. She did not. She has a record to chase and a monsoon to beat home to Kerala, and now she has you.' },
-        { who: 'voice', label: 'GARUDA', text: 'It is all sand down there. No roads, no lights. The compass is swinging and I do not trust it.' },
+        { who: 'narrator', text: 'She should have waited in Ireland for a new tracker. She did not. She has a record to chase and a monsoon to beat home to Kerala, and now she has you. Tonight she is crossing the Sahara for Timbuktu.' },
+        { who: 'voice', label: 'KINGFISHER', text: 'It is all sand down there. No roads, no lights. The compass is swinging and I do not trust it.' },
         { who: 'narrator', text: 'Dakar cannot hear her. Only one station can.' },
         { who: 'station', label: 'LISBON', text: `Bearing ${brg(LIS.at, truth)}. That is all we have got, one line.` },
         ghostLine(LIS),
-        { who: 'you', label: 'YOU', text: 'Garuda, one bearing is not enough. Tell me what you see.' },
-        { who: 'voice', label: 'GARUDA', text: `The sun. It is sitting right on the horizon, half gone. My watch says ${hhmm(set)} Zulu.` },
+        { who: 'you', label: 'YOU', text: 'Kingfisher, one bearing is not enough. Tell me what you see.' },
+        { who: 'voice', label: 'KINGFISHER', text: `The sun. It is sitting right on the horizon, half gone. My watch says ${hhmm(set)} GMT.` },
         { who: 'narrator', text: 'That is enough. Sunset is a line too.' },
       ],
       outcome: {
-        fix: '"Turn south-west, two hours to the river." She finds the lights of Timbuktu exactly where you said they would be.',
+        fix: '"Hold south, two hours to the river." She finds the lights of Timbuktu exactly where you said they would be.',
         near: 'Close enough. She wanders a while in the dark, then picks up the Niger and follows it in.',
         lost: 'She lands on a dry lakebed and spends a night in the cockpit before a salt caravan points her to a road. The record attempt is a day behind.',
       },
     });
   }
   {
-    const nbo = pl('nbo', 'Nairobi', [36.82, -1.29]);
-    const knots = 250;
-    const truth = destination(nbo.at, 80, 4.5 * knots * KT);
+    const krt = pl('krt', 'Khartoum', [32.56, 15.5]);
+    const mct = pl('mct', 'Muscat', [58.41, 23.59]);
+    const kmh = 460;
+    const truth = destination(krt.at, 80, 4.5 * kmh);
     const day = utc(6, 20);
     const rise = sunClue(day, truth, 'rise');
     kestrel.push({
       n: 3,
-      title: 'Dead reckoning',
+      title: 'Speed and time',
       recap: {
-        fix: 'Since Timbuktu she calls you “navigator”. You have decided not to correct her.',
-        near: 'Since the Niger she calls you “navigator”, with a small pause before it.',
+        fix: 'Since Timbuktu she calls you “night shift”, as if it were your name. You have decided not to correct her.',
+        near: 'Since the Niger she calls you “night shift”, as if it were your name, with a small pause before it.',
         lost: 'Since the night on the lakebed she double-checks everything you say. Fair.',
       },
       day,
       dateLabel: '20 June · before dawn',
       tools: ['bearing', 'sun', 'ring'],
       lesson:
-        'Speed × time = distance. Draw a <b>range ring</b> around where she started: she is somewhere on it. One knot is 1.852 km/h.',
-      places: [nbo, pl('sez', 'Seychelles', [55.45, -4.62]), pl('mle', 'Malé', [73.51, 4.18])],
+        'Speed × time = distance. Draw a <b>distance ring</b> around where she started: she is somewhere on it.',
+      places: [krt, pl('adn', 'Aden', [45.03, 12.8]), mct],
+      via: [pl('tom', 'Timbuktu', [-3.0, 16.77]), krt],
       truth,
-      fixName: 'Garuda, Indian Ocean',
-      view: { center: [50, 2], zoom: 3 },
+      fixName: 'Kingfisher, over Arabia',
+      view: { center: [47, 19], zoom: 3 },
       grade: [150, 500],
       script: [
-        { who: 'narrator', text: 'No station on this side of the world can hear her. You only have her at all because the ionosphere is being kind tonight.' },
-        { who: 'voice', label: 'GARUDA', text: `Wheels up from Nairobi four and a half hours ago. I have held ${knots} knots the whole way, more or less east.` },
-        { who: 'you', label: 'YOU', text: '"More or less east" is a lot of ocean, Garuda.' },
-        { who: 'voice', label: 'GARUDA', text: `Then try this. The sun just broke the horizon dead ahead. ${hhmm(rise)} Zulu. And I crossed the equator going north a little while back.` },
+        { who: 'narrator', text: 'From Timbuktu she crossed Africa to Khartoum. Tonight she is somewhere over Arabia, bound for Muscat. No station on this side of the world can hear her. You only have her at all because on some nights radio carries a very long way, and this is one of them.' },
+        { who: 'voice', label: 'KINGFISHER', text: `I took off from Khartoum four and a half hours ago. I have held ${kmh} kilometres an hour the whole way, more or less east.` },
+        { who: 'you', label: 'YOU', text: '"More or less east" is a lot of desert, Kingfisher.' },
+        { who: 'voice', label: 'KINGFISHER', text: `Then try this. The sun just broke the horizon dead ahead. ${hhmm(rise)} GMT. And I crossed the Red Sea a long while back. It has been sand ever since.` },
         { who: 'narrator', text: 'No bearings. Just a distance, a sunrise, and arithmetic.' },
       ],
       outcome: {
-        fix: 'You give her a heading for the Maldives and she holds it like a rail. "You are better than the box was," she says.',
-        near: 'Your fix is a little out. She corrects when she sees the first atolls and does not hold it against you.',
-        lost: 'You put her on the wrong side of the ring. She burns an hour of reserve finding the island chain and lands in silence.',
+        fix: 'You give her a heading for Muscat and she holds it like a rail. "You are better than the GPS was," she says.',
+        near: 'Your fix is a little out. She corrects when she sees the mountains behind Muscat and does not hold it against you.',
+        lost: 'You put her on the wrong side of the ring. She burns an hour of spare fuel finding the coast and lands in silence.',
+      },
+    });
+  }
+  {
+    const day = utc(6, 21);
+    const minute = 7 * 60 + 40;
+    const sun = sunPosition(at(day, minute));
+    const truth: LngLat = [sun.lng, sun.lat];
+    kestrel.push({
+      n: 4,
+      title: 'No shadow',
+      recap: {
+        fix: 'She reached Muscat on your heading without a single correction. She has started to rely on you, which frightens you slightly.',
+        near: 'She found Muscat with a correction or two. She says the corrections keep her sharp.',
+        lost: 'She found Muscat the hard way, an hour into her spare fuel. She has not mentioned it. You both know.',
+      },
+      day,
+      dateLabel: '21 June · the Arabian Sea',
+      tools: ['bearing', 'sun', 'ring'],
+      lesson:
+        'There is exactly one place on Earth where the sun is <b>straight overhead</b>. The sun clock marks it with a bright dot.',
+      places: [pl('mct', 'Muscat', [58.41, 23.59]), pl('khi', 'Karachi', [67.0, 24.86]), BOM],
+      via: [pl('mct', 'Muscat', [58.41, 23.59])],
+      truth,
+      fixName: 'Kingfisher, under the sun',
+      view: { center: [65, 20], zoom: 3.3 },
+      grade: [150, 500],
+      script: [
+        { who: 'narrator', text: 'The Arabian Sea, in the week the monsoon arrives. Haze from the water to the top of the sky, and no station that can hear her through it. She left Muscat two hours ago and has been turning round cloud ever since. It is the middle of your day. The night shift is whatever hours the lost keep.' },
+        { who: 'voice', label: 'KINGFISHER', text: 'I have got nothing for you. Water. Haze. I have turned so many times I do not believe my own compass.' },
+        { who: 'you', label: 'YOU', text: 'Look at the sun, Kingfisher. Where is it?' },
+        { who: 'voice', label: 'KINGFISHER', text: `That is the strange thing. It is straight up. The plane is sitting exactly on top of its own shadow. ${hhmm(minute)} GMT.` },
+        { who: 'narrator', text: 'You stare at that for a second. Then you realise she has just told you exactly where she is.' },
+      ],
+      outcome: {
+        fix: '"You are two hundred kilometres south-west of Karachi. Steer one-two-zero for Mumbai." She does not ask how you know. She has stopped asking.',
+        near: 'You are a little off, but India is a big target. She finds the coast and follows it down to Mumbai.',
+        lost: 'She follows your fix into empty sea and has to climb for a radio beacon. She reaches Mumbai with the fuel light on.',
       },
     });
   }
   {
     const truth = KESTREL_STORM;
     kestrel.push({
-      n: 4,
+      n: 5,
       title: 'Static',
       recap: {
-        fix: 'She reached the Maldives on your heading without touching the rudder trim. She has started to rely on you, which frightens you slightly.',
-        near: 'She found the Maldives with a correction or two. She says the corrections keep her sharp.',
-        lost: 'She found the Maldives the hard way, an hour into her reserve. She has not mentioned it. You both know.',
+        fix: 'The coast was exactly where you said. Fuel in Mumbai, and one leg left: down the coast, home.',
+        near: 'She found the coast a little north of where you put it. Fuel in Mumbai, and one leg left: down the coast, home.',
+        lost: 'She reached Mumbai with the fuel light on and has not let you forget it. One leg left: down the coast, home.',
       },
       day: utc(6, 21),
       dateLabel: '21 June · the storm',
       tools: ['bearing', 'sun', 'ring'],
-      places: [PBL, SIN, PER],
+      places: [BOM, COK, PBL],
+      via: [BOM],
       truth,
-      fixName: 'Garuda, in the storm',
-      view: { center: [97, -8], zoom: 2.9 },
+      fixName: 'Kingfisher, in the storm',
+      view: { center: [76, 14], zoom: 3.3 },
       grade: [260, 700],
       script: [
-        { who: 'narrator', text: 'A cyclone is spinning up between her and Australia. Lightning turns every receiver into a liar.' },
-        { who: 'voice', label: 'GARUDA', text: 'It is black to the south. I am getting thrown around. I need a way out and I need it soon.' },
-        { who: 'station', label: 'PORT BLAIR', text: `Bearing ${brg(PBL.at, truth, 2.5)}, give or take three degrees. The static is terrible.` },
-        { who: 'station', label: 'SINGAPORE', text: `We make it ${brg(SIN.at, truth, -2)}. Do not hold us to it.` },
-        { who: 'station', label: 'PERTH', text: `${brg(PER.at, truth, 3)}, roughly. Very roughly.` },
-        { who: 'voice', label: 'GARUDA', text: 'There is a ship down there. Two masts, running lights. I just went over her so low I could read the name. Samudra Tara. God help them in this.' },
+        { who: 'narrator', text: 'The monsoon she has been racing reached Kerala first. A cyclone is spinning up off the coast, between her and home, and she has swung far out to sea to get round it. Lightning turns every receiver into a liar.' },
+        { who: 'voice', label: 'KINGFISHER', text: 'It is black to the south! I am getting thrown around. I need a way out. I need it soon!' },
+        { who: 'station', label: 'MUMBAI', text: `Bearing ${brg(BOM.at, truth, 2.5)}, give or take three degrees. The static is terrible.` },
+        { who: 'station', label: 'KOCHI', text: `We make it ${brg(COK.at, truth, -2)}. Do not hold us to it.` },
+        { who: 'station', label: 'PORT BLAIR', text: `${brg(PBL.at, truth, 3)}, roughly. Very roughly.` },
+        { who: 'voice', label: 'KINGFISHER', text: 'There is a boat down there! Two masts, lights on. I just went over her so low I could read the name. Malabar Star. God help them in this!' },
         { who: 'narrator', text: 'Three lines that will not meet at a point. They will make a triangle. She is probably inside it.' },
       ],
       outcome: {
-        fix: 'You thread her north of the cell. She breaks into clear air over Sumatra, shaking, and says nothing for a full minute. Then: "Thank you."',
-        near: 'She clips the edge of the storm. Hail takes the paint off her leading edges, but the engine holds.',
-        lost: 'Your heading takes her through the wall of it. She comes out the other side with a cracked windscreen and a compass that now reads thirty degrees wrong.',
+        fix: 'You thread her west of the storm, out over open water. She breaks into clear air, shaking, and says nothing for a full minute. Then: "Thank you." Kochi is shut under the storm. She turns south for the Maldives.',
+        near: 'She clips the edge of the storm. Hail takes the paint off her wings, but the engine holds. Kochi is shut under the storm, and she runs south for the Maldives.',
+        lost: 'Your heading takes her through the wall of it. She comes out the other side with a cracked windscreen and a compass that now reads thirty degrees wrong, and limps south to the Maldives.',
       },
     });
   }
   {
-    const day = utc(6, 22);
-    const minute = 23 * 60 + 24;
-    const sun = sunPosition(at(day, minute));
-    const truth: LngLat = [sun.lng, sun.lat];
-    kestrel.push({
-      n: 5,
-      title: 'No shadow',
-      recap: {
-        fix: 'She came out of the storm clean. Two days of rest in Sumatra, and then the long water.',
-        near: 'The storm cost her some paint and a little nerve. Two days in Sumatra, and then the long water.',
-        lost: 'The storm cost her a windscreen and a compass she can trust. She patched one and wrote off the other. Then the long water.',
-      },
-      day,
-      dateLabel: '22 June · the Pacific',
-      tools: ['bearing', 'sun', 'ring'],
-      lesson:
-        'There is exactly one place on Earth where the sun is <b>straight overhead</b>. The sun clock marks it with a bright dot.',
-      places: [pl('hnl', 'Honolulu', [-157.86, 21.31]), pl('mdy', 'Midway', [-177.37, 28.2]), pl('wak', 'Wake Island', [166.65, 19.28])],
-      truth,
-      fixName: 'Garuda, under the sun',
-      view: { center: [-172, 22], zoom: 3 },
-      grade: [150, 500],
-      script: [
-        { who: 'narrator', text: 'The largest ocean. No stations in range, no departure time you trust: she has been dodging weather for six hours and lost count of her turns.' },
-        { who: 'voice', label: 'GARUDA', text: 'I have got nothing for you. Water. Sky. A compass I do not believe.' },
-        { who: 'you', label: 'YOU', text: 'Look at the sun, Garuda. Where is it?' },
-        { who: 'voice', label: 'GARUDA', text: `That is the strange thing. It is straight up. The wing struts are not casting any shadow at all. ${hhmm(minute)} Zulu.` },
-        { who: 'narrator', text: 'You stare at that for a second. Then you realise she has just told you exactly where she is.' },
-      ],
-      outcome: {
-        fix: '"You are twelve hundred kilometres west of Kauai. Turn right." She does not ask how you know. She has stopped asking.',
-        near: 'You are a little off, but Hawaii is a big target. She finds it.',
-        lost: 'She follows your fix into empty ocean and has to climb for a radio beacon. She reaches Honolulu with the fuel light on.',
-      },
-    });
-  }
-  {
-    const hnl = pl('hnl', 'Honolulu', [-157.86, 21.31]);
-    const ppt = st('ppt', 'Tahiti', -149.57, -17.54);
-    const knots = 230;
-    const truth = destination(hnl.at, 160, (3 + 10 / 60) * knots * KT);
+    const mle = pl('mle', 'Malé', [73.51, 4.18]);
+    const kmh = 430;
+    const truth = destination(mle.at, bearing(mle.at, COK.at), (1 + 10 / 60) * kmh);
     const day = utc(6, 24);
     const set = sunClue(day, truth, 'set');
     kestrel.push({
       n: 6,
       title: 'Find her',
       recap: {
-        fix: 'Hawaii was exactly where you said. She spent a day asleep and a day arguing with a mechanic about the oil pressure.',
-        near: 'She found Hawaii. She spent a day asleep and a day arguing with a mechanic about the oil pressure.',
-        lost: 'She reached Honolulu with the fuel light on, and spent a day arguing with a mechanic about the oil pressure. She lost the argument.',
+        fix: 'She came out of the storm clean and reached the Maldives. A day asleep, and a day arguing with a mechanic about the oil pressure.',
+        near: 'The storm cost her some paint and a little nerve. In the Maldives she slept for a day and argued with a mechanic about the oil pressure for another.',
+        lost: 'The storm cost her a windscreen and a compass she can trust. In the Maldives she patched one, wrote off the other, and lost an argument with a mechanic about the oil pressure.',
       },
       day,
       dateLabel: '24 June · last light',
       tools: ['bearing', 'sun', 'ring'],
-      places: [hnl, ppt, pl('cxi', 'Kiritimati', [-157.4, 1.87])],
+      places: [mle, COK, PBL],
+      via: [mle],
       truth,
-      fixName: 'Garuda, ditched',
-      view: { center: [-154, 8], zoom: 3 },
+      fixName: 'Kingfisher, in the water',
+      view: { center: [76, 8], zoom: 3.6 },
       grade: [120, 400],
       script: [
-        { who: 'narrator', text: 'The last leg home. You are making coffee when the frequency opens and you know from the first word that something is wrong.' },
-        { who: 'voice', label: 'GARUDA', text: 'Engine is gone. Oil pressure went and then everything went. I am gliding. I am going to put her in the water.' },
-        { who: 'you', label: 'YOU', text: 'Garuda, give me everything you have. Everything.' },
-        { who: 'voice', label: 'GARUDA', text: `Three hours ten out of Honolulu. ${knots} knots. Heading south, south-east-ish. The sun is going down right now. ${hhmm(set)} Zulu.` },
-        { who: 'station', label: 'TAHITI', text: `We have a carrier, barely. Bearing ${brg(ppt.at, truth, -4)}, could be five degrees either side.` },
-        { who: 'voice', label: 'GARUDA', text: 'I can see the swells. Whoever you are. It was good to have someone out there.' },
-        { who: 'narrator', text: 'Then nothing. A rescue aircraft is on the ramp in Kiritimati with fuel for one search box. They are waiting for you to tell them where to put it.' },
+        { who: 'narrator', text: 'The last leg. Seven hundred kilometres of sea, and then Kochi, where she started. You are making coffee when the frequency opens and you know from the first word that something is wrong.' },
+        { who: 'voice', label: 'KINGFISHER', text: 'Engine is gone! The oil pressure went, and then everything went. I am gliding. I am going to put her in the water!' },
+        { who: 'you', label: 'YOU', text: 'Kingfisher, give me everything you have. Everything.' },
+        { who: 'voice', label: 'KINGFISHER', text: `One hour ten out of Malé, at ${kmh} kilometres an hour. Heading a little east of north, for home! The sun is going down, right now. ${hhmm(set)} GMT.` },
+        { who: 'station', label: 'PORT BLAIR', text: `We have a signal, barely. Bearing ${brg(PBL.at, truth, -4)}, could be five degrees either side.` },
+        { who: 'voice', label: 'KINGFISHER', text: 'I can see the swells. Whoever you are. It was good to have someone out there.' },
+        { who: 'narrator', text: 'Then nothing. A coast guard aircraft is waiting at Kochi with fuel for one search. They are waiting for you to tell them where to look.' },
       ],
       outcome: {
-        fix: 'The crew spots the orange of her life raft on the first pass, forty minutes before dark.',
-        near: 'They search until the light is nearly gone. On the last leg of the pattern, someone sees a flare.',
-        lost: 'The search box is empty. They fly it twice.',
+        fix: 'The crew sees her flare on the first pass, in the last of the twilight. A boat has her before midnight.',
+        near: 'They search in the dark until the fuel is nearly gone. On the last pass, someone sees a flare.',
+        lost: 'There is nothing where you sent them. They fly it twice.',
       },
     });
   }
@@ -411,33 +429,33 @@ export function buildUniverse(persona: Persona = {}): Story[] {
   // =================================================================== THE MARGUERITE
   const marguerite: Chapter[] = [];
   {
-    const storm = pl('kstorm', 'Garuda’s storm fix', KESTREL_STORM);
+    const storm = pl('kstorm', 'Kingfisher’s storm fix', KESTREL_STORM);
     marguerite.push({
       n: 1,
       title: 'Running lights',
       day: utc(6, 22),
-      dateLabel: '22 June · morning watch',
+      dateLabel: '22 June · early morning',
       tools: ['bearing', 'ring', 'sun'],
       lesson:
-        'The desk remembers. A position you fixed in another case appears here as a place. A ship’s <b>course</b> plots like a bearing: a line from a known point.',
-      places: [storm, PBL, SIN],
+        'The desk remembers. A position you fixed in another case appears here as a place. A ship’s <b>heading</b> plots like a bearing: a line from a known point.',
+      places: [storm, COK, BOM],
       truth: MARG_1,
-      fixName: 'Samudra Tara, after the storm',
-      view: { center: [93, -5], zoom: 3.6 },
+      fixName: 'Malabar Star, after the storm',
+      view: { center: [73, 13], zoom: 3.8 },
       grade: [90, 260],
-      requires: { story: 'kestrel', chapter: 4, hint: 'She is describing something you have not heard yet. It happens in Garuda’s story, chapter 4.' },
+      requires: { story: 'kestrel', chapter: 5, hint: 'She is describing something you have not heard yet. It happens in Kingfisher’s story, chapter 5.' },
       script: [
-        { who: 'narrator', text: 'Garuda is three days gone when the same frequency opens again. A different voice. Older, steadier, and very tired.' },
-        { who: 'voice', label: 'SAMUDRA TARA', text: 'Survey ketch Samudra Tara out of Kochi, four souls, counting whales for the institute. The storm took our masthead and everything bolted to it. No GPS, no AIS. I am Lakshmi Pillai, mate. I am told someone on this channel is good with a pencil.' },
+        { who: 'narrator', text: 'Go back to the small hours after the storm. Kingfisher has been on the ground for hours and you are thinking about sleep when the frequency opens again. A different voice. Older, steadier, and very tired.' },
+        { who: 'voice', label: 'MALABAR STAR', text: 'Survey boat Malabar Star out of Kochi, four people aboard, counting whales for the institute. The storm took the top of our mast and everything bolted to it. No GPS, no radar. I am Latha, the mate. I am told someone on this channel is good with a pencil.' },
         { who: 'you', label: 'YOU', text: 'Who told you that?' },
-        { who: 'voice', label: 'SAMUDRA TARA', text: 'A lunatic in a single-engine plane. She came over us at dusk last night, so low she nearly took the other mast. Garuda, she called herself. Said to ask for the night shift.' },
-        { who: 'narrator', text: 'You know exactly where Garuda was at dusk last night. You put her there yourself.' },
-        { who: 'voice', label: 'SAMUDRA TARA', text: 'Since she passed over: fourteen hours under engine, eleven knots, steering 040 the whole time. That much I am sure of.' },
+        { who: 'voice', label: 'MALABAR STAR', text: 'A lunatic in a single-engine plane. She came over us at dusk last night, so low she nearly took the other mast. Kingfisher, she called herself. Said to ask for the night shift.' },
+        { who: 'narrator', text: 'You know exactly where Kingfisher was at dusk last night. You put her there yourself.' },
+        { who: 'voice', label: 'MALABAR STAR', text: 'Since she passed over: fourteen hours under engine at twenty kilometres an hour, heading 220, south-west, the whole time, to get clear of the coast. That much I am sure of.' },
       ],
       outcome: {
-        fix: '"That agrees with my own reckoning to within a pencil width," Lakshmi says. From her, you gather, this is high praise.',
-        near: 'Lakshmi compares your position with hers. "We disagree by half a day’s sailing. I will split the difference."',
-        lost: '"No," Lakshmi says, kindly. "That would put us in a mountain range. Try again tomorrow, night shift."',
+        fix: '"That agrees with my own working to within a pencil width," Latha says. From her, you gather, this is high praise.',
+        near: 'Latha compares your position with hers. "We disagree by half a day’s sailing. I will split the difference."',
+        lost: '"No," Latha says, kindly. "That would put us in a mountain range. Try again tomorrow, night shift."',
       },
     });
   }
@@ -446,64 +464,64 @@ export function buildUniverse(persona: Persona = {}): Story[] {
       n: 2,
       title: 'Dragging',
       recap: {
-        fix: 'Lakshmi Pillai has decided you are competent. She says so once, and moves on.',
-        near: 'Lakshmi Pillai has decided you are “promising”. She makes it sound like a diagnosis.',
-        lost: 'Lakshmi Pillai has decided to keep her own reckoning and use yours as a second opinion.',
+        fix: 'Latha has decided you are competent. She says so once, and moves on.',
+        near: 'Latha has decided you are “promising”. She makes it sound like a diagnosis.',
+        lost: 'Latha has decided to keep her own working and use yours as a second opinion.',
       },
       day: MARG_2_DAY,
       dateLabel: '23 June · first light',
       tools: ['bearing', 'ring', 'sun'],
-      places: [PBL, SIN, pl('m1', 'Samudra Tara, 22 June', MARG_1)],
+      places: [PBL, COK, pl('m1', 'Malabar Star, 22 June', MARG_1)],
       truth: MARG_2,
-      fixName: 'Samudra Tara, adrift',
-      view: { center: [92, -1], zoom: 3.2 },
+      fixName: 'Malabar Star, adrift',
+      view: { center: [80, 12], zoom: 3 },
       grade: [150, 450],
       script: [
-        { who: 'narrator', text: 'The engine room flooded in the night. She is calling on a handheld now, and the handheld is dying.' },
-        { who: 'voice', label: 'SAMUDRA TARA', text: 'No engine, no steerage. We are a cork. The current has us and I cannot tell you how fast.' },
+        { who: 'narrator', text: 'They turned back for the coast and got eight hours out of the engine. Then the engine room flooded. She is calling on the emergency radio from the life raft now, and its battery is dying.' },
+        { who: 'voice', label: 'MALABAR STAR', text: 'No engine, no steering. We are a cork. The current has us and I cannot tell you how fast.' },
         { who: 'station', label: 'PORT BLAIR', text: `We hear her, just. Bearing ${brg(PBL.at, MARG_2, 1)}. This is Anjali on the Andaman desk. Tell her the islands are with her.` },
         ghostLine(PBL),
-        { who: 'voice', label: 'SAMUDRA TARA', text: `One thing I can give you exactly. Sunrise. The upper limb cleared the horizon at ${hhmm(MARG_2_SUNRISE)} Zulu. I have timed more sunrises than you have had breakfasts.` },
+        { who: 'voice', label: 'MALABAR STAR', text: `One thing I can give you exactly. Sunrise. The top edge of the sun cleared the horizon at ${hhmm(MARG_2_SUNRISE)} GMT. I have timed more sunrises than you have had breakfasts.` },
         { who: 'narrator', text: 'You write the time down twice. You are not sure why. It feels like the kind of number that gets used again.' },
       ],
       outcome: {
-        fix: 'Port Blair relays your position to a freighter eighty miles off. It alters course before Lakshmi has finished her tea.',
+        fix: 'Port Blair relays your position to a freighter a hundred and fifty kilometres off. It turns toward them before Latha has finished her tea.',
         near: 'The freighter finds an empty patch of sea, widens its circle, and finds them on the second pass.',
-        lost: 'The freighter searches all day in the wrong place. The Samudra Tara drifts on, and Lakshmi rations the batteries.',
+        lost: 'The freighter searches all day in the wrong place. The Malabar Star drifts on, and Latha rations the batteries.',
       },
     });
   }
   {
-    const set = sunClue(utc(6, 25), MARG_3, 'set');
+    const set = sunClue(utc(6, 24), MARG_3, 'set');
     marguerite.push({
       n: 3,
       title: 'Due north',
       recap: {
         fix: 'The freighter gave them water, batteries and a tow line that parted in the first hour. They are adrift again, but not thirsty.',
         near: 'The freighter found them late, passed over water and batteries, and could not hold a tow. Adrift again.',
-        lost: 'No freighter came. Two more days adrift. Lakshmi has stopped rationing the batteries, because there is one left.',
+        lost: 'No freighter came. Another day adrift. Latha has stopped rationing the batteries, because there is one left.',
       },
-      day: utc(6, 25),
-      dateLabel: '25 June · dusk',
+      day: utc(6, 24),
+      dateLabel: '24 June · dusk',
       tools: ['bearing', 'ring', 'sun'],
-      places: [pl('ice', 'Dhruva ice camp, 24 June', VEGA_3), PBL, SIN],
+      places: [pl('ice', 'Himadri ice camp, 24 June', VEGA_3), PBL, COK],
       truth: MARG_3,
-      fixName: 'Samudra Tara, off Sumatra',
-      view: { center: [96, 20], zoom: 1.9 },
+      fixName: 'Malabar Star, off Mangalore',
+      view: { center: [73, 28], zoom: 1.9 },
       grade: [150, 450],
-      requires: { story: 'vega', chapter: 3, hint: 'Lakshmi is talking to someone on the ice whose position you have not fixed yet. That happens in Dhruva Drift, chapter 3.' },
+      requires: { story: 'vega', chapter: 3, hint: 'Latha is talking to someone on the ice whose position you have not fixed yet. That happens in Himadri Drift, chapter 3.' },
       script: [
-        { who: 'narrator', text: 'The handheld is nearly flat. Port Blair has lost her. What reaches you now is coming the long way round, bounced off the top of the world.' },
-        { who: 'voice', label: 'SAMUDRA TARA', text: 'Night shift, I have made a friend. A glaciologist on an ice floe. We have been comparing sunrises to pass the time, like two old sailors.' },
-        { who: 'voice', label: 'DHRUVA', text: 'Arjun here. We worked it out between us. Her noon and my noon fall at the same instant. Same meridian. From where I am standing, the Samudra Tara is due south. One-eight-zero, straight down the map.' },
-        { who: 'you', label: 'YOU', text: 'I know where you are standing, Arjun.' },
-        { who: 'voice', label: 'SAMUDRA TARA', text: `Then here is the other half. The sun went under at ${hhmm(set)} Zulu. That is my last transmission. Batteries.` },
-        { who: 'narrator', text: 'A line from the Arctic and a line from the sun. Nine thousand kilometres apart, and they agree on one small boat.' },
+        { who: 'narrator', text: 'Her radio battery is nearly flat. Port Blair has lost her. What reaches you now is coming the long way round, bounced off the top of the world.' },
+        { who: 'voice', label: 'MALABAR STAR', text: 'Night shift, I have made a friend. A scientist on an ice floe. We have been comparing the sun to pass the time, like two old sailors.' },
+        { who: 'voice', label: 'HIMADRI', text: 'Rahul here. The ice split under us this morning and we are waiting on a helicopter, so there is nothing to do but look at the sun. We worked it out between us. Her noon and my noon fall at the same instant. That puts us on the same north–south line. From where I am standing, the Malabar Star is due south. One-eight-zero, straight down the map.' },
+        { who: 'you', label: 'YOU', text: 'I know where you are standing, Rahul.' },
+        { who: 'voice', label: 'MALABAR STAR', text: `Then here is the other half. The sun went under at ${hhmm(set)} GMT. That is my last transmission. Batteries.` },
+        { who: 'narrator', text: 'A line from the Arctic and a line from the sun. Eight thousand kilometres apart, and they agree on one small boat.' },
       ],
       outcome: {
-        fix: 'A coast guard cutter out of Port Blair has them under tow by morning. Lakshmi sends one word through the harbour office: "Adequate."',
-        near: 'The cutter wastes half a night, then sees a hand flare on the horizon. All four aboard are well, if short-tempered.',
-        lost: 'The cutter comes back alone. It is a fishing fleet out of Nias that finds the Samudra Tara two days later, by accident.',
+        fix: 'A coast guard ship out of Mangalore has them under tow by morning. Latha sends one word through the harbour office: "Adequate."',
+        near: 'The coast guard ship wastes half a night, then sees a hand flare on the horizon. All four aboard are well, if short-tempered.',
+        lost: 'The coast guard ship comes back alone. It is a fishing boat out of Malpe that finds the Malabar Star two days later, by accident.',
       },
     });
   }
@@ -517,28 +535,28 @@ export function buildUniverse(persona: Persona = {}): Story[] {
       n: 1,
       title: 'Midnight sun',
       day,
-      dateLabel: '22 June · 00:00 Zulu',
+      dateLabel: '22 June · 00:00 GMT',
       tools: ['bearing', 'sun', 'ring', 'sextant'],
       lesson:
         'Measure how <b>high</b> the sun is and you know how far you are from the point beneath it. Set the sun clock to the time of the shot, enter the angle in the sextant, and you get a circle. They are on it.',
       places: [LYR, DIK],
       truth: VEGA_1,
-      fixName: 'Dhruva camp, first shot',
+      fixName: 'Himadri camp, first shot',
       view: { center: [50, 82], zoom: 2.7 },
       grade: [150, 450],
       script: [
-        { who: 'narrator', text: 'A new voice, with a familiar surname and a Malayali lilt you have been hearing for a week. The signal is thin and clean, the way they are from high latitudes.' },
-        { who: 'voice', label: 'DHRUVA', text: 'This is drift camp Dhruva, two persons on sea ice. Doctor Arjun Nair speaking, Indian Arctic programme. Our beacon went through a crack in the floe yesterday. My sister says you find people.' },
-        { who: 'you', label: 'YOU', text: 'Your sister is over the Pacific in a plane held together by optimism.' },
-        { who: 'voice', label: 'DHRUVA', text: 'That sounds like Meera. Listen: there is no sunrise here to give you. It has not set in two months. But I have a sextant and I know how to use it.' },
-        { who: 'voice', label: 'DHRUVA', text: `At exactly midnight Zulu, the sun stood ${alt} degrees above the horizon.` },
+        { who: 'narrator', text: 'Go back three nights, to the hours after the storm. A new voice, with a way of speaking you have been hearing all week. The signal is thin and clean, the way they are from high latitudes.' },
+        { who: 'voice', label: 'HIMADRI', text: 'This is ice camp Himadri, two of us on sea ice: myself, Doctor Rahul, and my colleague Tsering. Indian Arctic programme. Our beacon went through a crack in the floe yesterday. My sister Meera says you find people.' },
+        { who: 'you', label: 'YOU', text: 'Your sister is asleep in the Maldives, under the wing of a plane held together by optimism.' },
+        { who: 'voice', label: 'HIMADRI', text: 'That sounds like Meera. Listen: there is no sunrise here to give you. It has not set since March. But I have a sextant and I know how to use it.' },
+        { who: 'voice', label: 'HIMADRI', text: `At exactly midnight GMT, the sun stood ${alt} degrees above the horizon.` },
         { who: 'station', label: 'LONGYEARBYEN', text: `We hear him. Bearing ${brg(LYR.at, VEGA_1)}.` },
-        ghostLine(LYR),
+        ghostLine(LYR, 'him'),
       ],
       outcome: {
-        fix: '"Eighty-six and a half north," Arjun says. "Tsering owes me a jar of pickle. She said eighty-five."',
-        near: 'Your position is a day’s ski from where his own rough sums put them. He decides to trust neither and shoot again tomorrow.',
-        lost: '"That is open water," Arjun says. "I am fairly sure I would have noticed."',
+        fix: '"Eighty-six and a half north," Rahul says. "Tsering owes me a jar of pickle. She said eighty-five."',
+        near: 'Your position is a week’s ski from where his own rough sums put them. He decides to trust neither and shoot again tomorrow.',
+        lost: '"That is open water," Rahul says. "I am fairly sure I would have noticed."',
       },
     });
   }
@@ -548,32 +566,32 @@ export function buildUniverse(persona: Persona = {}): Story[] {
       n: 2,
       title: 'Same sky',
       recap: {
-        fix: 'Arjun trusts your first position enough to have planned a week of work around it.',
-        near: 'Arjun has pencilled your first position onto his chart, with a question mark.',
-        lost: 'Arjun has not written your first position down. He is being very kind about it.',
+        fix: 'Rahul trusts your first position enough to have planned a week of work around it.',
+        near: 'Rahul has pencilled your first position onto his chart, with a question mark.',
+        lost: 'Rahul has not written your first position down. He is being very kind about it.',
       },
       day: MARG_2_DAY,
-      dateLabel: '22 June · late',
+      dateLabel: '23 June · early',
       tools: ['bearing', 'sun', 'ring', 'sextant'],
-      places: [LYR, DIK, pl('v1', 'Dhruva camp, first shot', VEGA_1)],
+      places: [LYR, DIK, pl('v1', 'Himadri camp, first shot', VEGA_1)],
       truth: VEGA_2,
-      fixName: 'Dhruva camp, second shot',
+      fixName: 'Himadri camp, second shot',
       view: { center: [50, 82], zoom: 2.7 },
       grade: [150, 450],
-      requires: { story: 'marguerite', chapter: 2, hint: 'Arjun timed his shot by something said on another frequency. You hear it in The Samudra Tara, chapter 2.' },
+      requires: { story: 'marguerite', chapter: 2, hint: 'Rahul timed his shot by something said on another frequency. You hear it in The Malabar Star, chapter 2.' },
       script: [
-        { who: 'narrator', text: 'The floe is moving. Yesterday’s position is already wrong.' },
-        { who: 'voice', label: 'DHRUVA', text: 'Bad news. My watch has frozen solid. I shot the sun again but I cannot tell you when.' },
-        { who: 'you', label: 'YOU', text: 'A sextant shot without a time is just a number, Arjun.' },
-        { who: 'voice', label: 'DHRUVA', text: 'I know. But we have had the shortwave on for company. There is a ship in trouble in the Indian Ocean, an old sailor on the radio. I heard her call her sunrise, to the minute. I took my shot on that exact word.' },
-        { who: 'voice', label: 'DHRUVA', text: `The sun was ${alt} degrees up. Whatever time she said, that is my time.` },
+        { who: 'narrator', text: 'The floe is moving. The position you gave him a day ago is already wrong.' },
+        { who: 'voice', label: 'HIMADRI', text: 'Bad news. My watch has frozen solid. I shot the sun again but I cannot tell you when.' },
+        { who: 'you', label: 'YOU', text: 'A sextant shot without a time is just a number, Rahul.' },
+        { who: 'voice', label: 'HIMADRI', text: 'I know. But we have had the shortwave on for company. There is a ship in trouble off the Indian coast, an old sailor on the radio. I heard her call her sunrise, to the minute. I took my shot on that exact word.' },
+        { who: 'voice', label: 'HIMADRI', text: `The sun was ${alt} degrees up. Whatever time she said, that is my time.` },
         { who: 'station', label: 'LONGYEARBYEN', text: `Bearing ${brg(LYR.at, VEGA_2)} today. He is drifting east.` },
-        { who: 'narrator', text: 'The same sun, at the same instant, seen from a sinking ship and a melting floe. You only need to remember what she said.' },
+        { who: 'narrator', text: 'The same sun, at the same instant, seen from a drifting ship and a melting floe. You only need to remember what she said.' },
       ],
       outcome: {
-        fix: 'You give him the position and the drift: east, a little south, eleven kilometres a day. He plots it and goes quiet. The drift is toward open water.',
+        fix: 'You give him the position and the drift: south and east, sixty kilometres in a day. Sea ice should not move that fast. He plots it and goes quiet. The drift is toward open water.',
         near: 'Close. He takes your figure, averages it with a guess, and gets the direction of drift right anyway. It is not a good direction.',
-        lost: 'Your position makes the floe drift backwards against the wind. "Ice does not do that," Arjun says. "Not even for you."',
+        lost: 'Your position makes the floe drift backwards against the wind. "Ice does not do that," Rahul says. "Not even for you."',
       },
     });
   }
@@ -585,30 +603,30 @@ export function buildUniverse(persona: Persona = {}): Story[] {
       n: 3,
       title: 'The lead',
       recap: {
-        fix: 'Your last position let Arjun predict the drift to the hour. He knew this was coming. Knowing did not help.',
-        near: 'Your last position gave Arjun the drift, roughly. He knew something like this was coming.',
-        lost: 'After your last position Arjun stopped trusting the drift figures. So nobody saw this coming.',
+        fix: 'Your last position let Rahul plan around the drift. Then the wind swung round, and no plan covered that.',
+        near: 'Your last position gave Rahul the drift, roughly. Then the wind swung round.',
+        lost: 'After your last position Rahul stopped trusting the drift figures. Then the wind swung round, and nobody saw this coming.',
       },
       day,
       dateLabel: '24 June · the ice opens',
       tools: ['bearing', 'sun', 'ring', 'sextant'],
       lesson:
         'Two sextant shots at different times make two circles. They cross twice. Something else has to tell you which crossing is real.',
-      places: [LYR, DIK, pl('v2', 'Dhruva camp, second shot', VEGA_2)],
+      places: [LYR, DIK, pl('v2', 'Himadri camp, second shot', VEGA_2)],
       truth: VEGA_3,
-      fixName: 'Dhruva ice camp, 24 June',
+      fixName: 'Himadri ice camp, 24 June',
       view: { center: [60, 80], zoom: 2.4 },
       grade: [150, 450],
       script: [
-        { who: 'narrator', text: 'A lead is a crack in sea ice wide enough to lose a tent in. One opened under Dhruva camp at four in the morning.' },
-        { who: 'voice', label: 'DHRUVA', text: 'We are on the small half. Tsering saved the radio and the sextant. I saved the mango pickle. A helicopter can reach us from the icebreaker, once, if it knows where to go.' },
-        { who: 'voice', label: 'DHRUVA', text: `Tsering has lent me her watch. Two shots. At 06:00 Zulu the sun was ${a1} degrees up. At 12:00 Zulu, ${a2}.` },
-        { who: 'station', label: 'LONGYEARBYEN', text: 'Nothing from us. He has dropped below our horizon.' },
+        { who: 'narrator', text: 'A lead is a crack in sea ice wide enough to lose a tent in. One opened under Himadri camp at four in the morning. In the night the wind had swung round and taken the ice west, twice as fast as before.' },
+        { who: 'voice', label: 'HIMADRI', text: 'We are on the small half. Tsering saved the radio and the sextant. I saved the mango pickle. A helicopter can reach us from the icebreaker, once, if it knows where to go.' },
+        { who: 'voice', label: 'HIMADRI', text: `Tsering has lent me her watch. Two shots. At 06:00 GMT the sun was ${a1} degrees up. At 12:00 GMT, ${a2}.` },
+        { who: 'station', label: 'LONGYEARBYEN', text: 'Nothing from us today. The band has gone dead on our side.' },
         { who: 'station', label: 'DIKSON', text: `We have something. It is faint. Bearing ${brg(DIK.at, VEGA_3, 5)}, but I would not bet on it to better than ten degrees.` },
         { who: 'narrator', text: 'Two circles and one vague line. It will have to do.' },
       ],
       outcome: {
-        fix: 'The helicopter flies straight to them. Arjun is on the radio from the icebreaker within the hour, asking if anyone has heard from his sister.',
+        fix: 'The helicopter flies straight to them. Rahul is on the radio from the icebreaker within the hour, asking if anyone has heard from his sister.',
         near: 'The helicopter reaches your position, sees nothing, and is turning for home when Tsering gets a smoke flare lit.',
         lost: 'The helicopter comes back empty and cannot fly again until the fog lifts. Two days later the icebreaker itself finds them, cold and extremely polite about it.',
       },
@@ -627,6 +645,7 @@ export function buildUniverse(persona: Persona = {}): Story[] {
       lesson: 'Nobody is going to read you the numbers this time. They are in your <b>notebook</b>, or back in the cases where you first heard them.',
       places: [LIS, PBL, LYR],
       truth: GHOST,
+      craft: 'mast',
       fixName: 'The voice',
       view: { center: [60, 30], zoom: 2.2 },
       grade: [200, 600],
@@ -635,7 +654,7 @@ export function buildUniverse(persona: Persona = {}): Story[] {
         { who: 'narrator', text: 'Instead you sit with the receiver on, and underneath the static, there it is again.' },
         { who: 'ghost', label: 'UNKNOWN', text: 'Five two. Zero. Three six. Five. Two four. Zero. Zero two. Five.' },
         { who: 'narrator', text: 'A voice reading numbers. You have been told about it three times, by three different stations, on three different nights. Each of them gave you a bearing. Each of them said it was probably nothing.' },
-        { who: 'narrator', text: 'Lisbon, when Garuda was over the desert. Port Blair, when the Samudra Tara was adrift. Longyearbyen, on Arjun Nair’s first night.' },
+        { who: 'narrator', text: 'Lisbon, when Kingfisher was over the desert. Port Blair, when the Malabar Star was adrift. Longyearbyen, on Rahul’s first night.' },
         { who: 'you', label: 'YOU', text: 'Three bearings is a position.' },
       ],
       outcome: {
@@ -661,22 +680,23 @@ export function buildUniverse(persona: Persona = {}): Story[] {
       tools: ['bearing', 'ring', 'sun', 'sextant'],
       places: [pl('ghost', 'The voice', GHOST), LIS, PBL],
       truth: HOME,
+      craft: 'home',
       fixName: 'You',
       view: { center: destination(GHOST, bearing(GHOST, HOME), distanceKm(GHOST, HOME) / 2), zoom: 1.7 },
       grade: [150, 500],
       script: [
         { who: 'narrator', text: 'The voice, when it finally speaks in sentences, is a woman’s, dry and unhurried.' },
         { who: 'ghost', label: 'KAMALA', text: 'Fifty-two north, thirty-six and a half west. Twenty-four north, two and a half west. Those were my numbers. Do you recognise them?' },
-        { who: 'narrator', text: 'You do. They are Garuda’s positions. The ones you worked out. She was reading your answers back to you, before you had finished finding them.' },
+        { who: 'narrator', text: 'You do. They are Kingfisher’s positions. She has been listening to the same stations you have, and doing the same sums.' },
         { who: 'ghost', label: 'KAMALA', text: 'I kept this station for the wireless service for thirty years. When they closed it I stayed, and I kept listening. I plot everyone you plot. I wanted to see if you were any good. You are, mostly.' },
         ...(why ? [{ who: 'ghost' as const, label: 'KAMALA', text: why.halima }] : []),
         { who: 'you', label: 'YOU', text: 'Why not just help?' },
-        { who: 'ghost', label: 'KAMALA', text: `I am old and my transmitter reaches one person. You. So: a last exercise. I have had a loop antenna on you for a year. You bear ${brg(GHOST, HOME)} from me. And the sun came up at your window this morning at ${hhmm(rise)} Zulu. I know, because you yawn on the air.` },
+        { who: 'ghost', label: 'KAMALA', text: `I am old, and all I had left to send was numbers. You were the only one who wrote them down. So: a last exercise. I have had a direction-finder on you since your first night. Your bearing from me is ${brg(GHOST, HOME)}. And the sun came up at your window this morning at ${hhmm(rise)} GMT. I know, because you yawn on the air.` },
         { who: 'ghost', label: 'KAMALA', text: 'You have found everyone else. Tell me where you are.' },
       ],
       outcome: {
         fix: `${home.reveal} You put the pin on your own roof. "There you are," Kamala says. "Same time tomorrow, night shift."`,
-        near: 'You miss your own island by a few hundred kilometres. Kamala laughs for some time. "You can find a raft in the Pacific but not your own chair. Same time tomorrow."',
+        near: 'You miss your own island by a few hundred kilometres. Kamala laughs for some time. "You can find a raft in the Arabian Sea but not your own chair. Same time tomorrow."',
         lost: '"That," Kamala says, "is not where you are. I worry about you. Look out of the window, then look at the map. Same time tomorrow."',
       },
     });
@@ -693,25 +713,25 @@ export function buildUniverse(persona: Persona = {}): Story[] {
     const truth: LngLat = [40, -30];
     halcyon.push({
       n: 1,
-      title: 'Ballast',
+      title: 'Thin air',
       day: utc(7, 3),
       dateLabel: '3 July · 31,000 metres',
       tools: ['bearing', 'ring', 'sun', 'sextant'],
       lesson: 'Kamala’s atoll is a <b>station</b> now. Every person you find makes the next one easier.',
       places: [ISLAND, CPT, PER],
       truth,
-      fixName: 'Pushpak, first night',
+      fixName: 'Marigold, first night',
       view: { center: [45, -15], zoom: 2.5 },
       grade: [150, 450],
       script: [
         { who: 'narrator', text: 'Kamala calls at the usual hour. She does not say hello. She has never said hello.' },
         { who: 'ghost', label: 'KAMALA', text: 'I have one for you. He is very high up and very calm, which worries me.' },
-        { who: 'voice', label: 'PUSHPAK', text: 'Good evening. Kabir Sethi, balloon Pushpak, solo, launched from the Deccan and going round the world the slow way. A cosmic ray or something like it has killed my navigation computer. I can see the curve of the Earth. I cannot see where on it I am.' },
-        { who: 'ghost', label: 'KAMALA', text: `He bears ${brg(GHOST, truth)} from my atoll.` },
+        { who: 'voice', label: 'MARIGOLD', text: 'Good evening. This is Kabir, balloon Marigold, solo, a week out of Hyderabad and going round the world the slow way. The high winds have carried me south-west, out over the sea. Something has killed my navigation computer and I cannot find what. I can see the curve of the Earth. I cannot see where on it I am.' },
+        { who: 'ghost', label: 'KAMALA', text: `His bearing from my atoll is ${brg(GHOST, truth)}.` },
         { who: 'station', label: 'CAPE TOWN', text: `Bearing ${brg(CPT.at, truth)}. Is that Kamala? We thought she was a rumour.` },
       ],
       outcome: {
-        fix: '"South of Madagascar," Kabir says, pleased. "I had hoped so. The jet stream should carry me east from here. Should."',
+        fix: '"South of Madagascar," Kabir says, pleased. "I had hoped so. The high winds should carry me east from here. Should."',
         near: 'Near enough for a man who cannot steer. He thanks you gravely and returns to watching the stars.',
         lost: '"I do not think so," Kabir says. "I would be able to see Kilimanjaro, and I cannot." Kamala sighs audibly.',
       },
@@ -729,7 +749,7 @@ export function buildUniverse(persona: Persona = {}): Story[] {
     }
     halcyon.push({
       n: 2,
-      title: 'Noon sight',
+      title: 'High noon',
       day,
       dateLabel: '5 July · high noon',
       tools: ['bearing', 'ring', 'sun', 'sextant'],
@@ -737,23 +757,23 @@ export function buildUniverse(persona: Persona = {}): Story[] {
         'At local noon the sun is <b>due north</b> (or due south) of you. So you are on the sextant circle, directly below the sun clock’s bright dot.',
       places: [ISLAND, CPT, PER],
       recap: {
-        fix: 'Two days on the jet stream. Kabir has been reading you poetry at what he says is dawn.',
-        near: 'Two days on the jet stream. Kabir has stopped asking whether you are sure.',
-        lost: 'Two days on the jet stream. Kabir found Madagascar himself, by looking down, and has been tactful about it.',
+        fix: 'Two days on the high winds. Kabir has been reading you poetry at what he says is dawn.',
+        near: 'Two days on the high winds. Kabir has stopped asking whether you are sure.',
+        lost: 'Two days on the high winds. Kabir found Madagascar himself, by looking down, and has been tactful about it.',
       },
       truth,
-      fixName: 'Pushpak, noon sight',
+      fixName: 'Marigold, at noon',
       view: { center: [75, -15], zoom: 2.4 },
       grade: [150, 450],
       script: [
-        { who: 'narrator', text: 'He is too far east for Cape Town and too far south for anyone else. Even Kamala has only a whisper.' },
+        { who: 'narrator', text: 'He is too far east for Cape Town. Perth has thunderstorms and hears nothing. Even Kamala has only a whisper.' },
         { who: 'ghost', label: 'KAMALA', text: 'I cannot give you a bearing I would put my name to. You will have to do this the way sailors did it for three hundred years.' },
-        { who: 'voice', label: 'PUSHPAK', text: 'I have been watching the sun climb all morning. It has just stopped climbing. That is noon, here, wherever here is.' },
-        { who: 'voice', label: 'PUSHPAK', text: `At its highest it stood ${shot(at(day, noon), truth)} degrees above the horizon, due north of me. The time was ${hhmm(noon)} Zulu.` },
+        { who: 'voice', label: 'MARIGOLD', text: 'I have been watching the sun climb all morning. It has just stopped climbing. That is noon, here, wherever here is.' },
+        { who: 'voice', label: 'MARIGOLD', text: `At its highest it stood ${shot(at(day, noon), truth)} degrees above the horizon, due north of me. The time was ${hhmm(noon)} GMT.` },
         { who: 'narrator', text: 'One shot. But a shot at noon is worth two: it tells you his distance from the sun, and that the sun is exactly north.' },
       ],
       outcome: {
-        fix: 'You give him a latitude and a longitude from a single look at the sun. "Kamala says you have just reinvented the noon sight," Kabir reports. "She says it only took you a month."',
+        fix: 'You give him a latitude and a longitude from a single look at the sun. "Kamala says you have just reinvented how sailors found themselves for three hundred years," Kabir reports. "She says it only took you three weeks."',
         near: 'Your longitude is good and your latitude is not, or the other way round. Kabir splits the difference with a guess of his own.',
         lost: '"That would put the sun to my south," Kabir says gently. "I assure you it is to my north."',
       },
@@ -771,25 +791,25 @@ export function buildUniverse(persona: Persona = {}): Story[] {
       tools: ['bearing', 'ring', 'sun', 'sextant'],
       places: [PER, HOB, ISLAND],
       recap: {
-        fix: 'The envelope has a tear in it. Kabir mentions this the way other people mention rain.',
-        near: 'The envelope has a tear in it. Kabir mentions this the way other people mention rain.',
-        lost: 'The envelope has a tear in it. Kabir has been navigating by his own sums since noon on the fifth, and says they are holding up.',
+        fix: 'The balloon has a tear in it. Kabir mentions this the way other people mention rain.',
+        near: 'The balloon has a tear in it. Kabir mentions this the way other people mention rain.',
+        lost: 'The balloon has a tear in it. Kabir has been navigating by his own sums since noon on the fifth, and says they are holding up.',
       },
       truth,
-      fixName: 'Pushpak, splashdown',
+      fixName: 'Marigold, in the sea',
       view: { center: [128, -30], zoom: 2.7 },
       grade: [130, 420],
       script: [
-        { who: 'voice', label: 'PUSHPAK', text: 'I am losing helium and therefore altitude. I will be in the sea within the hour. I should like someone to know which sea.' },
-        { who: 'voice', label: 'PUSHPAK', text: `Earlier today, at 01:00 Zulu, I shot the sun at ${shot(at(day, 60), truth)} degrees. I have not been able to shoot it since. I am sinking through cloud.` },
+        { who: 'voice', label: 'MARIGOLD', text: 'I am losing helium and therefore altitude. I will be in the sea within the hour. I should like someone to know which sea.' },
+        { who: 'voice', label: 'MARIGOLD', text: `Earlier today, at 01:00 GMT, I shot the sun at ${shot(at(day, 60), truth)} degrees. The wind dropped after that and I have hardly moved, but I have not been able to shoot the sun since. I am sinking through cloud.` },
         { who: 'station', label: 'HOBART', text: `We have him. Bearing ${brg(HOB.at, truth, 3)}, plus or minus four. It is a poor night for it.` },
-        { who: 'voice', label: 'PUSHPAK', text: `Below the cloud now. The sun is setting. ${hhmm(set)} Zulu. It is really very beautiful.` },
+        { who: 'voice', label: 'MARIGOLD', text: `Below the cloud now. The sun is setting. ${hhmm(set)} GMT. It is really very beautiful.` },
         { who: 'ghost', label: 'KAMALA', text: 'A morning shot, a bad bearing and a sunset. I have found people with less. So have you.' },
       ],
       outcome: {
-        fix: 'A cray boat out of Esperance has him aboard before the gondola finishes sinking. He asks them to save the sextant first.',
-        near: 'The boats work a search line through the night and find him at first light, sitting on the gondola, reading.',
-        lost: 'The boats search the wrong hundred miles of the Bight. A Navy patrol aircraft finds him the next afternoon. He waves.',
+        fix: 'A fishing boat working far south of the Bight has him aboard before the capsule finishes sinking. He asks them to save the sextant first.',
+        near: 'The boats work a search line through the night and find him at first light, sitting on the capsule, reading.',
+        lost: 'The boats search the wrong stretch of ocean. A Navy patrol aircraft finds him the next afternoon. He waves.',
       },
     });
   }
@@ -799,17 +819,19 @@ export function buildUniverse(persona: Persona = {}): Story[] {
   return [
     {
       id: 'kestrel',
-      title: 'Garuda',
-      tagline: 'A pilot loses her instruments over the Atlantic. You are the only one who hears her.',
+      title: 'Kingfisher',
+      tagline: 'A pilot loses her instruments over the Atlantic. You are the only one who answers.',
       dates: '17 – 24 June',
       unlockAfter: [],
       chapters: kestrel,
+      craft: 'plane',
+      track: { from: COK },
       ending: (g) => {
         if (g[g.length - 1] === 'lost') {
           return {
             title: 'Open water',
             text: [
-              'A container ship finds her two days later, sunburnt and furious and alive, eleven hundred kilometres from anywhere.',
+              'A fishing boat finds her two days later, sunburnt and furious and alive, two hundred kilometres short of home.',
               'A month on, a postcard reaches the radio club, addressed only to "the night shift". On the back, in block capitals: CHECK YOUR WORKING.',
             ],
           };
@@ -818,15 +840,15 @@ export function buildUniverse(persona: Persona = {}): Story[] {
           return {
             title: 'The night shift',
             text: [
-              'They pull her out of the water at last light. She is on the radio before she is out of the survival blanket.',
-              '"Six times," she says. "Six times you found me with a pencil." A pause. "I have a brother on an ice floe and I gave a ship your frequency. I hope that is all right."',
+              'They pull her out of the water that night, two hundred kilometres short of the runway she left from. She is on the radio before she is out of the survival blanket.',
+              '"All the way round," she says. "You found me all the way round, with a pencil." A pause. "My brother is on an ice floe with a dead beacon, and there is a boat that lost its mast in that storm. I gave them both your frequency. I hope that was all right."',
             ],
           };
         }
         return {
-          title: 'Last light',
+          title: 'Before dawn',
           text: [
-            'They pull her out of the water with minutes of daylight to spare.',
+            'They pull her out of the water a little before dawn.',
             'You were not always right. But you were always there. She sends a photograph of the raft. On the back: "I told some people about you. Expect calls."',
           ],
         };
@@ -834,48 +856,52 @@ export function buildUniverse(persona: Persona = {}): Story[] {
     },
     {
       id: 'marguerite',
-      title: 'The Samudra Tara',
-      tagline: 'A survey ketch, dismasted in the storm Garuda flew through. Her mate has heard about you.',
-      dates: '22 – 25 June',
+      title: 'The Malabar Star',
+      tagline: 'A survey boat out of Kochi that lost its mast in the storm Kingfisher flew through. Her mate has heard about you.',
+      dates: '22 – 24 June',
       unlockAfter: ['kestrel'],
       chapters: marguerite,
+      craft: 'boat',
+      track: {},
       ending: (g) =>
         g[g.length - 1] === 'lost'
           ? {
               title: 'Found by accident',
               text: [
-                'All four of the Samudra Tara’s crew come home. None of the credit is yours, and Lakshmi Pillai makes sure you know it.',
+                'All four of the Malabar Star’s crew come home. None of the credit is yours, and Latha makes sure you know it.',
                 'She writes anyway. "You were wrong at the end. You were right when it was dark and I needed someone to be. I have recommended you to nobody."',
               ],
             }
           : {
               title: 'Adequate',
               text: [
-                'The Samudra Tara is towed into Port Blair with her whale counts intact and her crew arguing about whose fault the masthead was.',
-                'Lakshmi Pillai sends a chart of the Indian Ocean. Your three fixes are marked on it in red pencil, each with a small tick. Beside the last she has written: "Arjun says you found him too. Small world, for such a large one."',
+                'The Malabar Star is towed into Mangalore with her whale counts intact and her crew arguing about whose fault the mast was.',
+                'Latha sends a chart of the Arabian Sea. Your three fixes are marked on it in red pencil, each with a small tick. Beside the last she has written: "Rahul says you found him too. Small world, for such a large one."',
               ],
             },
     },
     {
       id: 'vega',
-      title: 'Dhruva Drift',
-      tagline: 'Two people on Arctic sea ice, under a sun that never sets. One of them is Garuda’s brother.',
+      title: 'Himadri Drift',
+      tagline: 'Two people on Arctic sea ice, under a sun that never sets. One of them is Kingfisher’s brother.',
       dates: '22 – 24 June',
       unlockAfter: ['kestrel'],
       chapters: vega,
+      craft: 'camp',
+      track: {},
       ending: (g) =>
         g[g.length - 1] === 'lost'
           ? {
               title: 'Extremely polite',
               text: [
-                'The icebreaker finds them in the end. Arjun Nair loses two toenails and none of his manners.',
+                'The icebreaker finds them in the end. Rahul loses two toenails and none of his manners.',
                 '"My sister says you are never wrong," he tells you. "I intend to correct her."',
               ],
             }
           : {
               title: 'The small half',
               text: [
-                'The helicopter lifts them off a piece of ice the size of a tennis court. Tsering keeps the sextant. Arjun keeps the empty pickle jar.',
+                'The helicopter lifts them off a piece of ice the size of a tennis court. Tsering keeps the sextant. Rahul keeps the empty pickle jar.',
                 'He calls once more, from the ship. "There was another voice on our frequency, you know. Reading numbers. Tsering thinks it was counting us." He laughs. You do not.',
               ],
             },
@@ -892,7 +918,7 @@ export function buildUniverse(persona: Persona = {}): Story[] {
           ? {
               title: 'Same time tomorrow',
               text: [
-                'So now there are two of you: one on an atoll off Malabar, one on an island of your own, and between you the whole dark half of the world.',
+                'So now there are two of you: one on an atoll off Malabar, one on an island of your own, and around you both, the whole dark half of the world.',
                 'The next night the frequency opens at the usual hour. Kamala reads you a bearing. Then a second voice comes up under the static, young and frightened, saying "any station, any station".',
                 'You pick up the pencil.',
               ],
@@ -908,24 +934,26 @@ export function buildUniverse(persona: Persona = {}): Story[] {
     },
     {
       id: 'halcyon',
-      title: 'Pushpak',
+      title: 'Marigold',
       tagline: 'A balloonist at the edge of space who cannot steer. Kamala found him. She wants to see what you do.',
       dates: '3 – 8 July',
       unlockAfter: ['numbers'],
       chapters: halcyon,
+      craft: 'balloon',
+      track: { from: pl('hyd', 'Hyderabad', [78.47, 17.38]) },
       ending: (g) =>
         g[g.length - 1] === 'lost'
           ? {
               title: 'He waves',
               text: [
-                'Kabir Sethi is fished out of the Southern Ocean a day late and entirely unbothered.',
+                'Kabir is fished out of the Southern Ocean a day late and entirely unbothered.',
                 '"You will get better," Kamala tells you afterwards. "I did. It took eleven years." She gives you a bearing. It is someone new.',
               ],
             }
           : {
               title: 'The slow way round',
               text: [
-                'Kabir Sethi comes ashore in Esperance with a sextant, a wet book and no balloon.',
+                'Kabir comes ashore in Esperance three days later with a sextant, a wet book and no balloon.',
                 'He writes to you both, care of a radio club and an atoll that is not on most maps. "I am told there are two of you now. I should think the dark half of the world sleeps a little better for it."',
                 'Kamala reads it aloud on the air. Then she gives you a bearing. It is someone new.',
               ],
@@ -945,10 +973,10 @@ export function gradeFix(ch: Chapter, guess: LngLat, leniency = 1): { km: number
 /** Stations a composer can call on. Includes everyone from the built-in cases. */
 export const STATIONS: Place[] = [
   REY, LIS, LYR, DIK, PBL, SIN, PER,
-  st('cok', 'Kochi', 76.27, 9.93),
+  COK,
   st('cmb', 'Colombo', 79.86, 6.93), // not used by the built-in cases any more; kept so older share links still open
-  st('bom', 'Mumbai', 72.88, 19.08),
-  st('stj', "St. John's", -52.71, 47.56),
+  BOM,
+  STJ,
   st('dkr', 'Dakar', -17.47, 14.72),
   st('cpt', 'Cape Town', 18.42, -33.92),
   st('nbo', 'Nairobi', 36.82, -1.29),
@@ -1005,7 +1033,7 @@ export function clueLines(sig: Signal, idx: number): Line[] {
   return ch.c.map((c): Line => {
     if (c.k === 'b' || c.k === 'r') {
       const s = station(c.s)!;
-      if (c.k === 'r') return voice(`By my reckoning I am ${Math.round(distanceKm(s.at, ch.p))} kilometres from ${s.name}.`);
+      if (c.k === 'r') return voice(`By my estimate I am ${Math.round(distanceKm(s.at, ch.p))} kilometres from ${s.name}.`);
       return {
         who: 'station',
         label: s.name.toUpperCase(),
@@ -1016,16 +1044,16 @@ export function clueLines(sig: Signal, idx: number): Line[] {
     }
     if (c.k === 's') {
       const m = sunEventMinute(day, ch.p, c.w);
-      return voice(m < 0 || m >= 1440 ? `There is no sun${c.w} here today.` : `Sun${c.w} here was at ${hhmm(m)} Zulu.`);
+      return voice(m < 0 || m >= 1440 ? `There is no sun${c.w} here today.` : `Sun${c.w} here was at ${hhmm(m)} GMT.`);
     }
     if (c.k === 'x') {
       const alt = sunAltitude(at(day, c.m), ch.p);
       return voice(
-        `At ${hhmm(c.m)} Zulu the sun stood ${Math.abs(alt).toFixed(1)} degrees ${alt >= 0 ? 'above' : 'below'} the horizon.`,
+        `At ${hhmm(c.m)} GMT the sun stood ${Math.abs(alt).toFixed(1)} degrees ${alt >= 0 ? 'above' : 'below'} the horizon.`,
       );
     }
     return prev
-      ? voice(`Since my last position I have run ${Math.round(distanceKm(prev.p, ch.p))} kilometres on a course of ${brg(prev.p, ch.p)}.`)
+      ? voice(`Since my last position I have run ${Math.round(distanceKm(prev.p, ch.p))} kilometres on a heading of ${brg(prev.p, ch.p)}.`)
       : voice('I have no last position to reckon from.');
   });
 }
@@ -1198,10 +1226,10 @@ function mulberry32(seed: number) {
   };
 }
 
-const WATCH_CALLS = ['Bulbul', 'Koel', 'Hornbill', 'Sarus', 'Neelkanth', 'Chakor', 'Hudhud', 'Baaz', 'Papiha', 'Titar', 'Shikra', 'Mayura'];
+const WATCH_CALLS = ['Kaveri', 'Konkan', 'Nilgiri', 'Mandovi', 'Periyar', 'Chilika', 'Jasmine', 'Coral', 'Pearl', 'Dolphin', 'Seagull', 'Monsoon'];
 export const WATCH_TROUBLE = [
-  'Lost the mast and the antenna with it. This handheld is all I have.',
-  'Chartplotter is a black rectangle. Paper charts went overboard an hour ago.',
+  'Lost the mast and the antenna with it. This handheld radio is all I have.',
+  'The chart screen is a black rectangle. Paper charts went overboard an hour ago.',
   'Fuel for forty minutes and no idea which way the coast is.',
   'Lightning took every instrument on the panel. The compass is spinning.',
   'We hit something in the night. Taking water slowly. I need a position for the coastguard.',
@@ -1422,19 +1450,21 @@ export function watchStory(level: number, attempt: number): Story {
         const name = c.k === 'b' || c.k === 'r' ? station(c.s)!.name : '';
         const [q, you] =
           c.k === 'b'
-            ? [`Ask ${name} for a bearing`, `${name}, night shift. Do you have a bearing on that carrier?`]
+            ? [`Ask ${name} for a bearing`, `${name}, night shift. Do you have a bearing on that signal?`]
             : c.k === 'r'
               ? [`Ask how far they are from ${name}`, `${call}, how far do you make it to ${name}?`]
               : c.k === 's'
                 ? [`Ask when the sun ${c.w === 'rise' ? 'rose' : 'set'}`, `${call}, what time did the sun ${c.w === 'rise' ? 'come up' : 'go down'}?`]
                 : c.k === 'x'
-                  ? [`Ask for their ${hhmm(c.m)} sun sight`, `${call}, read me your ${hhmm(c.m)} Zulu sun sight.`]
+                  ? [`Ask for their ${hhmm(c.m)} sun sight`, `${call}, read me your ${hhmm(c.m)} GMT sun sight.`]
                   : ['', ''];
         return { q, you, answer: answers[i] };
       }),
     };
     // Nobody sent this one, so nobody is waiting to gloat.
     ch.outcome.lost = 'Wrong water. The search finds nothing, and the frequency stays empty for the rest of the night.';
+    // Everyone on the watch is in a small boat.
+    story.craft = 'boat';
     return story;
   }
   throw new Error(`Could not generate watch level ${level}`);
@@ -1456,7 +1486,7 @@ export interface Drill {
 export function drill(): Drill {
   // North of both stations, so the two bearings cross at close to a right angle.
   const buoy: LngLat = [86, 17];
-  const kochi = st('cok', 'Kochi', 76.27, 9.93);
+  const kochi = COK;
   const steps = [PBL, kochi].map((s) => ({ station: s.id, name: s.name, deg: Number(brg(s.at, buoy)) }));
   const chapter: Chapter = {
     n: 1,
@@ -1472,20 +1502,21 @@ export function drill(): Drill {
     script: [
       { who: 'narrator', text: 'Your first night on the desk. Before anyone trusts you with a real call, the Andaman station wants to see you find something that is not in danger.' },
       { who: 'station', label: 'PORT BLAIR', text: 'This is Anjali, Port Blair. Welcome to the night shift. There is a weather buoy adrift in the Bay of Bengal. It has a beacon. Find it for me.' },
-      { who: 'station', label: 'PORT BLAIR', text: `From here the beacon bears ${String(steps[0].deg).padStart(3, '0')}.` },
+      { who: 'station', label: 'PORT BLAIR', text: `From here the beacon is on a bearing of ${String(steps[0].deg).padStart(3, '0')}.` },
       { who: 'station', label: 'KOCHI', text: `Kochi has it too. Bearing ${String(steps[1].deg).padStart(3, '0')} from us.` },
       { who: 'you', label: 'YOU', text: 'Two bearings. Stand by.' },
     ],
     outcome: {
-      fix: '"That is our buoy," Anjali says. "Good. The real ones will be frightened and they will not give you tidy numbers. But it is always this: lines on a chart, and where they cross." A pause. "There is a pilot due over the Atlantic tomorrow night. Garuda. Listen for her."',
-      near: '"Close," Anjali says. "A boat would find it from there. Put the cross exactly where the lines meet next time; people are smaller than buoys." A pause. "There is a pilot due over the Atlantic tomorrow night. Garuda. Listen for her."',
-      lost: '"No," Anjali says, not unkindly. "Look at where your two lines cross and put the mark there. You can run this check again whenever you like." A pause. "There is a pilot due over the Atlantic tomorrow night. Garuda. Listen for her."',
+      fix: '"That is our buoy," Anjali says. "Good. The real ones will be frightened and they will not give you tidy numbers. But it is always this: lines on a chart, and where they cross." A pause. "There is a pilot due over the Atlantic tomorrow night. Kingfisher. Listen for her."',
+      near: '"Close," Anjali says. "A boat would find it from there. Put the cross exactly where the lines meet next time; people are smaller than buoys." A pause. "There is a pilot due over the Atlantic tomorrow night. Kingfisher. Listen for her."',
+      lost: '"No," Anjali says, not unkindly. "Look at where your two lines cross and put the mark there. You can run this check again whenever you like." A pause. "There is a pilot due over the Atlantic tomorrow night. Kingfisher. Listen for her."',
     },
   };
   return {
     steps,
     story: {
       id: 'drill',
+      craft: 'buoy',
       title: 'Radio check',
       tagline: 'Two minutes, one buoy, nothing at stake. Learn the desk.',
       dates: '16 June',

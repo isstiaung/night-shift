@@ -298,7 +298,7 @@ body[data-phase='result'] .desk {
   cursor: pointer;
 }
 .script.revealing::after {
-  content: 'click to skip ahead';
+  content: 'click, or press Space, for the next line';
   display: block;
   margin-top: 14px;
   font: 11px var(--mono);
@@ -1972,4 +1972,215 @@ body[data-phase='live'] .maplibregl-canvas {
   outline: 2px solid var(--amber);
   outline-offset: 6px;
   border-radius: 50%;
+}
+
+/* ---------------------------------------------------------- guide, terms, walkthrough */
+.nb-toggle.guide {
+  left: calc(50% - 190px);
+  font-weight: 500;
+  color: var(--ink-2);
+}
+.guide-panel .g-steps {
+  margin: 0 0 12px;
+  padding-left: 20px;
+  font: 13.5px/1.5 var(--sans);
+}
+.guide-panel .g-steps li {
+  position: static;
+  padding: 3px 0;
+  border: 0;
+  font: inherit;
+  list-style: decimal;
+}
+.g-terms {
+  margin: 0;
+}
+.g-terms > div {
+  padding: 8px 8px;
+  margin: 0 -8px;
+  border-bottom: 1px solid rgba(35, 32, 26, 0.12);
+  border-radius: 6px;
+}
+.g-terms > div.g-hit {
+  background: #ffe2a6;
+}
+.g-terms dt {
+  font: 600 13.5px var(--sans);
+}
+.g-terms dd {
+  margin: 2px 0 0;
+  font: 13px/1.5 var(--sans);
+  color: #3d372c;
+}
+.conv {
+  display: grid;
+  gap: 6px;
+  padding: 12px;
+  border: 1px solid rgba(35, 32, 26, 0.2);
+  border-radius: 10px;
+  background: #fbf6e8;
+}
+.conv-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font: 13px var(--sans);
+}
+.conv-row.conv-gap {
+  margin-top: 8px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(35, 32, 26, 0.15);
+}
+.conv-row label {
+  width: 62px;
+  flex: none;
+  color: #655b47;
+}
+.conv input,
+.conv select {
+  min-width: 0;
+  padding: 6px 8px;
+  border: 1px solid rgba(35, 32, 26, 0.25);
+  border-radius: 6px;
+  background: #fff;
+  color: #23201a;
+  font: 13px var(--mono);
+}
+.conv input {
+  width: 74px;
+}
+.conv #cv-h,
+.conv #cv-m {
+  width: 54px;
+}
+.conv select {
+  flex: 1;
+}
+.conv output {
+  min-height: 18px;
+  padding-left: 68px;
+  font: 600 12.5px var(--mono);
+  color: #7a4b00;
+}
+.conv #cv-use {
+  justify-self: start;
+  margin-left: 68px;
+}
+.linkish {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--amber);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+button.term {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-decoration: underline dotted rgba(255, 181, 71, 0.75);
+  text-underline-offset: 3px;
+  cursor: help;
+}
+button.term:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+@media (pointer: coarse) {
+  .script.revealing::after {
+    content: 'tap for the next line';
+  }
+}
+@media (max-width: 899px) {
+  body[data-phase='live'] #guide-toggle {
+    display: none;
+  }
+}
+.tour {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+}
+.tour-hole {
+  position: fixed;
+  border: 2px solid var(--amber);
+  border-radius: 14px;
+  box-shadow: 0 0 0 200vmax rgba(3, 5, 12, 0.72);
+  transition: left 0.25s, top 0.25s, width 0.25s, height 0.25s;
+  pointer-events: none;
+}
+.tour-card {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(420px, calc(100vw - 24px));
+  padding: 16px 18px 14px;
+  border: 1px solid var(--amber);
+  border-radius: 14px;
+  background: rgba(20, 15, 4, 0.97);
+  box-shadow: 0 20px 50px -10px rgba(0, 0, 0, 0.8);
+}
+.tour-card[data-side='bottom'] {
+  bottom: 84px;
+}
+.tour-card[data-side='top'] {
+  top: 84px;
+}
+.tour-card p {
+  margin: 6px 0 14px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+@media (max-width: 899px) {
+  .nb-toggle.guide,
+  body[data-phase='board'] .nb-toggle.guide,
+  body[data-phase='ending'] .nb-toggle.guide {
+    left: auto;
+    right: 200px;
+  }
+  .tour-card[data-side='bottom'] {
+    bottom: calc(132px + env(safe-area-inset-bottom));
+  }
+}
+
+/* ---------------------------------------------------------- what was found */
+.truth.has-craft .truth-dot {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  background: rgba(20, 15, 4, 0.92);
+  border: 2px solid var(--amber);
+}
+.truth svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: #ffe3b3;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.truth svg .solid {
+  fill: #ffe3b3;
+  stroke: none;
+}
+.guide-panel .g-know {
+  margin: 0 0 12px;
+  padding-left: 18px;
+  list-style: disc;
+  font: 13px/1.5 var(--sans);
+  color: #3d372c;
+}
+.guide-panel .g-know li {
+  position: static;
+  padding: 2px 0;
+  border: 0;
+  font: inherit;
+  list-style: disc;
 }

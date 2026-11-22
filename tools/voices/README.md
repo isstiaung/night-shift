@@ -1,60 +1,76 @@
-# Recording the radio voices
+# Recording the voices
 
-The spoken lines in the built-in cases are recordings in `public/voice/`, one MP3 per line.
-They are made on a developer's machine with [AI4Bharat Indic Parler-TTS](https://huggingface.co/ai4bharat/indic-parler-tts)
-(Apache 2.0, Indian-English voices) and committed. The browser never runs the model.
+Every spoken line in the game is a recording in `public/voice/`, one MP3 per line or piece.
+They are made on a developer's machine and committed. The browser never calls a voice service.
 
 ## What gets a voice
 
+- **Narration:** every narrator line in the built-in cases, plus each chapter's recap and outcome,
+  under the label `NARRATOR`, with no radio effect.
 - **Recorded whole:** every radio line in the five built-in cases and the radio check, under every profile choice.
 - **Recorded as pieces:** The Watch and the clue lines of player-made cases. Their text is built at run time
   from set phrases, digits and station names, so each piece is recorded once per voice and the game joins them.
   `src/voiceparts.ts` defines the pieces; labels beginning `~` in `lines.json` are pieces.
-- **Ship chatter:** the twenty lines of ordinary traffic in Open water (`CHATTER` in `src/voiceparts.ts`),
-  recorded once each in one of the four piece voices.
-- **Not recorded:** narration, your own lines, the numbers station (tones) and free text a player writes.
-  These keep the synthetic chatter in `src/sound.ts`.
+- **Ship chatter:** the lines of ordinary traffic in Open water (`CHATTER` in `src/voiceparts.ts`).
+- **Not recorded:** ending screens, your own lines, the numbers station (tones) and free text a player writes.
 
 A recording is found by a hash of the speaker label and the exact text (`src/voicekey.ts`).
 **Changing a line's text, or a position that changes a bearing or time in it, orphans its recording**:
-the line falls back to chatter until you re-run the steps below.
+the line falls back to synthetic chatter (or silence, for the narrator) until it is recorded again.
+
+## Who records what
+
+| Tool | Service | Roles |
+| --- | --- | --- |
+| `bulbul.py` | Sarvam **Bulbul v4** (`bulbul:v4-flash`), Indian English | Narrator, every Indian character and station, the callers and ships |
+| `eleven.py` | **ElevenLabs** (`eleven_v4`, voices designed from a description) | The foreign station operators, each with the accent of the place |
+
+Both send the text of each line to the service. Keys go in `.env` at the repo root, which git ignores:
+`SARVAM_API_KEY` and `ELEVENLABS_API_KEY`. ElevenLabs needs a paid plan to design voices and for a commercial licence.
+
+`generate.py` is the earlier recorder for a local model (AI4Bharat Indic Parler-TTS). Nothing in the game uses its output any more.
 
 ## Re-recording after a script change
 
-One-time setup (Python 3.11, ffmpeg, and a Hugging Face login that has accepted the model's terms):
+One-time setup (Python 3.11 and ffmpeg):
 
 ```sh
 uv venv --python 3.11 .venv-voices && source .venv-voices/bin/activate
-uv pip install "git+https://github.com/huggingface/parler-tts.git" soundfile faster-whisper "protobuf>=5"
+uv pip install faster-whisper
 ```
 
 Then:
 
 ```sh
-npx tsx tools/voices/lines.ts            # list every recordable line -> lines.json
-python tools/voices/generate.py mps      # record what is missing (use cpu off Apple Silicon)
+npx tsx tools/voices/lines.ts          # list every recordable line -> lines.json
+python tools/voices/bulbul.py          # record what is missing or cast differently
+python tools/voices/eleven.py          # the foreign stations
+npm run voices:check                   # confirm nothing is left without a recording
 ```
 
-Only lines without a recording are generated; `--force` re-records and re-casts everything.
+Useful flags for `bulbul.py`: name roles to limit the run (`bulbul.py NARRATOR KAMALA`), `--force` to
+record the named roles again, `--weak` to retake anything that read back badly.
+
+## Casting and delivery
+
+Bulbul has no emotion setting, tags or prompt. Delivery comes from three things, all in `bulbul.py`:
+
+- **Which voice and style.** `CAST` maps a role to a Bulbul voice. A voice's style suffix is its delivery.
+  The Hindi `news` styles are the only ones with alarm in them, and they speak English well, so a character
+  in danger uses one. `role()` picks per line: Meera is `shreya_hi_news` when in danger and
+  `shreya_hi_conversational` otherwise; the woman caller is one voice (Simran) in three styles.
+- **Pace and pitch.** `CALM`, `ALARM` and `JOY` are the presets.
+- **How the line is written.** Short broken sentences and `!` read as urgency. A slow pace with a lowered
+  pitch reads as sultry, whatever the words; avoid it.
+
+There is no alarmed man in Bulbul. The man caller is tense and controlled instead.
+
+Short pieces (digits, "kilometres from Lisbon.") are recorded in a plain style at an unhurried pace:
+a fragment that starts mid-sentence is swallowed at speed.
 
 ## How takes are checked
 
 Nobody has to listen to every take. Each one is transcribed back with Whisper and compared with the script;
-a take that drops, adds or mangles words is discarded and retried with another seed, up to four times.
-`manifest.json` records the voice, match score and transcription of every line, so weak takes can be found
-by searching for low scores. This catches wrong words. It cannot judge accent or acting.
-
-## Casting
-
-`CAST` in `generate.py` lists candidate voices and a delivery description per character. Each lead auditions
-on their longest line and the first voice to read it cleanly keeps the part; the result is saved under
-`cast` in `manifest.json` so later runs keep the same voice.
-
-## Names the model mispronounces
-
-`SAY_AS="Recife=Resifay"` respells a word for the voice model only; the take is still
-scored against the real text. Use it with `--retake=<key>` to try spellings:
-
-```bash
-SAY_AS="Recife=Resifay" python tools/voices/generate.py mps --retake=a0f86b3d
-```
+a take that drops, adds or mangles words is retried. `manifest.json` records the voice, model, match score
+and transcription of every line, so weak takes can be found by searching for low scores. This catches wrong
+words. It cannot judge accent or acting, and it mishears numbers written as words and some place names.

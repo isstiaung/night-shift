@@ -1,622 +1,281 @@
 {
  "cast": {
-  "GARUDA": "Mary",
-  "SAMUDRA TARA": "Swapna",
-  "KAMALA": "Kavya",
-  "DHRUVA": "Thoma",
-  "PUSHPAK": "Kabir",
-  "PORT BLAIR": "Sneha"
+  "KAMALA": "zarina_en_conversation",
+  "PORT BLAIR": "ishita_en_customer",
+  "KINGFISHER": "shreya_hi_conversational",
+  "MALABAR STAR": "sanchita_en_insurance",
+  "HIMADRI": "dev_en_conversational",
+  "MARIGOLD": "sarang_en_narration",
+  "NARRATOR": "shubh_en_narration_gentle",
+  "KOCHI": "roopa_en_conversational",
+  "REYKJAVÍK": "rohan_en_recovery",
+  "LISBON": "deven_en_conversation",
+  "MUMBAI": "kalpit_en_edtech",
+  "LONGYEARBYEN": "sophia_en_conversational",
+  "DIKSON": "girish_en_documentary",
+  "CAPE TOWN": "amelia_en_conversational",
+  "HOBART": "simran_en_customer"
  },
  "lines": {
+  "16044991": {
+   "label": "~operator-a",
+   "voice": "nachiket_en_ads",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 4.62,
+   "text": "Passing a line of fishing boats to starboard. Lights everywhere.",
+   "heard": "passing a line of fishing boats to starboard. Lights everywhere!",
+   "quiet": [
+    0.0,
+    0.0
+   ]
+  },
+  "17429372": {
+   "label": "~caller-b",
+   "voice": "varun_en_suspense",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 0.52,
+   "text": "9",
+   "heard": "9.",
+   "quiet": [
+    0.0,
+    0.0
+   ]
+  },
+  "18429505": {
+   "label": "~caller-b",
+   "voice": "varun_en_suspense",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 0.37,
+   "text": "8",
+   "heard": "8.",
+   "quiet": [
+    0.0,
+    0.11
+   ]
+  },
+  "19429698": {
+   "label": "~caller-b",
+   "voice": "varun_en_suspense",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 0.5,
+   "text": "7",
+   "heard": "7",
+   "quiet": [
+    0.0,
+    0.0
+   ]
+  },
   "4c58aa75": {
    "label": "PORT BLAIR",
-   "voice": "Sneha",
-   "score": 0.981,
-   "seconds": 11.21,
+   "voice": "ishita_en_customer",
+   "model": "bulbul:v4-flash",
+   "score": 0.986,
+   "seconds": 8.49,
    "text": "This is Anjali, Port Blair. Welcome to the night shift. There is a weather buoy adrift in the Bay of Bengal. It has a beacon. Find it for me.",
-   "heard": "This is Angeli Port Blair. Welcome to the night shift. There is a weather buoy, a drift in the Bay of Bengal. It has a beacon. Find it for me."
-  },
-  "15b9c9b6": {
-   "label": "PORT BLAIR",
-   "voice": "Sneha",
-   "score": 1.0,
-   "seconds": 4.03,
-   "text": "From here the beacon bears 310.",
-   "heard": "From here, the beacon bears 310."
+   "heard": "This is Anjali. Port Blair. Welcome to the night shift. There is a weather buoy or drift in the Bay of Bengal. It has a beacon. Find it for me."
   },
   "816607fd": {
    "label": "KOCHI",
-   "voice": "Priya",
+   "voice": "roopa_en_conversational",
+   "model": "bulbul:v4-flash",
    "score": 1.0,
-   "seconds": 5.0,
+   "seconds": 3.93,
    "text": "Kochi has it too. Bearing 052 from us.",
    "heard": "Kochi has it too, bearing 052 from us."
   },
-  "120d8f9b": {
-   "label": "GARUDA",
-   "voice": "Mary",
-   "score": 1.0,
-   "seconds": 14.05,
-   "text": "Any station, any station. This is Garuda, single engine, solo, out of Kochi the long way round. My tracker is dead and so is the GPS. I am over water and I do not know which water. Is anyone there?",
-   "heard": "Any station, any station. This is Garuda. Single engine, solo, out of Kochi, the long way round. My tracker is dead and so is the GPS. I am over water and I do not know which water. Is anyone there?"
-  },
   "9cdce621": {
    "label": "REYKJAVÍK",
-   "voice": "Jatin",
-   "score": 0.97,
-   "seconds": 4.5,
+   "voice": "rohan_en_recovery",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 5.09,
    "text": "We have her. Bearing 219 degrees from us.",
-   "heard": "We have heart bearing 219 degrees from us."
+   "heard": "We have her, bearing 219 degrees, from us."
   },
   "dfdc4f79": {
    "label": "LISBON",
-   "voice": "Dinesh",
+   "voice": "deven_en_conversation",
+   "model": "bulbul:v4-flash",
    "score": 1.0,
-   "seconds": 2.65,
+   "seconds": 4.54,
    "text": "Weak but readable. Bearing 314.",
-   "heard": "weak but readable, bearing 3-1-4"
-  },
-  "de48ffdf": {
-   "label": "GARUDA",
-   "voice": "Mary",
-   "score": 1.0,
-   "seconds": 6.42,
-   "text": "It is all sand down there. No roads, no lights. The compass is swinging and I do not trust it.",
-   "heard": "It is all sand down there. No roads, no lights. The compass is swinging and I do not trust it."
+   "heard": "weak but readable, bearing 3 1 4."
   },
   "f69df11d": {
    "label": "LISBON",
-   "voice": "Dinesh",
-   "score": 0.985,
-   "seconds": 4.26,
+   "voice": "deven_en_conversation",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 3.16,
    "text": "Bearing 157. That is all we have got, one line.",
-   "heard": "Bering 157. That is all we have got. One line."
-  },
-  "15af1d34": {
-   "label": "LISBON",
-   "voice": "Dinesh",
-   "score": 0.981,
-   "seconds": 9.28,
-   "text": "One more thing, and it is not her. There is a second carrier underneath, a voice reading numbers. It bears 087 from us. Probably nothing.",
-   "heard": "One more thing, and it is not her. There is a second carrier underneath, avoids reading numbers. It bears 087 from us. Probably nothing."
-  },
-  "7dfec7d5": {
-   "label": "GARUDA",
-   "voice": "Mary",
-   "score": 1.0,
-   "seconds": 6.57,
-   "text": "The sun. It is sitting right on the horizon, half gone. My watch says 18:56 Zulu.",
-   "heard": "The sun, it is sitting right on the horizon, half gone. My watch says 1856 Zulu."
-  },
-  "0ae7176a": {
-   "label": "GARUDA",
-   "voice": "Mary",
-   "score": 1.0,
-   "seconds": 7.64,
-   "text": "Wheels up from Nairobi four and a half hours ago. I have held 250 knots the whole way, more or less east.",
-   "heard": "Wheels up from Nairobi 4 and a half hours ago. I have held 250 knots the whole way, more or less east."
-  },
-  "ea083f54": {
-   "label": "GARUDA",
-   "voice": "Mary",
-   "score": 1.0,
-   "seconds": 9.03,
-   "text": "Then try this. The sun just broke the horizon dead ahead. 02:18 Zulu. And I crossed the equator going north a little while back.",
-   "heard": "Then try this, the sun just broke the horizon dead ahead, 0218 Zulu and I crossed the equator going north a little while back."
-  },
-  "f53027e3": {
-   "label": "GARUDA",
-   "voice": "Mary",
-   "score": 1.0,
-   "seconds": 5.87,
-   "text": "It is black to the south. I am getting thrown around. I need a way out and I need it soon.",
-   "heard": "It is black to the south. I am getting thrown around. I need a way out and I need it soon."
-  },
-  "0a9b5f47": {
-   "label": "PORT BLAIR",
-   "voice": "Sneha",
-   "score": 1.0,
-   "seconds": 5.75,
-   "text": "Bearing 188, give or take three degrees. The static is terrible.",
-   "heard": "Bearing 188, give or take 3 degrees. The static is terrible."
-  },
-  "c35cab29": {
-   "label": "SINGAPORE",
-   "voice": "Aakash",
-   "score": 0.96,
-   "seconds": 3.42,
-   "text": "We make it 235. Do not hold us to it.",
-   "heard": "We make it 235 not hold us to it"
-  },
-  "7559a4eb": {
-   "label": "PERTH",
-   "voice": "Vikas",
-   "score": 1.0,
-   "seconds": 3.02,
-   "text": "315, roughly. Very roughly.",
-   "heard": "3 1 5 roughly, very roughly"
-  },
-  "c4743ffd": {
-   "label": "GARUDA",
-   "voice": "Mary",
-   "score": 0.995,
-   "seconds": 9.43,
-   "text": "There is a ship down there. Two masts, running lights. I just went over her so low I could read the name. Samudra Tara. God help them in this.",
-   "heard": "There is a ship down there. Two masts running lights. I just went over her so low I could read the name. Samudrathara. God help them in this."
-  },
-  "d009a86f": {
-   "label": "GARUDA",
-   "voice": "Mary",
-   "score": 1.0,
-   "seconds": 4.6,
-   "text": "I have got nothing for you. Water. Sky. A compass I do not believe.",
-   "heard": "I have got nothing for you, water, sky, a compass I do not believe."
-  },
-  "db1c605b": {
-   "label": "GARUDA",
-   "voice": "Mary",
-   "score": 1.0,
-   "seconds": 7.51,
-   "text": "That is the strange thing. It is straight up. The wing struts are not casting any shadow at all. 23:24 Zulu.",
-   "heard": "That is the strange thing. It is straight up. The wing struts are not casting any shadow at all. 2324 Zulu"
-  },
-  "46ea490e": {
-   "label": "GARUDA",
-   "voice": "Mary",
-   "score": 1.0,
-   "seconds": 7.22,
-   "text": "Engine is gone. Oil pressure went and then everything went. I am gliding. I am going to put her in the water.",
-   "heard": "Engine is gone. Oil pressure went and then everything went. I am gliding. I am going to put her in the water."
-  },
-  "81a0f37e": {
-   "label": "GARUDA",
-   "voice": "Mary",
-   "score": 0.982,
-   "seconds": 9.37,
-   "text": "Three hours ten out of Honolulu. 230 knots. Heading south, south-east-ish. The sun is going down right now. 04:35 Zulu.",
-   "heard": "3 hours 10 out of Honolulu, 2-3-0 knots, heading south-southeast, the sun is going down right now. 0435 Zulu."
-  },
-  "7846689f": {
-   "label": "TAHITI",
-   "voice": "Tarun",
-   "score": 1.0,
-   "seconds": 7.94,
-   "text": "We have a carrier, barely. Bearing 347, could be five degrees either side.",
-   "heard": "We have a carrier barely, bearing 347 could be 5 degrees either side."
-  },
-  "08f132b9": {
-   "label": "GARUDA",
-   "voice": "Mary",
-   "score": 1.0,
-   "seconds": 4.6,
-   "text": "I can see the swells. Whoever you are. It was good to have someone out there.",
-   "heard": "I can see the swells whoever you are. It was good to have someone out there"
-  },
-  "2a1b97c9": {
-   "label": "SAMUDRA TARA",
-   "voice": "Swapna",
-   "score": 0.976,
-   "seconds": 20.74,
-   "text": "Survey ketch Samudra Tara out of Kochi, four souls, counting whales for the institute. The storm took our masthead and everything bolted to it. No GPS, no AIS. I am Lakshmi Pillai, mate. I am told someone on this channel is good with a pencil.",
-   "heard": "Survey catch Samudratara out of Kochi, 4 souls counting whales for the institute. The storm took our masthead and everything bolted to it. No GPs, no GPS, no AIS, I am Lakshmi Pillai, mate. I am told someone on this channel is good with a pencil."
-  },
-  "bf94b71b": {
-   "label": "SAMUDRA TARA",
-   "voice": "Swapna",
-   "score": 0.963,
-   "seconds": 11.69,
-   "text": "A lunatic in a single-engine plane. She came over us at dusk last night, so low she nearly took the other mast. Garuda, she called herself. Said to ask for the night shift.",
-   "heard": "Yaloni took in a single engine plane. She came over us at dusk last night. So low, she nearly took the other mast. Garuda, she called herself, said to ask for the night shift."
-  },
-  "982b81dc": {
-   "label": "SAMUDRA TARA",
-   "voice": "Swapna",
-   "score": 1.0,
-   "seconds": 9.72,
-   "text": "Since she passed over: fourteen hours under engine, eleven knots, steering 040 the whole time. That much I am sure of.",
-   "heard": "Since, she passed over 14 hours under engine, 11 knots, steering 040 the whole time. That much I am sure of."
-  },
-  "f4ca883f": {
-   "label": "SAMUDRA TARA",
-   "voice": "Swapna",
-   "score": 1.0,
-   "seconds": 8.06,
-   "text": "No engine, no steerage. We are a cork. The current has us and I cannot tell you how fast.",
-   "heard": "No engine, no steerage, we are a cork, the current has us and I cannot tell you how fast."
-  },
-  "e89a7596": {
-   "label": "PORT BLAIR",
-   "voice": "Sneha",
-   "score": 1.0,
-   "seconds": 9.06,
-   "text": "We hear her, just. Bearing 175. This is Anjali on the Andaman desk. Tell her the islands are with her.",
-   "heard": "We hear her, just, bearing 175. This is Anjali on the Andaman desk, tell her the islands are with her."
-  },
-  "b733eb82": {
-   "label": "PORT BLAIR",
-   "voice": "Sneha",
-   "score": 0.991,
-   "seconds": 11.83,
-   "text": "One more thing, and it is not her. There is a second carrier underneath, a voice reading numbers. It bears 270 from us. Probably nothing.",
-   "heard": "One more thing and it is not her, there is a second carrier underneath, a voice reading numbers, it bears 270 from us, probably be nothing."
-  },
-  "2c9e0dbf": {
-   "label": "SAMUDRA TARA",
-   "voice": "Swapna",
-   "score": 0.983,
-   "seconds": 12.19,
-   "text": "One thing I can give you exactly. Sunrise. The upper limb cleared the horizon at 23:51 Zulu. I have timed more sunrises than you have had breakfasts.",
-   "heard": "One thing I can give you exactly. Sunrise, the upper limb cleared the horizon at 2, 3, 5, 1 jlulu. I have timed more sunrises than you have had breakfast."
-  },
-  "f57eac43": {
-   "label": "SAMUDRA TARA",
-   "voice": "Swapna",
-   "score": 0.986,
-   "seconds": 10.13,
-   "text": "Night shift, I have made a friend. A glaciologist on an ice floe. We have been comparing sunrises to pass the time, like two old sailors.",
-   "heard": "Night shift, I have made a friend, a glaciologist on an ice floor. We have been comparing sunrises to pass the time like two old sailors."
-  },
-  "d771bd14": {
-   "label": "DHRUVA",
-   "voice": "Thoma",
-   "score": 1.0,
-   "seconds": 13.55,
-   "text": "Arjun here. We worked it out between us. Her noon and my noon fall at the same instant. Same meridian. From where I am standing, the Samudra Tara is due south. One-eight-zero, straight down the map.",
-   "heard": "Arjun here, we worked it out between us. Her noon and my noon fall at the same instant, same meridian, from where I am standing, the Samudratara is due south, 1-8-0, straight down the map."
-  },
-  "57bf2c68": {
-   "label": "SAMUDRA TARA",
-   "voice": "Swapna",
-   "score": 0.988,
-   "seconds": 9.03,
-   "text": "Then here is the other half. The sun went under at 11:41 Zulu. That is my last transmission. Batteries.",
-   "heard": "Then here is the other half, the sun went under at 1141 Sulu, that is my last transmission, batteries."
-  },
-  "ad720921": {
-   "label": "DHRUVA",
-   "voice": "Thoma",
-   "score": 0.966,
-   "seconds": 11.94,
-   "text": "This is drift camp Dhruva, two persons on sea ice. Doctor Arjun Nair speaking, Indian Arctic programme. Our beacon went through a crack in the floe yesterday. My sister says you find people.",
-   "heard": "This is Drift Camp Dhruva, two persons on sea ice, Dr. Arjun Nair is speaking, Indian Arctic program, our beacon went through a crack in the flow yesterday. My sister says, you find people."
-  },
-  "f451993d": {
-   "label": "DHRUVA",
-   "voice": "Thoma",
-   "score": 0.972,
-   "seconds": 9.28,
-   "text": "That sounds like Meera. Listen: there is no sunrise here to give you. It has not set in two months. But I have a sextant and I know how to use it.",
-   "heard": "That sounds like Mira, listen, there is no sunrise here to give you. It is not set in two months, but I have a sextant and I know how to use it."
-  },
-  "e83e10ce": {
-   "label": "DHRUVA",
-   "voice": "Thoma",
-   "score": 0.982,
-   "seconds": 6.79,
-   "text": "At exactly midnight Zulu, the sun stood 22.8 degrees above the horizon.",
-   "heard": "At exactly midnight Sulu, the sun stood 22.8 degrees above the horizon."
+   "heard": "Bearing 157, that is all we have got. One line."
   },
   "939b4c14": {
    "label": "LONGYEARBYEN",
-   "voice": "Jatin",
+   "voice": "sophia_en_conversational",
+   "model": "bulbul:v4-flash",
    "score": 1.0,
-   "seconds": 2.93,
+   "seconds": 3.05,
    "text": "We hear him. Bearing 017.",
-   "heard": "We hear him, bearing 017."
-  },
-  "705a3b3f": {
-   "label": "LONGYEARBYEN",
-   "voice": "Jatin",
-   "score": 1.0,
-   "seconds": 12.43,
-   "text": "One more thing, and it is not her. There is a second carrier underneath, a voice reading numbers. It bears 121 from us. Probably nothing.",
-   "heard": "One more thing, and it is not her. There is a second carrier underneath, a voice reading numbers. It bears one-two-one from us probably nothing."
-  },
-  "4d8167e2": {
-   "label": "DHRUVA",
-   "voice": "Thoma",
-   "score": 1.0,
-   "seconds": 5.68,
-   "text": "Bad news. My watch has frozen solid. I shot the sun again but I cannot tell you when.",
-   "heard": "Bad news, my watch has frozen solid, I shot the sun again but I cannot tell you when."
-  },
-  "be27c65a": {
-   "label": "DHRUVA",
-   "voice": "Thoma",
-   "score": 0.978,
-   "seconds": 12.67,
-   "text": "I know. But we have had the shortwave on for company. There is a ship in trouble in the Indian Ocean, an old sailor on the radio. I heard her call her sunrise, to the minute. I took my shot on that exact word.",
-   "heard": "I know, but we have had the shortwave on for company. There is a ship in trouble in the Indian Ocean, an old sailor and the radio. I heard her call a sunrise to the minute. I took my shot on that exact word."
-  },
-  "82df5c43": {
-   "label": "DHRUVA",
-   "voice": "Thoma",
-   "score": 1.0,
-   "seconds": 5.84,
-   "text": "The sun was 22.8 degrees up. Whatever time she said, that is my time.",
-   "heard": "The sun was 22.8 degrees up, whatever time she said that is my time."
+   "heard": "We hear him, bearing zero one seven."
   },
   "ea723790": {
    "label": "LONGYEARBYEN",
-   "voice": "Jatin",
-   "score": 1.0,
-   "seconds": 3.55,
+   "voice": "sophia_en_conversational",
+   "model": "bulbul:v4-flash",
+   "score": 0.984,
+   "seconds": 3.48,
    "text": "Bearing 020 today. He is drifting east.",
-   "heard": "bearing 020 today. He is drifting east."
-  },
-  "65b0d2d6": {
-   "label": "DHRUVA",
-   "voice": "Thoma",
-   "score": 0.989,
-   "seconds": 10.58,
-   "text": "We are on the small half. Tsering saved the radio and the sextant. I saved the mango pickle. A helicopter can reach us from the icebreaker, once, if it knows where to go.",
-   "heard": "We're on the small half, Tissering saved the radio and the sextant, I saved the mango pickle. A helicopter can reach us from the icebreaker once if it knows where to go."
-  },
-  "38253df9": {
-   "label": "DHRUVA",
-   "voice": "Thoma",
-   "score": 0.966,
-   "seconds": 11.34,
-   "text": "Tsering has lent me her watch. Two shots. At 06:00 Zulu the sun was 28.2 degrees up. At 12:00 Zulu, 22.9.",
-   "heard": "Searing has lent me her watch, two shots, at 0600 Zulu, the sun was 28.2 degrees up and 1200 Zulu 22.9."
-  },
-  "65d829a8": {
-   "label": "LONGYEARBYEN",
-   "voice": "Jatin",
-   "score": 1.0,
-   "seconds": 4.25,
-   "text": "Nothing from us. He has dropped below our horizon.",
-   "heard": "Nothing from us, he has dropped below our horizon."
-  },
-  "a0a89f8d": {
-   "label": "DIKSON",
-   "voice": "Ravi",
-   "score": 1.0,
-   "seconds": 8.61,
-   "text": "We have something. It is faint. Bearing 011, but I would not bet on it to better than ten degrees.",
-   "heard": "We have something, it is faint, bearing 011, but I would not bet on it to better than 10 degrees."
+   "heard": "Baring 0-2-0 today. He is drifting east."
   },
   "04c28178": {
    "label": "KAMALA",
-   "voice": "Kavya",
+   "voice": "zarina_en_conversation",
+   "model": "bulbul:v4-flash",
    "score": 0.987,
-   "seconds": 12.06,
+   "seconds": 10.02,
    "text": "Fifty-two north, thirty-six and a half west. Twenty-four north, two and a half west. Those were my numbers. Do you recognise them?",
-   "heard": "52 North, 36 and a half West, 24 North, 2 and a half West, those were my numbers. Do you recognize them?"
+   "heard": "52 North, 36 and a half West, 24 North, two and a half West, those were my numbers. Do you recognize them?"
   },
   "cd5ff8c0": {
    "label": "KAMALA",
-   "voice": "Kavya",
-   "score": 1.0,
-   "seconds": 16.77,
+   "voice": "zarina_en_conversation",
+   "model": "bulbul:v4-flash",
+   "score": 0.99,
+   "seconds": 12.7,
    "text": "I kept this station for the wireless service for thirty years. When they closed it I stayed, and I kept listening. I plot everyone you plot. I wanted to see if you were any good. You are, mostly.",
-   "heard": "I kept this station for the wireless service for 30 years when they closed it. I stayed and I kept listening. I plot everyone you plot. I wanted to see if you were any good. You are mostly."
-  },
-  "b975e0fe": {
-   "label": "KAMALA",
-   "voice": "Kavya",
-   "score": 1.0,
-   "seconds": 23.59,
-   "text": "I am old and my transmitter reaches one person. You. So: a last exercise. I have had a loop antenna on you for a year. You bear 099 from me. And the sun came up at your window this morning at 23:36 Zulu. I know, because you yawn on the air.",
-   "heard": "I am old, and my transmitter reaches one person, you, so, a last exercise I have had a loop antenna on you for a year. You bear 099 from me, and the sun came up at your window this morning at 2336 Zulu, I know, because you yawn on the air."
+   "heard": "I kept the station for the wireless service for 30 years. When they closed it, I stayed and I kept listening. I plot everyone you plot. I wanted to see if you were any good. You are mostly."
   },
   "d588ec02": {
    "label": "KAMALA",
-   "voice": "Kavya",
+   "voice": "zarina_en_conversation",
+   "model": "bulbul:v4-flash",
    "score": 1.0,
-   "seconds": 3.94,
+   "seconds": 2.54,
    "text": "You have found everyone else. Tell me where you are.",
    "heard": "You have found everyone else. Tell me where you are."
   },
   "b3c8eb4f": {
    "label": "KAMALA",
-   "voice": "Kavya",
+   "voice": "zarina_en_conversation",
+   "model": "bulbul:v4-flash",
    "score": 1.0,
-   "seconds": 6.49,
+   "seconds": 5.07,
    "text": "I have one for you. He is very high up and very calm, which worries me.",
    "heard": "I have one for you, he is very high up and very calm, which worries me."
   },
-  "e134d83b": {
-   "label": "PUSHPAK",
-   "voice": "Kabir",
-   "score": 0.974,
-   "seconds": 25.42,
-   "text": "Good evening. Kabir Sethi, balloon Pushpak, solo, launched from the Deccan and going round the world the slow way. A cosmic ray or something like it has killed my navigation computer. I can see the curve of the Earth. I cannot see where on it I am.",
-   "heard": "Good evening. Kabir Sethi, balloon pushback. Solo launched from the taken, and going round the world the slow way. A cosmic ray or something like it has killed my navigation computer. I can see the curve of the earth. I cannot see where on it I am."
-  },
-  "91f344b1": {
-   "label": "KAMALA",
-   "voice": "Kavya",
-   "score": 1.0,
-   "seconds": 3.09,
-   "text": "He bears 216 from my atoll.",
-   "heard": "He bears two one six from my atoll."
-  },
   "78868c16": {
    "label": "CAPE TOWN",
-   "voice": "Tisha",
-   "score": 0.989,
-   "seconds": 4.51,
+   "voice": "amelia_en_conversational",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 4.79,
    "text": "Bearing 084. Is that Kamala? We thought she was a rumour.",
-   "heard": "Bearing 084 is that Kamala, we thought she was a rumor."
+   "heard": "Bearing 084. Is that Kamala? We thought she was a rumour."
   },
   "5cff1491": {
    "label": "KAMALA",
-   "voice": "Kavya",
-   "score": 1.0,
-   "seconds": 9.7,
+   "voice": "zarina_en_conversation",
+   "model": "bulbul:v4-flash",
+   "score": 0.65,
+   "seconds": 7.06,
    "text": "I cannot give you a bearing I would put my name to. You will have to do this the way sailors did it for three hundred years.",
-   "heard": "I cannot give you a bearing I would put my name to. You will have to do this the way sailors did it for three hundred years."
-  },
-  "b741a930": {
-   "label": "PUSHPAK",
-   "voice": "Kabir",
-   "score": 0.989,
-   "seconds": 11.5,
-   "text": "I have been watching the sun climb all morning. It has just stopped climbing. That is noon, here, wherever here is.",
-   "heard": "I have been watching the sun climb all morning. It had just stopped climbing. That is noon. Here, wherever, here is..."
-  },
-  "1decd5c2": {
-   "label": "PUSHPAK",
-   "voice": "Kabir",
-   "score": 1.0,
-   "seconds": 11.6,
-   "text": "At its highest it stood 29.2 degrees above the horizon, due north of me. The time was 07:05 Zulu.",
-   "heard": "At its highest, it stood 29.2 degrees above the horizon. Due north of me, the time was 0705 Zulu."
-  },
-  "9da021bf": {
-   "label": "PUSHPAK",
-   "voice": "Kabir",
-   "score": 1.0,
-   "seconds": 10.95,
-   "text": "I am losing helium and therefore altitude. I will be in the sea within the hour. I should like someone to know which sea.",
-   "heard": "I am losing helium, and therefore altitude. I will be in the sea within the hour. I should like someone to know which sea."
-  },
-  "083d0922": {
-   "label": "PUSHPAK",
-   "voice": "Kabir",
-   "score": 1.0,
-   "seconds": 12.85,
-   "text": "Earlier today, at 01:00 Zulu, I shot the sun at 17.3 degrees. I have not been able to shoot it since. I am sinking through cloud.",
-   "heard": "Earlier today at 0100 Zulu, I shot the sun at 17.3 degrees. I have not been able to shoot it since. I am sinking through cloud."
+   "heard": "I cannot give you a bearing I would put my name to. You will have to do this the way sailors did it for 300 years."
   },
   "46a72065": {
    "label": "HOBART",
-   "voice": "Dinesh",
-   "score": 0.96,
-   "seconds": 6.01,
+   "voice": "simran_en_customer",
+   "model": "bulbul:v4-flash",
+   "score": 0.98,
+   "seconds": 5.76,
    "text": "We have him. Bearing 274, plus or minus four. It is a poor night for it.",
-   "heard": "We have him, betting 274 plus or minus 4. It is a poor night for it."
-  },
-  "fc6391cd": {
-   "label": "PUSHPAK",
-   "voice": "Kabir",
-   "score": 0.984,
-   "seconds": 7.91,
-   "text": "Below the cloud now. The sun is setting. 08:09 Zulu. It is really very beautiful.",
-   "heard": "Below the cloud now, the sun is setting 0809. Julu, it is really very beautiful."
+   "heard": "We have him, wearing 274 plus or minus 4. It is a poor night for it."
   },
   "56f8661d": {
    "label": "KAMALA",
-   "voice": "Kavya",
-   "score": 1.0,
-   "seconds": 7.94,
+   "voice": "zarina_en_conversation",
+   "model": "bulbul:v4-flash",
+   "score": 0.969,
+   "seconds": 7.57,
    "text": "A morning shot, a bad bearing and a sunset. I have found people with less. So have you.",
-   "heard": "A morning shot, a bad bearing, and a sunset, I have found people with less, so have you."
+   "heard": "A mon shot, a bad bearing and a sunset. I have found people with less. So have you."
   },
   "796a1d91": {
    "label": "KAMALA",
-   "voice": "Kavya",
+   "voice": "zarina_en_conversation",
+   "model": "bulbul:v4-flash",
    "score": 1.0,
-   "seconds": 7.14,
+   "seconds": 4.63,
    "text": "I know you do not sleep. Neither do I. It is not a tragedy. It is a schedule.",
-   "heard": "I know you do not sleep, neither do I, it is not a tragedy, it is a schedule."
+   "heard": "I know you do not sleep. Neither do I. It is not a tragedy. It is a schedule.\""
   },
   "771e06e0": {
    "label": "KAMALA",
-   "voice": "Kavya",
+   "voice": "zarina_en_conversation",
+   "model": "bulbul:v4-flash",
    "score": 0.977,
-   "seconds": 7.35,
+   "seconds": 5.23,
    "text": "You were a sailor. I can hear it in the way you say \"bearing\". You say it like a promise.",
-   "heard": "You are a sailor, I can hear it in the way you say, bearing, you say it like a promise."
+   "heard": "You are a sailor. I can hear it in the way you say, bearing you say it like a promise."
   },
   "7ffa1920": {
    "label": "KAMALA",
-   "voice": "Kavya",
+   "voice": "zarina_en_conversation",
+   "model": "bulbul:v4-flash",
    "score": 1.0,
-   "seconds": 6.21,
+   "seconds": 4.89,
    "text": "I know why you listen. I listen for the same reason. We will not discuss it.",
-   "heard": "I know why you listen. I listen for the same reason. We will not discuss it."
-  },
-  "cecae0fd": {
-   "label": "KAMALA",
-   "voice": "Kavya",
-   "score": 1.0,
-   "seconds": 24.72,
-   "text": "I am old and my transmitter reaches one person. You. So: a last exercise. I have had a loop antenna on you for a year. You bear 233 from me. And the sun came up at your window this morning at 08:09 Zulu. I know, because you yawn on the air.",
-   "heard": "I am old, and my transmitter reaches one person, you, so, a last exercise, I have had a loop antenna on you for a year. You bear two three three from me, and the sun came up at your window this morning, at zero eight zero nine zulu, I know because you, yawn on the air."
-  },
-  "15044f7f": {
-   "label": "KAMALA",
-   "voice": "Kavya",
-   "score": 1.0,
-   "seconds": 24.43,
-   "text": "I am old and my transmitter reaches one person. You. So: a last exercise. I have had a loop antenna on you for a year. You bear 182 from me. And the sun came up at your window this morning at 03:23 Zulu. I know, because you yawn on the air.",
-   "heard": "I am old, and my transmitter reaches one person, you, so, a last exercise, I have had a loop antenna on you for a year. You bear one, eight, two from me, and the sun came up at your window, this morning at 0323 Zulu, I know, because you yawn on the air."
-  },
-  "f9d2ca76": {
-   "label": "KAMALA",
-   "voice": "Kavya",
-   "score": 1.0,
-   "seconds": 24.36,
-   "text": "I am old and my transmitter reaches one person. You. So: a last exercise. I have had a loop antenna on you for a year. You bear 127 from me. And the sun came up at your window this morning at 15:31 Zulu. I know, because you yawn on the air.",
-   "heard": "I am old, and my transmitter reaches one person, you, so, a last exercise, I have had a loop antenna on you for a year. You bear one two seven from me, and the sun came up at your window this morning at one five three one Zulu, I know, because you yawn on the air."
-  },
-  "965c4e2e": {
-   "label": "~caller-a",
-   "voice": "Riya",
-   "score": 0.971,
-   "seconds": 4.99,
-   "text": "Lost the mast and the antenna with it. This handheld is all I have.",
-   "heard": "Lost the mast and the antennae with this handheld is all I have.",
-   "quiet": [
-    0.0,
-    0.2
-   ]
-  },
-  "6031dcde": {
-   "label": "~caller-a",
-   "voice": "Riya",
-   "score": 0.934,
-   "seconds": 5.37,
-   "text": "Chartplotter is a black rectangle. Paper charts went overboard an hour ago.",
-   "heard": "Chart plotter is a black wrinkle, paper charts went overboard an hour ago.",
-   "quiet": [
-    0.0,
-    0.23
-   ]
+   "heard": "I know why you listen, I listen for the same reason, we will not discuss it."
   },
   "936dc6ac": {
    "label": "~caller-a",
-   "voice": "Riya",
-   "score": 0.944,
-   "seconds": 3.61,
+   "voice": "simran_hi_news_breaking",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 2.57,
    "text": "Fuel for forty minutes and no idea which way the coast is.",
-   "heard": "Few well for 40 minutes and no idea which way the coast is.",
+   "heard": "fuel for 40 minutes and no idea which way the coast is.",
    "quiet": [
     0.0,
-    0.22
+    0.03
    ]
   },
   "57b3484e": {
    "label": "~caller-a",
-   "voice": "Riya",
+   "voice": "simran_hi_news_breaking",
+   "model": "bulbul:v4-flash",
    "score": 1.0,
-   "seconds": 4.34,
+   "seconds": 3.5,
    "text": "Lightning took every instrument on the panel. The compass is spinning.",
-   "heard": "Lightning took every instrument on the panel, the compass is spinning.",
+   "heard": "Lightning took every instrument on the panel. The compass is spinning.",
    "quiet": [
     0.0,
-    0.2
+    0.0
    ]
   },
   "9ebce626": {
    "label": "~caller-a",
-   "voice": "Riya",
+   "voice": "simran_hi_news_breaking",
+   "model": "bulbul:v4-flash",
    "score": 1.0,
-   "seconds": 5.96,
+   "seconds": 4.4,
    "text": "We hit something in the night. Taking water slowly. I need a position for the coastguard.",
-   "heard": "We hit something in the night, taking water slowly. I need a position for the coast guard.\"",
+   "heard": "We hit something in the night, taking water slowly. I need a position for the Coast Guard.",
    "quiet": [
     0.0,
-    0.2
+    0.0
    ]
   },
   "70acaf3b": {
    "label": "~caller-a",
-   "voice": "Riya",
+   "voice": "simran_hi_news_breaking",
+   "model": "bulbul:v4-flash",
    "score": 1.0,
-   "seconds": 4.75,
+   "seconds": 3.5,
    "text": "I am not in trouble yet. I would like to keep it that way. Where am I?",
    "heard": "I am not in trouble yet, I would like to keep it that way, where am I?",
    "quiet": [
@@ -626,1356 +285,1299 @@
   },
   "70cd25c4": {
    "label": "~caller-a",
-   "voice": "Riya",
-   "score": 0.94,
-   "seconds": 4.8,
+   "voice": "simran_hi_news_breaking",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 5.32,
    "text": "Engine quit. Drifting. The crew think I know where we are. I do not.",
-   "heard": "Inji quit, drifting the crew think I know where we are, I do not.",
+   "heard": "Engine quit. Drifting. The crew think. I know where we are. I do not.",
    "quiet": [
     0.0,
-    0.22
+    0.06
    ]
   },
   "16ac1afc": {
    "label": "~caller-a",
-   "voice": "Riya",
+   "voice": "simran_hi_news_breaking",
+   "model": "bulbul:v4-flash",
    "score": 1.0,
-   "seconds": 4.38,
+   "seconds": 3.63,
    "text": "Solo, three weeks out, and the last of the electronics died at dawn.",
-   "heard": "Solo, three weeks out and the last of the electronics died at dawn.",
+   "heard": "Solo three weeks out and the last of the electronics died at dawn.",
    "quiet": [
     0.0,
-    0.22
+    0.0
    ]
   },
   "ca87eb17": {
    "label": "~caller-a",
-   "voice": "Riya",
+   "voice": "simran_en_conversation",
+   "model": "bulbul:v4-flash",
    "score": 1.0,
-   "seconds": 1.78,
+   "seconds": 2.69,
    "text": "Sunrise here was at",
    "heard": "Sunrise here was at",
    "quiet": [
     0.0,
-    0.2
+    0.13
    ]
   },
   "b0929832": {
    "label": "~caller-a",
-   "voice": "Riya",
+   "voice": "simran_en_conversation",
+   "model": "bulbul:v4-flash",
    "score": 1.0,
-   "seconds": 1.83,
+   "seconds": 1.84,
    "text": "Sunset here was at",
    "heard": "Sunset here was at",
    "quiet": [
     0.0,
-    0.2
-   ]
-  },
-  "af1dbaf4": {
-   "label": "~caller-a",
-   "voice": "Riya",
-   "score": 1.0,
-   "seconds": 0.83,
-   "text": "Zulu.",
-   "heard": "Zulu?",
-   "quiet": [
-    0.0,
-    0.2
+    0.0
    ]
   },
   "2c67a551": {
    "label": "~caller-a",
-   "voice": "Riya",
+   "voice": "simran_en_conversation",
+   "model": "bulbul:v4-flash",
    "score": 1.0,
-   "seconds": 2.24,
+   "seconds": 1.88,
    "text": "There is no sunrise here today.",
    "heard": "There is no sunrise here today.",
    "quiet": [
     0.0,
-    0.21
+    0.0
    ]
   },
   "69cf5f22": {
    "label": "~caller-a",
-   "voice": "Riya",
-   "score": 0.979,
-   "seconds": 2.18,
+   "voice": "simran_en_conversation",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 2.3,
    "text": "There is no sunset here today.",
-   "heard": "There's no sunset here today.",
+   "heard": "There is no sunset here, today.",
    "quiet": [
     0.0,
-    0.2
+    0.0
    ]
   },
   "2c299ba1": {
    "label": "~caller-a",
-   "voice": "Riya",
+   "voice": "simran_en_conversation",
+   "model": "bulbul:v4-flash",
    "score": 1.0,
-   "seconds": 0.68,
+   "seconds": 0.41,
    "text": "At",
    "heard": "at",
    "quiet": [
     0.0,
-    0.18
-   ]
-  },
-  "5fedfb7c": {
-   "label": "~caller-a",
-   "voice": "Riya",
-   "score": 1.0,
-   "seconds": 1.55,
-   "text": "Zulu the sun stood",
-   "heard": "Zulu, the sun stood.",
-   "quiet": [
-    0.0,
-    0.21
+    0.11
    ]
   },
   "f9963a0a": {
    "label": "~caller-a",
-   "voice": "Riya",
+   "voice": "simran_en_conversation",
+   "model": "bulbul:v4-flash",
    "score": 1.0,
-   "seconds": 0.84,
+   "seconds": 0.71,
    "text": "point",
-   "heard": "point",
+   "heard": "Point",
    "quiet": [
     0.0,
-    0.31
+    0.0
    ]
   },
   "b4bab102": {
    "label": "~caller-a",
-   "voice": "Riya",
+   "voice": "simran_en_conversation",
+   "model": "bulbul:v4-flash",
    "score": 1.0,
-   "seconds": 1.83,
+   "seconds": 1.86,
    "text": "degrees above the horizon.",
-   "heard": "degrees above the horizon.",
+   "heard": "Degrees above the horizon",
    "quiet": [
     0.0,
-    0.19
+    0.0
    ]
   },
   "deff6d9a": {
    "label": "~caller-a",
-   "voice": "Riya",
+   "voice": "simran_en_conversation",
+   "model": "bulbul:v4-flash",
    "score": 1.0,
-   "seconds": 1.76,
+   "seconds": 1.77,
    "text": "degrees below the horizon.",
    "heard": "degrees below the horizon.",
    "quiet": [
     0.0,
-    0.21
-   ]
-  },
-  "963d80be": {
-   "label": "~caller-a",
-   "voice": "Riya",
-   "score": 1.0,
-   "seconds": 1.71,
-   "text": "By my reckoning I am",
-   "heard": "By my reckoning I am.",
-   "quiet": [
-    0.0,
-    0.2
+    0.0
    ]
   },
   "f1788a57": {
    "label": "~caller-a",
-   "voice": "Riya",
+   "voice": "simran_en_conversation",
+   "model": "bulbul:v4-flash",
    "score": 1.0,
-   "seconds": 2.45,
-   "text": "Since my last position I have run",
-   "heard": "Since my last position, I have run.",
-   "quiet": [
-    0.0,
-    0.23
-   ]
-  },
-  "0abd6e17": {
-   "label": "~caller-a",
-   "voice": "Riya",
-   "score": 1.0,
-   "seconds": 1.55,
-   "text": "kilometres on a course of",
-   "heard": "kilometers on a course of",
-   "quiet": [
-    0.0,
-    0.21
-   ]
-  },
-  "4b78bf1e": {
-   "label": "~caller-a",
-   "voice": "Riya",
-   "score": 1.0,
-   "seconds": 2.74,
-   "text": "I have no last position to reckon from.",
-   "heard": "I have no last position to reckon from.",
-   "quiet": [
-    0.0,
-    0.2
-   ]
-  },
-  "23cd1efd": {
-   "label": "~caller-a",
-   "voice": "Riya",
-   "score": 1.0,
-   "seconds": 1.66,
-   "text": "kilometres from Reykjavík.",
-   "heard": "kilometers from Reykjavik.",
-   "quiet": [
-    0.0,
-    0.24
-   ]
-  },
-  "b28cea30": {
-   "label": "~caller-a",
-   "voice": "Riya",
-   "score": 1.0,
-   "seconds": 1.65,
-   "text": "kilometres from Lisbon.",
-   "heard": "Kilometres from Lisbon.",
-   "quiet": [
-    0.0,
-    0.2
-   ]
-  },
-  "e96af086": {
-   "label": "~caller-a",
-   "voice": "Riya",
-   "score": 0.98,
-   "seconds": 2.04,
-   "text": "kilometres from Longyearbyen.",
-   "heard": "kilometers from Long Year by N.",
-   "quiet": [
-    0.0,
-    0.2
-   ]
-  },
-  "61fc86e5": {
-   "label": "~caller-a",
-   "voice": "Riya",
-   "score": 1.0,
-   "seconds": 1.5,
-   "text": "kilometres from Dikson.",
-   "heard": "kilometers from Dixon.",
-   "quiet": [
-    0.0,
-    0.19
-   ]
-  },
-  "7544f096": {
-   "label": "~caller-a",
-   "voice": "Riya",
-   "score": 1.0,
-   "seconds": 1.78,
-   "text": "kilometres from Port Blair.",
-   "heard": "kilometers from Port Blair.",
-   "quiet": [
-    0.0,
-    0.21
-   ]
-  },
-  "8a958649": {
-   "label": "~caller-a",
-   "voice": "Riya",
-   "score": 1.0,
-   "seconds": 1.81,
-   "text": "kilometres from Singapore.",
-   "heard": "kilometers from Singapore.",
-   "quiet": [
-    0.0,
-    0.22
-   ]
-  },
-  "3696328e": {
-   "label": "~caller-a",
-   "voice": "Riya",
-   "score": 1.0,
-   "seconds": 1.52,
-   "text": "kilometres from Perth.",
-   "heard": "kilometers from Perth,",
-   "quiet": [
-    0.0,
-    0.2
-   ]
-  },
-  "b0487aff": {
-   "label": "~caller-a",
-   "voice": "Riya",
-   "score": 1.0,
-   "seconds": 1.66,
-   "text": "kilometres from Kochi.",
-   "heard": "kilometers from Kochi.",
-   "quiet": [
-    0.0,
-    0.22
-   ]
-  },
-  "115508d4": {
-   "label": "~caller-a",
-   "voice": "Riya",
-   "score": 1.0,
-   "seconds": 1.69,
-   "text": "kilometres from Colombo.",
-   "heard": "kilometers from Colombo",
-   "quiet": [
-    0.0,
-    0.19
-   ]
-  },
-  "ef5df270": {
-   "label": "~caller-a",
-   "voice": "Riya",
-   "score": 1.0,
-   "seconds": 1.57,
-   "text": "kilometres from Mumbai.",
-   "heard": "kilometers from Mumbai.",
-   "quiet": [
-    0.0,
-    0.19
-   ]
-  },
-  "720ef2cb": {
-   "label": "~caller-a",
-   "voice": "Riya",
-   "score": 1.0,
-   "seconds": 1.83,
-   "text": "kilometres from St. John's.",
-   "heard": "kilometers from St. John's.",
-   "quiet": [
-    0.0,
-    0.21
-   ]
-  },
-  "3968fa4e": {
-   "label": "~caller-a",
-   "voice": "Riya",
-   "score": 0.947,
-   "seconds": 1.57,
-   "text": "kilometres from Dakar.",
-   "heard": "kilometers from Dhaka.",
-   "quiet": [
-    0.0,
-    0.19
-   ]
-  },
-  "f988c40c": {
-   "label": "~caller-a",
-   "voice": "Riya",
-   "score": 1.0,
-   "seconds": 1.82,
-   "text": "kilometres from Cape Town.",
-   "heard": "kilometers from Cape Town.",
-   "quiet": [
-    0.0,
-    0.2
-   ]
-  },
-  "5f1858d1": {
-   "label": "~caller-a",
-   "voice": "Riya",
-   "score": 1.0,
-   "seconds": 1.78,
-   "text": "kilometres from Nairobi.",
-   "heard": "kilometers from Nairobi.",
-   "quiet": [
-    0.0,
-    0.2
-   ]
-  },
-  "7902a880": {
-   "label": "~caller-a",
-   "voice": "Riya",
-   "score": 1.0,
-   "seconds": 1.66,
-   "text": "kilometres from Tahiti.",
-   "heard": "kilometers from Tahiti.",
-   "quiet": [
-    0.0,
-    0.21
-   ]
-  },
-  "5493227f": {
-   "label": "~caller-a",
-   "voice": "Riya",
-   "score": 1.0,
-   "seconds": 1.65,
-   "text": "kilometres from Honolulu.",
-   "heard": "kilometers from Honolulu.",
-   "quiet": [
-    0.0,
-    0.21
-   ]
-  },
-  "328342f7": {
-   "label": "~caller-a",
-   "voice": "Riya",
-   "score": 1.0,
-   "seconds": 2.0,
-   "text": "kilometres from Anchorage.",
-   "heard": "kilometers from anchorage.",
-   "quiet": [
-    0.0,
-    0.2
-   ]
-  },
-  "8c8e458a": {
-   "label": "~caller-a",
-   "voice": "Riya",
-   "score": 1.0,
-   "seconds": 1.82,
-   "text": "kilometres from Halifax.",
-   "heard": "kilometers from Halifax.",
-   "quiet": [
-    0.0,
-    0.2
-   ]
-  },
-  "22a6f5be": {
-   "label": "~caller-a",
-   "voice": "Riya",
-   "score": 1.0,
-   "seconds": 1.74,
-   "text": "kilometres from Miami.",
-   "heard": "kilometers from Miami.",
-   "quiet": [
-    0.0,
-    0.27
-   ]
-  },
-  "bfc9d45e": {
-   "label": "~caller-a",
-   "voice": "Riya",
-   "score": 1.0,
-   "seconds": 1.53,
-   "text": "kilometres from Lima.",
-   "heard": "kilometers from Lima.",
-   "quiet": [
-    0.0,
-    0.19
-   ]
-  },
-  "d2d60c93": {
-   "label": "~caller-a",
-   "voice": "Riya",
-   "score": 1.0,
-   "seconds": 1.81,
-   "text": "kilometres from Ushuaia.",
-   "heard": "kilometers from Ushuaia",
-   "quiet": [
-    0.0,
-    0.2
-   ]
-  },
-  "a0f86b3d": {
-   "label": "~caller-a",
-   "voice": "Riya",
-   "score": 0.927,
-   "seconds": 1.71,
-   "text": "kilometres from Recife.",
-   "heard": "kilometers from Resife.",
-   "quiet": [
-    0.0,
-    0.21
-   ]
-  },
-  "52ce6be9": {
-   "label": "~caller-a",
-   "voice": "Riya",
-   "score": 1.0,
-   "seconds": 1.55,
-   "text": "kilometres from Tokyo.",
-   "heard": "kilometers from Tokyo.",
-   "quiet": [
-    0.0,
-    0.21
-   ]
-  },
-  "12b8a256": {
-   "label": "~caller-a",
-   "voice": "Riya",
-   "score": 1.0,
-   "seconds": 1.64,
-   "text": "kilometres from Auckland.",
-   "heard": "kilometers from Auckland.",
-   "quiet": [
-    0.0,
-    0.2
-   ]
-  },
-  "7ff94f53": {
-   "label": "~caller-a",
-   "voice": "Riya",
-   "score": 1.0,
-   "seconds": 1.68,
-   "text": "kilometres from Hobart.",
-   "heard": "kilometers from Hobart.",
-   "quiet": [
-    0.0,
-    0.21
-   ]
-  },
-  "44a47a6c": {
-   "label": "~caller-a",
-   "voice": "Riya",
-   "score": 1.0,
-   "seconds": 0.75,
-   "text": "0",
-   "heard": "0",
-   "quiet": [
-    0.0,
-    0.31
-   ]
-  },
-  "45a47bff": {
-   "label": "~caller-a",
-   "voice": "Riya",
-   "score": 1.0,
-   "seconds": 0.68,
-   "text": "1",
-   "heard": "1",
-   "quiet": [
-    0.0,
-    0.2
-   ]
-  },
-  "46a47d92": {
-   "label": "~caller-a",
-   "voice": "Riya",
-   "score": 1.0,
-   "seconds": 0.52,
-   "text": "2",
-   "heard": "to",
-   "quiet": [
-    0.0,
-    0.22
-   ]
-  },
-  "47a47f25": {
-   "label": "~caller-a",
-   "voice": "Riya",
-   "score": 1.0,
-   "seconds": 0.8,
-   "text": "3",
-   "heard": "3",
-   "quiet": [
-    0.0,
-    0.12
-   ]
-  },
-  "40a47420": {
-   "label": "~caller-a",
-   "voice": "Riya",
-   "score": 1.0,
-   "seconds": 0.75,
-   "text": "4",
-   "heard": "4",
-   "quiet": [
-    0.0,
-    0.38
-   ]
-  },
-  "41a475b3": {
-   "label": "~caller-a",
-   "voice": "Riya",
-   "score": 1.0,
-   "seconds": 0.85,
-   "text": "5",
-   "heard": "5",
-   "quiet": [
-    0.0,
-    0.42
-   ]
-  },
-  "42a47746": {
-   "label": "~caller-a",
-   "voice": "Riya",
-   "score": 1.0,
-   "seconds": 0.39,
-   "text": "6",
-   "heard": "6",
-   "quiet": [
-    0.04,
-    0.0
-   ]
-  },
-  "43a478d9": {
-   "label": "~caller-a",
-   "voice": "Riya",
-   "score": 1.0,
-   "seconds": 0.75,
-   "text": "7",
-   "heard": "7",
-   "quiet": [
-    0.01,
-    0.26
-   ]
-  },
-  "4ca48704": {
-   "label": "~caller-a",
-   "voice": "Riya",
-   "score": 1.0,
-   "seconds": 0.68,
-   "text": "8",
-   "heard": "8",
-   "quiet": [
-    0.0,
-    0.2
-   ]
-  },
-  "4da48897": {
-   "label": "~caller-a",
-   "voice": "Riya",
-   "score": 1.0,
-   "seconds": 0.66,
-   "text": "9",
-   "heard": "9",
-   "quiet": [
-    0.0,
-    0.18
-   ]
-  },
-  "ed0b341b": {
-   "label": "~caller-b",
-   "voice": "Raghav",
-   "score": 1.0,
-   "seconds": 4.91,
-   "text": "Lost the mast and the antenna with it. This handheld is all I have.",
-   "heard": "Lost the mast and the antenna with it. This handheld is all I have",
-   "quiet": [
-    0.0,
-    0.37
-   ]
-  },
-  "ef52a0ef": {
-   "label": "~caller-b",
-   "voice": "Raghav",
-   "score": 1.0,
-   "seconds": 4.52,
-   "text": "Chartplotter is a black rectangle. Paper charts went overboard an hour ago.",
-   "heard": "Chart plotter is a black rectangle. Paper charts went overboard an hour ago.",
-   "quiet": [
-    0.0,
-    0.19
-   ]
-  },
-  "bae18efb": {
-   "label": "~caller-b",
-   "voice": "Raghav",
-   "score": 1.0,
-   "seconds": 4.01,
-   "text": "Fuel for forty minutes and no idea which way the coast is.",
-   "heard": "fuel for 40 minutes and no idea which way the coast is.",
-   "quiet": [
-    0.0,
-    0.22
-   ]
-  },
-  "471f6f35": {
-   "label": "~caller-b",
-   "voice": "Raghav",
-   "score": 1.0,
-   "seconds": 4.12,
-   "text": "Lightning took every instrument on the panel. The compass is spinning.",
-   "heard": "Lightning took every instrument on the panel, the compass is spinning.",
-   "quiet": [
-    0.0,
-    0.25
-   ]
-  },
-  "eee4c2f3": {
-   "label": "~caller-b",
-   "voice": "Raghav",
-   "score": 1.0,
-   "seconds": 5.4,
-   "text": "We hit something in the night. Taking water slowly. I need a position for the coastguard.",
-   "heard": "We hit something in the night, taking water slowly. I need a position for the coast guard.",
-   "quiet": [
-    0.0,
-    0.24
-   ]
-  },
-  "0db15500": {
-   "label": "~caller-b",
-   "voice": "Raghav",
-   "score": 1.0,
-   "seconds": 4.02,
-   "text": "I am not in trouble yet. I would like to keep it that way. Where am I?",
-   "heard": "I am not in trouble yet, I would like to keep it that way, where am I?",
-   "quiet": [
-    0.0,
-    0.25
-   ]
-  },
-  "ac5ef397": {
-   "label": "~caller-b",
-   "voice": "Raghav",
-   "score": 0.943,
-   "seconds": 4.8,
-   "text": "Engine quit. Drifting. The crew think I know where we are. I do not.",
-   "heard": "engine equipped, drifting, the crew think I know where we are, I do not.",
-   "quiet": [
-    0.0,
-    0.2
-   ]
-  },
-  "1c3c0a93": {
-   "label": "~caller-b",
-   "voice": "Raghav",
-   "score": 1.0,
-   "seconds": 4.71,
-   "text": "Solo, three weeks out, and the last of the electronics died at dawn.",
-   "heard": "Solo, three weeks out and the last of the electronics died at dawn.",
-   "quiet": [
-    0.0,
-    0.29
-   ]
-  },
-  "de03afba": {
-   "label": "~caller-b",
-   "voice": "Raghav",
-   "score": 1.0,
-   "seconds": 1.64,
-   "text": "Sunrise here was at",
-   "heard": "Sunrise here was at",
-   "quiet": [
-    0.0,
-    0.18
-   ]
-  },
-  "1809d531": {
-   "label": "~caller-b",
-   "voice": "Raghav",
-   "score": 1.0,
-   "seconds": 1.47,
-   "text": "Sunset here was at",
-   "heard": "Sunset here was at",
-   "quiet": [
-    0.0,
-    0.19
-   ]
-  },
-  "efeca9d5": {
-   "label": "~caller-b",
-   "voice": "Raghav",
-   "score": 1.0,
-   "seconds": 1.0,
-   "text": "Zulu.",
-   "heard": "Zulu",
-   "quiet": [
-    0.0,
-    0.47
-   ]
-  },
-  "28b5fedc": {
-   "label": "~caller-b",
-   "voice": "Raghav",
-   "score": 1.0,
-   "seconds": 2.0,
-   "text": "There is no sunrise here today.",
-   "heard": "There is no sunrise here today.",
-   "quiet": [
-    0.0,
-    0.21
-   ]
-  },
-  "9d174f55": {
-   "label": "~caller-b",
-   "voice": "Raghav",
-   "score": 1.0,
-   "seconds": 1.83,
-   "text": "There is no sunset here today.",
-   "heard": "There is no sunset here today.",
-   "quiet": [
-    0.0,
-    0.19
-   ]
-  },
-  "b4f7386a": {
-   "label": "~caller-b",
-   "voice": "Raghav",
-   "score": 1.0,
-   "seconds": 0.77,
-   "text": "At",
-   "heard": "at",
-   "quiet": [
-    0.0,
-    0.39
-   ]
-  },
-  "faf61e4f": {
-   "label": "~caller-b",
-   "voice": "Raghav",
-   "score": 1.0,
-   "seconds": 1.45,
-   "text": "Zulu the sun stood",
-   "heard": "Zulu the Sun Stood",
-   "quiet": [
-    0.0,
-    0.23
-   ]
-  },
-  "3f594857": {
-   "label": "~caller-b",
-   "voice": "Raghav",
-   "score": 1.0,
-   "seconds": 0.63,
-   "text": "point",
-   "heard": "point",
-   "quiet": [
-    0.0,
-    0.2
-   ]
-  },
-  "8b84e8a9": {
-   "label": "~caller-b",
-   "voice": "Raghav",
-   "score": 1.0,
-   "seconds": 1.8,
-   "text": "degrees above the horizon.",
-   "heard": "degrees above the horizon.",
-   "quiet": [
-    0.0,
-    0.2
-   ]
-  },
-  "5f5fe85d": {
-   "label": "~caller-b",
-   "voice": "Raghav",
-   "score": 1.0,
-   "seconds": 1.94,
-   "text": "degrees below the horizon.",
-   "heard": "degrees below the horizon.",
-   "quiet": [
-    0.0,
-    0.29
-   ]
-  },
-  "23800771": {
-   "label": "~caller-b",
-   "voice": "Raghav",
-   "score": 1.0,
-   "seconds": 1.49,
-   "text": "By my reckoning I am",
-   "heard": "By my reckoning I am.",
-   "quiet": [
-    0.0,
-    0.25
-   ]
-  },
-  "3ea12866": {
-   "label": "~caller-b",
-   "voice": "Raghav",
-   "score": 1.0,
-   "seconds": 2.24,
+   "seconds": 3.08,
    "text": "Since my last position I have run",
    "heard": "Since my last position I have run",
    "quiet": [
     0.0,
-    0.21
+    0.0
    ]
   },
-  "b88e845e": {
-   "label": "~caller-b",
-   "voice": "Raghav",
-   "score": 1.0,
-   "seconds": 1.91,
-   "text": "kilometres on a course of",
-   "heard": "kilometers on a course of",
-   "quiet": [
-    0.0,
-    0.22
-   ]
-  },
-  "69a62f2b": {
-   "label": "~caller-b",
-   "voice": "Raghav",
-   "score": 1.0,
-   "seconds": 2.56,
+  "4b78bf1e": {
+   "label": "~caller-a",
+   "voice": "simran_en_conversation",
+   "model": "bulbul:v4-flash",
+   "score": 0.951,
+   "seconds": 2.37,
    "text": "I have no last position to reckon from.",
-   "heard": "I have no last position to reckon from.",
+   "heard": "I have no last position to reconform.",
    "quiet": [
     0.0,
-    0.34
+    0.0
    ]
   },
-  "3a964602": {
-   "label": "~caller-b",
-   "voice": "Raghav",
+  "23cd1efd": {
+   "label": "~caller-a",
+   "voice": "simran_en_conversation",
+   "model": "bulbul:v4-flash",
    "score": 1.0,
-   "seconds": 1.78,
+   "seconds": 2.35,
    "text": "kilometres from Reykjavík.",
    "heard": "kilometers from Reykjavik.",
    "quiet": [
     0.0,
-    0.23
+    0.0
    ]
   },
-  "2fa85b05": {
-   "label": "~caller-b",
-   "voice": "Raghav",
+  "b28cea30": {
+   "label": "~caller-a",
+   "voice": "simran_en_conversation",
+   "model": "bulbul:v4-flash",
    "score": 1.0,
-   "seconds": 1.59,
+   "seconds": 1.3,
    "text": "kilometres from Lisbon.",
-   "heard": "kilometres from Lisbon.",
+   "heard": "kilometers from Lisbon.",
    "quiet": [
     0.0,
-    0.24
+    0.0
    ]
   },
-  "212e56ff": {
-   "label": "~caller-b",
-   "voice": "Raghav",
-   "score": 0.962,
-   "seconds": 1.97,
+  "e96af086": {
+   "label": "~caller-a",
+   "voice": "simran_en_conversation",
+   "model": "bulbul:v4-flash",
+   "score": 0.98,
+   "seconds": 1.41,
    "text": "kilometres from Longyearbyen.",
-   "heard": "kilometers from Longyear Bend.",
+   "heard": "kilometers from Longyear by N.",
    "quiet": [
     0.0,
-    0.25
+    0.0
    ]
   },
-  "8f3245e0": {
-   "label": "~caller-b",
-   "voice": "Raghav",
-   "score": 1.0,
-   "seconds": 1.63,
+  "61fc86e5": {
+   "label": "~caller-a",
+   "voice": "simran_en_conversation",
+   "model": "bulbul:v4-flash",
+   "score": 0.923,
+   "seconds": 2.18,
    "text": "kilometres from Dikson.",
    "heard": "kilometers from Dixon.",
    "quiet": [
     0.0,
-    0.29
+    0.0
    ]
   },
-  "39db78b3": {
-   "label": "~caller-b",
-   "voice": "Raghav",
+  "7544f096": {
+   "label": "~caller-a",
+   "voice": "simran_en_conversation",
+   "model": "bulbul:v4-flash",
    "score": 1.0,
-   "seconds": 1.78,
+   "seconds": 1.69,
    "text": "kilometres from Port Blair.",
-   "heard": "kilometers from Port Blair",
+   "heard": "kilometres from Port Blair.",
    "quiet": [
     0.0,
-    0.23
+    0.0
    ]
   },
-  "185c705a": {
-   "label": "~caller-b",
-   "voice": "Raghav",
+  "8a958649": {
+   "label": "~caller-a",
+   "voice": "simran_en_conversation",
+   "model": "bulbul:v4-flash",
    "score": 1.0,
-   "seconds": 1.65,
+   "seconds": 1.42,
    "text": "kilometres from Singapore.",
-   "heard": "kilometers from Singapore.",
+   "heard": "Kilometers from Singapore.",
    "quiet": [
     0.0,
-    0.19
+    0.0
    ]
   },
-  "292c084d": {
-   "label": "~caller-b",
-   "voice": "Raghav",
-   "score": 1.0,
-   "seconds": 1.72,
+  "3696328e": {
+   "label": "~caller-a",
+   "voice": "simran_en_conversation",
+   "model": "bulbul:v4-flash",
+   "score": 0.919,
+   "seconds": 1.38,
    "text": "kilometres from Perth.",
-   "heard": "kilometers from Perth",
+   "heard": "kilometers from port.",
    "quiet": [
     0.0,
-    0.25
+    0.0
    ]
   },
-  "8dc696f8": {
-   "label": "~caller-b",
-   "voice": "Raghav",
+  "b0487aff": {
+   "label": "~caller-a",
+   "voice": "simran_en_conversation",
+   "model": "bulbul:v4-flash",
    "score": 1.0,
-   "seconds": 1.58,
+   "seconds": 1.06,
    "text": "kilometres from Kochi.",
    "heard": "kilometers from Kochi.",
    "quiet": [
     0.0,
-    0.25
+    0.0
    ]
   },
-  "a1665cbb": {
-   "label": "~caller-b",
-   "voice": "Raghav",
+  "115508d4": {
+   "label": "~caller-a",
+   "voice": "simran_en_conversation",
+   "model": "bulbul:v4-flash",
    "score": 1.0,
-   "seconds": 1.65,
+   "seconds": 1.16,
    "text": "kilometres from Colombo.",
-   "heard": "kilometers from Colombo.",
+   "heard": "Kilometers from Colombo",
    "quiet": [
     0.0,
-    0.22
+    0.0
    ]
   },
-  "f8d3f879": {
-   "label": "~caller-b",
-   "voice": "Raghav",
+  "ef5df270": {
+   "label": "~caller-a",
+   "voice": "simran_en_conversation",
+   "model": "bulbul:v4-flash",
    "score": 1.0,
-   "seconds": 1.55,
+   "seconds": 2.23,
    "text": "kilometres from Mumbai.",
-   "heard": "kilometres from Mumbai.",
+   "heard": "kilometers from Mumbai.",
    "quiet": [
     0.0,
-    0.23
+    0.0
    ]
   },
-  "85465c96": {
-   "label": "~caller-b",
-   "voice": "Raghav",
+  "720ef2cb": {
+   "label": "~caller-a",
+   "voice": "simran_en_conversation",
+   "model": "bulbul:v4-flash",
    "score": 1.0,
    "seconds": 2.15,
    "text": "kilometres from St. John's.",
    "heard": "kilometers from St. John's.",
    "quiet": [
     0.0,
-    0.22
+    0.0
    ]
   },
-  "1d96b965": {
-   "label": "~caller-b",
-   "voice": "Raghav",
+  "3968fa4e": {
+   "label": "~caller-a",
+   "voice": "simran_en_conversation",
+   "model": "bulbul:v4-flash",
    "score": 1.0,
-   "seconds": 1.47,
+   "seconds": 1.33,
    "text": "kilometres from Dakar.",
    "heard": "Kilometers from Dakar",
    "quiet": [
     0.0,
-    0.26
+    0.0
    ]
   },
-  "6159cb93": {
-   "label": "~caller-b",
-   "voice": "Raghav",
+  "f988c40c": {
+   "label": "~caller-a",
+   "voice": "simran_en_conversation",
+   "model": "bulbul:v4-flash",
    "score": 1.0,
-   "seconds": 1.9,
+   "seconds": 1.31,
    "text": "kilometres from Cape Town.",
    "heard": "kilometers from Cape Town.",
    "quiet": [
     0.0,
-    0.24
+    0.0
    ]
   },
-  "8adaa6f2": {
-   "label": "~caller-b",
-   "voice": "Raghav",
+  "5f1858d1": {
+   "label": "~caller-a",
+   "voice": "simran_en_conversation",
+   "model": "bulbul:v4-flash",
    "score": 1.0,
-   "seconds": 1.73,
+   "seconds": 1.34,
    "text": "kilometres from Nairobi.",
    "heard": "kilometers from Nairobi.",
    "quiet": [
     0.0,
-    0.25
+    0.0
    ]
   },
-  "d6cbb515": {
-   "label": "~caller-b",
-   "voice": "Raghav",
+  "7902a880": {
+   "label": "~caller-a",
+   "voice": "simran_en_conversation",
+   "model": "bulbul:v4-flash",
    "score": 1.0,
-   "seconds": 1.71,
+   "seconds": 1.63,
    "text": "kilometres from Tahiti.",
    "heard": "kilometers from Tahiti.",
    "quiet": [
     0.0,
-    0.23
+    0.0
    ]
   },
-  "d0d59886": {
-   "label": "~caller-b",
-   "voice": "Raghav",
+  "5493227f": {
+   "label": "~caller-a",
+   "voice": "simran_en_conversation",
+   "model": "bulbul:v4-flash",
    "score": 1.0,
-   "seconds": 1.84,
+   "seconds": 1.96,
    "text": "kilometres from Honolulu.",
-   "heard": "kilometers from Honolulu",
+   "heard": "kilometers from Honolulu.",
    "quiet": [
     0.0,
-    0.24
+    0.25
    ]
   },
-  "5a918fa0": {
-   "label": "~caller-b",
-   "voice": "Raghav",
+  "328342f7": {
+   "label": "~caller-a",
+   "voice": "simran_en_conversation",
+   "model": "bulbul:v4-flash",
    "score": 1.0,
-   "seconds": 1.81,
+   "seconds": 1.63,
    "text": "kilometres from Anchorage.",
-   "heard": "kilometers from anchorage.",
+   "heard": "Kilometers from Anchorage.",
    "quiet": [
     0.0,
-    0.22
+    0.0
    ]
   },
-  "1a28cf81": {
-   "label": "~caller-b",
-   "voice": "Raghav",
+  "8c8e458a": {
+   "label": "~caller-a",
+   "voice": "simran_en_conversation",
+   "model": "bulbul:v4-flash",
    "score": 1.0,
-   "seconds": 1.86,
+   "seconds": 1.68,
    "text": "kilometres from Halifax.",
    "heard": "kilometers from Halifax.",
    "quiet": [
     0.0,
-    0.22
+    0.0
    ]
   },
-  "9db9b2ed": {
-   "label": "~caller-b",
-   "voice": "Raghav",
+  "22a6f5be": {
+   "label": "~caller-a",
+   "voice": "simran_en_conversation",
+   "model": "bulbul:v4-flash",
    "score": 1.0,
-   "seconds": 1.71,
+   "seconds": 1.62,
    "text": "kilometres from Miami.",
    "heard": "kilometers from Miami.",
    "quiet": [
     0.0,
-    0.25
+    0.0
    ]
   },
-  "1a4a1d8f": {
-   "label": "~caller-b",
-   "voice": "Raghav",
+  "bfc9d45e": {
+   "label": "~caller-a",
+   "voice": "simran_en_conversation",
+   "model": "bulbul:v4-flash",
    "score": 1.0,
-   "seconds": 1.5,
+   "seconds": 1.3,
    "text": "kilometres from Lima.",
-   "heard": "Kilometers from Lima.",
+   "heard": "kilometers from Lima.",
    "quiet": [
     0.0,
-    0.23
+    0.0
    ]
   },
-  "821ebaec": {
-   "label": "~caller-b",
-   "voice": "Raghav",
+  "d2d60c93": {
+   "label": "~caller-a",
+   "voice": "simran_en_conversation",
+   "model": "bulbul:v4-flash",
    "score": 1.0,
-   "seconds": 1.75,
+   "seconds": 1.6,
    "text": "kilometres from Ushuaia.",
-   "heard": "kilometers from Ushuaia.",
+   "heard": "Kilometers from Ushuaia.",
    "quiet": [
     0.0,
-    0.22
+    0.0
    ]
   },
-  "dd9892e0": {
-   "label": "~caller-b",
-   "voice": "Raghav",
-   "score": 0.95,
-   "seconds": 1.65,
+  "a0f86b3d": {
+   "label": "~caller-a",
+   "voice": "simran_en_conversation",
+   "model": "bulbul:v4-flash",
+   "score": 0.9,
+   "seconds": 1.23,
    "text": "kilometres from Recife.",
-   "heard": "kilometers from Resife.",
+   "heard": "kilometers from Resier.",
    "quiet": [
     0.0,
-    0.2
+    0.0
    ]
   },
-  "f1af04b6": {
-   "label": "~caller-b",
-   "voice": "Raghav",
-   "score": 1.0,
-   "seconds": 1.63,
+  "52ce6be9": {
+   "label": "~caller-a",
+   "voice": "simran_en_conversation",
+   "model": "bulbul:v4-flash",
+   "score": 0.947,
+   "seconds": 1.89,
    "text": "kilometres from Tokyo.",
-   "heard": "kilometers from Tokyo.",
+   "heard": "kilometers from Dokyo.",
    "quiet": [
     0.0,
-    0.23
+    0.0
    ]
   },
-  "b225e5db": {
-   "label": "~caller-b",
-   "voice": "Raghav",
+  "12b8a256": {
+   "label": "~caller-a",
+   "voice": "simran_en_conversation",
+   "model": "bulbul:v4-flash",
    "score": 1.0,
-   "seconds": 1.78,
+   "seconds": 1.68,
    "text": "kilometres from Auckland.",
-   "heard": "Kilometers from Auckland.",
+   "heard": "kilometers from Auckland.",
    "quiet": [
     0.0,
-    0.24
+    0.0
    ]
   },
-  "7ef67546": {
-   "label": "~caller-b",
-   "voice": "Raghav",
+  "7ff94f53": {
+   "label": "~caller-a",
+   "voice": "simran_en_conversation",
+   "model": "bulbul:v4-flash",
    "score": 1.0,
-   "seconds": 1.69,
+   "seconds": 1.39,
    "text": "kilometres from Hobart.",
    "heard": "kilometers from Hobart.",
    "quiet": [
     0.0,
-    0.23
+    0.08
    ]
   },
-  "2042a19d": {
-   "label": "~caller-b",
-   "voice": "Raghav",
+  "44a47a6c": {
+   "label": "~caller-a",
+   "voice": "simran_en_conversation",
+   "model": "bulbul:v4-flash",
    "score": 1.0,
-   "seconds": 0.97,
+   "seconds": 0.43,
    "text": "0",
    "heard": "Zero.",
    "quiet": [
     0.0,
-    0.48
+    0.0
+   ]
+  },
+  "45a47bff": {
+   "label": "~caller-a",
+   "voice": "simran_en_conversation",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 0.41,
+   "text": "1",
+   "heard": "One.",
+   "quiet": [
+    0.0,
+    0.0
+   ]
+  },
+  "46a47d92": {
+   "label": "~caller-a",
+   "voice": "simran_en_conversation",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 0.41,
+   "text": "2",
+   "heard": "to",
+   "quiet": [
+    0.03,
+    0.0
+   ]
+  },
+  "47a47f25": {
+   "label": "~caller-a",
+   "voice": "simran_en_conversation",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 0.4,
+   "text": "3",
+   "heard": "3",
+   "quiet": [
+    0.0,
+    0.0
+   ]
+  },
+  "40a47420": {
+   "label": "~caller-a",
+   "voice": "simran_en_conversation",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 0.39,
+   "text": "4",
+   "heard": "4.",
+   "quiet": [
+    0.0,
+    0.0
+   ]
+  },
+  "41a475b3": {
+   "label": "~caller-a",
+   "voice": "simran_en_conversation",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 0.48,
+   "text": "5",
+   "heard": "5.",
+   "quiet": [
+    0.0,
+    0.0
+   ]
+  },
+  "42a47746": {
+   "label": "~caller-a",
+   "voice": "simran_en_conversation",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 0.69,
+   "text": "6",
+   "heard": "SIX?!",
+   "quiet": [
+    0.0,
+    0.0
+   ]
+  },
+  "43a478d9": {
+   "label": "~caller-a",
+   "voice": "simran_en_conversation",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 0.57,
+   "text": "7",
+   "heard": "7.",
+   "quiet": [
+    0.0,
+    0.0
+   ]
+  },
+  "4ca48704": {
+   "label": "~caller-a",
+   "voice": "simran_en_conversation",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 0.34,
+   "text": "8",
+   "heard": "8.",
+   "quiet": [
+    0.0,
+    0.1
+   ]
+  },
+  "4da48897": {
+   "label": "~caller-a",
+   "voice": "simran_en_conversation",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 0.59,
+   "text": "9",
+   "heard": "9?",
+   "quiet": [
+    0.0,
+    0.0
+   ]
+  },
+  "bae18efb": {
+   "label": "~caller-b",
+   "voice": "varun_en_suspense",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 3.13,
+   "text": "Fuel for forty minutes and no idea which way the coast is.",
+   "heard": "fuel for 40 minutes and no idea which way the coast is.",
+   "quiet": [
+    0.0,
+    0.0
+   ]
+  },
+  "471f6f35": {
+   "label": "~caller-b",
+   "voice": "varun_en_suspense",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 3.69,
+   "text": "Lightning took every instrument on the panel. The compass is spinning.",
+   "heard": "Lightning took every instrument on the panel, the compass is spinning.",
+   "quiet": [
+    0.0,
+    0.0
+   ]
+  },
+  "eee4c2f3": {
+   "label": "~caller-b",
+   "voice": "varun_en_suspense",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 5.16,
+   "text": "We hit something in the night. Taking water slowly. I need a position for the coastguard.",
+   "heard": "We hit something in the night, taking water slowly, I need a position for the Coast Guard.",
+   "quiet": [
+    0.0,
+    0.0
+   ]
+  },
+  "0db15500": {
+   "label": "~caller-b",
+   "voice": "varun_en_suspense",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 4.52,
+   "text": "I am not in trouble yet. I would like to keep it that way. Where am I?",
+   "heard": "I am not in trouble yet. I would like to keep it that way. Where am I?",
+   "quiet": [
+    0.0,
+    0.0
+   ]
+  },
+  "ac5ef397": {
+   "label": "~caller-b",
+   "voice": "varun_en_suspense",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 5.79,
+   "text": "Engine quit. Drifting. The crew think I know where we are. I do not.",
+   "heard": "Engine quit. Drifting. The crew think, I know where we are. I do not.",
+   "quiet": [
+    0.0,
+    0.05
+   ]
+  },
+  "1c3c0a93": {
+   "label": "~caller-b",
+   "voice": "varun_en_suspense",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 4.08,
+   "text": "Solo, three weeks out, and the last of the electronics died at dawn.",
+   "heard": "Solo, three weeks out, and the last of the electronics died at dawn.",
+   "quiet": [
+    0.0,
+    0.0
+   ]
+  },
+  "de03afba": {
+   "label": "~caller-b",
+   "voice": "varun_en_suspense",
+   "model": "bulbul:v4-flash",
+   "score": 0.941,
+   "seconds": 1.73,
+   "text": "Sunrise here was at",
+   "heard": "sunrise here was that",
+   "quiet": [
+    0.0,
+    0.0
+   ]
+  },
+  "1809d531": {
+   "label": "~caller-b",
+   "voice": "varun_en_suspense",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 1.1,
+   "text": "Sunset here was at",
+   "heard": "Sunset here was at",
+   "quiet": [
+    0.0,
+    0.0
+   ]
+  },
+  "28b5fedc": {
+   "label": "~caller-b",
+   "voice": "varun_en_suspense",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 1.72,
+   "text": "There is no sunrise here today.",
+   "heard": "There is no sunrise here today.",
+   "quiet": [
+    0.0,
+    0.0
+   ]
+  },
+  "9d174f55": {
+   "label": "~caller-b",
+   "voice": "varun_en_suspense",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 1.76,
+   "text": "There is no sunset here today.",
+   "heard": "There is no sunset here today.",
+   "quiet": [
+    0.0,
+    0.0
+   ]
+  },
+  "b4f7386a": {
+   "label": "~caller-b",
+   "voice": "varun_en_suspense",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 0.12,
+   "text": "At",
+   "heard": "at",
+   "quiet": [
+    0.0,
+    0.0
+   ]
+  },
+  "3f594857": {
+   "label": "~caller-b",
+   "voice": "varun_en_suspense",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 0.5,
+   "text": "point",
+   "heard": "Point.",
+   "quiet": [
+    0.0,
+    0.09
+   ]
+  },
+  "8b84e8a9": {
+   "label": "~caller-b",
+   "voice": "varun_en_suspense",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 1.55,
+   "text": "degrees above the horizon.",
+   "heard": "Degrees above the horizon.",
+   "quiet": [
+    0.0,
+    0.0
+   ]
+  },
+  "5f5fe85d": {
+   "label": "~caller-b",
+   "voice": "varun_en_suspense",
+   "model": "bulbul:v4-flash",
+   "score": 0.955,
+   "seconds": 1.75,
+   "text": "degrees below the horizon.",
+   "heard": "decrees below the horizon.",
+   "quiet": [
+    0.0,
+    0.0
+   ]
+  },
+  "3ea12866": {
+   "label": "~caller-b",
+   "voice": "varun_en_suspense",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 1.89,
+   "text": "Since my last position I have run",
+   "heard": "since my last position I have run.",
+   "quiet": [
+    0.0,
+    0.0
+   ]
+  },
+  "69a62f2b": {
+   "label": "~caller-b",
+   "voice": "varun_en_suspense",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 2.23,
+   "text": "I have no last position to reckon from.",
+   "heard": "I have no last position to reckon from.",
+   "quiet": [
+    0.0,
+    0.0
+   ]
+  },
+  "3a964602": {
+   "label": "~caller-b",
+   "voice": "varun_en_suspense",
+   "model": "bulbul:v4-flash",
+   "score": 0.933,
+   "seconds": 1.49,
+   "text": "kilometres from Reykjavík.",
+   "heard": "kilometers from Reykjavo.",
+   "quiet": [
+    0.0,
+    0.0
+   ]
+  },
+  "2fa85b05": {
+   "label": "~caller-b",
+   "voice": "varun_en_suspense",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 1.49,
+   "text": "kilometres from Lisbon.",
+   "heard": "kilometers from Lisbon.",
+   "quiet": [
+    0.0,
+    0.0
+   ]
+  },
+  "212e56ff": {
+   "label": "~caller-b",
+   "voice": "varun_en_suspense",
+   "model": "bulbul:v4-flash",
+   "score": 0.943,
+   "seconds": 1.75,
+   "text": "kilometres from Longyearbyen.",
+   "heard": "kilometers from Longyear Bayan.",
+   "quiet": [
+    0.0,
+    0.0
+   ]
+  },
+  "8f3245e0": {
+   "label": "~caller-b",
+   "voice": "varun_en_suspense",
+   "model": "bulbul:v4-flash",
+   "score": 0.923,
+   "seconds": 1.55,
+   "text": "kilometres from Dikson.",
+   "heard": "kilometers from Dixon.",
+   "quiet": [
+    0.0,
+    0.0
+   ]
+  },
+  "39db78b3": {
+   "label": "~caller-b",
+   "voice": "varun_en_suspense",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 1.98,
+   "text": "kilometres from Port Blair.",
+   "heard": "kilometers from Port Blair.",
+   "quiet": [
+    0.0,
+    0.0
+   ]
+  },
+  "185c705a": {
+   "label": "~caller-b",
+   "voice": "varun_en_suspense",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 2.32,
+   "text": "kilometres from Singapore.",
+   "heard": "kilometers from Singapore.",
+   "quiet": [
+    0.0,
+    0.0
+   ]
+  },
+  "292c084d": {
+   "label": "~caller-b",
+   "voice": "varun_en_suspense",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 1.55,
+   "text": "kilometres from Perth.",
+   "heard": "Kilometres from Perth",
+   "quiet": [
+    0.0,
+    0.0
+   ]
+  },
+  "8dc696f8": {
+   "label": "~caller-b",
+   "voice": "varun_en_suspense",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 1.43,
+   "text": "kilometres from Kochi.",
+   "heard": "kilometers from Kochi.",
+   "quiet": [
+    0.0,
+    0.0
+   ]
+  },
+  "a1665cbb": {
+   "label": "~caller-b",
+   "voice": "varun_en_suspense",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 1.41,
+   "text": "kilometres from Colombo.",
+   "heard": "kilometers from Colombo.",
+   "quiet": [
+    0.0,
+    0.0
+   ]
+  },
+  "f8d3f879": {
+   "label": "~caller-b",
+   "voice": "varun_en_suspense",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 1.4,
+   "text": "kilometres from Mumbai.",
+   "heard": "kilometers from Mumbai.",
+   "quiet": [
+    0.0,
+    0.0
+   ]
+  },
+  "85465c96": {
+   "label": "~caller-b",
+   "voice": "varun_en_suspense",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 2.05,
+   "text": "kilometres from St. John's.",
+   "heard": "kilometers from St. John's.",
+   "quiet": [
+    0.0,
+    0.0
+   ]
+  },
+  "1d96b965": {
+   "label": "~caller-b",
+   "voice": "varun_en_suspense",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 1.4,
+   "text": "kilometres from Dakar.",
+   "heard": "kilometers from Dakar.",
+   "quiet": [
+    0.0,
+    0.0
+   ]
+  },
+  "6159cb93": {
+   "label": "~caller-b",
+   "voice": "varun_en_suspense",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 1.43,
+   "text": "kilometres from Cape Town.",
+   "heard": "kilometers from Cape Town.",
+   "quiet": [
+    0.0,
+    0.0
+   ]
+  },
+  "8adaa6f2": {
+   "label": "~caller-b",
+   "voice": "varun_en_suspense",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 1.6,
+   "text": "kilometres from Nairobi.",
+   "heard": "kilometers from Nairobi.",
+   "quiet": [
+    0.0,
+    0.0
+   ]
+  },
+  "d6cbb515": {
+   "label": "~caller-b",
+   "voice": "varun_en_suspense",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 1.8,
+   "text": "kilometres from Tahiti.",
+   "heard": "kilometers from Tahiti.",
+   "quiet": [
+    0.0,
+    0.0
+   ]
+  },
+  "d0d59886": {
+   "label": "~caller-b",
+   "voice": "varun_en_suspense",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 1.63,
+   "text": "kilometres from Honolulu.",
+   "heard": "kilometers from Honolulu.",
+   "quiet": [
+    0.0,
+    0.0
+   ]
+  },
+  "5a918fa0": {
+   "label": "~caller-b",
+   "voice": "varun_en_suspense",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 1.67,
+   "text": "kilometres from Anchorage.",
+   "heard": "kilometers from Anchorage.",
+   "quiet": [
+    0.0,
+    0.0
+   ]
+  },
+  "1a28cf81": {
+   "label": "~caller-b",
+   "voice": "varun_en_suspense",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 1.57,
+   "text": "kilometres from Halifax.",
+   "heard": "kilometers from Halifax.",
+   "quiet": [
+    0.0,
+    0.0
+   ]
+  },
+  "9db9b2ed": {
+   "label": "~caller-b",
+   "voice": "varun_en_suspense",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 1.55,
+   "text": "kilometres from Miami.",
+   "heard": "kilometers from Miami.",
+   "quiet": [
+    0.0,
+    0.0
+   ]
+  },
+  "1a4a1d8f": {
+   "label": "~caller-b",
+   "voice": "varun_en_suspense",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 1.43,
+   "text": "kilometres from Lima.",
+   "heard": "Kilometres from Lima.",
+   "quiet": [
+    0.0,
+    0.0
+   ]
+  },
+  "821ebaec": {
+   "label": "~caller-b",
+   "voice": "varun_en_suspense",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 1.61,
+   "text": "kilometres from Ushuaia.",
+   "heard": "kilometers from Ushuaia.",
+   "quiet": [
+    0.0,
+    0.0
+   ]
+  },
+  "dd9892e0": {
+   "label": "~caller-b",
+   "voice": "varun_en_suspense",
+   "model": "bulbul:v4-flash",
+   "score": 0.9,
+   "seconds": 1.52,
+   "text": "kilometres from Recife.",
+   "heard": "kilometers from Resite.",
+   "quiet": [
+    0.0,
+    0.0
+   ]
+  },
+  "f1af04b6": {
+   "label": "~caller-b",
+   "voice": "varun_en_suspense",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 1.48,
+   "text": "kilometres from Tokyo.",
+   "heard": "kilometers from Tokyo.",
+   "quiet": [
+    0.0,
+    0.0
+   ]
+  },
+  "b225e5db": {
+   "label": "~caller-b",
+   "voice": "varun_en_suspense",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 1.88,
+   "text": "kilometres from Auckland.",
+   "heard": "kilometres from Auckland.",
+   "quiet": [
+    0.0,
+    0.0
+   ]
+  },
+  "7ef67546": {
+   "label": "~caller-b",
+   "voice": "varun_en_suspense",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 1.56,
+   "text": "kilometres from Hobart.",
+   "heard": "Kilometers from Hobart.",
+   "quiet": [
+    0.0,
+    0.09
+   ]
+  },
+  "2042a19d": {
+   "label": "~caller-b",
+   "voice": "varun_en_suspense",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 0.58,
+   "text": "0",
+   "heard": "zero",
+   "quiet": [
+    0.0,
+    0.0
    ]
   },
   "1f42a00a": {
    "label": "~caller-b",
-   "voice": "Raghav",
+   "voice": "varun_en_suspense",
+   "model": "bulbul:v4-flash",
    "score": 1.0,
-   "seconds": 0.68,
+   "seconds": 0.36,
    "text": "1",
    "heard": "1",
    "quiet": [
     0.0,
-    0.23
+    0.0
    ]
   },
   "1e429e77": {
    "label": "~caller-b",
-   "voice": "Raghav",
+   "voice": "varun_en_suspense",
+   "model": "bulbul:v4-flash",
    "score": 1.0,
-   "seconds": 0.62,
+   "seconds": 0.28,
    "text": "2",
    "heard": "2",
    "quiet": [
     0.0,
-    0.31
-   ],
-   "note": "prompt 'two' seed 1"
+    0.0
+   ]
   },
   "1d429ce4": {
    "label": "~caller-b",
-   "voice": "Raghav",
+   "voice": "varun_en_suspense",
+   "model": "bulbul:v4-flash",
    "score": 1.0,
-   "seconds": 1.35,
+   "seconds": 0.19,
    "text": "3",
-   "heard": "three",
+   "heard": "3",
    "quiet": [
     0.0,
-    0.68
+    0.0
    ]
   },
   "1c429b51": {
    "label": "~caller-b",
-   "voice": "Raghav",
+   "voice": "varun_en_suspense",
+   "model": "bulbul:v4-flash",
    "score": 1.0,
-   "seconds": 4.12,
+   "seconds": 0.43,
    "text": "4",
    "heard": "4",
    "quiet": [
     0.0,
-    2.06
+    0.0
    ]
   },
   "1b4299be": {
    "label": "~caller-b",
-   "voice": "Raghav",
+   "voice": "varun_en_suspense",
+   "model": "bulbul:v4-flash",
    "score": 1.0,
-   "seconds": 0.63,
+   "seconds": 0.51,
    "text": "5",
-   "heard": "5",
+   "heard": "5.",
    "quiet": [
     0.0,
-    0.2
+    0.0
    ]
   },
   "1a42982b": {
    "label": "~caller-b",
-   "voice": "Raghav",
+   "voice": "varun_en_suspense",
+   "model": "bulbul:v4-flash",
    "score": 1.0,
-   "seconds": 0.72,
+   "seconds": 0.65,
    "text": "6",
-   "heard": "6",
+   "heard": "Six.",
    "quiet": [
     0.0,
-    0.18
-   ]
-  },
-  "19429698": {
-   "label": "~caller-b",
-   "voice": "Raghav",
-   "score": 1.0,
-   "seconds": 0.78,
-   "text": "7",
-   "heard": "7",
-   "quiet": [
-    0.0,
-    0.2
-   ]
-  },
-  "18429505": {
-   "label": "~caller-b",
-   "voice": "Raghav",
-   "score": 1.0,
-   "seconds": 0.63,
-   "text": "8",
-   "heard": "EIGHT",
-   "quiet": [
-    0.0,
-    0.22
-   ]
-  },
-  "17429372": {
-   "label": "~caller-b",
-   "voice": "Raghav",
-   "score": 1.0,
-   "seconds": 0.72,
-   "text": "9",
-   "heard": "9",
-   "quiet": [
-    0.0,
-    0.25
+    0.0
    ]
   },
   "002ace19": {
    "label": "~operator-a",
-   "voice": "Aakash",
+   "voice": "nachiket_en_ads",
+   "model": "bulbul:v4-flash",
    "score": 1.0,
-   "seconds": 2.06,
+   "seconds": 1.72,
    "text": "We hear them. Bearing",
-   "heard": "We hear them bearing",
+   "heard": "We hear them, bearing.",
    "quiet": [
     0.0,
-    0.38
+    0.0
    ]
   },
   "509c389f": {
    "label": "~operator-a",
-   "voice": "Aakash",
+   "voice": "nachiket_en_ads",
+   "model": "bulbul:v4-flash",
    "score": 1.0,
-   "seconds": 1.26,
+   "seconds": 0.85,
    "text": "from us.",
-   "heard": "From Us",
+   "heard": "from us.",
    "quiet": [
     0.0,
-    0.36
+    0.0
    ]
   },
   "6a64752b": {
    "label": "~operator-a",
-   "voice": "Aakash",
+   "voice": "nachiket_en_ads",
+   "model": "bulbul:v4-flash",
    "score": 1.0,
-   "seconds": 2.75,
+   "seconds": 3.04,
    "text": "Something in the static. Bearing",
    "heard": "something in the static, bearing.",
    "quiet": [
     0.0,
-    0.44
+    0.0
    ]
   },
   "9f5bca01": {
    "label": "~operator-a",
-   "voice": "Aakash",
+   "voice": "nachiket_en_ads",
+   "model": "bulbul:v4-flash",
    "score": 1.0,
-   "seconds": 2.22,
+   "seconds": 1.49,
    "text": "give or take three degrees.",
-   "heard": "Give or take 3 degrees.",
+   "heard": "give or take 3 degrees.",
    "quiet": [
     0.0,
-    0.37
+    0.0
    ]
   },
   "a39dfdb3": {
    "label": "~operator-a",
-   "voice": "Aakash",
+   "voice": "nachiket_en_ads",
+   "model": "bulbul:v4-flash",
    "score": 1.0,
-   "seconds": 0.43,
+   "seconds": 0.51,
    "text": "0",
-   "heard": "0",
+   "heard": "Zero.",
    "quiet": [
     0.0,
     0.0
@@ -1983,590 +1585,2411 @@
   },
   "a29dfc20": {
    "label": "~operator-a",
-   "voice": "Aakash",
+   "voice": "nachiket_en_ads",
+   "model": "bulbul:v4-flash",
    "score": 1.0,
-   "seconds": 1.02,
+   "seconds": 0.32,
    "text": "1",
    "heard": "1",
    "quiet": [
     0.0,
-    0.51
+    0.0
    ]
   },
   "a59e00d9": {
    "label": "~operator-a",
-   "voice": "Aakash",
+   "voice": "nachiket_en_ads",
+   "model": "bulbul:v4-flash",
    "score": 1.0,
-   "seconds": 0.81,
+   "seconds": 0.26,
    "text": "2",
    "heard": "2",
    "quiet": [
     0.0,
-    0.41
+    0.0
    ]
   },
   "a49dff46": {
    "label": "~operator-a",
-   "voice": "Aakash",
+   "voice": "nachiket_en_ads",
+   "model": "bulbul:v4-flash",
    "score": 1.0,
-   "seconds": 1.08,
+   "seconds": 0.46,
    "text": "3",
    "heard": "3",
    "quiet": [
     0.0,
-    0.54
+    0.0
    ]
   },
   "a79e03ff": {
    "label": "~operator-a",
-   "voice": "Aakash",
+   "voice": "nachiket_en_ads",
+   "model": "bulbul:v4-flash",
    "score": 1.0,
-   "seconds": 0.81,
+   "seconds": 0.36,
    "text": "4",
-   "heard": "4",
+   "heard": "4.",
    "quiet": [
     0.0,
-    0.41
+    0.0
    ]
   },
   "a69e026c": {
    "label": "~operator-a",
-   "voice": "Aakash",
+   "voice": "nachiket_en_ads",
+   "model": "bulbul:v4-flash",
    "score": 1.0,
-   "seconds": 1.0,
-   "text": "5",
-   "heard": "5",
-   "quiet": [
-    0.0,
-    0.5
-   ]
-  },
-  "a99e0725": {
-   "label": "~operator-a",
-   "voice": "Aakash",
-   "score": 1.0,
-   "seconds": 0.91,
-   "text": "6",
-   "heard": "6",
-   "quiet": [
-    0.0,
-    0.36
-   ]
-  },
-  "a89e0592": {
-   "label": "~operator-a",
-   "voice": "Aakash",
-   "score": 1.0,
-   "seconds": 1.01,
-   "text": "7",
-   "heard": "7.",
-   "quiet": [
-    0.0,
-    0.42
-   ]
-  },
-  "ab9e0a4b": {
-   "label": "~operator-a",
-   "voice": "Aakash",
-   "score": 1.0,
-   "seconds": 0.92,
-   "text": "8",
-   "heard": "8",
-   "quiet": [
-    0.0,
-    0.42
-   ]
-  },
-  "aa9e08b8": {
-   "label": "~operator-a",
-   "voice": "Aakash",
-   "score": 1.0,
-   "seconds": 0.94,
-   "text": "9",
-   "heard": "9",
-   "quiet": [
-    0.0,
-    0.31
-   ]
-  },
-  "616bea70": {
-   "label": "~operator-b",
-   "voice": "Nisha",
-   "score": 1.0,
-   "seconds": 1.72,
-   "text": "We hear them. Bearing",
-   "heard": "We hear them, bearing",
-   "quiet": [
-    0.0,
-    0.2
-   ]
-  },
-  "1d86d3a4": {
-   "label": "~operator-b",
-   "voice": "Nisha",
-   "score": 1.0,
-   "seconds": 1.02,
-   "text": "from us.",
-   "heard": "from us",
-   "quiet": [
-    0.0,
-    0.25
-   ]
-  },
-  "d2e2c58c": {
-   "label": "~operator-b",
-   "voice": "Nisha",
-   "score": 1.0,
-   "seconds": 2.15,
-   "text": "Something in the static. Bearing",
-   "heard": "something in the static, bearing",
-   "quiet": [
-    0.0,
-    0.18
-   ]
-  },
-  "588cca48": {
-   "label": "~operator-b",
-   "voice": "Nisha",
-   "score": 1.0,
-   "seconds": 2.0,
-   "text": "give or take three degrees.",
-   "heard": "Give or take 3 degrees.",
-   "quiet": [
-    0.0,
-    0.25
-   ]
-  },
-  "149c2bf6": {
-   "label": "~operator-b",
-   "voice": "Nisha",
-   "score": 1.0,
-   "seconds": 0.84,
-   "text": "0",
-   "heard": "0",
-   "quiet": [
-    0.0,
-    0.22
-   ]
-  },
-  "159c2d89": {
-   "label": "~operator-b",
-   "voice": "Nisha",
-   "score": 1.0,
-   "seconds": 0.62,
-   "text": "1",
-   "heard": "1",
-   "quiet": [
-    0.0,
-    0.2
-   ]
-  },
-  "129c28d0": {
-   "label": "~operator-b",
-   "voice": "Nisha",
-   "score": 1.0,
-   "seconds": 0.61,
-   "text": "2",
-   "heard": "2",
-   "quiet": [
-    0.0,
-    0.2
-   ]
-  },
-  "139c2a63": {
-   "label": "~operator-b",
-   "voice": "Nisha",
-   "score": 1.0,
-   "seconds": 0.57,
-   "text": "3",
-   "heard": "3.",
-   "quiet": [
-    0.0,
-    0.2
-   ]
-  },
-  "189c3242": {
-   "label": "~operator-b",
-   "voice": "Nisha",
-   "score": 1.0,
-   "seconds": 0.62,
-   "text": "4",
-   "heard": "for",
-   "quiet": [
-    0.0,
-    0.2
-   ]
-  },
-  "199c33d5": {
-   "label": "~operator-b",
-   "voice": "Nisha",
-   "score": 1.0,
-   "seconds": 0.62,
+   "seconds": 0.42,
    "text": "5",
    "heard": "5.",
    "quiet": [
     0.0,
-    0.21
+    0.0
    ]
   },
-  "169c2f1c": {
-   "label": "~operator-b",
-   "voice": "Nisha",
+  "a99e0725": {
+   "label": "~operator-a",
+   "voice": "nachiket_en_ads",
+   "model": "bulbul:v4-flash",
    "score": 1.0,
-   "seconds": 0.67,
+   "seconds": 0.58,
    "text": "6",
-   "heard": "6.",
+   "heard": "SIX",
    "quiet": [
     0.0,
-    0.18
+    0.0
    ]
   },
-  "179c30af": {
-   "label": "~operator-b",
-   "voice": "Nisha",
+  "a89e0592": {
+   "label": "~operator-a",
+   "voice": "nachiket_en_ads",
+   "model": "bulbul:v4-flash",
    "score": 1.0,
-   "seconds": 0.7,
+   "seconds": 0.45,
    "text": "7",
    "heard": "7.",
    "quiet": [
-    0.01,
-    0.21
+    0.0,
+    0.0
    ]
   },
-  "1c9c388e": {
-   "label": "~operator-b",
-   "voice": "Nisha",
+  "ab9e0a4b": {
+   "label": "~operator-a",
+   "voice": "nachiket_en_ads",
+   "model": "bulbul:v4-flash",
    "score": 1.0,
-   "seconds": 0.64,
+   "seconds": 0.37,
    "text": "8",
-   "heard": "8",
+   "heard": "EIGHT!",
    "quiet": [
     0.0,
-    0.2
+    0.11
    ]
   },
-  "1d9c3a21": {
-   "label": "~operator-b",
-   "voice": "Nisha",
+  "aa9e08b8": {
+   "label": "~operator-a",
+   "voice": "nachiket_en_ads",
+   "model": "bulbul:v4-flash",
    "score": 1.0,
-   "seconds": 0.78,
+   "seconds": 0.46,
    "text": "9",
    "heard": "9",
    "quiet": [
     0.0,
-    0.22
+    0.0
+   ]
+  },
+  "616bea70": {
+   "label": "~operator-b",
+   "voice": "neha_en_customer",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 2.06,
+   "text": "We hear them. Bearing",
+   "heard": "We hear them, bearing",
+   "quiet": [
+    0.0,
+    0.0
+   ]
+  },
+  "1d86d3a4": {
+   "label": "~operator-b",
+   "voice": "neha_en_customer",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 0.52,
+   "text": "from us.",
+   "heard": "from us.",
+   "quiet": [
+    0.0,
+    0.0
+   ]
+  },
+  "d2e2c58c": {
+   "label": "~operator-b",
+   "voice": "neha_en_customer",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 2.22,
+   "text": "Something in the static. Bearing",
+   "heard": "something in the static, bearing.",
+   "quiet": [
+    0.0,
+    0.0
+   ]
+  },
+  "588cca48": {
+   "label": "~operator-b",
+   "voice": "neha_en_customer",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 1.38,
+   "text": "give or take three degrees.",
+   "heard": "give or take 3 degrees.",
+   "quiet": [
+    0.0,
+    0.0
+   ]
+  },
+  "149c2bf6": {
+   "label": "~operator-b",
+   "voice": "neha_en_customer",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 0.44,
+   "text": "0",
+   "heard": "Zero.",
+   "quiet": [
+    0.0,
+    0.0
+   ]
+  },
+  "159c2d89": {
+   "label": "~operator-b",
+   "voice": "neha_en_customer",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 0.39,
+   "text": "1",
+   "heard": "1",
+   "quiet": [
+    0.0,
+    0.0
+   ]
+  },
+  "129c28d0": {
+   "label": "~operator-b",
+   "voice": "neha_en_customer",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 0.19,
+   "text": "2",
+   "heard": "too.",
+   "quiet": [
+    0.0,
+    0.0
+   ]
+  },
+  "139c2a63": {
+   "label": "~operator-b",
+   "voice": "neha_en_customer",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 0.31,
+   "text": "3",
+   "heard": "3",
+   "quiet": [
+    0.0,
+    0.0
+   ]
+  },
+  "189c3242": {
+   "label": "~operator-b",
+   "voice": "neha_en_customer",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 0.41,
+   "text": "4",
+   "heard": "Four.",
+   "quiet": [
+    0.0,
+    0.0
+   ]
+  },
+  "199c33d5": {
+   "label": "~operator-b",
+   "voice": "neha_en_customer",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 0.58,
+   "text": "5",
+   "heard": "FIVE?",
+   "quiet": [
+    0.0,
+    0.0
+   ]
+  },
+  "169c2f1c": {
+   "label": "~operator-b",
+   "voice": "neha_en_customer",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 0.67,
+   "text": "6",
+   "heard": "Six.",
+   "quiet": [
+    0.0,
+    0.0
+   ]
+  },
+  "179c30af": {
+   "label": "~operator-b",
+   "voice": "neha_en_customer",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 0.43,
+   "text": "7",
+   "heard": "7.",
+   "quiet": [
+    0.0,
+    0.0
+   ]
+  },
+  "1c9c388e": {
+   "label": "~operator-b",
+   "voice": "neha_en_customer",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 0.36,
+   "text": "8",
+   "heard": "8",
+   "quiet": [
+    0.0,
+    0.07
+   ]
+  },
+  "1d9c3a21": {
+   "label": "~operator-b",
+   "voice": "neha_en_customer",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 0.34,
+   "text": "9",
+   "heard": "9",
+   "quiet": [
+    0.0,
+    0.0
    ]
   },
   "beb78def": {
    "label": "~caller-a",
-   "voice": "Riya",
+   "voice": "simran_en_conversation",
+   "model": "bulbul:v4-flash",
    "score": 1.0,
-   "seconds": 3.35,
+   "seconds": 4.44,
    "text": "All quiet here. The sea is flat and the tea is hot.",
    "heard": "All quiet here, the sea is flat and the tea is hot.",
    "quiet": [
     0.0,
-    0.2
+    0.12
    ]
   },
   "b1993a27": {
    "label": "~caller-b",
-   "voice": "Raghav",
+   "voice": "varun_en_suspense",
+   "model": "bulbul:v4-flash",
    "score": 1.0,
-   "seconds": 3.54,
+   "seconds": 3.9,
    "text": "Cook says it is fish curry again. Third night running.",
-   "heard": "Cook says it is fish curry again, third night running.",
+   "heard": "Cook says, it is fish curry again, third night running.",
    "quiet": [
     0.0,
-    0.24
-   ]
-  },
-  "16044991": {
-   "label": "~operator-a",
-   "voice": "Aakash",
-   "score": 1.0,
-   "seconds": 4.81,
-   "text": "Passing a line of fishing boats to starboard. Lights everywhere.",
-   "heard": "passing a line of fishing boats to starboard, lights everywhere.",
-   "quiet": [
-    0.0,
-    0.38
+    0.0
    ]
   },
   "02411556": {
    "label": "~operator-b",
-   "voice": "Nisha",
-   "score": 0.989,
-   "seconds": 4.01,
+   "voice": "neha_en_customer",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 3.7,
    "text": "The barometer is dropping. I do not like the look of that sky.",
-   "heard": "The brometer is dropping. I do not like the look of that sky.",
+   "heard": "The barometer is dropping. I do not like the look of that sky.",
    "quiet": [
     0.0,
-    0.21
+    0.0
    ]
   },
   "1eb8252b": {
    "label": "~caller-b",
-   "voice": "Raghav",
+   "voice": "varun_en_suspense",
+   "model": "bulbul:v4-flash",
    "score": 1.0,
-   "seconds": 3.37,
+   "seconds": 3.84,
    "text": "Engine room reports all normal. Steady as she goes.",
-   "heard": "Engine room reports all normal, steady as she goes.",
+   "heard": "Engine Room reports all normal, steady as she goes.",
    "quiet": [
     0.0,
-    0.24
+    0.0
    ]
   },
   "66937a7a": {
    "label": "~operator-a",
-   "voice": "Aakash",
-   "score": 0.979,
-   "seconds": 4.39,
+   "voice": "nachiket_en_ads",
+   "model": "bulbul:v4-flash",
+   "score": 0.957,
+   "seconds": 4.25,
    "text": "Has anybody got the cricket score? We lost the signal at tea.",
-   "heard": "Has anybody got the cricket score? We lost the signal at T",
+   "heard": "Has anybody got the crickets code, we lost the signal at T.",
    "quiet": [
     0.0,
-    0.43
+    0.0
    ]
   },
   "4611fafe": {
    "label": "~caller-a",
-   "voice": "Riya",
-   "score": 0.976,
-   "seconds": 3.81,
+   "voice": "simran_en_conversation",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 3.59,
    "text": "Routine check. All well on board, nothing to report.",
-   "heard": "Routing check, all well on board, nothing to report.",
+   "heard": "Routine check, all well on board, nothing to report.",
    "quiet": [
     0.0,
-    0.21
+    0.07
    ]
   },
   "cf9874df": {
    "label": "~operator-b",
-   "voice": "Nisha",
-   "score": 1.0,
-   "seconds": 4.33,
+   "voice": "neha_en_customer",
+   "model": "bulbul:v4-flash",
+   "score": 0.963,
+   "seconds": 3.69,
    "text": "The swell is building from the south west. We are securing the deck.",
-   "heard": "The swell is building from the southwest. We are securing the deck.",
+   "heard": "The swale is building from the south west, we are securing the deck.",
    "quiet": [
     0.0,
-    0.2
+    0.16
    ]
   },
   "3d985b11": {
    "label": "~caller-a",
-   "voice": "Riya",
+   "voice": "simran_en_conversation",
+   "model": "bulbul:v4-flash",
    "score": 1.0,
-   "seconds": 4.09,
+   "seconds": 3.55,
    "text": "We have dolphins on the bow. The whole crew is out watching.",
    "heard": "We have dolphins on the bow. The whole crew is out watching.",
    "quiet": [
     0.0,
-    0.2
+    0.0
    ]
   },
   "ef9c0aa6": {
    "label": "~operator-a",
-   "voice": "Aakash",
-   "score": 1.0,
-   "seconds": 3.89,
+   "voice": "nachiket_en_ads",
+   "model": "bulbul:v4-flash",
+   "score": 0.974,
+   "seconds": 3.31,
    "text": "The moon is up. You could read a chart by it tonight.",
-   "heard": "The moon is up you could read a chart by it tonight",
+   "heard": "The moon is up, you could read a chart by tonight.",
    "quiet": [
     0.0,
-    0.38
+    0.0
    ]
   },
   "dcc17649": {
    "label": "~caller-b",
-   "voice": "Raghav",
+   "voice": "varun_en_suspense",
+   "model": "bulbul:v4-flash",
    "score": 1.0,
-   "seconds": 3.66,
+   "seconds": 3.47,
    "text": "Changing the watch now. Good night to anyone listening.",
-   "heard": "Changing the watch now. Good night to anyone listening.",
+   "heard": "Changing the watch now, good night to anyone listening.",
    "quiet": [
     0.0,
-    0.24
+    0.0
    ]
   },
   "c238efce": {
    "label": "~operator-b",
-   "voice": "Nisha",
+   "voice": "neha_en_customer",
+   "model": "bulbul:v4-flash",
    "score": 1.0,
-   "seconds": 3.81,
+   "seconds": 3.74,
    "text": "Rain is coming through in sheets. We cannot see a thing.",
-   "heard": "Rain is coming through in sheets. We cannot see a thing.",
+   "heard": "Rain is coming through in sheets, we cannot see a thing.",
    "quiet": [
     0.0,
-    0.19
+    0.0
    ]
   },
   "6857cb24": {
    "label": "~operator-a",
-   "voice": "Aakash",
-   "score": 1.0,
-   "seconds": 4.74,
+   "voice": "nachiket_en_ads",
+   "model": "bulbul:v4-flash",
+   "score": 0.971,
+   "seconds": 4.87,
    "text": "Radar shows weather ahead. We are altering course to go around it.",
-   "heard": "Radar shows weather ahead. We are altering course to go around it.",
+   "heard": "Radar shows weather ahead, we are altering cause to go around it.",
    "quiet": [
     0.0,
-    0.49
+    0.0
    ]
   },
   "8f3360ea": {
    "label": "~caller-a",
-   "voice": "Riya",
+   "voice": "simran_en_conversation",
+   "model": "bulbul:v4-flash",
    "score": 1.0,
-   "seconds": 3.88,
+   "seconds": 3.45,
    "text": "Somebody tell the chief his music is too loud again.",
-   "heard": "Somebody tell the chief his music is too loud again.",
+   "heard": "Somebody tell the chief, his music is too loud again.",
    "quiet": [
     0.0,
-    0.21
+    0.0
    ]
   },
   "b6327239": {
    "label": "~caller-b",
-   "voice": "Raghav",
-   "score": 1.0,
-   "seconds": 3.19,
+   "voice": "varun_en_suspense",
+   "model": "bulbul:v4-flash",
+   "score": 0.95,
+   "seconds": 3.73,
    "text": "Cargo is secure. We are making good speed for home.",
-   "heard": "Cargo is secure. We are making good speed for home.",
+   "heard": "Sarco is secure. We are making good speed for home.",
    "quiet": [
     0.0,
-    0.24
+    0.0
    ]
   },
   "17ed521d": {
    "label": "~operator-b",
-   "voice": "Nisha",
+   "voice": "neha_en_customer",
+   "model": "bulbul:v4-flash",
    "score": 1.0,
-   "seconds": 3.46,
+   "seconds": 3.08,
    "text": "Is that lightning to the north? I am counting the seconds.",
    "heard": "Is that lightning to the north? I am counting the seconds.",
    "quiet": [
     0.0,
-    0.24
+    0.0
    ]
   },
   "e8de8ef3": {
    "label": "~caller-a",
-   "voice": "Riya",
-   "score": 1.0,
-   "seconds": 3.61,
+   "voice": "simran_en_conversation",
+   "model": "bulbul:v4-flash",
+   "score": 0.932,
+   "seconds": 3.67,
    "text": "Night shift, this is a friendly ship. Just saying hello.",
-   "heard": "Night shift, this is a friendly ship, just saying hello.",
+   "heard": "Night shift, this is a friendly ship. Chas saying hello.",
    "quiet": [
     0.0,
-    0.2
+    0.0
    ]
   },
   "dbac1669": {
    "label": "~operator-a",
-   "voice": "Aakash",
-   "score": 1.0,
-   "seconds": 3.88,
+   "voice": "nachiket_en_ads",
+   "model": "bulbul:v4-flash",
+   "score": 0.946,
+   "seconds": 4.45,
    "text": "We are out of milk powder. Morale is suffering.",
-   "heard": "We are out of milk powder, morale is suffering.",
+   "heard": "We are out of melt powder, Morale is suffering.",
    "quiet": [
     0.0,
-    0.46
+    0.0
    ]
   },
   "cdc30f98": {
    "label": "~operator-b",
-   "voice": "Nisha",
-   "score": 0.981,
-   "seconds": 4.34,
+   "voice": "neha_en_customer",
+   "model": "bulbul:v4-flash",
+   "score": 0.943,
+   "seconds": 3.69,
    "text": "The stars are out. The second mate is practising with the sextant.",
-   "heard": "The stars are out. The second mate is practicing with the sextant.",
+   "heard": "The stars are out. The second mate is practicing with this extent.",
    "quiet": [
     0.0,
-    0.19
+    0.04
    ]
   },
   "5d1aca6e": {
    "label": "~caller-b",
-   "voice": "Raghav",
-   "score": 1.0,
-   "seconds": 3.02,
+   "voice": "varun_en_suspense",
+   "model": "bulbul:v4-flash",
+   "score": 0.972,
+   "seconds": 4.17,
    "text": "Nothing out here but us and the dark. All well.",
-   "heard": "Nothing out here but us and the dark, all well.",
+   "heard": "Nothing out here but us and the Dark all will.",
    "quiet": [
     0.0,
-    0.28
-   ]
-  },
-  "c5f4a6e5": {
-   "label": "~caller-a",
-   "voice": "Riya",
-   "score": 0.968,
-   "seconds": 2.83,
-   "text": "I can hear an engine. I can hear an engine!",
-   "heard": "I can hear engine, I can hear an engine",
-   "quiet": [
-    0.0,
-    0.2
+    0.0
    ]
   },
   "96af8da1": {
    "label": "~caller-a",
-   "voice": "Riya",
+   "voice": "simran_hi_social_excited",
+   "model": "bulbul:v4-flash",
    "score": 0.958,
-   "seconds": 2.44,
+   "seconds": 1.91,
    "text": "Flare away. Look for our flare!",
-   "heard": "Flair away. Look for our flare.",
+   "heard": "Flair away! Look for our flare!",
    "quiet": [
     0.0,
-    0.21
+    0.0
    ]
   },
   "8533d864": {
    "label": "~caller-a",
-   "voice": "Riya",
+   "voice": "simran_hi_social_excited",
+   "model": "bulbul:v4-flash",
    "score": 1.0,
-   "seconds": 2.91,
+   "seconds": 3.13,
    "text": "You are right over us. We can see you!",
    "heard": "You are right over us. We can see you.",
    "quiet": [
     0.0,
-    0.22
-   ]
-  },
-  "8af09fec": {
-   "label": "~caller-b",
-   "voice": "Raghav",
-   "score": 1.0,
-   "seconds": 2.77,
-   "text": "I can hear an engine. I can hear an engine!",
-   "heard": "I can hear an engine, I can hear an engine.",
-   "quiet": [
-    0.0,
-    0.37
+    0.0
    ]
   },
   "6f1126c4": {
    "label": "~caller-b",
-   "voice": "Raghav",
-   "score": 0.958,
-   "seconds": 1.91,
+   "voice": "varun_en_ads",
+   "model": "bulbul:v4-flash",
+   "score": 0.917,
+   "seconds": 2.84,
    "text": "Flare away. Look for our flare!",
-   "heard": "Flair away, look for our flare.",
+   "heard": "Flair away, look for our flair.",
    "quiet": [
     0.0,
-    0.2
+    0.0
    ]
   },
   "ae81e8bb": {
    "label": "~caller-b",
-   "voice": "Raghav",
+   "voice": "varun_en_ads",
+   "model": "bulbul:v4-flash",
    "score": 1.0,
-   "seconds": 2.51,
+   "seconds": 3.99,
    "text": "You are right over us. We can see you!",
-   "heard": "You are right over us, we can see you.",
+   "heard": "You are right over us. We can see you.",
    "quiet": [
     0.0,
-    0.33
+    0.0
+   ]
+  },
+  "d910ebcf": {
+   "label": "KINGFISHER",
+   "voice": "shreya_hi_conversational",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 7.45,
+   "text": "It is all sand down there. No roads, no lights. The compass is swinging and I do not trust it.",
+   "heard": "It is all sand down there, no roads, no lights. The compass is swinging and I do not trust it."
+  },
+  "dfcc44a9": {
+   "label": "KINGFISHER",
+   "voice": "shreya_hi_conversational",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 5.52,
+   "text": "I can see the swells. Whoever you are. It was good to have someone out there.",
+   "heard": "I can see the swells, whoever you are, it was good to have someone out there.\""
+  },
+  "49dd2802": {
+   "label": "HIMADRI",
+   "voice": "dev_en_conversational",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 6.05,
+   "text": "Bad news. My watch has frozen solid. I shot the sun again but I cannot tell you when.",
+   "heard": "Bad news, my watch has frozen solid, I shot the sun again, but I cannot tell you when."
+  },
+  "725c1ef6": {
+   "label": "HIMADRI",
+   "voice": "dev_en_conversational",
+   "model": "bulbul:v4-flash",
+   "score": 0.992,
+   "seconds": 10.96,
+   "text": "We are on the small half. Tsering saved the radio and the sextant. I saved the mango pickle. A helicopter can reach us from the icebreaker, once, if it knows where to go.",
+   "heard": "We are on the small half, searing saved the radio and the sextant, I saved the mango pickle. A helicopter can reach us from the ice breaker once if it knows where to go."
+  },
+  "bb7ac457": {
+   "label": "MARIGOLD",
+   "voice": "sarang_en_narration",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 9.46,
+   "text": "I have been watching the sun climb all morning. It has just stopped climbing. That is noon, here, wherever here is.",
+   "heard": "I have been watching the sun climb all morning. It has just stopped climbing, that is noon, here, wherever here is."
+  },
+  "5cdb7f30": {
+   "label": "MARIGOLD",
+   "voice": "sarang_en_narration",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 10.0,
+   "text": "I am losing helium and therefore altitude. I will be in the sea within the hour. I should like someone to know which sea.",
+   "heard": "I am losing Helium, and therefore Altitude, I will be in the sea within the hour. I should like someone to know, which sea?"
+  },
+  "3fa01934": {
+   "label": "MALABAR STAR",
+   "voice": "sanchita_en_insurance",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 11.82,
+   "text": "A lunatic in a single-engine plane. She came over us at dusk last night, so low she nearly took the other mast. Kingfisher, she called herself. Said to ask for the night shift.",
+   "heard": "a lunatic in a single, engine plane. She came over us at dusk last night, so low she nearly took the other mast. Kingfisher, she called herself, said to ask for the night shift."
+  },
+  "20d79250": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 0.979,
+   "seconds": 11.26,
+   "text": "Your first night on the desk. Before anyone trusts you with a real call, the Andaman station wants to see you find something that is not in danger.",
+   "heard": "your first night on the desk. Before anyone trusts you with a real call, the underman station wants to see you find something that is not in danger."
+  },
+  "e1810d68": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 0.968,
+   "seconds": 20.09,
+   "text": "\"That is our buoy,\" Anjali says. \"Good. The real ones will be frightened and they will not give you tidy numbers. But it is always this: lines on a chart, and where they cross.\" A pause. \"There is a pilot due over the Atlantic tomorrow night. Kingfisher. Listen for her.\"",
+   "heard": "That is our buoy, Anjali says. Good. The real ones will be frightened, and they will not give you tidy numbers. But it is always this, lines on a chart, and where they cross. A pause. There is a pilot. Do you owe the Atlantic tomorrow night? Kingfisher, listen for her."
+  },
+  "9cb4e6b1": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 14.88,
+   "text": "\"Close,\" Anjali says. \"A boat would find it from there. Put the cross exactly where the lines meet next time; people are smaller than buoys.\" A pause. \"There is a pilot due over the Atlantic tomorrow night. Kingfisher. Listen for her.\"",
+   "heard": "close, Anjali says. A boat would find it from there. Put the cross exactly where the lines meet next time. People are smaller than buoys, a pause. There is a pilot due over the Atlantic tomorrow night. Kingfisher, listen for her."
+  },
+  "bdd343cd": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 15.01,
+   "text": "\"No,\" Anjali says, not unkindly. \"Look at where your two lines cross and put the mark there. You can run this check again whenever you like.\" A pause. \"There is a pilot due over the Atlantic tomorrow night. Kingfisher. Listen for her.\"",
+   "heard": "No, Anjali says. Not unkindly. Look at where your two lines cross and put the mark there. You can run this check again whenever you like. A pause. There is a pilot due over the Atlantic tomorrow night. Kingfisher. Listen for her."
+  },
+  "f51f44c9": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 8.99,
+   "text": "Night shift. You volunteer on the distress radio because nobody else will take the hours. Mostly, they tell you, it is static and fishermen.",
+   "heard": "night shift. You volunteer on the distress radio because nobody else will take the hours. Mostly they tell you, it is static and fishermen."
+  },
+  "b5b0fe3d": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 0.998,
+   "seconds": 20.13,
+   "text": "Nine days ago a pilot called Meera took off from Kochi, heading east, to fly round the world alone. Her plane is small, with one engine, and the passenger seats taken out to make room for extra fuel tanks. She has crossed Asia, the Pacific and Canada. Tonight she left Newfoundland for Ireland.",
+   "heard": "Nine days ago, a pilot called Meera took off from Kochi, heading east to fly around the world alone. Her plane is small, with one engine and the passenger seats taken out to make room for extra fuel tanks. She has crossed Asia, the Pacific and Canada. Tonight, she left Newfoundland for Ireland."
+  },
+  "336705c9": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 3.06,
+   "text": "Three hours later, under the noise, a voice.",
+   "heard": "Three hours later, under the noise, a voice."
+  },
+  "6e6c4747": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 3.79,
+   "text": "You phone two listening stations and ask which way their antennas are pointing.",
+   "heard": "You phone two listening stations and ask which way their antennas are pointing."
+  },
+  "b74698f7": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 0.988,
+   "seconds": 11.85,
+   "text": "You read her the coordinates. A long silence, then a laugh you can hear the relief in. \"That puts Ireland dead ahead. Whoever you are, stay on this frequency.\"",
+   "heard": "You read her the coordinates, a long silence, then a laugh. You can hear the relief, and that puts Ireland dead ahead. Whoever you are, stay on this frequency."
+  },
+  "e453199c": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 0.995,
+   "seconds": 8.66,
+   "text": "Your position is off, but it gets her pointed at the right coast. She finds Ireland with twenty minutes of fuel to spare and does not mention it.",
+   "heard": "Your position is off, but it gets her pointed at the right cost. She finds Ireland with 20 minutes of fuel to spare, and does not mention it."
+  },
+  "85a3d617": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 0.982,
+   "seconds": 10.82,
+   "text": "She flies your heading for an hour before a fishing boat corrects her. She lands in Ireland on fumes. \"Next time,\" she says, \"check your working.\"",
+   "heard": "She flies your heading for an hour before a fishing boat corrects her. She lands in Ireland on fumes. Next time, she says, Check your walking."
+  },
+  "aad28696": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 12.7,
+   "text": "She should have waited in Ireland for a new tracker. She did not. She has a record to chase and a monsoon to beat home to Kerala, and now she has you. Tonight she is crossing the Sahara for Timbuktu.",
+   "heard": "She should have waited in Ireland for a new tracker. She did not. She has a record to chase and a monsoon to beat home to Kerala. And now, she has you. Tonight, she is crossing the Sahara for Timbuktu."
+  },
+  "793a4bb3": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 3.66,
+   "text": "Dakar cannot hear her. Only one station can.",
+   "heard": "Dakar cannot hear her, only one station can."
+  },
+  "48a8ad2a": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 3.53,
+   "text": "That is enough. Sunset is a line too.",
+   "heard": "That is enough, sunset is a line too."
+  },
+  "23621843": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 8.77,
+   "text": "She made Ireland with fuel to spare, slept four hours, and took off again before anyone could stop her.",
+   "heard": "She made Ireland with fuel to spare, slept four hours and took off again before anyone could stop her."
+  },
+  "36135cfd": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 8.08,
+   "text": "She made Ireland, just. She slept four hours and took off again before anyone could stop her.",
+   "heard": "She made Ireland just. She slept four hours and took off again before anyone could stop her."
+  },
+  "bacfce54": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 6.07,
+   "text": "She reached Ireland on fumes and has not forgiven you. She took off again anyway.",
+   "heard": "She reached Ireland on fumes and has not forgiven you. She took off again anyway."
+  },
+  "1787e940": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 0.994,
+   "seconds": 7.19,
+   "text": "\"Hold south, two hours to the river.\" She finds the lights of Timbuktu exactly where you said they would be.",
+   "heard": "holds out two hours to the river. She finds the lights of Timbuktu exactly where you said they would be."
+  },
+  "64e3191b": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 0.956,
+   "seconds": 6.78,
+   "text": "Close enough. She wanders a while in the dark, then picks up the Niger and follows it in.",
+   "heard": "close enough, she wanders while in the dark, then picks up the Niza and follows it in."
+  },
+  "3ab76e61": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 10.52,
+   "text": "She lands on a dry lakebed and spends a night in the cockpit before a salt caravan points her to a road. The record attempt is a day behind.",
+   "heard": "She lands on a dry lake bed and spends a night in the cockpit before a salt caravan points her to a road. The record attempt is a day behind."
+  },
+  "7a9add4e": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 16.79,
+   "text": "From Timbuktu she crossed Africa to Khartoum. Tonight she is somewhere over Arabia, bound for Muscat. No station on this side of the world can hear her. You only have her at all because on some nights radio carries a very long way, and this is one of them.",
+   "heard": "From Timbuktu, she crossed Africa to Khartoum. Tonight, she is somewhere over Arabia, bound for Muscat. No station on this side of the world can hear her. You only have her at all. Because on some nights, radio carries a very long way. And this is one of them."
+  },
+  "fe97f1df": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 5.32,
+   "text": "No bearings. Just a distance, a sunrise, and arithmetic.",
+   "heard": "No bearings, just a distance, a sunrise, and arithmetic."
+  },
+  "25c51c7d": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 0.969,
+   "seconds": 6.76,
+   "text": "Since Timbuktu she calls you “night shift”, as if it were your name. You have decided not to correct her.",
+   "heard": "Since Timbuktu, she calls Unite Shift, as if it were your name. You have decided not to correct her."
+  },
+  "5662de60": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 0.987,
+   "seconds": 6.35,
+   "text": "Since the Niger she calls you “night shift”, as if it were your name, with a small pause before it.",
+   "heard": "Since the nighter, she calls you Night Shift, as if it were your name, with a small pause before it."
+  },
+  "e7429543": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 5.17,
+   "text": "Since the night on the lakebed she double-checks everything you say. Fair.",
+   "heard": "Since the night on the lake bed, she double checks everything you say. Fair."
+  },
+  "ecfeb884": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 0.994,
+   "seconds": 7.76,
+   "text": "You give her a heading for Muscat and she holds it like a rail. \"You are better than the GPS was,\" she says.",
+   "heard": "You give her a heading for Muscat and she holds it like a rail. You're better than the GPS was, she says."
+  },
+  "d5d2ae83": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 8.45,
+   "text": "Your fix is a little out. She corrects when she sees the mountains behind Muscat and does not hold it against you.",
+   "heard": "Your fix is a little out, she corrects when she sees the mountains behind Muscat and does not hold it against you."
+  },
+  "e69aa0af": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 0.989,
+   "seconds": 7.82,
+   "text": "You put her on the wrong side of the ring. She burns an hour of spare fuel finding the coast and lands in silence.",
+   "heard": "You put her on the wrong side of the ring, she burns an hour spare fuel finding the coast and lands in silence."
+  },
+  "3f6f195c": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 19.93,
+   "text": "The Arabian Sea, in the week the monsoon arrives. Haze from the water to the top of the sky, and no station that can hear her through it. She left Muscat two hours ago and has been turning round cloud ever since. It is the middle of your day. The night shift is whatever hours the lost keep.",
+   "heard": "the Arabian Sea. In the week, the monsoon arrives, haze from the water to the top of the sky, and no station that can hear her through it. She left Muscat two hours ago and has been turning round cloud ever since. It is the middle of your day. The night shift is whatever hours the lost keep."
+  },
+  "bc2f20fe": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 0.986,
+   "seconds": 6.67,
+   "text": "You stare at that for a second. Then you realise she has just told you exactly where she is.",
+   "heard": "You stare at that for a second, then you realize she has just told you exactly where she is."
+  },
+  "21c0de82": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 0.98,
+   "seconds": 8.28,
+   "text": "She reached Muscat on your heading without a single correction. She has started to rely on you, which frightens you slightly.",
+   "heard": "She reached musket on your heading without a single correction. She has started to rely on you, which frightens you slightly."
+  },
+  "43838593": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 4.3,
+   "text": "She found Muscat with a correction or two. She says the corrections keep her sharp.",
+   "heard": "She found Muscat with a correction or two. She says the corrections keep her sharp."
+  },
+  "ad657aff": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 8.5,
+   "text": "She found Muscat the hard way, an hour into her spare fuel. She has not mentioned it. You both know.",
+   "heard": "She found Muscat, the hard way. An hour into her spare fuel, she has not mentioned it. You both know."
+  },
+  "70419b19": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 0.854,
+   "seconds": 8.88,
+   "text": "\"You are two hundred kilometres south-west of Karachi. Steer one-two-zero for Mumbai.\" She does not ask how you know. She has stopped asking.",
+   "heard": "You are 200 kilometers south-west of Karachi, steer 1-2-0 for Mumbai. She does not ask how you know. She has stopped asking."
+  },
+  "1ff6ec52": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 6.13,
+   "text": "You are a little off, but India is a big target. She finds the coast and follows it down to Mumbai.",
+   "heard": "You are a little off, but India is a big target. She finds the coast and follows it down to Mumbai."
+  },
+  "5ab5af2a": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 0.96,
+   "seconds": 7.83,
+   "text": "She follows your fix into empty sea and has to climb for a radio beacon. She reaches Mumbai with the fuel light on.",
+   "heard": "She follows your fix into MTC and has to climb for a radio beacon. She reaches Mumbai with the fuel light on."
+  },
+  "9f74970f": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 0.97,
+   "seconds": 14.4,
+   "text": "The monsoon she has been racing reached Kerala first. A cyclone is spinning up off the coast, between her and home, and she has swung far out to sea to get round it. Lightning turns every receiver into a liar.",
+   "heard": "The monsoon she has been racing reached Kerala first, a cyclone is spinning up of the coast between her and home, and she has swung far out to sea to get floundered. Lightning turns every receiver into a liar."
+  },
+  "a39a6677": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 6.66,
+   "text": "Three lines that will not meet at a point. They will make a triangle. She is probably inside it.",
+   "heard": "three lines that will not meet at a point. They will make a triangle. She is probably inside it."
+  },
+  "3375e3a3": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 6.24,
+   "text": "The coast was exactly where you said. Fuel in Mumbai, and one leg left: down the coast, home.",
+   "heard": "The coast was exactly where you said, fuel in Mumbai and one leg left down the coast home."
+  },
+  "b8266f06": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 9.03,
+   "text": "She found the coast a little north of where you put it. Fuel in Mumbai, and one leg left: down the coast, home.",
+   "heard": "She found the coast a little north of where you put it. Fuel in Mumbai and one leg left down the coast, home."
+  },
+  "dcd59492": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 8.54,
+   "text": "She reached Mumbai with the fuel light on and has not let you forget it. One leg left: down the coast, home.",
+   "heard": "She reached Mumbai with the fuel light on and has not let you forget it. One leg left, down the coast, home."
+  },
+  "2d8fb644": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 16.41,
+   "text": "You thread her west of the storm, out over open water. She breaks into clear air, shaking, and says nothing for a full minute. Then: \"Thank you.\" Kochi is shut under the storm. She turns south for the Maldives.",
+   "heard": "You thread her west of the storm out over open water. She breaks into clear air, shaking and says nothing for a full minute. Then, thank you, Kochi is shut under the storm. She turns south for the Maldives."
+  },
+  "56dfb612": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 0.992,
+   "seconds": 11.66,
+   "text": "She clips the edge of the storm. Hail takes the paint off her wings, but the engine holds. Kochi is shut under the storm, and she runs south for the Maldives.",
+   "heard": "She clips the edge of the storm. Hale takes the paint off her wings, but the engine holds. Kochi is shut under the storm and she runs south for the Maldives."
+  },
+  "f095f06f": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 14.12,
+   "text": "Your heading takes her through the wall of it. She comes out the other side with a cracked windscreen and a compass that now reads thirty degrees wrong, and limps south to the Maldives.",
+   "heard": "Your heading takes her through the wall of it. She comes out the other side with a cracked windscreen and a compass that now reads 30 degrees wrong and limps south to the Maldives."
+  },
+  "93db8579": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 0.868,
+   "seconds": 13.24,
+   "text": "The last leg. Seven hundred kilometres of sea, and then Kochi, where she started. You are making coffee when the frequency opens and you know from the first word that something is wrong.",
+   "heard": "The last leg, 700 kilometers of sea and then Kochi, where she started. You are making coffee when the frequency opens and you know from the first word that something is wrong."
+  },
+  "b263151f": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 0.981,
+   "seconds": 9.42,
+   "text": "Then nothing. A coast guard aircraft is waiting at Kochi with fuel for one search. They are waiting for you to tell them where to look.",
+   "heard": "Then nothing. A Coast Guard aircraft is waiting at Kochi with fuel for one such. They are waiting for you to tell them where to look."
+  },
+  "f18adcc7": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 0.99,
+   "seconds": 9.22,
+   "text": "She came out of the storm clean and reached the Maldives. A day asleep, and a day arguing with a mechanic about the oil pressure.",
+   "heard": "She came out of the storm, clean and reached the malaives, a day asleep and a day arguing with a mechanic about the oil pressure."
+  },
+  "72a6dfa6": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 0.942,
+   "seconds": 9.83,
+   "text": "The storm cost her some paint and a little nerve. In the Maldives she slept for a day and argued with a mechanic about the oil pressure for another.",
+   "heard": "The storm caused her some paint and a little nerve. In the more leaves, she slept for a day and argued with a mechanic about the oil pressure for another."
+  },
+  "c3d36335": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 0.978,
+   "seconds": 12.88,
+   "text": "The storm cost her a windscreen and a compass she can trust. In the Maldives she patched one, wrote off the other, and lost an argument with a mechanic about the oil pressure.",
+   "heard": "The storm caused her a windscreen and a compass she can trust. In the Maldives, she patched one, wrote off the other and lost an argument with a mechanic about the oil pressure."
+  },
+  "6c9322a3": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 0.969,
+   "seconds": 7.45,
+   "text": "The crew sees her flare on the first pass, in the last of the twilight. A boat has her before midnight.",
+   "heard": "The crew sees her flare on the first pass in the last of the trilite. A boat has her before midnight."
+  },
+  "dd0c6b3f": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 0.952,
+   "seconds": 6.91,
+   "text": "They search in the dark until the fuel is nearly gone. On the last pass, someone sees a flare.",
+   "heard": "They surge in the dark until the fuel is nearly gone. On the last pass, someone sees a flare."
+  },
+  "27413673": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 3.77,
+   "text": "There is nothing where you sent them. They fly it twice.",
+   "heard": "There is nothing where you sent them, they fly it twice."
+  },
+  "1948aea2": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 15.56,
+   "text": "Go back to the small hours after the storm. Kingfisher has been on the ground for hours and you are thinking about sleep when the frequency opens again. A different voice. Older, steadier, and very tired.",
+   "heard": "Go back to the small hours, after the storm, King Fisher has been on the ground for hours, and you are thinking about sleep when the frequency opens again, a different voice, older, steadier and very tired."
+  },
+  "7ddf5694": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 7.67,
+   "text": "You know exactly where Kingfisher was at dusk last night. You put her there yourself.",
+   "heard": "You know exactly where King Fisher was at dusk last night. You put her there yourself."
+  },
+  "984c3ba0": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 0.96,
+   "seconds": 7.65,
+   "text": "\"That agrees with my own working to within a pencil width,\" Latha says. From her, you gather, this is high praise.",
+   "heard": "Dara agrees with my own working to within a pencil width, lata says. From her, you gather. This is high praise."
+  },
+  "4f3966db": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 0.994,
+   "seconds": 6.5,
+   "text": "Latha compares your position with hers. \"We disagree by half a day’s sailing. I will split the difference.\"",
+   "heard": "Lata compares your position with hers. We disagree by half a day's sailing. I will split the difference."
+  },
+  "bfd59fb5": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 0.993,
+   "seconds": 6.53,
+   "text": "\"No,\" Latha says, kindly. \"That would put us in a mountain range. Try again tomorrow, night shift.\"",
+   "heard": "No, lata says, kindly. That would put us in a mountain range. Try again tomorrow, night shift."
+  },
+  "5dc535a1": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 0.997,
+   "seconds": 11.39,
+   "text": "They turned back for the coast and got eight hours out of the engine. Then the engine room flooded. She is calling on the emergency radio from the life raft now, and its battery is dying.",
+   "heard": "They turned back for the coast and got eight hours out of the engine. Then the engine room flooded. She is calling on the emergency radio from the life rafts now and its battery is dying."
+  },
+  "18e633a4": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 7.64,
+   "text": "You write the time down twice. You are not sure why. It feels like the kind of number that gets used again.",
+   "heard": "You write the time down twice. You are not sure why. It feels like the kind of number that gets used again."
+  },
+  "c888a613": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 0.99,
+   "seconds": 5.1,
+   "text": "Latha has decided you are competent. She says so once, and moves on.",
+   "heard": "Lata has decided you are competent. She says so once and moves on."
+  },
+  "5c8d7fb4": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 0.991,
+   "seconds": 5.45,
+   "text": "Latha has decided you are “promising”. She makes it sound like a diagnosis.",
+   "heard": "Lata has decided you are promising. She makes it sound like a diagnosis."
+  },
+  "6434c495": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 0.992,
+   "seconds": 5.71,
+   "text": "Latha has decided to keep her own working and use yours as a second opinion.",
+   "heard": "Lata has decided to keep her own working and use yours as a second opinion."
+  },
+  "86bfcaad": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 0.96,
+   "seconds": 8.66,
+   "text": "Port Blair relays your position to a freighter a hundred and fifty kilometres off. It turns toward them before Latha has finished her tea.",
+   "heard": "sport player, release your position to a freighter a hundred and fifty kilometers off. It turns toward them before Latha has finished her tea."
+  },
+  "b0a192eb": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 7.13,
+   "text": "The freighter finds an empty patch of sea, widens its circle, and finds them on the second pass.",
+   "heard": "The freighter finds an empty patch of sea, widens its circle and finds them on the second pass."
+  },
+  "b0a0a9d7": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 7.24,
+   "text": "The freighter searches all day in the wrong place. The Malabar Star drifts on, and Latha rations the batteries.",
+   "heard": "The freighter searches all day in the wrong place. The Malabar star drifts on and Latha rations the batteries."
+  },
+  "43662717": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 10.03,
+   "text": "Her radio battery is nearly flat. Port Blair has lost her. What reaches you now is coming the long way round, bounced off the top of the world.",
+   "heard": "Her radio battery is nearly flat, Port Blair has lost her, what reaches you now is coming the long way round, bounced off the top of the world."
+  },
+  "30284ece": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 0.833,
+   "seconds": 9.57,
+   "text": "A line from the Arctic and a line from the sun. Eight thousand kilometres apart, and they agree on one small boat.",
+   "heard": "a line from the arctic and a line from the sun, 8,000 kilometers apart and they agree on one small boat."
+  },
+  "8a4b3ca8": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 9.2,
+   "text": "The freighter gave them water, batteries and a tow line that parted in the first hour. They are adrift again, but not thirsty.",
+   "heard": "The freighter gave them water, batteries, and a tow line that parted in the first hour. They are adrift again, but not thirsty."
+  },
+  "4b0e9385": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 0.988,
+   "seconds": 7.85,
+   "text": "The freighter found them late, passed over water and batteries, and could not hold a tow. Adrift again.",
+   "heard": "The freighter found them late, passed over water and batteries and could not hold a toe, a drift again."
+  },
+  "c550ec29": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 0.965,
+   "seconds": 7.93,
+   "text": "No freighter came. Another day adrift. Latha has stopped rationing the batteries, because there is one left.",
+   "heard": "No freighter came, another day adrift. Latha has stopped re-sting the batteries, because there is one left."
+  },
+  "98a22f62": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 0.995,
+   "seconds": 8.3,
+   "text": "A coast guard ship out of Mangalore has them under tow by morning. Latha sends one word through the harbour office: \"Adequate.\"",
+   "heard": "A coast guard ship out of Mangalore has them undertow by morning. Lata sends one word through the harbour office. Adequate!"
+  },
+  "21b6a049": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 9.36,
+   "text": "The coast guard ship wastes half a night, then sees a hand flare on the horizon. All four aboard are well, if short-tempered.",
+   "heard": "The Coast Guard ship wastes half a night, then sees a hand flare on the horizon. All four aboard are well, if short-tempered."
+  },
+  "7c33c6ac": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 9.55,
+   "text": "The coast guard ship comes back alone. It is a fishing boat out of Malpe that finds the Malabar Star two days later, by accident.",
+   "heard": "The Coast Guard ship comes back alone. It is a fishing boat out of Malpe that finds the Malabar star two days later, by accident."
+  },
+  "ff35c3ea": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 14.33,
+   "text": "Go back three nights, to the hours after the storm. A new voice, with a way of speaking you have been hearing all week. The signal is thin and clean, the way they are from high latitudes.",
+   "heard": "Go back three nights to the hours after the storm. A new voice with a way of speaking you have been hearing all week. The signal is thin and clean, the way they are from high latitudes."
+  },
+  "ff1e267c": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 0.974,
+   "seconds": 6.41,
+   "text": "\"Eighty-six and a half north,\" Rahul says. \"Tsering owes me a jar of pickle. She said eighty-five.\"",
+   "heard": "86 and a half north,\" Rahul says. Siring owes me a jar of pickle. She said 85."
+  },
+  "e8ce7462": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 0.985,
+   "seconds": 8.48,
+   "text": "Your position is a week’s ski from where his own rough sums put them. He decides to trust neither and shoot again tomorrow.",
+   "heard": "Your position is a weak ski from where his own rough sums put them. He decides to trust neither and shoot again tomorrow."
+  },
+  "b9002bb7": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 5.22,
+   "text": "\"That is open water,\" Rahul says. \"I am fairly sure I would have noticed.\"",
+   "heard": "That is open water, Rahul says. I am fairly sure I would have noticed."
+  },
+  "319716fc": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 0.982,
+   "seconds": 4.29,
+   "text": "The floe is moving. The position you gave him a day ago is already wrong.",
+   "heard": "The flow is moving, the position you gave him a day ago is already wrong."
+  },
+  "c8028a19": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 0.989,
+   "seconds": 7.98,
+   "text": "The same sun, at the same instant, seen from a drifting ship and a melting floe. You only need to remember what she said.",
+   "heard": "The same sun at the same instant, seen from a drifting ship and a melting flow, you only need to remember what she said."
+  },
+  "25156651": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 3.97,
+   "text": "Rahul trusts your first position enough to have planned a week of work around it.",
+   "heard": "Rahul trusts your first position enough to have planned a week of work around it."
+  },
+  "e965b940": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 0.992,
+   "seconds": 5.45,
+   "text": "Rahul has pencilled your first position onto his chart, with a question mark.",
+   "heard": "Rahul has penciled your first position onto his chart with a question mark."
+  },
+  "af02da6a": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 5.04,
+   "text": "Rahul has not written your first position down. He is being very kind about it.",
+   "heard": "Rahul has not written your first position down, he is being very kind about it."
+  },
+  "df6211cf": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 0.951,
+   "seconds": 14.31,
+   "text": "You give him the position and the drift: south and east, sixty kilometres in a day. Sea ice should not move that fast. He plots it and goes quiet. The drift is toward open water.",
+   "heard": "You give him the position and the drift, south and east, 60 km in a day. Sea eyes should not move that fast. He plots it and goes quiet. The drift is toward open water."
+  },
+  "e80eb131": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 9.74,
+   "text": "Close. He takes your figure, averages it with a guess, and gets the direction of drift right anyway. It is not a good direction.",
+   "heard": "close. He takes your figure, averages it with a guess and gets the direction of drift right anyway. It is not a good direction."
+  },
+  "cc96c163": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 0.989,
+   "seconds": 8.56,
+   "text": "Your position makes the floe drift backwards against the wind. \"Ice does not do that,\" Rahul says. \"Not even for you.\"",
+   "heard": "Your position makes the flow drift backwards against the wind. Ice does not do that,\" Rahul says, not even for you."
+  },
+  "fdac8c32": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 18.2,
+   "text": "A lead is a crack in sea ice wide enough to lose a tent in. One opened under Himadri camp at four in the morning. In the night the wind had swung round and taken the ice west, twice as fast as before.",
+   "heard": "A lead is a crack in sea ice, wide enough to lose a tent in. One opened under Himadri camp at four in the morning. In the night, the wind had swung round and taken the ice west, twice as fast as before."
+  },
+  "8d781f8f": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 3.28,
+   "text": "Two circles and one vague line. It will have to do.",
+   "heard": "two circles and one vague line. It will have to do."
+  },
+  "ff23fcf5": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 8.09,
+   "text": "Your last position let Rahul plan around the drift. Then the wind swung round, and no plan covered that.",
+   "heard": "Your last position let Rahul plan around the drift, then the wind swung round and no plan covered that."
+  },
+  "db44d337": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 5.49,
+   "text": "Your last position gave Rahul the drift, roughly. Then the wind swung round.",
+   "heard": "Your last position gave Rahul the drift, roughly, then the wind swung round."
+  },
+  "302bce46": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 0.975,
+   "seconds": 8.49,
+   "text": "After your last position Rahul stopped trusting the drift figures. Then the wind swung round, and nobody saw this coming.",
+   "heard": "After your last position roll, stopped trusting the drift figures, then the wind swung round and nobody saw this coming."
+  },
+  "1441ec17": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 0.987,
+   "seconds": 7.39,
+   "text": "The helicopter flies straight to them. Rahul is on the radio from the icebreaker within the hour, asking if anyone has heard from his sister.",
+   "heard": "helicopter flies straight to them. Rahul is on the radio from the ice breaker within the hour, asking if anyone has heard from his sister."
+  },
+  "e2f0f07e": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 0.967,
+   "seconds": 7.1,
+   "text": "The helicopter reaches your position, sees nothing, and is turning for home when Tsering gets a smoke flare lit.",
+   "heard": "The helicopter reaches your position, sees nothing and is turning for home when sitting gets a smoke flare lit."
+  },
+  "f76c1d42": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 11.61,
+   "text": "The helicopter comes back empty and cannot fly again until the fog lifts. Two days later the icebreaker itself finds them, cold and extremely polite about it.",
+   "heard": "The helicopter comes back empty and cannot fly again until the fog lifts. Two days later, the icebreaker itself finds them, cold and extremely polite about it."
+  },
+  "1120dfb4": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 9.72,
+   "text": "Everyone is home, or on a ship going there. For the first night in ten days nobody needs you. You should sleep.",
+   "heard": "everyone is home or on a ship, going there. For the first night in 10 days, nobody needs you. You should sleep."
+  },
+  "35d65acb": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 5.44,
+   "text": "Instead you sit with the receiver on, and underneath the static, there it is again.",
+   "heard": "Instead, you sit with the receiver on, and underneath the static, there it is again."
+  },
+  "5623b269": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 13.66,
+   "text": "A voice reading numbers. You have been told about it three times, by three different stations, on three different nights. Each of them gave you a bearing. Each of them said it was probably nothing.",
+   "heard": "A voice reading numbers, you have been told about it three times, by three different stations on three different nights. Each of them gave you a bearing. Each of them said it was probably nothing."
+  },
+  "671956a7": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 0.95,
+   "seconds": 10.08,
+   "text": "Lisbon, when Kingfisher was over the desert. Port Blair, when the Malabar Star was adrift. Longyearbyen, on Rahul’s first night.",
+   "heard": "Lisbon, when King Fisher was over the desert, Port Playa, when the Malabar star was adrift, Long Yir Ben on Rahul's first night."
+  },
+  "827931f0": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 0.959,
+   "seconds": 13.45,
+   "text": "A coral atoll in the Lakshadweep Sea. A wireless station that closed in 1994. You key the microphone and say, to nobody: \"I know where you are.\" The numbers stop.",
+   "heard": "A Kural Atul in the Lakshadweep Sea, a wireless station that closed in 1994. You key the microphone, say to nobody. I know where you are. The numbers stop."
+  },
+  "3b4252ab": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 7.92,
+   "text": "Somewhere off the Malabar coast. Close enough that when you say so on the air, the numbers stop mid-count.",
+   "heard": "somewhere off the Malabar coast, close enough that when you say so on the air, the numbers stop mid-count."
+  },
+  "57ea7fa8": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 8.52,
+   "text": "You say a position on the air. The numbers pause, as if someone were amused, and carry on. Then a new sequence starts: a correction.",
+   "heard": "You say a position on the air, the numbers pause as if someone were amused and carry on. Then a new sequence starts, a correction."
+  },
+  "ae8f68fc": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 0.976,
+   "seconds": 6.72,
+   "text": "The voice, when it finally speaks in sentences, is a woman’s, dry and unhurried.",
+   "heard": "The voice, when it finally speaks in sentences, is of woman's, dry and unhurried."
+  },
+  "26d0ae90": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 0.989,
+   "seconds": 9.11,
+   "text": "You do. They are Kingfisher’s positions. She has been listening to the same stations you have, and doing the same sums.",
+   "heard": "You, they are Kingfisher's positions. She has been listening to the same stations you have, and doing the same sums."
+  },
+  "2ce4b5e1": {
+   "label": "KAMALA",
+   "voice": "zarina_en_conversation",
+   "model": "bulbul:v4-flash",
+   "score": 0.998,
+   "seconds": 23.06,
+   "text": "I am old, and all I had left to send was numbers. You were the only one who wrote them down. So: a last exercise. I have had a direction-finder on you since your first night. Your bearing from me is 099. And the sun came up at your window this morning at 23:36 GMT. I know, because you yawn on the air.",
+   "heard": "I am old and all I had left to send was numbers. You were the only one who wrote them down. So last exercise, I have had a direction finder on you since your first night. Your bearing from me is 099 and the sun came up at your window this morning at 2336 GMT. I know because you yawn on the air."
+  },
+  "a9c1742a": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 6.11,
+   "text": "You found her. You said so on the air, and for a whole day there was no answer at all.",
+   "heard": "You found her, you said so on the air, and for a whole day, there was no answer at all."
+  },
+  "cd08d61f": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 5.37,
+   "text": "You nearly found her. You said so on the air, and for a whole day there was no answer at all.",
+   "heard": "You nearly found her, you said so on the air and for a whole day there was no answer at all."
+  },
+  "a03be840": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 5.08,
+   "text": "You did not find her, quite. She let you stew for a day before she answered.",
+   "heard": "You did not find her, quite. She let you stew for a day before she answered."
+  },
+  "148ae33d": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 11.08,
+   "text": "The last island of India, closer to Sumatra than to the mainland. You put the pin on your own roof. \"There you are,\" Kamala says. \"Same time tomorrow, night shift.\"",
+   "heard": "The last island of India, closer to Sumatra than to the mainland, you put the pin on your own roof. There you are, Kamala says, same time tomorrow, night shift."
+  },
+  "cb1f3ac6": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 12.33,
+   "text": "You miss your own island by a few hundred kilometres. Kamala laughs for some time. \"You can find a raft in the Arabian Sea but not your own chair. Same time tomorrow.\"",
+   "heard": "You miss your own island by a few hundred kilometers. Kamala laughs for some time. You can find a raft in the Arabian sea, but not your own chair. Same time tomorrow."
+  },
+  "76e8ec36": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 8.88,
+   "text": "\"That,\" Kamala says, \"is not where you are. I worry about you. Look out of the window, then look at the map. Same time tomorrow.\"",
+   "heard": "That, Kamala says, is not where you are. I worry about you. Look out of the window then. Look at the map. Same time tomorrow."
+  },
+  "67e376c0": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 0.968,
+   "seconds": 4.8,
+   "text": "Kamala calls at the usual hour. She does not say hello. She has never said hello.",
+   "heard": "Kamala calls at a usual hour. She does not say hello. She has never said hello."
+  },
+  "cc06543f": {
+   "label": "KAMALA",
+   "voice": "zarina_en_conversation",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 4.1,
+   "text": "His bearing from my atoll is 216.",
+   "heard": "His bearing from my atoll is 216."
+  },
+  "d8b3406f": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 7.93,
+   "text": "\"South of Madagascar,\" Kabir says, pleased. \"I had hoped so. The high winds should carry me east from here. Should.\"",
+   "heard": "South of Madagascar, Kabir says, pleased. I had hoped so. The high winds should carry me east from here, should.\""
+  },
+  "037f13c5": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 6.76,
+   "text": "Near enough for a man who cannot steer. He thanks you gravely and returns to watching the stars.",
+   "heard": "near enough for a man who cannot steer. He thanks you gravely and returns to watching the stars."
+  },
+  "8d140d38": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 6.97,
+   "text": "\"I do not think so,\" Kabir says. \"I would be able to see Kilimanjaro, and I cannot.\" Kamala sighs audibly.",
+   "heard": "I do not think so, Kabir says. I would be able to see Kilimanjaro, and I cannot, Kamala sighs audibly.\""
+  },
+  "2c962df5": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 0.982,
+   "seconds": 7.94,
+   "text": "He is too far east for Cape Town. Perth has thunderstorms and hears nothing. Even Kamala has only a whisper.",
+   "heard": "He is too far east for Cape Town. Poth has thunderstorms and hears nothing. Even Kamala has only a whisper."
+  },
+  "628c1b9b": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 0.982,
+   "seconds": 7.64,
+   "text": "One shot. But a shot at noon is worth two: it tells you his distance from the sun, and that the sun is exactly north.",
+   "heard": "one shot, but a shot at known is worth two, it tells you his distance from the sun, and that the sun is exactly north."
+  },
+  "f2da94bb": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 0.969,
+   "seconds": 5.92,
+   "text": "Two days on the high winds. Kabir has been reading you poetry at what he says is dawn.",
+   "heard": "Two days on the high winds, Kabir has been reading you poetry at what he says is done."
+  },
+  "4e6e2640": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 5.33,
+   "text": "Two days on the high winds. Kabir has stopped asking whether you are sure.",
+   "heard": "Two days on the high winds, Kabir has stopped asking whether you are sure."
+  },
+  "779d6f51": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 0.976,
+   "seconds": 7.41,
+   "text": "Two days on the high winds. Kabir found Madagascar himself, by looking down, and has been tactful about it.",
+   "heard": "two days on the high winds, Kabir found Maragaskar himself by looking down and has been tactful about it."
+  },
+  "44eeb168": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 0.872,
+   "seconds": 14.57,
+   "text": "You give him a latitude and a longitude from a single look at the sun. \"Kamala says you have just reinvented how sailors found themselves for three hundred years,\" Kabir reports. \"She says it only took you three weeks.\"",
+   "heard": "You give him a latitude and a longitude from a single look at the sun. Kamala says, you have just reinvented how sailors found themselves for 300 years. Kabir reports. She says it only took you three weeks."
+  },
+  "7dd20012": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 8.51,
+   "text": "Your longitude is good and your latitude is not, or the other way round. Kabir splits the difference with a guess of his own.",
+   "heard": "Your longitude is good and your latitude is not. Or the other way round, Kabir splits the difference with a guess of his own."
+  },
+  "884b1f36": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 6.27,
+   "text": "\"That would put the sun to my south,\" Kabir says gently. \"I assure you it is to my north.\"",
+   "heard": "That would put the sun to my south, Kabir says gently. I assure you, it is to my north."
+  },
+  "2b657a6c": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 0.985,
+   "seconds": 5.5,
+   "text": "The balloon has a tear in it. Kabir mentions this the way other people mention rain.",
+   "heard": "The balloon has a tear in it. Kabir mentions this, the way other people mentioned rain."
+  },
+  "eb877631": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 8.12,
+   "text": "The balloon has a tear in it. Kabir has been navigating by his own sums since noon on the fifth, and says they are holding up.",
+   "heard": "The balloon has a tear in it. Kabir has been navigating by his own sums since noon on the fifth and says they are holding up."
+  },
+  "25cd8f95": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 0.982,
+   "seconds": 9.76,
+   "text": "A fishing boat working far south of the Bight has him aboard before the capsule finishes sinking. He asks them to save the sextant first.",
+   "heard": "A fishing boat walking far south of the Bight has him aboard, before the capsule finishes sinking. He asks them to save the sextant first."
+  },
+  "d0392706": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 6.58,
+   "text": "The boats work a search line through the night and find him at first light, sitting on the capsule, reading.",
+   "heard": "The boats work a search line through the night and find him at first light, sitting on the capsule, reading."
+  },
+  "13231c10": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 0.994,
+   "seconds": 7.31,
+   "text": "The boats search the wrong stretch of ocean. A Navy patrol aircraft finds him the next afternoon. He waves.",
+   "heard": "The boats search the wrong stretch of ocean. A Navy patrol aircraft finds him the next afternoon. He wave."
+  },
+  "e5e1971f": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 11.27,
+   "text": "Night shift. You volunteer on the distress radio because you stopped sleeping properly years ago, and static is better company than a ceiling. Mostly, they tell you, it is fishermen.",
+   "heard": "night shift. You volunteer on the distress radio because you stopped sleeping properly years ago, and static is better company than a ceiling. Mostly, they tell you, it is fishermen."
+  },
+  "638d8dd0": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 0.978,
+   "seconds": 12.68,
+   "text": "Night shift. You volunteer on the distress radio because you spent thirty years at sea and cannot get used to a house that keeps still. Mostly, they tell you, it is fishermen.",
+   "heard": "night shift. You volunteer on the distress video because you spent 30 years at sea and cannot get used to a house that keeps still. Mostly, they tell you, it is fishermen."
+  },
+  "e5846ec9": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 13.44,
+   "text": "Night shift. You volunteer on the distress radio because once, a long time ago, somebody you knew called for help on a night when nobody was listening. Mostly, they tell you, it is fishermen.",
+   "heard": "Night Shift. You volunteer on the distress radio because once, a long time ago, somebody you knew called for help on a night when nobody was listening. Mostly, they tell you, it is fishermen."
+  },
+  "dfe982d0": {
+   "label": "KAMALA",
+   "voice": "zarina_en_conversation",
+   "model": "bulbul:v4-flash",
+   "score": 0.985,
+   "seconds": 25.38,
+   "text": "I am old, and all I had left to send was numbers. You were the only one who wrote them down. So: a last exercise. I have had a direction-finder on you since your first night. Your bearing from me is 233. And the sun came up at your window this morning at 08:09 GMT. I know, because you yawn on the air.",
+   "heard": "I am old and all I had left to send was numbers. You were the only one who wrote them down. So a last exercise, I have had a detection finder on you since your first night. Your bearing from me is 233 and the sun came up at your window this morning at 0809G MTK. I know because you yawn on the air."
+  },
+  "45b5a4a5": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 13.68,
+   "text": "An island in the South Atlantic, as far from anywhere as a person can live. You put the pin on your own roof. \"There you are,\" Kamala says. \"Same time tomorrow, night shift.\"",
+   "heard": "An island in the South Atlantic, as far from anywhere as a person can live. You put the pin on your own roof. There you are, Kamala says. Same time tomorrow, night shift."
+  },
+  "d4f46d96": {
+   "label": "KAMALA",
+   "voice": "zarina_en_conversation",
+   "model": "bulbul:v4-flash",
+   "score": 0.982,
+   "seconds": 24.84,
+   "text": "I am old, and all I had left to send was numbers. You were the only one who wrote them down. So: a last exercise. I have had a direction-finder on you since your first night. Your bearing from me is 182. And the sun came up at your window this morning at 03:23 GMT. I know, because you yawn on the air.",
+   "heard": "I'm old and all I had left to send was numbers. You were the only one who wrote them down. So a last exercise. I have had a direction finder on you since your first night. Your bearing for me is 182 and the sun came up at your window this morning and 0323 GMT. I know because you yawn on the air."
+  },
+  "2085bad5": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 0.99,
+   "seconds": 14.44,
+   "text": "A French scrap of rock in the southern Indian Ocean, where the wind has a name and the trees do not exist. You put the pin on your own roof. \"There you are,\" Kamala says. \"Same time tomorrow, night shift.\"",
+   "heard": "A French scrap of frock in the southern Indian Ocean, where the wind has an aim, and the trees do not exist. You put the pin on your own roof. There you are, Kamala says. Same time tomorrow, night shift."
+  },
+  "ca4c9935": {
+   "label": "KAMALA",
+   "voice": "zarina_en_conversation",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 25.46,
+   "text": "I am old, and all I had left to send was numbers. You were the only one who wrote them down. So: a last exercise. I have had a direction-finder on you since your first night. Your bearing from me is 127. And the sun came up at your window this morning at 15:31 GMT. I know, because you yawn on the air.",
+   "heard": "I am old and all I had left to send was numbers. You were the only one who wrote them down. So, a last exercise. I have had a direction finder on you since your first night. Your bearing from me is 127 and the sun came up at your window this morning at 1531 GMT. I know because you yawn on the air."
+  },
+  "69e79539": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 13.78,
+   "text": "A green rock in the South Pacific with one landing place and forty-odd people. You put the pin on your own roof. \"There you are,\" Kamala says. \"Same time tomorrow, night shift.\"",
+   "heard": "A green rock in the South Pacific with one landing place and 40 odd people, you put the pin on your own roof. There you are, Kamala says. Same time tomorrow, night shift."
+  },
+  "a50b50ba": {
+   "label": "PORT BLAIR",
+   "voice": "ishita_en_customer",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 3.51,
+   "text": "From here the beacon is on a bearing of 310.",
+   "heard": "From here, the beacon is on a bearing of 310."
+  },
+  "612f8644": {
+   "label": "KINGFISHER",
+   "voice": "shreya_hi_news",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 16.04,
+   "text": "Any station. Any station! This is Kingfisher. Single engine, solo, out of Kochi, flying round the world. Three hours out of Newfoundland, for Ireland. My tracker is dead. So is the GPS. I am over the Atlantic, and I do not know which part of it! Is anyone there? Please. Is anyone there?",
+   "heard": "Any station, any station, this is Kingfisher, single engine solo out of Kochi flying round the world, 3 hours out of Newfoundland for Ireland. My tracker is dead, so is the GPS, I am over the Atlantic and I do not know which part of it. Is anyone there? Please, is anyone there?"
+  },
+  "32f0298a": {
+   "label": "LISBON",
+   "voice": "deven_en_conversation",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 11.26,
+   "text": "One more thing, and it is not her. There is a second signal underneath, a voice reading numbers. Its bearing is 087 from us. Probably nothing.",
+   "heard": "One more thing, and it is not her, there is a second signal underneath, a voice reading numbers. Its bearing is 087 from us, probably nothing."
+  },
+  "2819d99d": {
+   "label": "KINGFISHER",
+   "voice": "shreya_hi_conversational",
+   "model": "bulbul:v4-flash",
+   "score": 0.983,
+   "seconds": 5.76,
+   "text": "The sun. It is sitting right on the horizon, half gone. My watch says 18:56 GMT.",
+   "heard": "The sun, it is sitting right on the horizon, half gone, my watch says 1856GMD."
+  },
+  "f7b9adfd": {
+   "label": "KINGFISHER",
+   "voice": "shreya_hi_conversational",
+   "model": "bulbul:v4-flash",
+   "score": 0.953,
+   "seconds": 10.1,
+   "text": "I took off from Khartoum four and a half hours ago. I have held 460 kilometres an hour the whole way, more or less east.",
+   "heard": "I took off from Khartoum four and a half hours ago. I have held 460 km an hour the whole way, more or less east."
+  },
+  "8976548b": {
+   "label": "KINGFISHER",
+   "voice": "shreya_hi_conversational",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 11.8,
+   "text": "Then try this. The sun just broke the horizon dead ahead. 02:03 GMT. And I crossed the Red Sea a long while back. It has been sand ever since.",
+   "heard": "Then try this, the sun just broke the horizon, dead ahead, 0203 GMT, and I crossed the Red Sea a long while back. It has been sand ever since."
+  },
+  "b4c900b9": {
+   "label": "KINGFISHER",
+   "voice": "shreya_hi_conversational",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 6.83,
+   "text": "I have got nothing for you. Water. Haze. I have turned so many times I do not believe my own compass.",
+   "heard": "I have got nothing for you, water, haze. I have turned so many times I do not believe my own compass."
+  },
+  "f9541376": {
+   "label": "KINGFISHER",
+   "voice": "shreya_hi_conversational",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 8.7,
+   "text": "That is the strange thing. It is straight up. The plane is sitting exactly on top of its own shadow. 07:40 GMT.",
+   "heard": "That is the strange thing. It is straight up. The plane is sitting exactly on top of its own shadow. 0740 GMT."
+  },
+  "89135a23": {
+   "label": "MUMBAI",
+   "voice": "kalpit_en_edtech",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 4.91,
+   "text": "Bearing 199, give or take three degrees. The static is terrible.",
+   "heard": "bearing 199, give or take 3 degrees. The static is terrible."
+  },
+  "4a1176ba": {
+   "label": "KOCHI",
+   "voice": "roopa_en_conversational",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 3.33,
+   "text": "We make it 317. Do not hold us to it.",
+   "heard": "We make it 317. Do not hold us to it."
+  },
+  "60e29cc1": {
+   "label": "PORT BLAIR",
+   "voice": "ishita_en_customer",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 3.14,
+   "text": "285, roughly. Very roughly.",
+   "heard": "two, eight, five, roughly, very roughly."
+  },
+  "20436d8e": {
+   "label": "PORT BLAIR",
+   "voice": "ishita_en_customer",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 5.55,
+   "text": "We have a signal, barely. Bearing 256, could be five degrees either side.",
+   "heard": "We have a signal barely, bearing 256, could be 5 degrees either side."
+  },
+  "92a85a29": {
+   "label": "MALABAR STAR",
+   "voice": "sanchita_en_insurance",
+   "model": "bulbul:v4-flash",
+   "score": 0.945,
+   "seconds": 17.4,
+   "text": "Survey boat Malabar Star out of Kochi, four people aboard, counting whales for the institute. The storm took the top of our mast and everything bolted to it. No GPS, no radar. I am Latha, the mate. I am told someone on this channel is good with a pencil.",
+   "heard": "So we bought Malabar, Star, out of Kochi, 4 people aboard, counting wheels for the Institute. The storm took the top of a mast and everything bolted to it. No GPS, no Radha. I am Lata, the mate. I am told someone on this channel is good with a pencil."
+  },
+  "646bdc89": {
+   "label": "MALABAR STAR",
+   "voice": "sanchita_en_insurance",
+   "model": "bulbul:v4-flash",
+   "score": 0.967,
+   "seconds": 11.36,
+   "text": "Since she passed over: fourteen hours under engine at twenty kilometres an hour, heading 220, south-west, the whole time, to get clear of the coast. That much I am sure of.",
+   "heard": "Since she passed over 14 hours under engine at 20 km an hour, heading 220 south west the whole time to get clear of the coast, that much I am sure of."
+  },
+  "c4e5d97b": {
+   "label": "MALABAR STAR",
+   "voice": "sanchita_en_insurance",
+   "model": "bulbul:v4-flash",
+   "score": 0.992,
+   "seconds": 6.29,
+   "text": "No engine, no steering. We are a cork. The current has us and I cannot tell you how fast.",
+   "heard": "No engine, no steering, we are cork, the current has us and I cannot tell you how fast."
+  },
+  "473d33da": {
+   "label": "PORT BLAIR",
+   "voice": "ishita_en_customer",
+   "model": "bulbul:v4-flash",
+   "score": 0.994,
+   "seconds": 8.33,
+   "text": "We hear her, just. Bearing 276. This is Anjali on the Andaman desk. Tell her the islands are with her.",
+   "heard": "We hear her. Just. Bering 276. This is Anjali on the Andaman desk. Tell her the islands are with her."
+  },
+  "15151900": {
+   "label": "PORT BLAIR",
+   "voice": "ishita_en_customer",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 9.19,
+   "text": "One more thing, and it is not her. There is a second signal underneath, a voice reading numbers. Its bearing is 270 from us. Probably nothing.",
+   "heard": "One more thing, and it is not her. There is a second signal underneath. A voice reading numbers, it's bearing is 270 from us, probably nothing."
+  },
+  "6be26989": {
+   "label": "MALABAR STAR",
+   "voice": "sanchita_en_insurance",
+   "model": "bulbul:v4-flash",
+   "score": 0.984,
+   "seconds": 12.14,
+   "text": "One thing I can give you exactly. Sunrise. The top edge of the sun cleared the horizon at 00:55 GMT. I have timed more sunrises than you have had breakfasts.",
+   "heard": "One thing I can give you exactly, Sran's rise. The top edge of the sun cleared the horizon. At 0055 GMT, I have timed more sunrises than you have had breakfasts."
+  },
+  "c7e0f26e": {
+   "label": "MALABAR STAR",
+   "voice": "sanchita_en_insurance",
+   "model": "bulbul:v4-flash",
+   "score": 0.985,
+   "seconds": 8.25,
+   "text": "Night shift, I have made a friend. A scientist on an ice floe. We have been comparing the sun to pass the time, like two old sailors.",
+   "heard": "Night shift I have made a friend, a scientist on an ice floor. We have been comparing the sun to pass the time, like two old sailors."
+  },
+  "31e473da": {
+   "label": "HIMADRI",
+   "voice": "dev_en_conversational",
+   "model": "bulbul:v4-flash",
+   "score": 0.982,
+   "seconds": 24.54,
+   "text": "Rahul here. The ice split under us this morning and we are waiting on a helicopter, so there is nothing to do but look at the sun. We worked it out between us. Her noon and my noon fall at the same instant. That puts us on the same north–south line. From where I am standing, the Malabar Star is due south. One-eight-zero, straight down the map.",
+   "heard": "The ice split under us this morning and we are waiting on a helicopter so there is nothing to do but look at the sun. We worked it out between us, her noon and my noon fall at the same instant. That puts us on the same north-south line. From where I am standing, the Malabar star is due south, 180 straight down the map."
+  },
+  "03f15cc9": {
+   "label": "MALABAR STAR",
+   "voice": "sanchita_en_insurance",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 9.97,
+   "text": "Then here is the other half. The sun went under at 13:32 GMT. That is my last transmission. Batteries.",
+   "heard": "Then here is the other half, the sun went under at 1332. GMT, that is my last transmission, batteries."
+  },
+  "dca83cb0": {
+   "label": "HIMADRI",
+   "voice": "dev_en_conversational",
+   "model": "bulbul:v4-flash",
+   "score": 0.966,
+   "seconds": 16.38,
+   "text": "This is ice camp Himadri, two of us on sea ice: myself, Doctor Rahul, and my colleague Tsering. Indian Arctic programme. Our beacon went through a crack in the floe yesterday. My sister Meera says you find people.",
+   "heard": "This is Ice Camp Himadri, two of us on sea ice, myself, Dr Rahul and my colleague, Seerang, Indian Arctic Program. Our beacon went through a crack in the floor yesterday. My sister Meera says you find people."
+  },
+  "34022734": {
+   "label": "HIMADRI",
+   "voice": "dev_en_conversational",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 9.54,
+   "text": "That sounds like Meera. Listen: there is no sunrise here to give you. It has not set since March. But I have a sextant and I know how to use it.",
+   "heard": "That sounds like Meera. Listen, there is no sunrise here to give you. It has not set since March, but I have a sextant and I know how to use it."
+  },
+  "474d83fc": {
+   "label": "HIMADRI",
+   "voice": "dev_en_conversational",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 6.3,
+   "text": "At exactly midnight GMT, the sun stood 22.8 degrees above the horizon.",
+   "heard": "At exactly midnight GMT, the sun stood 22.8 degrees above the horizon."
+  },
+  "d38a1fea": {
+   "label": "LONGYEARBYEN",
+   "voice": "sophia_en_conversational",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 10.19,
+   "text": "One more thing, and it is not him. There is a second signal underneath, a voice reading numbers. Its bearing is 121 from us. Probably nothing.",
+   "heard": "One more thing, and it is not him, there is a second signal underneath, a voice reading numbers, its bearing is one, two, one from us, probably nothing."
+  },
+  "f58d3c06": {
+   "label": "HIMADRI",
+   "voice": "dev_en_conversational",
+   "model": "bulbul:v4-flash",
+   "score": 0.997,
+   "seconds": 14.77,
+   "text": "I know. But we have had the shortwave on for company. There is a ship in trouble off the Indian coast, an old sailor on the radio. I heard her call her sunrise, to the minute. I took my shot on that exact word.",
+   "heard": "I know but we have had the short wave on for company. There is a ship in trouble of the Indian coast, an old sailor on the radio. I heard her call her sunrise to the minute. I took my shot on that exact word."
+  },
+  "d6261ecf": {
+   "label": "HIMADRI",
+   "voice": "dev_en_conversational",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 5.12,
+   "text": "The sun was 23.9 degrees up. Whatever time she said, that is my time.",
+   "heard": "The sun was 23.9 degrees up. Whatever times he said, that is my time."
+  },
+  "8a29ea4c": {
+   "label": "HIMADRI",
+   "voice": "dev_en_conversational",
+   "model": "bulbul:v4-flash",
+   "score": 0.993,
+   "seconds": 16.16,
+   "text": "Tsering has lent me her watch. Two shots. At 06:00 GMT the sun was 28.0 degrees up. At 12:00 GMT, 24.8.",
+   "heard": "Sering has lent me her watch, two shots, at 0600 GMT, the sun was 28.0 degrees up at 1200 GMT, 24.8"
+  },
+  "21b01701": {
+   "label": "LONGYEARBYEN",
+   "voice": "sophia_en_conversational",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 3.29,
+   "text": "Nothing from us today. The band has gone dead on our side.",
+   "heard": "Nothing from us today. The band has gone dead on our side."
+  },
+  "cc579691": {
+   "label": "DIKSON",
+   "voice": "girish_en_documentary",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 8.09,
+   "text": "We have something. It is faint. Bearing 002, but I would not bet on it to better than ten degrees.",
+   "heard": "We have something. It is faint, bearing 002, but I would not bet on it to better than 10 degrees."
+  },
+  "1d9adc8c": {
+   "label": "MARIGOLD",
+   "voice": "sarang_en_narration",
+   "model": "bulbul:v4-flash",
+   "score": 0.996,
+   "seconds": 24.5,
+   "text": "Good evening. This is Kabir, balloon Marigold, solo, a week out of Hyderabad and going round the world the slow way. The high winds have carried me south-west, out over the sea. Something has killed my navigation computer and I cannot find what. I can see the curve of the Earth. I cannot see where on it I am.",
+   "heard": "Good evening, this is Kabir, balloon, manigold, solo, a week out of Hyderabad and going round the world, the slow way. The high winds have carried me south-west, out over the sea. Something has killed my navigation computer and I cannot find what. I can see the curve of the earth, I cannot see where on it I am."
+  },
+  "55d94a55": {
+   "label": "MARIGOLD",
+   "voice": "sarang_en_narration",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 11.56,
+   "text": "At its highest it stood 29.2 degrees above the horizon, due north of me. The time was 07:05 GMT.",
+   "heard": "At its highest it stood 29.2 degrees above the horizon due north of me. The time was 07.05, GMT."
+  },
+  "0a71ab4d": {
+   "label": "MARIGOLD",
+   "voice": "sarang_en_narration",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 17.11,
+   "text": "Earlier today, at 01:00 GMT, I shot the sun at 17.3 degrees. The wind dropped after that and I have hardly moved, but I have not been able to shoot the sun since. I am sinking through cloud.",
+   "heard": "Earlier today at 0100 GMT, I shot the sun at 17.3 degrees. The wind dropped after that and I have hardly moved but I have not been able to shoot the sun since. I am sinking through cloud."
+  },
+  "09e633f2": {
+   "label": "MARIGOLD",
+   "voice": "sarang_en_narration",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 8.17,
+   "text": "Below the cloud now. The sun is setting. 08:09 GMT. It is really very beautiful.",
+   "heard": "Below the cloud now, the sun is setting 0809 GMT, it is really very beautiful."
+  },
+  "3f13aacf": {
+   "label": "~caller-a",
+   "voice": "simran_hi_news_breaking",
+   "model": "bulbul:v4-flash",
+   "score": 0.982,
+   "seconds": 4.21,
+   "text": "Lost the mast and the antenna with it. This handheld radio is all I have.",
+   "heard": "Lost the mist and the antenna with it. This handheld radio is all I have.",
+   "quiet": [
+    0.0,
+    0.0
+   ]
+  },
+  "6f0bf3eb": {
+   "label": "~caller-a",
+   "voice": "simran_hi_news_breaking",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 4.48,
+   "text": "The chart screen is a black rectangle. Paper charts went overboard an hour ago.",
+   "heard": "The chart screen is a black rectangle. Paper charts went overboard an hour ago.",
+   "quiet": [
+    0.0,
+    0.0
+   ]
+  },
+  "175f3bb2": {
+   "label": "~caller-a",
+   "voice": "simran_en_conversation",
+   "model": "bulbul:v4-flash",
+   "score": 0.467,
+   "seconds": 0.61,
+   "text": "GMT.",
+   "heard": "GMD",
+   "quiet": [
+    0.0,
+    0.0
+   ]
+  },
+  "cfed5b1e": {
+   "label": "~caller-a",
+   "voice": "simran_en_conversation",
+   "model": "bulbul:v4-flash",
+   "score": 0.966,
+   "seconds": 3.52,
+   "text": "GMT the sun stood",
+   "heard": "A GM, T, the sun stood.",
+   "quiet": [
+    0.0,
+    0.0
+   ]
+  },
+  "c7c80f3c": {
+   "label": "~caller-a",
+   "voice": "simran_en_conversation",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 1.84,
+   "text": "By my estimate I am",
+   "heard": "By my estimate, I'm",
+   "quiet": [
+    0.0,
+    0.0
+   ]
+  },
+  "8b780c9c": {
+   "label": "~caller-a",
+   "voice": "simran_en_conversation",
+   "model": "bulbul:v4-flash",
+   "score": 0.978,
+   "seconds": 2.23,
+   "text": "kilometres on a heading of",
+   "heard": "kilometers on a heading off.",
+   "quiet": [
+    0.0,
+    0.0
+   ]
+  },
+  "085ff79a": {
+   "label": "~caller-b",
+   "voice": "varun_en_suspense",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 4.53,
+   "text": "Lost the mast and the antenna with it. This handheld radio is all I have.",
+   "heard": "lost the mast and the antenna with it. This handheld radio is all I have.",
+   "quiet": [
+    0.0,
+    0.0
+   ]
+  },
+  "88746682": {
+   "label": "~caller-b",
+   "voice": "varun_en_suspense",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 5.03,
+   "text": "The chart screen is a black rectangle. Paper charts went overboard an hour ago.",
+   "heard": "the chart screen is a black rectangle. Paper charts went overboard an hour ago.",
+   "quiet": [
+    0.0,
+    0.0
+   ]
+  },
+  "25c5ff0d": {
+   "label": "~caller-b",
+   "voice": "varun_en_suspense",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 1.24,
+   "text": "GMT.",
+   "heard": "GMT.",
+   "quiet": [
+    0.02,
+    0.0
+   ]
+  },
+  "a8c20dc7": {
+   "label": "~caller-b",
+   "voice": "varun_en_suspense",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 1.47,
+   "text": "GMT the sun stood",
+   "heard": "GMT the Sun stood.",
+   "quiet": [
+    0.0,
+    0.0
+   ]
+  },
+  "9bab48f1": {
+   "label": "~caller-b",
+   "voice": "varun_en_suspense",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 1.96,
+   "text": "By my estimate I am",
+   "heard": "By my estimate, I am",
+   "quiet": [
+    0.0,
+    0.0
+   ]
+  },
+  "37bb20c7": {
+   "label": "~caller-b",
+   "voice": "varun_en_suspense",
+   "model": "bulbul:v4-flash",
+   "score": 0.978,
+   "seconds": 1.75,
+   "text": "kilometres on a heading of",
+   "heard": "kilometers on a heading off.",
+   "quiet": [
+    0.0,
+    0.0
+   ]
+  },
+  "1682fa12": {
+   "label": "KINGFISHER",
+   "voice": "shreya_hi_news",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 4.42,
+   "text": "It is black to the south! I am getting thrown around. I need a way out. I need it soon!",
+   "heard": "It is black to the south. I am getting thrown around. I need a way out. I need it soon."
+  },
+  "977fea4a": {
+   "label": "KINGFISHER",
+   "voice": "shreya_hi_news",
+   "model": "bulbul:v4-flash",
+   "score": 0.97,
+   "seconds": 8.25,
+   "text": "There is a boat down there! Two masts, lights on. I just went over her so low I could read the name. Malabar Star. God help them in this!",
+   "heard": "There is a boat down there, two masked lights on, I just went over her solo, I could read the name, Malabar star, God help them in this."
+  },
+  "15854f1b": {
+   "label": "KINGFISHER",
+   "voice": "shreya_hi_news",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 5.66,
+   "text": "Engine is gone! The oil pressure went, and then everything went. I am gliding. I am going to put her in the water!",
+   "heard": "Engine is gone. The oil pressure went and then everything went. I am gliding. I am going to put her in the water."
+  },
+  "101770d1": {
+   "label": "KINGFISHER",
+   "voice": "shreya_hi_news",
+   "model": "bulbul:v4-flash",
+   "score": 0.948,
+   "seconds": 9.64,
+   "text": "One hour ten out of Malé, at 430 kilometres an hour. Heading a little east of north, for home! The sun is going down, right now. 13:16 GMT.",
+   "heard": "1 hour 10 out of Mal at 430 km an hour, heading a little east of north for whom the sun is going down right now 1316 GMT."
+  },
+  "c1f32f81": {
+   "label": "~caller-a",
+   "voice": "simran_hi_social_excited",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 3.46,
+   "text": "I can hear the plane. I can hear the plane!",
+   "heard": "I can hear the plane I can hear the plane",
+   "quiet": [
+    0.0,
+    0.0
+   ]
+  },
+  "79b8d680": {
+   "label": "~caller-b",
+   "voice": "varun_en_ads",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 4.19,
+   "text": "I can hear the plane. I can hear the plane!",
+   "heard": "I can hear the plane I can hear the plane",
+   "quiet": [
+    0.0,
+    0.0
    ]
   }
  }

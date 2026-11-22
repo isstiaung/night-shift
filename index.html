@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>The Night Shift — radio dramas played on a globe</title>
-    <meta name="description" content="Someone is lost in the dark half of the world. Find them on a 3D globe with radio bearings, range rings, a sextant and the sun. Five linked cases, an endless mode, and cases you can make and send to friends. Free, in your browser." />
+    <meta name="description" content="Someone is lost in the dark half of the world. Find them on a 3D globe with radio bearings, distance rings, a sextant and the sun. Five linked cases, an endless mode, and cases you can make and send to friends. Free, in your browser." />
     <link rel="canonical" href="https://nightshift.isstiaung.me/" />
     <meta name="theme-color" content="#070910" />
     <meta name="color-scheme" content="dark" />
@@ -23,7 +23,7 @@
     <meta property="og:image" content="https://nightshift.isstiaung.me/og.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="The Night Shift: a globe with two bearing lines and a range ring crossing at one point." />
+    <meta property="og:image:alt" content="The Night Shift: a globe with two bearing lines and a distance ring crossing at one point." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="The Night Shift — radio dramas played on a globe" />
     <meta name="twitter:description" content="Someone is lost in the dark half of the world. Find them with a pencil, a radio and the sun." />
@@ -36,7 +36,7 @@
         "name": "The Night Shift",
         "url": "https://nightshift.isstiaung.me/",
         "image": "https://nightshift.isstiaung.me/og.png",
-        "description": "Linked radio dramas played on a globe. Find lost people with radio bearings, range rings, a sextant and the sun.",
+        "description": "Linked radio dramas played on a globe. Find lost people with radio bearings, distance rings, a sextant and the sun.",
         "genre": ["Puzzle", "Interactive fiction"],
         "gamePlatform": "Web browser",
         "applicationCategory": "Game",
@@ -57,7 +57,7 @@
     <noscript>
       <div style="max-width: 40em; margin: 15vh auto; padding: 0 24px; font: 18px/1.6 Georgia, serif; color: #ece7db">
         <h1>The Night Shift</h1>
-        <p>Linked radio dramas played on a 3D globe. People call in lost; you find them with radio bearings, range rings, a sextant and the sun.</p>
+        <p>Linked radio dramas played on a 3D globe. People call in lost; you find them with radio bearings, distance rings, a sextant and the sun.</p>
         <p>The game needs JavaScript to draw the globe. Please turn it on and reload.</p>
       </div>
     </noscript>
@@ -116,7 +116,7 @@
       </header>
       <div class="script c-form">
         <label>Case title <input id="c-title" maxlength="60" placeholder="Somewhere cold" /></label>
-        <label>Who is lost? <input id="c-from" maxlength="24" placeholder="Bulbul" /></label>
+        <label>Who is lost? <input id="c-from" maxlength="24" placeholder="Kaveri" /></label>
         <label>Their voice on the radio
           <select id="c-voice"><option value="a">A woman's voice</option><option value="b">A man's voice</option></select>
         </label>
@@ -125,7 +125,7 @@
         <label>Chapter title <input id="c-ctitle" maxlength="60" placeholder="optional" /></label>
         <label>Their message <textarea id="c-intro" maxlength="400" rows="3" placeholder="Engine out. I can see ice and not much else."></textarea></label>
         <label>What they say when found <input id="c-win" maxlength="200" placeholder="Took you long enough." /></label>
-        <label>Date (UTC) <input id="c-date" type="date" /></label>
+        <label>Date (GMT) <input id="c-date" type="date" /></label>
         <div class="c-truth" id="c-truth"></div>
         <div class="c-add">
           <select id="c-kind" aria-label="Clue type">
@@ -134,10 +134,10 @@
             <option value="rise">Sunrise time</option>
             <option value="set">Sunset time</option>
             <option value="x">Sextant shot at…</option>
-            <option value="d">Course &amp; distance from last position</option>
+            <option value="d">Heading &amp; distance from last position</option>
           </select>
           <select id="c-station" aria-label="Station"></select>
-          <input id="c-time" type="time" value="12:00" aria-label="Time of sextant shot, UTC" hidden />
+          <input id="c-time" type="time" value="12:00" aria-label="Time of sextant shot, GMT" hidden />
           <button class="btn sm" id="c-add-btn">Add clue</button>
         </div>
         <div class="c-preview" id="c-preview"></div>
@@ -165,7 +165,7 @@
       <div class="desk-title">Plotting desk</div>
 
       <section class="tool" id="tool-bearing">
-        <h3><i class="sw sw-b"></i>Bearing / course line</h3>
+        <h3><i class="sw sw-b"></i>Bearing / heading line</h3>
         <div class="row">
           <select id="b-from" aria-label="From"></select>
           <input id="b-deg" type="number" min="0" max="360" step="1" placeholder="000°" inputmode="numeric" aria-label="Bearing in degrees" />
@@ -174,18 +174,18 @@
       </section>
 
       <section class="tool" id="tool-ring">
-        <h3><i class="sw sw-r"></i>Range ring</h3>
+        <h3><i class="sw sw-r"></i>Distance ring</h3>
         <div class="row">
           <select id="r-from" aria-label="Centre"></select>
           <input id="r-km" type="number" min="1" max="20000" step="1" placeholder="km" inputmode="numeric" aria-label="Radius in kilometres" />
           <button class="btn sm" id="r-add">Plot</button>
         </div>
-        <p class="tip">speed × time. 1 knot = 1.852 km/h</p>
+        <p class="tip">speed × time = distance. <button class="linkish" id="r-calc" type="button">Work it out</button></p>
       </section>
 
       <section class="tool" id="tool-sun">
         <h3><i class="sw sw-s"></i>Sun clock <output id="s-out">off</output></h3>
-        <input id="s-time" type="range" min="0" max="1439" step="1" value="720" aria-label="Time of day, UTC" />
+        <input id="s-time" type="range" min="0" max="1439" step="1" value="720" aria-label="Time of day, GMT" />
         <div class="row between">
           <label class="check"><input id="s-on" type="checkbox" /> show day / night line</label>
           <span class="nudge">
@@ -198,7 +198,7 @@
       <section class="tool" id="tool-sextant">
         <h3><i class="sw sw-x"></i>Sextant</h3>
         <div class="row">
-          <span class="x-at">sun at <b id="x-time">12:00 Z</b> was</span>
+          <span class="x-at">sun at <b id="x-time">12:00 GMT</b> was</span>
           <input id="x-alt" type="number" min="-90" max="90" step="0.1" placeholder="0.0°" inputmode="decimal" aria-label="Sun altitude in degrees" />
           <button class="btn sm" id="x-add">Plot</button>
         </div>
@@ -229,10 +229,75 @@
     <!-- Notebook -->
     <button class="nb-toggle snd" id="snd-toggle" aria-expanded="false" aria-controls="snd-panel">Sound</button>
     <div class="snd-panel" id="snd-panel" role="group" aria-label="Sound" hidden>
-      <label class="snd-row"><span>Radio voices</span><input id="snd-voice" type="range" min="0" max="100" step="1" value="80" /></label>
+      <label class="snd-row"><span>Voices</span><input id="snd-voice" type="range" min="0" max="100" step="1" value="80" /></label>
       <label class="snd-row"><span>Static and beeps</span><input id="snd-fx" type="range" min="0" max="100" step="1" value="80" /></label>
       <label class="snd-mute"><input id="snd-mute" type="checkbox" /> Mute everything</label>
     </div>
+    <!-- Guide: the screen, the words, a converter -->
+    <button class="nb-toggle guide" id="guide-toggle" aria-expanded="false" aria-controls="guide">Guide <kbd>G</kbd></button>
+    <aside class="notebook guide-panel" id="guide" aria-label="Guide" hidden>
+      <header>
+        <h2>Guide</h2>
+        <button class="btn xs" id="guide-close" aria-label="Close guide">close</button>
+      </header>
+      <div class="nb-body">
+        <h3>How a night goes</h3>
+        <ol class="g-steps">
+          <li><b>Listen.</b> Someone lost tells you what they can: a direction, a time, a speed. It arrives in the logbook.</li>
+          <li><b>Plot.</b> On the plotting desk, turn each clue into a line or a ring on the globe.</li>
+          <li><b>Mark.</b> They are where the lines cross. Click that spot on the globe.</li>
+          <li><b>Transmit.</b> You are scored on how many kilometres off you were. The marker then shows what was really there: a plane, a boat, a camp on the ice.</li>
+        </ol>
+        <ul class="g-know">
+          <li>Click the logbook, or press Space, for the next line. <b>Show the whole call</b> reveals the rest at once.</li>
+          <li>A narrator tells the story between the radio calls. Voices and static have their own volume under <b>Sound</b>.</li>
+          <li>The dotted line on the globe is the way they have come so far. It is not a clue to where they are now.</li>
+          <li>All times are GMT. Speeds are kilometres an hour.</li>
+          <li>Words with a dotted underline in the logbook are explained below. Click one to jump to it.</li>
+        </ul>
+        <button class="btn sm" id="tour-btn" hidden>Show me around the screen</button>
+
+        <h3>Converter</h3>
+        <div class="conv">
+          <div class="conv-row">
+            <label for="cv-speed">Speed</label>
+            <input id="cv-speed" type="number" min="0" step="any" value="460" inputmode="decimal" />
+            <select id="cv-speed-u" aria-label="Speed unit"><option value="kmh">km/h</option><option value="kn">knots</option><option value="mph">mph</option></select>
+          </div>
+          <output id="cv-speed-out"></output>
+          <div class="conv-row">
+            <label for="cv-h">for</label>
+            <input id="cv-h" type="number" min="0" step="1" value="4" inputmode="numeric" aria-label="Hours" /><span>h</span>
+            <input id="cv-m" type="number" min="0" max="59" step="1" value="30" inputmode="numeric" aria-label="Minutes" /><span>min</span>
+          </div>
+          <output id="cv-run-out"></output>
+          <button class="btn xs" id="cv-use" hidden>Use as ring distance</button>
+          <div class="conv-row conv-gap">
+            <label for="cv-dist">Distance</label>
+            <input id="cv-dist" type="number" min="0" step="any" value="100" inputmode="decimal" />
+            <select id="cv-dist-u" aria-label="Distance unit"><option value="nm">nautical miles</option><option value="km">km</option><option value="mi">miles</option></select>
+          </div>
+          <output id="cv-dist-out"></output>
+        </div>
+
+        <h3>Words on the radio</h3>
+        <dl class="g-terms" id="g-terms"></dl>
+      </div>
+    </aside>
+
+    <!-- First-run walkthrough: points at each part of the screen -->
+    <div class="tour" id="tour" hidden>
+      <div class="tour-hole" id="tour-hole"></div>
+      <div class="tour-card" id="tour-card" role="dialog" aria-label="Walkthrough" aria-live="polite">
+        <span class="coach-step" id="tour-step"></span>
+        <p id="tour-text"></p>
+        <div class="row between">
+          <button class="btn xs" id="tour-skip">Skip</button>
+          <span class="row"><button class="btn xs" id="tour-back">Back</button><button class="btn sm primary" id="tour-next">Next</button></span>
+        </div>
+      </div>
+    </div>
+
     <button class="nb-toggle" id="nb-toggle" aria-expanded="false" aria-controls="notebook">Notebook <kbd>N</kbd></button>
     <aside class="notebook" id="notebook" aria-label="Notebook" hidden>
       <header>

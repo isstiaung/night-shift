@@ -151,12 +151,16 @@ function clip(key: string): Promise<AudioBuffer | null> {
   return c;
 }
 
+/** The label narration is recorded under. */
+export const NARRATOR = 'NARRATOR';
+
 /** Pause between joined pieces: digits run together, phrases take a short breath. */
 const gapAfter = (bit: string) => (/^\d$/.test(bit) ? 0.05 : 0.11);
 
 /** The recordings that make up a line, in order, and how long they take; null if it has none. */
 function recording(who: string, label: string, text: string, as?: string): { keys: string[]; gaps: number[]; seconds: number } | null {
-  const whole = voiceKey(label, text);
+  // Narration has no speaker label on the page; its recordings are filed under one name.
+  const whole = voiceKey(who === 'narrator' ? NARRATOR : label, text);
   let keys = [whole];
   let gaps = [0];
   if (!VOICES.has(whole)) {
@@ -182,6 +186,9 @@ export function preload(lines: { who: string; label?: string; text: string; as?:
   for (const k of wanted) void clip(k);
 }
 
+/** The output of the chatter being played now, so it can be cut short. */
+let chatter: GainNode | null = null;
+
 /** The recordings on air now, if any. `turn` goes up whenever they are cut off or replaced. */
 let speaking: { srcs: AudioBufferSourceNode[]; gain: GainNode } | null = null;
 let turn = 0;
@@ -197,6 +204,12 @@ export function hush() {
   turn++;
   busyUntil = 0;
   floorUntil = 0;
+  // Synthetic chatter is scheduled ahead of time: silence whatever is still to come.
+  if (ctx && chatter) {
+    chatter.gain.cancelScheduledValues(ctx.currentTime);
+    chatter.gain.setTargetAtTime(0, ctx.currentTime, 0.02);
+    chatter = null;
+  }
   if (!ctx || !speaking) return;
   const { srcs, gain } = speaking;
   speaking = null;
@@ -204,11 +217,12 @@ export function hush() {
   for (const src of srcs) src.stop(ctx.currentTime + 0.2);
 }
 
-function speak(rec: { keys: string[]; gaps: number[]; seconds: number }) {
+function speak(rec: { keys: string[]; gaps: number[]; seconds: number }, onAir = true) {
   if (!ctx || !voiceBus) return;
   hush();
   const mine = turn;
-  squelch(ctx.currentTime);
+  // The narrator is not on the radio: no key-up click before, no key-down after.
+  if (onAir) squelch(ctx.currentTime);
   busyUntil = ctx.currentTime + rec.seconds + 0.3;
   const giveUp = ctx.currentTime + LOAD_PATIENCE;
   floorUntil = giveUp;
@@ -237,7 +251,7 @@ function speak(rec: { keys: string[]; gaps: number[]; seconds: number }) {
     srcs[srcs.length - 1].onended = () => {
       if (mine !== turn || !ctx) return;
       speaking = null;
-      squelch(ctx.currentTime + 0.03, 0.11, 0.1);
+      if (onAir) squelch(ctx.currentTime + 0.03, 0.11, 0.1);
     };
     speaking = { srcs, gain };
   });
@@ -249,12 +263,14 @@ function speak(rec: { keys: string[]; gaps: number[]; seconds: number }) {
  * speech the listener should be given before the next line, or 0 if nothing is spoken.
  */
 export function line(who: string, label: string, text: string, as?: string): number {
-  if (!ctx || !voiceBus || !enabled || who === 'narrator') return 0;
+  if (!ctx || !voiceBus || !enabled) return 0;
   const rec = levels.voice > 0 ? recording(who, label, text, as) : null;
   if (rec) {
-    speak(rec);
+    speak(rec, who !== 'narrator');
     return rec.seconds + 0.3;
   }
+  // Narration without a recording is read, not heard.
+  if (who === 'narrator') return 0;
   const now = Math.max(ctx.currentTime, busyUntil);
   if (now - ctx.currentTime > 1.2) return 0; // skipping ahead: do not queue a backlog
 
@@ -276,6 +292,7 @@ export function line(who: string, label: string, text: string, as?: string): num
   const out = ctx.createGain();
   out.gain.value = who === 'you' ? 0.05 : 0.09;
   band.connect(out).connect(voiceBus);
+  chatter = out;
 
   squelch(now);
   // Syllables: short pitched buzzes with small gaps, rhythm taken from the text itself.

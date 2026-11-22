@@ -33,3 +33,6 @@ dist-ssr
 
 # Voice experiments: models, samples and test takes (large, local only)
 voicelab
+
+# Python bytecode
+__pycache__

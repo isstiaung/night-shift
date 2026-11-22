@@ -1,13 +1,18 @@
 [
  {
+  "key": "20d79250",
+  "label": "NARRATOR",
+  "text": "Your first night on the desk. Before anyone trusts you with a real call, the Andaman station wants to see you find something that is not in danger."
+ },
+ {
   "key": "4c58aa75",
   "label": "PORT BLAIR",
   "text": "This is Anjali, Port Blair. Welcome to the night shift. There is a weather buoy adrift in the Bay of Bengal. It has a beacon. Find it for me."
  },
  {
-  "key": "15b9c9b6",
+  "key": "a50b50ba",
   "label": "PORT BLAIR",
-  "text": "From here the beacon bears 310."
+  "text": "From here the beacon is on a bearing of 310."
  },
  {
   "key": "816607fd",
@@ -15,9 +20,44 @@
   "text": "Kochi has it too. Bearing 052 from us."
  },
  {
-  "key": "120d8f9b",
-  "label": "GARUDA",
-  "text": "Any station, any station. This is Garuda, single engine, solo, out of Kochi the long way round. My tracker is dead and so is the GPS. I am over water and I do not know which water. Is anyone there?"
+  "key": "e1810d68",
+  "label": "NARRATOR",
+  "text": "\"That is our buoy,\" Anjali says. \"Good. The real ones will be frightened and they will not give you tidy numbers. But it is always this: lines on a chart, and where they cross.\" A pause. \"There is a pilot due over the Atlantic tomorrow night. Kingfisher. Listen for her.\""
+ },
+ {
+  "key": "9cb4e6b1",
+  "label": "NARRATOR",
+  "text": "\"Close,\" Anjali says. \"A boat would find it from there. Put the cross exactly where the lines meet next time; people are smaller than buoys.\" A pause. \"There is a pilot due over the Atlantic tomorrow night. Kingfisher. Listen for her.\""
+ },
+ {
+  "key": "bdd343cd",
+  "label": "NARRATOR",
+  "text": "\"No,\" Anjali says, not unkindly. \"Look at where your two lines cross and put the mark there. You can run this check again whenever you like.\" A pause. \"There is a pilot due over the Atlantic tomorrow night. Kingfisher. Listen for her.\""
+ },
+ {
+  "key": "f51f44c9",
+  "label": "NARRATOR",
+  "text": "Night shift. You volunteer on the distress radio because nobody else will take the hours. Mostly, they tell you, it is static and fishermen."
+ },
+ {
+  "key": "b5b0fe3d",
+  "label": "NARRATOR",
+  "text": "Nine days ago a pilot called Meera took off from Kochi, heading east, to fly round the world alone. Her plane is small, with one engine, and the passenger seats taken out to make room for extra fuel tanks. She has crossed Asia, the Pacific and Canada. Tonight she left Newfoundland for Ireland."
+ },
+ {
+  "key": "336705c9",
+  "label": "NARRATOR",
+  "text": "Three hours later, under the noise, a voice."
+ },
+ {
+  "key": "612f8644",
+  "label": "KINGFISHER",
+  "text": "Any station. Any station! This is Kingfisher. Single engine, solo, out of Kochi, flying round the world. Three hours out of Newfoundland, for Ireland. My tracker is dead. So is the GPS. I am over the Atlantic, and I do not know which part of it! Is anyone there? Please. Is anyone there?"
+ },
+ {
+  "key": "6e6c4747",
+  "label": "NARRATOR",
+  "text": "You phone two listening stations and ask which way their antennas are pointing."
  },
  {
   "key": "9cdce621",
@@ -30,9 +70,34 @@
   "text": "Weak but readable. Bearing 314."
  },
  {
-  "key": "de48ffdf",
-  "label": "GARUDA",
+  "key": "b74698f7",
+  "label": "NARRATOR",
+  "text": "You read her the coordinates. A long silence, then a laugh you can hear the relief in. \"That puts Ireland dead ahead. Whoever you are, stay on this frequency.\""
+ },
+ {
+  "key": "e453199c",
+  "label": "NARRATOR",
+  "text": "Your position is off, but it gets her pointed at the right coast. She finds Ireland with twenty minutes of fuel to spare and does not mention it."
+ },
+ {
+  "key": "85a3d617",
+  "label": "NARRATOR",
+  "text": "She flies your heading for an hour before a fishing boat corrects her. She lands in Ireland on fumes. \"Next time,\" she says, \"check your working.\""
+ },
+ {
+  "key": "aad28696",
+  "label": "NARRATOR",
+  "text": "She should have waited in Ireland for a new tracker. She did not. She has a record to chase and a monsoon to beat home to Kerala, and now she has you. Tonight she is crossing the Sahara for Timbuktu."
+ },
+ {
+  "key": "d910ebcf",
+  "label": "KINGFISHER",
   "text": "It is all sand down there. No roads, no lights. The compass is swinging and I do not trust it."
+ },
+ {
+  "key": "793a4bb3",
+  "label": "NARRATOR",
+  "text": "Dakar cannot hear her. Only one station can."
  },
  {
   "key": "f69df11d",
@@ -40,144 +105,449 @@
   "text": "Bearing 157. That is all we have got, one line."
  },
  {
-  "key": "15af1d34",
+  "key": "32f0298a",
   "label": "LISBON",
-  "text": "One more thing, and it is not her. There is a second carrier underneath, a voice reading numbers. It bears 087 from us. Probably nothing."
+  "text": "One more thing, and it is not her. There is a second signal underneath, a voice reading numbers. Its bearing is 087 from us. Probably nothing."
  },
  {
-  "key": "7dfec7d5",
-  "label": "GARUDA",
-  "text": "The sun. It is sitting right on the horizon, half gone. My watch says 18:56 Zulu."
+  "key": "2819d99d",
+  "label": "KINGFISHER",
+  "text": "The sun. It is sitting right on the horizon, half gone. My watch says 18:56 GMT."
  },
  {
-  "key": "0ae7176a",
-  "label": "GARUDA",
-  "text": "Wheels up from Nairobi four and a half hours ago. I have held 250 knots the whole way, more or less east."
+  "key": "48a8ad2a",
+  "label": "NARRATOR",
+  "text": "That is enough. Sunset is a line too."
  },
  {
-  "key": "ea083f54",
-  "label": "GARUDA",
-  "text": "Then try this. The sun just broke the horizon dead ahead. 02:18 Zulu. And I crossed the equator going north a little while back."
+  "key": "23621843",
+  "label": "NARRATOR",
+  "text": "She made Ireland with fuel to spare, slept four hours, and took off again before anyone could stop her."
  },
  {
-  "key": "f53027e3",
-  "label": "GARUDA",
-  "text": "It is black to the south. I am getting thrown around. I need a way out and I need it soon."
+  "key": "36135cfd",
+  "label": "NARRATOR",
+  "text": "She made Ireland, just. She slept four hours and took off again before anyone could stop her."
  },
  {
-  "key": "0a9b5f47",
+  "key": "bacfce54",
+  "label": "NARRATOR",
+  "text": "She reached Ireland on fumes and has not forgiven you. She took off again anyway."
+ },
+ {
+  "key": "1787e940",
+  "label": "NARRATOR",
+  "text": "\"Hold south, two hours to the river.\" She finds the lights of Timbuktu exactly where you said they would be."
+ },
+ {
+  "key": "64e3191b",
+  "label": "NARRATOR",
+  "text": "Close enough. She wanders a while in the dark, then picks up the Niger and follows it in."
+ },
+ {
+  "key": "3ab76e61",
+  "label": "NARRATOR",
+  "text": "She lands on a dry lakebed and spends a night in the cockpit before a salt caravan points her to a road. The record attempt is a day behind."
+ },
+ {
+  "key": "7a9add4e",
+  "label": "NARRATOR",
+  "text": "From Timbuktu she crossed Africa to Khartoum. Tonight she is somewhere over Arabia, bound for Muscat. No station on this side of the world can hear her. You only have her at all because on some nights radio carries a very long way, and this is one of them."
+ },
+ {
+  "key": "f7b9adfd",
+  "label": "KINGFISHER",
+  "text": "I took off from Khartoum four and a half hours ago. I have held 460 kilometres an hour the whole way, more or less east."
+ },
+ {
+  "key": "8976548b",
+  "label": "KINGFISHER",
+  "text": "Then try this. The sun just broke the horizon dead ahead. 02:03 GMT. And I crossed the Red Sea a long while back. It has been sand ever since."
+ },
+ {
+  "key": "fe97f1df",
+  "label": "NARRATOR",
+  "text": "No bearings. Just a distance, a sunrise, and arithmetic."
+ },
+ {
+  "key": "25c51c7d",
+  "label": "NARRATOR",
+  "text": "Since Timbuktu she calls you “night shift”, as if it were your name. You have decided not to correct her."
+ },
+ {
+  "key": "5662de60",
+  "label": "NARRATOR",
+  "text": "Since the Niger she calls you “night shift”, as if it were your name, with a small pause before it."
+ },
+ {
+  "key": "e7429543",
+  "label": "NARRATOR",
+  "text": "Since the night on the lakebed she double-checks everything you say. Fair."
+ },
+ {
+  "key": "ecfeb884",
+  "label": "NARRATOR",
+  "text": "You give her a heading for Muscat and she holds it like a rail. \"You are better than the GPS was,\" she says."
+ },
+ {
+  "key": "d5d2ae83",
+  "label": "NARRATOR",
+  "text": "Your fix is a little out. She corrects when she sees the mountains behind Muscat and does not hold it against you."
+ },
+ {
+  "key": "e69aa0af",
+  "label": "NARRATOR",
+  "text": "You put her on the wrong side of the ring. She burns an hour of spare fuel finding the coast and lands in silence."
+ },
+ {
+  "key": "3f6f195c",
+  "label": "NARRATOR",
+  "text": "The Arabian Sea, in the week the monsoon arrives. Haze from the water to the top of the sky, and no station that can hear her through it. She left Muscat two hours ago and has been turning round cloud ever since. It is the middle of your day. The night shift is whatever hours the lost keep."
+ },
+ {
+  "key": "b4c900b9",
+  "label": "KINGFISHER",
+  "text": "I have got nothing for you. Water. Haze. I have turned so many times I do not believe my own compass."
+ },
+ {
+  "key": "f9541376",
+  "label": "KINGFISHER",
+  "text": "That is the strange thing. It is straight up. The plane is sitting exactly on top of its own shadow. 07:40 GMT."
+ },
+ {
+  "key": "bc2f20fe",
+  "label": "NARRATOR",
+  "text": "You stare at that for a second. Then you realise she has just told you exactly where she is."
+ },
+ {
+  "key": "21c0de82",
+  "label": "NARRATOR",
+  "text": "She reached Muscat on your heading without a single correction. She has started to rely on you, which frightens you slightly."
+ },
+ {
+  "key": "43838593",
+  "label": "NARRATOR",
+  "text": "She found Muscat with a correction or two. She says the corrections keep her sharp."
+ },
+ {
+  "key": "ad657aff",
+  "label": "NARRATOR",
+  "text": "She found Muscat the hard way, an hour into her spare fuel. She has not mentioned it. You both know."
+ },
+ {
+  "key": "70419b19",
+  "label": "NARRATOR",
+  "text": "\"You are two hundred kilometres south-west of Karachi. Steer one-two-zero for Mumbai.\" She does not ask how you know. She has stopped asking."
+ },
+ {
+  "key": "1ff6ec52",
+  "label": "NARRATOR",
+  "text": "You are a little off, but India is a big target. She finds the coast and follows it down to Mumbai."
+ },
+ {
+  "key": "5ab5af2a",
+  "label": "NARRATOR",
+  "text": "She follows your fix into empty sea and has to climb for a radio beacon. She reaches Mumbai with the fuel light on."
+ },
+ {
+  "key": "9f74970f",
+  "label": "NARRATOR",
+  "text": "The monsoon she has been racing reached Kerala first. A cyclone is spinning up off the coast, between her and home, and she has swung far out to sea to get round it. Lightning turns every receiver into a liar."
+ },
+ {
+  "key": "1682fa12",
+  "label": "KINGFISHER",
+  "text": "It is black to the south! I am getting thrown around. I need a way out. I need it soon!"
+ },
+ {
+  "key": "89135a23",
+  "label": "MUMBAI",
+  "text": "Bearing 199, give or take three degrees. The static is terrible."
+ },
+ {
+  "key": "4a1176ba",
+  "label": "KOCHI",
+  "text": "We make it 317. Do not hold us to it."
+ },
+ {
+  "key": "60e29cc1",
   "label": "PORT BLAIR",
-  "text": "Bearing 188, give or take three degrees. The static is terrible."
+  "text": "285, roughly. Very roughly."
  },
  {
-  "key": "c35cab29",
-  "label": "SINGAPORE",
-  "text": "We make it 235. Do not hold us to it."
+  "key": "977fea4a",
+  "label": "KINGFISHER",
+  "text": "There is a boat down there! Two masts, lights on. I just went over her so low I could read the name. Malabar Star. God help them in this!"
  },
  {
-  "key": "7559a4eb",
-  "label": "PERTH",
-  "text": "315, roughly. Very roughly."
+  "key": "a39a6677",
+  "label": "NARRATOR",
+  "text": "Three lines that will not meet at a point. They will make a triangle. She is probably inside it."
  },
  {
-  "key": "c4743ffd",
-  "label": "GARUDA",
-  "text": "There is a ship down there. Two masts, running lights. I just went over her so low I could read the name. Samudra Tara. God help them in this."
+  "key": "3375e3a3",
+  "label": "NARRATOR",
+  "text": "The coast was exactly where you said. Fuel in Mumbai, and one leg left: down the coast, home."
  },
  {
-  "key": "d009a86f",
-  "label": "GARUDA",
-  "text": "I have got nothing for you. Water. Sky. A compass I do not believe."
+  "key": "b8266f06",
+  "label": "NARRATOR",
+  "text": "She found the coast a little north of where you put it. Fuel in Mumbai, and one leg left: down the coast, home."
  },
  {
-  "key": "db1c605b",
-  "label": "GARUDA",
-  "text": "That is the strange thing. It is straight up. The wing struts are not casting any shadow at all. 23:24 Zulu."
+  "key": "dcd59492",
+  "label": "NARRATOR",
+  "text": "She reached Mumbai with the fuel light on and has not let you forget it. One leg left: down the coast, home."
  },
  {
-  "key": "46ea490e",
-  "label": "GARUDA",
-  "text": "Engine is gone. Oil pressure went and then everything went. I am gliding. I am going to put her in the water."
+  "key": "2d8fb644",
+  "label": "NARRATOR",
+  "text": "You thread her west of the storm, out over open water. She breaks into clear air, shaking, and says nothing for a full minute. Then: \"Thank you.\" Kochi is shut under the storm. She turns south for the Maldives."
  },
  {
-  "key": "81a0f37e",
-  "label": "GARUDA",
-  "text": "Three hours ten out of Honolulu. 230 knots. Heading south, south-east-ish. The sun is going down right now. 04:35 Zulu."
+  "key": "56dfb612",
+  "label": "NARRATOR",
+  "text": "She clips the edge of the storm. Hail takes the paint off her wings, but the engine holds. Kochi is shut under the storm, and she runs south for the Maldives."
  },
  {
-  "key": "7846689f",
-  "label": "TAHITI",
-  "text": "We have a carrier, barely. Bearing 347, could be five degrees either side."
+  "key": "f095f06f",
+  "label": "NARRATOR",
+  "text": "Your heading takes her through the wall of it. She comes out the other side with a cracked windscreen and a compass that now reads thirty degrees wrong, and limps south to the Maldives."
  },
  {
-  "key": "08f132b9",
-  "label": "GARUDA",
+  "key": "93db8579",
+  "label": "NARRATOR",
+  "text": "The last leg. Seven hundred kilometres of sea, and then Kochi, where she started. You are making coffee when the frequency opens and you know from the first word that something is wrong."
+ },
+ {
+  "key": "15854f1b",
+  "label": "KINGFISHER",
+  "text": "Engine is gone! The oil pressure went, and then everything went. I am gliding. I am going to put her in the water!"
+ },
+ {
+  "key": "101770d1",
+  "label": "KINGFISHER",
+  "text": "One hour ten out of Malé, at 430 kilometres an hour. Heading a little east of north, for home! The sun is going down, right now. 13:16 GMT."
+ },
+ {
+  "key": "20436d8e",
+  "label": "PORT BLAIR",
+  "text": "We have a signal, barely. Bearing 256, could be five degrees either side."
+ },
+ {
+  "key": "dfcc44a9",
+  "label": "KINGFISHER",
   "text": "I can see the swells. Whoever you are. It was good to have someone out there."
  },
  {
-  "key": "2a1b97c9",
-  "label": "SAMUDRA TARA",
-  "text": "Survey ketch Samudra Tara out of Kochi, four souls, counting whales for the institute. The storm took our masthead and everything bolted to it. No GPS, no AIS. I am Lakshmi Pillai, mate. I am told someone on this channel is good with a pencil."
+  "key": "b263151f",
+  "label": "NARRATOR",
+  "text": "Then nothing. A coast guard aircraft is waiting at Kochi with fuel for one search. They are waiting for you to tell them where to look."
  },
  {
-  "key": "bf94b71b",
-  "label": "SAMUDRA TARA",
-  "text": "A lunatic in a single-engine plane. She came over us at dusk last night, so low she nearly took the other mast. Garuda, she called herself. Said to ask for the night shift."
+  "key": "f18adcc7",
+  "label": "NARRATOR",
+  "text": "She came out of the storm clean and reached the Maldives. A day asleep, and a day arguing with a mechanic about the oil pressure."
  },
  {
-  "key": "982b81dc",
-  "label": "SAMUDRA TARA",
-  "text": "Since she passed over: fourteen hours under engine, eleven knots, steering 040 the whole time. That much I am sure of."
+  "key": "72a6dfa6",
+  "label": "NARRATOR",
+  "text": "The storm cost her some paint and a little nerve. In the Maldives she slept for a day and argued with a mechanic about the oil pressure for another."
  },
  {
-  "key": "f4ca883f",
-  "label": "SAMUDRA TARA",
-  "text": "No engine, no steerage. We are a cork. The current has us and I cannot tell you how fast."
+  "key": "c3d36335",
+  "label": "NARRATOR",
+  "text": "The storm cost her a windscreen and a compass she can trust. In the Maldives she patched one, wrote off the other, and lost an argument with a mechanic about the oil pressure."
  },
  {
-  "key": "e89a7596",
+  "key": "6c9322a3",
+  "label": "NARRATOR",
+  "text": "The crew sees her flare on the first pass, in the last of the twilight. A boat has her before midnight."
+ },
+ {
+  "key": "dd0c6b3f",
+  "label": "NARRATOR",
+  "text": "They search in the dark until the fuel is nearly gone. On the last pass, someone sees a flare."
+ },
+ {
+  "key": "27413673",
+  "label": "NARRATOR",
+  "text": "There is nothing where you sent them. They fly it twice."
+ },
+ {
+  "key": "1948aea2",
+  "label": "NARRATOR",
+  "text": "Go back to the small hours after the storm. Kingfisher has been on the ground for hours and you are thinking about sleep when the frequency opens again. A different voice. Older, steadier, and very tired."
+ },
+ {
+  "key": "92a85a29",
+  "label": "MALABAR STAR",
+  "text": "Survey boat Malabar Star out of Kochi, four people aboard, counting whales for the institute. The storm took the top of our mast and everything bolted to it. No GPS, no radar. I am Latha, the mate. I am told someone on this channel is good with a pencil."
+ },
+ {
+  "key": "3fa01934",
+  "label": "MALABAR STAR",
+  "text": "A lunatic in a single-engine plane. She came over us at dusk last night, so low she nearly took the other mast. Kingfisher, she called herself. Said to ask for the night shift."
+ },
+ {
+  "key": "7ddf5694",
+  "label": "NARRATOR",
+  "text": "You know exactly where Kingfisher was at dusk last night. You put her there yourself."
+ },
+ {
+  "key": "646bdc89",
+  "label": "MALABAR STAR",
+  "text": "Since she passed over: fourteen hours under engine at twenty kilometres an hour, heading 220, south-west, the whole time, to get clear of the coast. That much I am sure of."
+ },
+ {
+  "key": "984c3ba0",
+  "label": "NARRATOR",
+  "text": "\"That agrees with my own working to within a pencil width,\" Latha says. From her, you gather, this is high praise."
+ },
+ {
+  "key": "4f3966db",
+  "label": "NARRATOR",
+  "text": "Latha compares your position with hers. \"We disagree by half a day’s sailing. I will split the difference.\""
+ },
+ {
+  "key": "bfd59fb5",
+  "label": "NARRATOR",
+  "text": "\"No,\" Latha says, kindly. \"That would put us in a mountain range. Try again tomorrow, night shift.\""
+ },
+ {
+  "key": "5dc535a1",
+  "label": "NARRATOR",
+  "text": "They turned back for the coast and got eight hours out of the engine. Then the engine room flooded. She is calling on the emergency radio from the life raft now, and its battery is dying."
+ },
+ {
+  "key": "c4e5d97b",
+  "label": "MALABAR STAR",
+  "text": "No engine, no steering. We are a cork. The current has us and I cannot tell you how fast."
+ },
+ {
+  "key": "473d33da",
   "label": "PORT BLAIR",
-  "text": "We hear her, just. Bearing 175. This is Anjali on the Andaman desk. Tell her the islands are with her."
+  "text": "We hear her, just. Bearing 276. This is Anjali on the Andaman desk. Tell her the islands are with her."
  },
  {
-  "key": "b733eb82",
+  "key": "15151900",
   "label": "PORT BLAIR",
-  "text": "One more thing, and it is not her. There is a second carrier underneath, a voice reading numbers. It bears 270 from us. Probably nothing."
+  "text": "One more thing, and it is not her. There is a second signal underneath, a voice reading numbers. Its bearing is 270 from us. Probably nothing."
  },
  {
-  "key": "2c9e0dbf",
-  "label": "SAMUDRA TARA",
-  "text": "One thing I can give you exactly. Sunrise. The upper limb cleared the horizon at 23:51 Zulu. I have timed more sunrises than you have had breakfasts."
+  "key": "6be26989",
+  "label": "MALABAR STAR",
+  "text": "One thing I can give you exactly. Sunrise. The top edge of the sun cleared the horizon at 00:55 GMT. I have timed more sunrises than you have had breakfasts."
  },
  {
-  "key": "f57eac43",
-  "label": "SAMUDRA TARA",
-  "text": "Night shift, I have made a friend. A glaciologist on an ice floe. We have been comparing sunrises to pass the time, like two old sailors."
+  "key": "18e633a4",
+  "label": "NARRATOR",
+  "text": "You write the time down twice. You are not sure why. It feels like the kind of number that gets used again."
  },
  {
-  "key": "d771bd14",
-  "label": "DHRUVA",
-  "text": "Arjun here. We worked it out between us. Her noon and my noon fall at the same instant. Same meridian. From where I am standing, the Samudra Tara is due south. One-eight-zero, straight down the map."
+  "key": "c888a613",
+  "label": "NARRATOR",
+  "text": "Latha has decided you are competent. She says so once, and moves on."
  },
  {
-  "key": "57bf2c68",
-  "label": "SAMUDRA TARA",
-  "text": "Then here is the other half. The sun went under at 11:41 Zulu. That is my last transmission. Batteries."
+  "key": "5c8d7fb4",
+  "label": "NARRATOR",
+  "text": "Latha has decided you are “promising”. She makes it sound like a diagnosis."
  },
  {
-  "key": "ad720921",
-  "label": "DHRUVA",
-  "text": "This is drift camp Dhruva, two persons on sea ice. Doctor Arjun Nair speaking, Indian Arctic programme. Our beacon went through a crack in the floe yesterday. My sister says you find people."
+  "key": "6434c495",
+  "label": "NARRATOR",
+  "text": "Latha has decided to keep her own working and use yours as a second opinion."
  },
  {
-  "key": "f451993d",
-  "label": "DHRUVA",
-  "text": "That sounds like Meera. Listen: there is no sunrise here to give you. It has not set in two months. But I have a sextant and I know how to use it."
+  "key": "86bfcaad",
+  "label": "NARRATOR",
+  "text": "Port Blair relays your position to a freighter a hundred and fifty kilometres off. It turns toward them before Latha has finished her tea."
  },
  {
-  "key": "e83e10ce",
-  "label": "DHRUVA",
-  "text": "At exactly midnight Zulu, the sun stood 22.8 degrees above the horizon."
+  "key": "b0a192eb",
+  "label": "NARRATOR",
+  "text": "The freighter finds an empty patch of sea, widens its circle, and finds them on the second pass."
+ },
+ {
+  "key": "b0a0a9d7",
+  "label": "NARRATOR",
+  "text": "The freighter searches all day in the wrong place. The Malabar Star drifts on, and Latha rations the batteries."
+ },
+ {
+  "key": "43662717",
+  "label": "NARRATOR",
+  "text": "Her radio battery is nearly flat. Port Blair has lost her. What reaches you now is coming the long way round, bounced off the top of the world."
+ },
+ {
+  "key": "c7e0f26e",
+  "label": "MALABAR STAR",
+  "text": "Night shift, I have made a friend. A scientist on an ice floe. We have been comparing the sun to pass the time, like two old sailors."
+ },
+ {
+  "key": "31e473da",
+  "label": "HIMADRI",
+  "text": "Rahul here. The ice split under us this morning and we are waiting on a helicopter, so there is nothing to do but look at the sun. We worked it out between us. Her noon and my noon fall at the same instant. That puts us on the same north–south line. From where I am standing, the Malabar Star is due south. One-eight-zero, straight down the map."
+ },
+ {
+  "key": "03f15cc9",
+  "label": "MALABAR STAR",
+  "text": "Then here is the other half. The sun went under at 13:32 GMT. That is my last transmission. Batteries."
+ },
+ {
+  "key": "30284ece",
+  "label": "NARRATOR",
+  "text": "A line from the Arctic and a line from the sun. Eight thousand kilometres apart, and they agree on one small boat."
+ },
+ {
+  "key": "8a4b3ca8",
+  "label": "NARRATOR",
+  "text": "The freighter gave them water, batteries and a tow line that parted in the first hour. They are adrift again, but not thirsty."
+ },
+ {
+  "key": "4b0e9385",
+  "label": "NARRATOR",
+  "text": "The freighter found them late, passed over water and batteries, and could not hold a tow. Adrift again."
+ },
+ {
+  "key": "c550ec29",
+  "label": "NARRATOR",
+  "text": "No freighter came. Another day adrift. Latha has stopped rationing the batteries, because there is one left."
+ },
+ {
+  "key": "98a22f62",
+  "label": "NARRATOR",
+  "text": "A coast guard ship out of Mangalore has them under tow by morning. Latha sends one word through the harbour office: \"Adequate.\""
+ },
+ {
+  "key": "21b6a049",
+  "label": "NARRATOR",
+  "text": "The coast guard ship wastes half a night, then sees a hand flare on the horizon. All four aboard are well, if short-tempered."
+ },
+ {
+  "key": "7c33c6ac",
+  "label": "NARRATOR",
+  "text": "The coast guard ship comes back alone. It is a fishing boat out of Malpe that finds the Malabar Star two days later, by accident."
+ },
+ {
+  "key": "ff35c3ea",
+  "label": "NARRATOR",
+  "text": "Go back three nights, to the hours after the storm. A new voice, with a way of speaking you have been hearing all week. The signal is thin and clean, the way they are from high latitudes."
+ },
+ {
+  "key": "dca83cb0",
+  "label": "HIMADRI",
+  "text": "This is ice camp Himadri, two of us on sea ice: myself, Doctor Rahul, and my colleague Tsering. Indian Arctic programme. Our beacon went through a crack in the floe yesterday. My sister Meera says you find people."
+ },
+ {
+  "key": "34022734",
+  "label": "HIMADRI",
+  "text": "That sounds like Meera. Listen: there is no sunrise here to give you. It has not set since March. But I have a sextant and I know how to use it."
+ },
+ {
+  "key": "474d83fc",
+  "label": "HIMADRI",
+  "text": "At exactly midnight GMT, the sun stood 22.8 degrees above the horizon."
  },
  {
   "key": "939b4c14",
@@ -185,24 +555,44 @@
   "text": "We hear him. Bearing 017."
  },
  {
-  "key": "705a3b3f",
+  "key": "d38a1fea",
   "label": "LONGYEARBYEN",
-  "text": "One more thing, and it is not her. There is a second carrier underneath, a voice reading numbers. It bears 121 from us. Probably nothing."
+  "text": "One more thing, and it is not him. There is a second signal underneath, a voice reading numbers. Its bearing is 121 from us. Probably nothing."
  },
  {
-  "key": "4d8167e2",
-  "label": "DHRUVA",
+  "key": "ff1e267c",
+  "label": "NARRATOR",
+  "text": "\"Eighty-six and a half north,\" Rahul says. \"Tsering owes me a jar of pickle. She said eighty-five.\""
+ },
+ {
+  "key": "e8ce7462",
+  "label": "NARRATOR",
+  "text": "Your position is a week’s ski from where his own rough sums put them. He decides to trust neither and shoot again tomorrow."
+ },
+ {
+  "key": "b9002bb7",
+  "label": "NARRATOR",
+  "text": "\"That is open water,\" Rahul says. \"I am fairly sure I would have noticed.\""
+ },
+ {
+  "key": "319716fc",
+  "label": "NARRATOR",
+  "text": "The floe is moving. The position you gave him a day ago is already wrong."
+ },
+ {
+  "key": "49dd2802",
+  "label": "HIMADRI",
   "text": "Bad news. My watch has frozen solid. I shot the sun again but I cannot tell you when."
  },
  {
-  "key": "be27c65a",
-  "label": "DHRUVA",
-  "text": "I know. But we have had the shortwave on for company. There is a ship in trouble in the Indian Ocean, an old sailor on the radio. I heard her call her sunrise, to the minute. I took my shot on that exact word."
+  "key": "f58d3c06",
+  "label": "HIMADRI",
+  "text": "I know. But we have had the shortwave on for company. There is a ship in trouble off the Indian coast, an old sailor on the radio. I heard her call her sunrise, to the minute. I took my shot on that exact word."
  },
  {
-  "key": "82df5c43",
-  "label": "DHRUVA",
-  "text": "The sun was 22.8 degrees up. Whatever time she said, that is my time."
+  "key": "d6261ecf",
+  "label": "HIMADRI",
+  "text": "The sun was 23.9 degrees up. Whatever time she said, that is my time."
  },
  {
   "key": "ea723790",
@@ -210,24 +600,139 @@
   "text": "Bearing 020 today. He is drifting east."
  },
  {
-  "key": "65b0d2d6",
-  "label": "DHRUVA",
+  "key": "c8028a19",
+  "label": "NARRATOR",
+  "text": "The same sun, at the same instant, seen from a drifting ship and a melting floe. You only need to remember what she said."
+ },
+ {
+  "key": "25156651",
+  "label": "NARRATOR",
+  "text": "Rahul trusts your first position enough to have planned a week of work around it."
+ },
+ {
+  "key": "e965b940",
+  "label": "NARRATOR",
+  "text": "Rahul has pencilled your first position onto his chart, with a question mark."
+ },
+ {
+  "key": "af02da6a",
+  "label": "NARRATOR",
+  "text": "Rahul has not written your first position down. He is being very kind about it."
+ },
+ {
+  "key": "df6211cf",
+  "label": "NARRATOR",
+  "text": "You give him the position and the drift: south and east, sixty kilometres in a day. Sea ice should not move that fast. He plots it and goes quiet. The drift is toward open water."
+ },
+ {
+  "key": "e80eb131",
+  "label": "NARRATOR",
+  "text": "Close. He takes your figure, averages it with a guess, and gets the direction of drift right anyway. It is not a good direction."
+ },
+ {
+  "key": "cc96c163",
+  "label": "NARRATOR",
+  "text": "Your position makes the floe drift backwards against the wind. \"Ice does not do that,\" Rahul says. \"Not even for you.\""
+ },
+ {
+  "key": "fdac8c32",
+  "label": "NARRATOR",
+  "text": "A lead is a crack in sea ice wide enough to lose a tent in. One opened under Himadri camp at four in the morning. In the night the wind had swung round and taken the ice west, twice as fast as before."
+ },
+ {
+  "key": "725c1ef6",
+  "label": "HIMADRI",
   "text": "We are on the small half. Tsering saved the radio and the sextant. I saved the mango pickle. A helicopter can reach us from the icebreaker, once, if it knows where to go."
  },
  {
-  "key": "38253df9",
-  "label": "DHRUVA",
-  "text": "Tsering has lent me her watch. Two shots. At 06:00 Zulu the sun was 28.2 degrees up. At 12:00 Zulu, 22.9."
+  "key": "8a29ea4c",
+  "label": "HIMADRI",
+  "text": "Tsering has lent me her watch. Two shots. At 06:00 GMT the sun was 28.0 degrees up. At 12:00 GMT, 24.8."
  },
  {
-  "key": "65d829a8",
+  "key": "21b01701",
   "label": "LONGYEARBYEN",
-  "text": "Nothing from us. He has dropped below our horizon."
+  "text": "Nothing from us today. The band has gone dead on our side."
  },
  {
-  "key": "a0a89f8d",
+  "key": "cc579691",
   "label": "DIKSON",
-  "text": "We have something. It is faint. Bearing 011, but I would not bet on it to better than ten degrees."
+  "text": "We have something. It is faint. Bearing 002, but I would not bet on it to better than ten degrees."
+ },
+ {
+  "key": "8d781f8f",
+  "label": "NARRATOR",
+  "text": "Two circles and one vague line. It will have to do."
+ },
+ {
+  "key": "ff23fcf5",
+  "label": "NARRATOR",
+  "text": "Your last position let Rahul plan around the drift. Then the wind swung round, and no plan covered that."
+ },
+ {
+  "key": "db44d337",
+  "label": "NARRATOR",
+  "text": "Your last position gave Rahul the drift, roughly. Then the wind swung round."
+ },
+ {
+  "key": "302bce46",
+  "label": "NARRATOR",
+  "text": "After your last position Rahul stopped trusting the drift figures. Then the wind swung round, and nobody saw this coming."
+ },
+ {
+  "key": "1441ec17",
+  "label": "NARRATOR",
+  "text": "The helicopter flies straight to them. Rahul is on the radio from the icebreaker within the hour, asking if anyone has heard from his sister."
+ },
+ {
+  "key": "e2f0f07e",
+  "label": "NARRATOR",
+  "text": "The helicopter reaches your position, sees nothing, and is turning for home when Tsering gets a smoke flare lit."
+ },
+ {
+  "key": "f76c1d42",
+  "label": "NARRATOR",
+  "text": "The helicopter comes back empty and cannot fly again until the fog lifts. Two days later the icebreaker itself finds them, cold and extremely polite about it."
+ },
+ {
+  "key": "1120dfb4",
+  "label": "NARRATOR",
+  "text": "Everyone is home, or on a ship going there. For the first night in ten days nobody needs you. You should sleep."
+ },
+ {
+  "key": "35d65acb",
+  "label": "NARRATOR",
+  "text": "Instead you sit with the receiver on, and underneath the static, there it is again."
+ },
+ {
+  "key": "5623b269",
+  "label": "NARRATOR",
+  "text": "A voice reading numbers. You have been told about it three times, by three different stations, on three different nights. Each of them gave you a bearing. Each of them said it was probably nothing."
+ },
+ {
+  "key": "671956a7",
+  "label": "NARRATOR",
+  "text": "Lisbon, when Kingfisher was over the desert. Port Blair, when the Malabar Star was adrift. Longyearbyen, on Rahul’s first night."
+ },
+ {
+  "key": "827931f0",
+  "label": "NARRATOR",
+  "text": "A coral atoll in the Lakshadweep Sea. A wireless station that closed in 1994. You key the microphone and say, to nobody: \"I know where you are.\" The numbers stop."
+ },
+ {
+  "key": "3b4252ab",
+  "label": "NARRATOR",
+  "text": "Somewhere off the Malabar coast. Close enough that when you say so on the air, the numbers stop mid-count."
+ },
+ {
+  "key": "57ea7fa8",
+  "label": "NARRATOR",
+  "text": "You say a position on the air. The numbers pause, as if someone were amused, and carry on. Then a new sequence starts: a correction."
+ },
+ {
+  "key": "ae8f68fc",
+  "label": "NARRATOR",
+  "text": "The voice, when it finally speaks in sentences, is a woman’s, dry and unhurried."
  },
  {
   "key": "04c28178",
@@ -235,14 +740,19 @@
   "text": "Fifty-two north, thirty-six and a half west. Twenty-four north, two and a half west. Those were my numbers. Do you recognise them?"
  },
  {
+  "key": "26d0ae90",
+  "label": "NARRATOR",
+  "text": "You do. They are Kingfisher’s positions. She has been listening to the same stations you have, and doing the same sums."
+ },
+ {
   "key": "cd5ff8c0",
   "label": "KAMALA",
   "text": "I kept this station for the wireless service for thirty years. When they closed it I stayed, and I kept listening. I plot everyone you plot. I wanted to see if you were any good. You are, mostly."
  },
  {
-  "key": "b975e0fe",
+  "key": "2ce4b5e1",
   "label": "KAMALA",
-  "text": "I am old and my transmitter reaches one person. You. So: a last exercise. I have had a loop antenna on you for a year. You bear 099 from me. And the sun came up at your window this morning at 23:36 Zulu. I know, because you yawn on the air."
+  "text": "I am old, and all I had left to send was numbers. You were the only one who wrote them down. So: a last exercise. I have had a direction-finder on you since your first night. Your bearing from me is 099. And the sun came up at your window this morning at 23:36 GMT. I know, because you yawn on the air."
  },
  {
   "key": "d588ec02",
@@ -250,19 +760,54 @@
   "text": "You have found everyone else. Tell me where you are."
  },
  {
+  "key": "a9c1742a",
+  "label": "NARRATOR",
+  "text": "You found her. You said so on the air, and for a whole day there was no answer at all."
+ },
+ {
+  "key": "cd08d61f",
+  "label": "NARRATOR",
+  "text": "You nearly found her. You said so on the air, and for a whole day there was no answer at all."
+ },
+ {
+  "key": "a03be840",
+  "label": "NARRATOR",
+  "text": "You did not find her, quite. She let you stew for a day before she answered."
+ },
+ {
+  "key": "148ae33d",
+  "label": "NARRATOR",
+  "text": "The last island of India, closer to Sumatra than to the mainland. You put the pin on your own roof. \"There you are,\" Kamala says. \"Same time tomorrow, night shift.\""
+ },
+ {
+  "key": "cb1f3ac6",
+  "label": "NARRATOR",
+  "text": "You miss your own island by a few hundred kilometres. Kamala laughs for some time. \"You can find a raft in the Arabian Sea but not your own chair. Same time tomorrow.\""
+ },
+ {
+  "key": "76e8ec36",
+  "label": "NARRATOR",
+  "text": "\"That,\" Kamala says, \"is not where you are. I worry about you. Look out of the window, then look at the map. Same time tomorrow.\""
+ },
+ {
+  "key": "67e376c0",
+  "label": "NARRATOR",
+  "text": "Kamala calls at the usual hour. She does not say hello. She has never said hello."
+ },
+ {
   "key": "b3c8eb4f",
   "label": "KAMALA",
   "text": "I have one for you. He is very high up and very calm, which worries me."
  },
  {
-  "key": "e134d83b",
-  "label": "PUSHPAK",
-  "text": "Good evening. Kabir Sethi, balloon Pushpak, solo, launched from the Deccan and going round the world the slow way. A cosmic ray or something like it has killed my navigation computer. I can see the curve of the Earth. I cannot see where on it I am."
+  "key": "1d9adc8c",
+  "label": "MARIGOLD",
+  "text": "Good evening. This is Kabir, balloon Marigold, solo, a week out of Hyderabad and going round the world the slow way. The high winds have carried me south-west, out over the sea. Something has killed my navigation computer and I cannot find what. I can see the curve of the Earth. I cannot see where on it I am."
  },
  {
-  "key": "91f344b1",
+  "key": "cc06543f",
   "label": "KAMALA",
-  "text": "He bears 216 from my atoll."
+  "text": "His bearing from my atoll is 216."
  },
  {
   "key": "78868c16",
@@ -270,29 +815,84 @@
   "text": "Bearing 084. Is that Kamala? We thought she was a rumour."
  },
  {
+  "key": "d8b3406f",
+  "label": "NARRATOR",
+  "text": "\"South of Madagascar,\" Kabir says, pleased. \"I had hoped so. The high winds should carry me east from here. Should.\""
+ },
+ {
+  "key": "037f13c5",
+  "label": "NARRATOR",
+  "text": "Near enough for a man who cannot steer. He thanks you gravely and returns to watching the stars."
+ },
+ {
+  "key": "8d140d38",
+  "label": "NARRATOR",
+  "text": "\"I do not think so,\" Kabir says. \"I would be able to see Kilimanjaro, and I cannot.\" Kamala sighs audibly."
+ },
+ {
+  "key": "2c962df5",
+  "label": "NARRATOR",
+  "text": "He is too far east for Cape Town. Perth has thunderstorms and hears nothing. Even Kamala has only a whisper."
+ },
+ {
   "key": "5cff1491",
   "label": "KAMALA",
   "text": "I cannot give you a bearing I would put my name to. You will have to do this the way sailors did it for three hundred years."
  },
  {
-  "key": "b741a930",
-  "label": "PUSHPAK",
+  "key": "bb7ac457",
+  "label": "MARIGOLD",
   "text": "I have been watching the sun climb all morning. It has just stopped climbing. That is noon, here, wherever here is."
  },
  {
-  "key": "1decd5c2",
-  "label": "PUSHPAK",
-  "text": "At its highest it stood 29.2 degrees above the horizon, due north of me. The time was 07:05 Zulu."
+  "key": "55d94a55",
+  "label": "MARIGOLD",
+  "text": "At its highest it stood 29.2 degrees above the horizon, due north of me. The time was 07:05 GMT."
  },
  {
-  "key": "9da021bf",
-  "label": "PUSHPAK",
+  "key": "628c1b9b",
+  "label": "NARRATOR",
+  "text": "One shot. But a shot at noon is worth two: it tells you his distance from the sun, and that the sun is exactly north."
+ },
+ {
+  "key": "f2da94bb",
+  "label": "NARRATOR",
+  "text": "Two days on the high winds. Kabir has been reading you poetry at what he says is dawn."
+ },
+ {
+  "key": "4e6e2640",
+  "label": "NARRATOR",
+  "text": "Two days on the high winds. Kabir has stopped asking whether you are sure."
+ },
+ {
+  "key": "779d6f51",
+  "label": "NARRATOR",
+  "text": "Two days on the high winds. Kabir found Madagascar himself, by looking down, and has been tactful about it."
+ },
+ {
+  "key": "44eeb168",
+  "label": "NARRATOR",
+  "text": "You give him a latitude and a longitude from a single look at the sun. \"Kamala says you have just reinvented how sailors found themselves for three hundred years,\" Kabir reports. \"She says it only took you three weeks.\""
+ },
+ {
+  "key": "7dd20012",
+  "label": "NARRATOR",
+  "text": "Your longitude is good and your latitude is not, or the other way round. Kabir splits the difference with a guess of his own."
+ },
+ {
+  "key": "884b1f36",
+  "label": "NARRATOR",
+  "text": "\"That would put the sun to my south,\" Kabir says gently. \"I assure you it is to my north.\""
+ },
+ {
+  "key": "5cdb7f30",
+  "label": "MARIGOLD",
   "text": "I am losing helium and therefore altitude. I will be in the sea within the hour. I should like someone to know which sea."
  },
  {
-  "key": "083d0922",
-  "label": "PUSHPAK",
-  "text": "Earlier today, at 01:00 Zulu, I shot the sun at 17.3 degrees. I have not been able to shoot it since. I am sinking through cloud."
+  "key": "0a71ab4d",
+  "label": "MARIGOLD",
+  "text": "Earlier today, at 01:00 GMT, I shot the sun at 17.3 degrees. The wind dropped after that and I have hardly moved, but I have not been able to shoot the sun since. I am sinking through cloud."
  },
  {
   "key": "46a72065",
@@ -300,9 +900,9 @@
   "text": "We have him. Bearing 274, plus or minus four. It is a poor night for it."
  },
  {
-  "key": "fc6391cd",
-  "label": "PUSHPAK",
-  "text": "Below the cloud now. The sun is setting. 08:09 Zulu. It is really very beautiful."
+  "key": "09e633f2",
+  "label": "MARIGOLD",
+  "text": "Below the cloud now. The sun is setting. 08:09 GMT. It is really very beautiful."
  },
  {
   "key": "56f8661d",
@@ -310,9 +910,44 @@
   "text": "A morning shot, a bad bearing and a sunset. I have found people with less. So have you."
  },
  {
+  "key": "2b657a6c",
+  "label": "NARRATOR",
+  "text": "The balloon has a tear in it. Kabir mentions this the way other people mention rain."
+ },
+ {
+  "key": "eb877631",
+  "label": "NARRATOR",
+  "text": "The balloon has a tear in it. Kabir has been navigating by his own sums since noon on the fifth, and says they are holding up."
+ },
+ {
+  "key": "25cd8f95",
+  "label": "NARRATOR",
+  "text": "A fishing boat working far south of the Bight has him aboard before the capsule finishes sinking. He asks them to save the sextant first."
+ },
+ {
+  "key": "d0392706",
+  "label": "NARRATOR",
+  "text": "The boats work a search line through the night and find him at first light, sitting on the capsule, reading."
+ },
+ {
+  "key": "13231c10",
+  "label": "NARRATOR",
+  "text": "The boats search the wrong stretch of ocean. A Navy patrol aircraft finds him the next afternoon. He waves."
+ },
+ {
+  "key": "e5e1971f",
+  "label": "NARRATOR",
+  "text": "Night shift. You volunteer on the distress radio because you stopped sleeping properly years ago, and static is better company than a ceiling. Mostly, they tell you, it is fishermen."
+ },
+ {
   "key": "796a1d91",
   "label": "KAMALA",
   "text": "I know you do not sleep. Neither do I. It is not a tragedy. It is a schedule."
+ },
+ {
+  "key": "638d8dd0",
+  "label": "NARRATOR",
+  "text": "Night shift. You volunteer on the distress radio because you spent thirty years at sea and cannot get used to a house that keeps still. Mostly, they tell you, it is fishermen."
  },
  {
   "key": "771e06e0",
@@ -320,34 +955,54 @@
   "text": "You were a sailor. I can hear it in the way you say \"bearing\". You say it like a promise."
  },
  {
+  "key": "e5846ec9",
+  "label": "NARRATOR",
+  "text": "Night shift. You volunteer on the distress radio because once, a long time ago, somebody you knew called for help on a night when nobody was listening. Mostly, they tell you, it is fishermen."
+ },
+ {
   "key": "7ffa1920",
   "label": "KAMALA",
   "text": "I know why you listen. I listen for the same reason. We will not discuss it."
  },
  {
-  "key": "cecae0fd",
+  "key": "dfe982d0",
   "label": "KAMALA",
-  "text": "I am old and my transmitter reaches one person. You. So: a last exercise. I have had a loop antenna on you for a year. You bear 233 from me. And the sun came up at your window this morning at 08:09 Zulu. I know, because you yawn on the air."
+  "text": "I am old, and all I had left to send was numbers. You were the only one who wrote them down. So: a last exercise. I have had a direction-finder on you since your first night. Your bearing from me is 233. And the sun came up at your window this morning at 08:09 GMT. I know, because you yawn on the air."
  },
  {
-  "key": "15044f7f",
-  "label": "KAMALA",
-  "text": "I am old and my transmitter reaches one person. You. So: a last exercise. I have had a loop antenna on you for a year. You bear 182 from me. And the sun came up at your window this morning at 03:23 Zulu. I know, because you yawn on the air."
+  "key": "45b5a4a5",
+  "label": "NARRATOR",
+  "text": "An island in the South Atlantic, as far from anywhere as a person can live. You put the pin on your own roof. \"There you are,\" Kamala says. \"Same time tomorrow, night shift.\""
  },
  {
-  "key": "f9d2ca76",
+  "key": "d4f46d96",
   "label": "KAMALA",
-  "text": "I am old and my transmitter reaches one person. You. So: a last exercise. I have had a loop antenna on you for a year. You bear 127 from me. And the sun came up at your window this morning at 15:31 Zulu. I know, because you yawn on the air."
+  "text": "I am old, and all I had left to send was numbers. You were the only one who wrote them down. So: a last exercise. I have had a direction-finder on you since your first night. Your bearing from me is 182. And the sun came up at your window this morning at 03:23 GMT. I know, because you yawn on the air."
  },
  {
-  "key": "965c4e2e",
+  "key": "2085bad5",
+  "label": "NARRATOR",
+  "text": "A French scrap of rock in the southern Indian Ocean, where the wind has a name and the trees do not exist. You put the pin on your own roof. \"There you are,\" Kamala says. \"Same time tomorrow, night shift.\""
+ },
+ {
+  "key": "ca4c9935",
+  "label": "KAMALA",
+  "text": "I am old, and all I had left to send was numbers. You were the only one who wrote them down. So: a last exercise. I have had a direction-finder on you since your first night. Your bearing from me is 127. And the sun came up at your window this morning at 15:31 GMT. I know, because you yawn on the air."
+ },
+ {
+  "key": "69e79539",
+  "label": "NARRATOR",
+  "text": "A green rock in the South Pacific with one landing place and forty-odd people. You put the pin on your own roof. \"There you are,\" Kamala says. \"Same time tomorrow, night shift.\""
+ },
+ {
+  "key": "3f13aacf",
   "label": "~caller-a",
-  "text": "Lost the mast and the antenna with it. This handheld is all I have."
+  "text": "Lost the mast and the antenna with it. This handheld radio is all I have."
  },
  {
-  "key": "6031dcde",
+  "key": "6f0bf3eb",
   "label": "~caller-a",
-  "text": "Chartplotter is a black rectangle. Paper charts went overboard an hour ago."
+  "text": "The chart screen is a black rectangle. Paper charts went overboard an hour ago."
  },
  {
   "key": "936dc6ac",
@@ -380,9 +1035,9 @@
   "text": "Solo, three weeks out, and the last of the electronics died at dawn."
  },
  {
-  "key": "c5f4a6e5",
+  "key": "c1f32f81",
   "label": "~caller-a",
-  "text": "I can hear an engine. I can hear an engine!"
+  "text": "I can hear the plane. I can hear the plane!"
  },
  {
   "key": "96af8da1",
@@ -405,9 +1060,9 @@
   "text": "Sunset here was at"
  },
  {
-  "key": "af1dbaf4",
+  "key": "175f3bb2",
   "label": "~caller-a",
-  "text": "Zulu."
+  "text": "GMT."
  },
  {
   "key": "2c67a551",
@@ -425,9 +1080,9 @@
   "text": "At"
  },
  {
-  "key": "5fedfb7c",
+  "key": "cfed5b1e",
   "label": "~caller-a",
-  "text": "Zulu the sun stood"
+  "text": "GMT the sun stood"
  },
  {
   "key": "f9963a0a",
@@ -445,9 +1100,9 @@
   "text": "degrees below the horizon."
  },
  {
-  "key": "963d80be",
+  "key": "c7c80f3c",
   "label": "~caller-a",
-  "text": "By my reckoning I am"
+  "text": "By my estimate I am"
  },
  {
   "key": "f1788a57",
@@ -455,9 +1110,9 @@
   "text": "Since my last position I have run"
  },
  {
-  "key": "0abd6e17",
+  "key": "8b780c9c",
   "label": "~caller-a",
-  "text": "kilometres on a course of"
+  "text": "kilometres on a heading of"
  },
  {
   "key": "4b78bf1e",
@@ -640,14 +1295,14 @@
   "text": "9"
  },
  {
-  "key": "ed0b341b",
+  "key": "085ff79a",
   "label": "~caller-b",
-  "text": "Lost the mast and the antenna with it. This handheld is all I have."
+  "text": "Lost the mast and the antenna with it. This handheld radio is all I have."
  },
  {
-  "key": "ef52a0ef",
+  "key": "88746682",
   "label": "~caller-b",
-  "text": "Chartplotter is a black rectangle. Paper charts went overboard an hour ago."
+  "text": "The chart screen is a black rectangle. Paper charts went overboard an hour ago."
  },
  {
   "key": "bae18efb",
@@ -680,9 +1335,9 @@
   "text": "Solo, three weeks out, and the last of the electronics died at dawn."
  },
  {
-  "key": "8af09fec",
+  "key": "79b8d680",
   "label": "~caller-b",
-  "text": "I can hear an engine. I can hear an engine!"
+  "text": "I can hear the plane. I can hear the plane!"
  },
  {
   "key": "6f1126c4",
@@ -705,9 +1360,9 @@
   "text": "Sunset here was at"
  },
  {
-  "key": "efeca9d5",
+  "key": "25c5ff0d",
   "label": "~caller-b",
-  "text": "Zulu."
+  "text": "GMT."
  },
  {
   "key": "28b5fedc",
@@ -725,9 +1380,9 @@
   "text": "At"
  },
  {
-  "key": "faf61e4f",
+  "key": "a8c20dc7",
   "label": "~caller-b",
-  "text": "Zulu the sun stood"
+  "text": "GMT the sun stood"
  },
  {
   "key": "3f594857",
@@ -745,9 +1400,9 @@
   "text": "degrees below the horizon."
  },
  {
-  "key": "23800771",
+  "key": "9bab48f1",
   "label": "~caller-b",
-  "text": "By my reckoning I am"
+  "text": "By my estimate I am"
  },
  {
   "key": "3ea12866",
@@ -755,9 +1410,9 @@
   "text": "Since my last position I have run"
  },
  {
-  "key": "b88e845e",
+  "key": "37bb20c7",
   "label": "~caller-b",
-  "text": "kilometres on a course of"
+  "text": "kilometres on a heading of"
  },
  {
   "key": "69a62f2b",

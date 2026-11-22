@@ -2,8 +2,8 @@
 
 Linked radio dramas played on a globe.
 
-You volunteer on the night radio. People call in lost: a pilot out of Kochi flying
-the long way round, a survey ketch dismasted in the Indian Ocean, two scientists
+You volunteer on the night radio. People call in lost: a pilot from Kochi flying
+round the world alone, a survey boat that lost its mast off the Indian coast, two scientists
 on drifting Arctic ice. They can only tell you what they see — a bearing, a
 sunset, a speed and a time. You work out where they are with instruments drawn on
 a real 3D map of the Earth, and transmit a position. How close you get changes
@@ -27,23 +27,24 @@ npm run build      # type-check + production build into dist/
 npm run preview    # serve the production build
 ```
 
-No accounts, API keys or environment variables. To put it online, see
+Running the game needs no accounts, API keys or environment variables (re-recording the
+voices does: see [tools/voices/README.md](tools/voices/README.md)). To put it online, see
 [docs/DEPLOY.md](docs/DEPLOY.md).
 
 ## The cases
 
 | Case | Who | Chapters | Opens | What it adds |
 | --- | --- | --- | --- | --- |
-| **Garuda** | Captain Meera Nair, solo pilot out of Kochi | 6 | at the start | Bearings, the sun clock, range rings. The tutorial. |
-| **The Samudra Tara** | Lakshmi Pillai, mate of a survey ketch | 3 | after Garuda | Uses a position you fixed in Garuda's story. |
-| **Dhruva Drift** | Dr. Arjun Nair (Meera's brother) and Tsering Dolma, on Arctic ice | 3 | after Garuda | The sextant. |
+| **Kingfisher** | Meera, a pilot flying solo round the world, Kochi to Kochi. The game joins her on day nine, over the Atlantic | 6 | at the start | Bearings, the sun clock, distance rings. The tutorial. |
+| **The Malabar Star** | Latha, mate of a survey boat out of Kochi | 3 | after Kingfisher | Uses a position you fixed in Kingfisher's story. |
+| **Himadri Drift** | Dr. Rahul (Meera's brother) and Tsering, on Arctic ice | 3 | after Kingfisher | The sextant. |
 | **The Numbers** | Kamala, on an atoll in the Lakshadweep Sea | 2 | after the two above | Gives you no numbers. They are in the other three cases. |
-| **Pushpak** | Kabir Sethi, balloonist | 3 | after The Numbers | Kamala is now one of your stations. The noon sight. |
-| **The Watch** | a stranger every night | endless | after Garuda | Generated signals that get harder. |
+| **Marigold** | Kabir, balloonist | 3 | after The Numbers | Kamala is now one of your stations. The noon sight. |
+| **The Watch** | a stranger every night | endless | after Kingfisher | Generated signals that get harder. |
 
-The Samudra Tara and Dhruva Drift are threaded: Dhruva chapter 2 needs a time
-spoken in Samudra Tara chapter 2, and Samudra Tara chapter 3 needs a position from
-Dhruva chapter 3. A chapter that depends on something you have not heard yet says
+The Malabar Star and Himadri Drift are threaded: Himadri chapter 2 needs a time
+spoken in Malabar Star chapter 2, and Malabar Star chapter 3 needs a position from
+Himadri chapter 3. A chapter that depends on something you have not heard yet says
 so and points you to the right case.
 
 Every chapter after the first opens differently depending on how the previous one
@@ -55,24 +56,44 @@ A first-time player starts with the **Radio check**: a two-minute guided signal
 (one buoy, two bearings) with a coach that follows what you do. It can be skipped
 from the title screen, replayed from the board, and does not count towards rank.
 
-The people on the radio speak. The **Sound** button has separate volume sliders for
-radio voices and for static and beeps, plus a mute; the settings are remembered.
-Clicking the logbook skips ahead and quiets whoever is talking.
+The very first call opens with a five-step walkthrough that points at each part of
+the screen. It can be skipped, and replayed from the Guide.
+
+The people on the radio speak, and a narrator reads the story between their lines.
+The **Sound** button has separate volume sliders for voices and for static and
+beeps, plus a mute; the settings are remembered.
+Clicking the logbook cuts the speaker short and moves on to the next line.
 
 Read the logbook on the left. Use the plotting desk on the right:
 
 | Instrument | Draws | When the story gives you… |
 | --- | --- | --- |
-| **Bearing / course line** | A line from a place in a direction | "Bearing 219 from us", "steering 040" |
-| **Range ring** | Every point a set distance from a place | "Four and a half hours at 250 knots" |
-| **Sun clock** | The sunrise/sunset line at a time, and the spot where the sun is overhead | "The sun is on the horizon, 18:56 Zulu" |
-| **Sextant** | Every point where the sun is a given height at the sun-clock time | "At midnight Zulu the sun stood 22.8 degrees up" |
+| **Bearing / heading line** | A line from a place in a direction | "Bearing 219 from us", "heading 220" |
+| **Distance ring** | Every point a set distance from a place | "Four and a half hours at 460 kilometres an hour" |
+| **Sun clock** | The sunrise/sunset line at a time, and the spot where the sun is overhead | "The sun is on the horizon, 18:56 GMT" |
+| **Sextant** | Every point where the sun is a given height at the sun-clock time | "At midnight GMT the sun stood 22.8 degrees up" |
 
 Where the lines cross is where they are. Click the map to mark it (drag to adjust),
 then **Transmit position**.
 
-- Zulu time is UTC. 1 knot = 1.852 km/h.
-- Click the logbook, or press Space, to skip the line-by-line reveal. Enter transmits.
+- All times are GMT. Speeds are in kilometres an hour.
+- Click the logbook, or press Space, to move on to the next line. **Show the whole call** reveals the rest at once. Enter transmits.
+- When you transmit, the true position is marked with what was there: a plane, a boat, an ice camp, a balloon.
+
+### Guide
+
+Press **G**. It has the four steps of a night, a converter (km/h, knots and mph;
+nautical miles, km and miles; speed × time, with a button that puts the answer into
+the distance-ring tool), and plain meanings for the words on the radio: GMT, bearing,
+fix, heading, sextant and the rest. In the logbook those words have a dotted
+underline: point at one for its meaning, or click it to open the Guide there.
+
+### Their path
+
+In the cases that follow someone across the map, a dotted line shows the way they
+have come: where they set out, each stop, and each earlier position. When you
+transmit, the line is drawn on to where they really were. The ending screen shows
+the whole journey.
 
 ### Notebook
 
@@ -179,6 +200,7 @@ src/map.ts        the globe: instrument layers, markers, camera
 src/geo.ts        spherical maths: bearings, great circles, sun position
 src/live.ts       Open water: the real-time shift (ships, storms, antenna, planes)
 src/land.gen.ts   a one-degree land/sea table, so a drifting ship is never put ashore
+src/guide.ts      the Guide: walkthrough, word meanings, unit converter
 src/sound.ts      radio sound: recorded voices, plus hiss and beeps synthesised with Web Audio
 src/voiceparts.ts how run-time lines (The Watch, player cases) break into recorded pieces
 public/voice/     the recordings, one MP3 per line or piece
@@ -213,16 +235,19 @@ title screen.
   chapter has enough clues". Two nearly parallel lines make an unfair puzzle.
 - No accounts: a profile lives in one browser and does not sync. Two tabs in the same
   browser share one save and pick up each other's changes.
-- Place names are the weakest recordings. "Recife" in both caller voices is heard back
-  as "Resife", after respelling it for the voice model.
+- Place names are the weakest recordings: the checker hears "Recife" and "Dikson" back as something else.
 - Pinned lines keep the text they had when pinned. If a case's wording changes in
   a later version, old pins show the old wording.
 - On phones the game shows one panel at a time (Story / Desk / Map tabs). This was
   tested in the Safari and Chrome engines with iPhone 14 and Pixel 7 profiles,
   not on physical devices.
-- The voices are machine-generated (AI4Bharat Indic Parler-TTS). Each take was checked
-  by transcribing it back, which confirms the words but not the accent or the acting;
-  nobody has listened to them all.
+- The voices, the narrator included, are machine-generated: Sarvam's Bulbul v4 for the Indian cast
+  and the narrator. Each take was checked by transcribing it back, which confirms the words but not
+  the accent or the acting. The cast was chosen by ear from samples; nobody has listened to every line.
+  The narrator does not read the ending screens, or anything in The Watch, Open water or player-made cases.
+- The foreign station operators (Lisbon, Reykjavík and so on) still have Indian-accented voices.
+  Voices with local accents are planned.
+- Bulbul cannot make a man sound alarmed, so the man caller in The Watch is tense and controlled.
 - Lines in The Watch and in player-made cases are joined from recorded phrases and
   digits, so they sound more clipped than the built-in cases. Free text a player
   writes, and your own lines, are not spoken: they play as synthetic radio chatter.

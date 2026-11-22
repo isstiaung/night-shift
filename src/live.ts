@@ -72,9 +72,9 @@ const LANES: [string, string][] = [
   ['cpt', 'per'], ['cmb', 'per'], ['bom', 'mba'], ['cok', 'mba'], ['hob', 'per'],
   ['tyo', 'hnl'], ['hnl', 'ppt'], ['hnl', 'anc'], ['ppt', 'akl'], ['akl', 'hob'], ['lim', 'ppt'], ['hnl', 'lim'], ['akl', 'hnl'],
 ];
-const NAMES = ['Bulbul', 'Koel', 'Hornbill', 'Sarus', 'Neelkanth', 'Chakor', 'Hudhud', 'Baaz', 'Papiha', 'Titar', 'Shikra', 'Mayura', 'Maina', 'Cheel', 'Bagula', 'Tota', 'Garud', 'Saras', 'Kabutar', 'Lalmunia'];
+const NAMES = ['Kaveri', 'Konkan', 'Nilgiri', 'Mandovi', 'Periyar', 'Chilika', 'Jasmine', 'Coral', 'Pearl', 'Dolphin', 'Seagull', 'Monsoon', 'Lagoon', 'Tamarind', 'Saffron', 'Mango', 'Pepper', 'Cardamom', 'Clove', 'Ginger'];
 /** Names for ships that replace ones that were lost, and for extra ships on busy nights. */
-const MORE_NAMES = ['Chatak', 'Dhanesh', 'Kastura', 'Tithiri', 'Bater', 'Dayal', 'Harial', 'Munia', 'Ghughu', 'Sarang', 'Kokil', 'Hansa', 'Shama', 'Doyel', 'Basant', 'Lavwa'];
+const MORE_NAMES = ['Lotus', 'Banyan', 'Neem', 'Teak', 'Sandal', 'Mulberry', 'Palmyra', 'Cashew', 'Nutmeg', 'Turmeric', 'Cinnamon', 'Fennel', 'Anchor', 'Lantern', 'Compass', 'Driftwood'];
 const AIRFIELDS = STATIONS.filter((s) => s.id !== 'cmb');
 const GEOMAGNETIC_POLES: LngLat[] = [[-72.7, 80.7], [107.3, -80.7]];
 /** Big cities, for lights on the night side. */
@@ -360,7 +360,7 @@ export function startLive(host: LiveHost): void {
       s.doomed = storm;
       s.dueAt = t + STORM_WARNING_S + i * 2.5;
     });
-    say(`${clock()} Z · A storm is building right over the convoy.`);
+    say(`${clock()} GMT · A storm is building right over the convoy.`);
   }
   const reachable = (p: LngLat, margin = 300) => AIRFIELDS.some((a) => distanceKm(a.at, p) < PLANE_RANGE_KM / 2 - margin);
   const atSea = (p: LngLat) => [p, ...[0, 90, 180, 270].map((b) => destination(p, b, 160))].every((q) => !isLand(q[0], q[1]));
@@ -400,7 +400,7 @@ export function startLive(host: LiveHost): void {
     s.loop = sound.voiceLoop(s.voice, s.trouble);
     calls++;
     sound.plot();
-    say(`${clock()} Z · ${s.name} has gone quiet in the storm.`);
+    say(`${clock()} GMT · ${s.name} has gone quiet in the storm.`);
   }
   function resolve(s: Ship, ok: boolean) {
     s.loop?.stop();
@@ -440,7 +440,7 @@ export function startLive(host: LiveHost): void {
     });
     flares.push(f);
     p.state = 'circling';
-    say(`${clock()} Z · ${s.name} can hear the ${p.home.name} plane and has fired a flare. Tap it!`);
+    say(`${clock()} GMT · ${s.name} can hear the ${p.home.name} plane and has fired a flare. Tap it!`);
     shout(s, NEAR.flare);
     sound.plot();
     // Bring it into view if it went up somewhere you are not looking.
@@ -460,7 +460,7 @@ export function startLive(host: LiveHost): void {
     douse(f);
     f.plane.state = 'out';
     f.plane.target = f.ship.pos;
-    say(`${clock()} Z · ${f.plane.home.name} plane has the flare in sight and is turning in.`);
+    say(`${clock()} GMT · ${f.plane.home.name} plane has the flare in sight and is turning in.`);
     sound.plot();
   }
 
@@ -474,7 +474,7 @@ export function startLive(host: LiveHost): void {
     }
     if (night.id === 'flare' && flare !== (t >= FLARE_FROM && t < FLARE_TO)) {
       flare = !flare;
-      say(flare ? `${clock()} Z · Solar flare. Every station north of ${FLARE_LAT}° has gone deaf.` : `${clock()} Z · The flare has passed. The northern stations can hear again.`);
+      say(flare ? `${clock()} GMT · Solar flare. Every station north of ${FLARE_LAT}° has gone deaf.` : `${clock()} GMT · The flare has passed. The northern stations can hear again.`);
       sound.plot();
     }
     // People you found on other nights say good evening.
@@ -513,7 +513,7 @@ export function startLive(host: LiveHost): void {
         if (s.battery! <= 0) {
           resolve(s, false);
           sound.transmit('lost');
-          say(`${clock()} Z · ${s.name}'s battery is gone. Nobody reached them.`);
+          say(`${clock()} GMT · ${s.name}'s battery is gone. Nobody reached them.`);
         }
       }
     }
@@ -523,7 +523,7 @@ export function startLive(host: LiveHost): void {
       douse(f);
       if (live) {
         sound.transmit('near');
-        say(`${clock()} Z · ${f.ship.name}'s flare has burned out. The ${f.plane.home.name} plane never saw it.`);
+        say(`${clock()} GMT · ${f.ship.name}'s flare has burned out. The ${f.plane.home.name} plane never saw it.`);
       }
       f.plane.state = 'back';
       f.plane.target = f.plane.home.at;
@@ -535,7 +535,7 @@ export function startLive(host: LiveHost): void {
           // Only a plane that is coming their way: an engine heard is a flare promised.
           if (s.heard || Math.max(distanceKm(s.pos, p.pos), distanceKm(s.pos, p.target)) > EAR_KM * host.leniency) continue;
           s.heard = true;
-          say(`${clock()} Z · ${s.name}: "I can hear an engine!"`);
+          say(`${clock()} GMT · ${s.name}: "I can hear the plane!"`);
           shout(s, NEAR.engine);
         }
       }
@@ -543,7 +543,7 @@ export function startLive(host: LiveHost): void {
       const dark = inStorm(p.pos);
       if (dark !== !!p.dark) {
         p.dark = dark;
-        if (p.state === 'out') say(`${clock()} Z · ${p.home.name} plane ${dark ? 'has flown into the storm. No contact.' : 'is through the storm.'}`);
+        if (p.state === 'out') say(`${clock()} GMT · ${p.home.name} plane ${dark ? 'has flown into the storm. No contact.' : 'is through the storm.'}`);
       }
       const go = PLANE_KMH * hours * (dark ? STORM_DRAG : 1);
       if (go < left) {
@@ -562,7 +562,7 @@ export function startLive(host: LiveHost): void {
         shout(found[0], NEAR.over);
         for (const s of found) {
           resolve(s, true);
-          say(`${clock()} Z · The ${p.home.name} plane has ${s.name} in sight. All safe.`);
+          say(`${clock()} GMT · The ${p.home.name} plane has ${s.name} in sight. All safe.`);
         }
         sound.transmit('fix');
       } else {
@@ -576,7 +576,7 @@ export function startLive(host: LiveHost): void {
           continue;
         }
         sound.transmit('near');
-        say(`${clock()} Z · ${p.home.name} plane: nothing here.${near && near.km < 1500 ? ` Something faint, maybe ${fmtKm(Math.round(near.km / 50) * 50)} off.` : ''}`);
+        say(`${clock()} GMT · ${p.home.name} plane: nothing here.${near && near.km < 1500 ? ` Something faint, maybe ${fmtKm(Math.round(near.km / 50) * 50)} off.` : ''}`);
       }
       p.state = 'back';
       p.target = p.home.at;
@@ -667,7 +667,7 @@ export function startLive(host: LiveHost): void {
   let lastCalls = '';
   let lastSend = '';
   function hud() {
-    $('#lv-clock').textContent = `${clock()} Z`;
+    $('#lv-clock').textContent = `${clock()} GMT`;
     // Stations round the back of the globe are hidden, so they cannot be seen or clicked through it.
     const centre = view.map.getCenter();
     markers.forEach((m, i) => {
@@ -773,7 +773,7 @@ export function startLive(host: LiveHost): void {
     const turned = p.state === 'out';
     p.state = 'out';
     p.target = mark;
-    say(`${clock()} Z · ${p.home.name} plane ${turned ? 'turning for the new mark' : 'is away'}.`);
+    say(`${clock()} GMT · ${p.home.name} plane ${turned ? 'turning for the new mark' : 'is away'}.`);
     mark = null;
     view.setPin(null);
     sound.plot();

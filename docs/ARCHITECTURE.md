@@ -34,7 +34,7 @@ Chapter { n, title, day, script[], tools[], places[], truth, grade, outcome, req
 - `requires` gates one chapter on one chapter of another case. This is what
   threads cases together.
 - `places` are what the instruments can start from. A chapter can list a position
-  the player fixed elsewhere (e.g. "Garuda's storm fix") as a place.
+  the player fixed elsewhere (e.g. "Kingfisher's storm fix") as a place.
 
 ## Why the clues are always solvable
 
@@ -49,8 +49,8 @@ first, including the ones shared between cases, and computes every clue from the
 
 The instruments in `map.ts` draw with the same functions from `geo.ts`, so plotted
 lines pass through the true position by construction. Cross-case clues work the
-same way: Dhruva Drift chapter 2's sextant reading is computed at the sunrise minute
-spoken in Samudra Tara chapter 2.
+same way: Himadri Drift chapter 2's sextant reading is computed at the sunrise minute
+spoken in Malabar Star chapter 2.
 
 ## Persona
 
@@ -129,9 +129,10 @@ single-story version (`dead-reckoning:v1`) are migrated on first load.
 | --- | --- |
 | `geo.ts` | Pure maths, no DOM. Great-circle distance/bearing/destination, antimeridian splitting, sun position and altitude, the day/night polygon, sunrise/sunset search. |
 | `story.ts` | Cases, the signal format, grading. Pure data and functions. |
-| `map.ts` | `StoryMap` wraps MapLibre: globe projection, GeoJSON layers for plots / day-night line / subsolar point / error line, DOM markers. |
+| `map.ts` | `StoryMap` wraps MapLibre: globe projection, GeoJSON layers for plots / day-night line / subsolar point / error line / the path someone has travelled, DOM markers. |
+| `guide.ts` | The Guide panel (steps, converter, word meanings), the first-run walkthrough, and `gloss()`, which underlines those words in the logbook. Talks to `main.ts` through four callbacks. |
 | `main.ts` | Wires the DOM to the above. Owns all mutable state. |
-| `sound.ts` | Web Audio. A master gain (mute) feeds two faders: voices, and static/beeps. Plays recordings, falls back to synthetic chatter. |
+| `sound.ts` | Web Audio. A master gain (mute) feeds two faders: voices, and static/beeps. Plays recordings, falls back to synthetic chatter. Narration is a recording filed under the label `NARRATOR` and played without the radio clicks; a narrator line with no recording is silent. |
 | `voicekey.ts` | Hash of speaker label + text: the file name of a recording. |
 | `voiceparts.ts` | The templates that break a run-time line into recorded pieces. Shared by the game and the recording tool. |
 | `voices.gen.ts` | Generated: every recording's key and length in seconds. |

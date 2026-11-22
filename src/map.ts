@@ -13,13 +13,30 @@ import {
   sunPosition,
   type LngLat,
 } from './geo';
-import type { Chapter, Place } from './story';
+import type { Chapter, Craft, Place } from './story';
 
 maplibregl.setWorkerUrl(workerUrl);
 
 export type Plot =
   | { id: string; kind: 'bearing'; label: string; fromId: string; from: LngLat; deg: number }
   | { id: string; kind: 'ring'; label: string; center: LngLat; km: number };
+
+/** A point on the way someone has come: a start, a stop, or an earlier position. */
+export interface TrailPoint {
+  at: LngLat;
+  name?: string;
+}
+
+/** Small drawings for the true-position marker, on a 24-unit grid. */
+const CRAFT: Record<Craft, string> = {
+  plane: '<path class="solid" d="M12 2l1.5 7 8.5 4v2l-8.5-2-.5 6 3 2v1l-4-1-4 1v-1l3-2-.5-6L2 15v-2l8.5-4z"/>',
+  boat: '<path d="M12 3v12M12 4l6 10h-6M11 6l-5 8h5"/><path class="solid" d="M3 16h18l-3 4H6z"/>',
+  camp: '<path d="M12 4l9 15H3zM12 4v3"/><path class="solid" d="M12 12l2.6 7H9.4z"/>',
+  balloon: '<circle cx="12" cy="9" r="6.5"/><path d="M8 14.2l2.4 4.8M16 14.2L13.6 19M12 2.5v13"/><path class="solid" d="M10 19h4v3h-4z"/>',
+  buoy: '<path d="M12 2v5M9 7h6l2 9H7zM3 19q4.5-3 9 0t9 0"/><circle class="solid" cx="12" cy="3" r="1.4"/>',
+  mast: '<path d="M12 5L7 21M12 5l5 16M9.4 13h5.2M8.2 17.5h7.6M7.5 7.5Q5 5 7.5 2.5M16.5 7.5Q19 5 16.5 2.5"/><circle class="solid" cx="12" cy="5" r="1.5"/>',
+  home: '<path d="M3 11.5L12 4l9 7.5M6 10v10h12V10"/><path class="solid" d="M10.5 20v-5h3v5z"/>',
+};
 
 export const PLOT_COLORS = ['#5ee6d0', '#ffb547', '#c9a0ff', '#ff8fa3', '#8fd3ff', '#d6f36b'];
 
@@ -39,6 +56,7 @@ export class StoryMap {
   private placeMarkers: maplibregl.Marker[] = [];
   private pin: maplibregl.Marker;
   private truth: maplibregl.Marker;
+  private trail: TrailPoint[] = [];
 
   constructor(container: HTMLElement) {
     this.map = new maplibregl.Map({
@@ -65,7 +83,7 @@ export class StoryMap {
     });
     const truthEl = document.createElement('div');
     truthEl.className = 'truth';
-    truthEl.innerHTML = '<span class="truth-dot"></span><span class="m-label">Kestrel</span>';
+    truthEl.innerHTML = '<span class="truth-dot"></span><span class="m-label">true position</span>';
     this.truth = new maplibregl.Marker({ element: truthEl, anchor: 'center' });
 
     this.map.on('click', (e) => {
@@ -88,7 +106,7 @@ export class StoryMap {
       'fog-ground-blend': 0.9,
       'atmosphere-blend': ['interpolate', ['linear'], ['zoom'], 0, 1, 5, 1, 7, 0],
     });
-    for (const id of ['night', 'terminator', 'subsolar', 'plots', 'error']) {
+    for (const id of ['night', 'terminator', 'subsolar', 'trail', 'trail-pts', 'plots', 'error']) {
       m.addSource(id, { type: 'geojson', data: empty() });
     }
     m.addLayer({
@@ -108,6 +126,33 @@ export class StoryMap {
       type: 'line',
       source: 'terminator',
       paint: { 'line-color': '#ffcf6b', 'line-width': 2.2 },
+    });
+    m.addLayer({
+      id: 'trail',
+      type: 'line',
+      source: 'trail',
+      layout: { 'line-cap': 'round', 'line-join': 'round' },
+      paint: { 'line-color': '#ffd9a0', 'line-width': 2.2, 'line-opacity': 0.8, 'line-dasharray': [0.6, 2] },
+    });
+    m.addLayer({
+      id: 'trail-pts',
+      type: 'circle',
+      source: 'trail-pts',
+      paint: { 'circle-radius': 3.6, 'circle-color': '#0b0e18', 'circle-stroke-color': '#ffd9a0', 'circle-stroke-width': 1.6 },
+    });
+    m.addLayer({
+      id: 'trail-labels',
+      type: 'symbol',
+      source: 'trail-pts',
+      layout: {
+        'text-field': ['get', 'name'],
+        'text-font': ['Noto Sans Regular'],
+        'text-size': 11.5,
+        'text-anchor': 'top',
+        'text-offset': [0, 0.6],
+        'text-optional': true,
+      },
+      paint: { 'text-color': '#c9cede', 'text-halo-color': '#05070f', 'text-halo-width': 1.6 },
     });
     m.addLayer({
       id: 'plots-glow',
@@ -172,16 +217,29 @@ export class StoryMap {
     this.set('error', empty());
     this.setPlots([]);
     this.setSun(null);
+    this.setTrail([]);
     this.pinEnabled = false;
   }
 
   // -------------------------------------------------------------- chapter
-  async setChapter(ch: Chapter) {
+  async setChapter(ch: Chapter, trail: TrailPoint[] = []) {
     await this.ready;
     this.clear();
+    this.setTrail(trail);
     this.pinEnabled = true;
     this.showPlaces(ch.places);
     this.map.flyTo({ center: ch.view.center, zoom: this.fitZoom(ch.view.zoom), duration: 2200, padding: this.padding() });
+  }
+
+  /** The way they have come so far: a dotted line through each known point, in order. */
+  setTrail(points: TrailPoint[]) {
+    this.trail = points;
+    const legs = points.slice(1).flatMap((p, i) => splitAntimeridian(greatCircle(points[i].at, p.at, 48)));
+    this.set('trail', legs.length ? multiLine(legs) : empty());
+    this.set('trail-pts', {
+      type: 'FeatureCollection',
+      features: points.map((p) => ({ type: 'Feature', properties: { name: p.name ?? '' }, geometry: { type: 'Point', coordinates: p.at } })),
+    });
   }
 
   /** Replace the station / place markers. */
@@ -244,10 +302,17 @@ export class StoryMap {
   }
 
   // -------------------------------------------------------------- reveal
-  reveal(truth: LngLat, guess: LngLat, km: number) {
+  reveal(truth: LngLat, guess: LngLat, km: number, what?: { craft?: Craft; name: string }) {
     this.pinEnabled = false;
     this.pin.setDraggable(false);
+    // Show what was actually out there: a plane, a boat, a camp on the ice.
+    const el = this.truth.getElement();
+    el.querySelector('.truth-dot')!.innerHTML = what?.craft ? `<svg viewBox="0 0 24 24" aria-hidden="true">${CRAFT[what.craft]}</svg>` : '';
+    el.classList.toggle('has-craft', !!what?.craft);
+    el.querySelector('.m-label')!.textContent = what?.name ?? 'true position';
     this.truth.setLngLat(truth).addTo(this.map);
+    // The path now reaches where they really were.
+    if (this.trail.length) this.setTrail([...this.trail, { at: truth }]);
     this.set('error', multiLine(splitAntimeridian(greatCircle(guess, truth, 48)), { label: `${fmtKm(km)} off` }));
     const mid = greatCircle(guess, truth, 2)[1];
     const span = Math.max(km * 4, 2600);
