@@ -173,6 +173,26 @@ function loadSave(): Save {
 }
 let save = loadSave();
 rebuildUniverse();
+/**
+ * Lines another case will ask for go into the notebook by themselves. This also catches up a
+ * player who heard them before that was so: every such line in a chapter they have finished.
+ */
+function keepNotes() {
+  let added = false;
+  for (const s of universe)
+    s.chapters.forEach((c) => {
+      if (!save.stories[s.id]?.results[c.n - 1]) return;
+      c.script.forEach((l, i) => {
+        const key = `${s.id}:${c.n}:${i}`;
+        if (!l.keep || save.pins.some((p) => p.key === key && p.text === l.text)) return;
+        save.pins = save.pins.filter((p) => p.key !== key);
+        save.pins.push({ key, src: `${s.title} · ch ${c.n}`, label: l.label ?? '', text: l.text });
+        added = true;
+      });
+    });
+  if (added) persist();
+}
+keepNotes();
 function persist() {
   try {
     localStorage.setItem(KEY, JSON.stringify(save));
@@ -297,6 +317,7 @@ $('#erase-btn').addEventListener('click', () => {
 // ------------------------------------------------------------------ the board
 function showBoard() {
   sound.hush();
+  sound.setScene(null);
   setPhase('board');
   $('#ending').hidden = true;
   clearTimeout(revealTimer);
@@ -612,6 +633,7 @@ function startChapter(i: number) {
   setPhase('play');
   setPanel('story');
   sound.setBed(true);
+  sound.setScene(chapter.scene ?? null);
   view.setChapter(chapter, trailTo(i));
   setupDesk();
   // The very first call waits while a newcomer is shown round the screen.
@@ -714,6 +736,13 @@ function putLine(idx: number) {
   const box = $('#script');
   const l = chapter.script[idx];
   // The text must match too: a pin made before the script changed belongs to another line.
+  // A line another case will need is noted down for the player as it is heard.
+  if (l.keep && story.id !== 'watch' && !save.pins.some((p) => p.key === pinKey(idx) && p.text === l.text)) {
+    save.pins = save.pins.filter((p) => p.key !== pinKey(idx));
+    save.pins.push({ key: pinKey(idx), src: `${story.title} · ch ${chapter.n}`, label: l.label ?? '', text: l.text });
+    persist();
+    renderNotebook();
+  }
   const pinned = save.pins.some((p) => p.key === pinKey(idx) && p.text === l.text);
   const pinBtn =
     l.who === 'narrator'
@@ -1079,6 +1108,16 @@ function showEnding(justClosed: boolean) {
       return `<li class="v-${r?.grade ?? 'lost'}"><span>${c.n}. ${esc(c.title)}</span><b>${r ? fmtKm(r.km) : '—'}</b><i>${r ? GRADE_LABEL[r.grade] : ''}</i></li>`;
     })
     .join('');
+  // The whole case, to read again: later cases lean on things said in earlier ones.
+  $<HTMLDetailsElement>('#end-file-wrap').open = false;
+  $('#end-file').innerHTML = story.chapters
+    .map((c, i) => {
+      const r = p.results[i];
+      const before = i > 0 ? p.results[i - 1] : undefined;
+      const said = c.script.map((l) => `<p class="line line-${l.who}">${l.label ? `<span class="who">${esc(youLabel(l))}</span>` : ''}${esc(l.text)}</p>`).join('');
+      return `<h3>${c.n}. ${esc(c.title)} <span>${esc(c.dateLabel)}</span></h3>${c.recap && before ? `<p class="line line-narrator recap">${esc(c.recap[before.grade])}</p>` : ''}${said}${r ? `<p class="line line-narrator outcome">${esc(c.outcome[r.grade])}</p>` : ''}`;
+    })
+    .join('');
   const opened = justClosed ? universe.filter((s) => s.unlockAfter.includes(story.id) && isUnlocked(s)) : [];
   $('#end-new').textContent = opened.length ? `New on the board: ${opened.map((s) => s.title).join(', ')}.` : '';
   // Someone else's signal: offer to send them the result.
@@ -1088,6 +1127,18 @@ function showEnding(justClosed: boolean) {
   idleGlobe(0);
   // A case that follows someone across the map ends by showing the whole way they came.
   const ended = story;
+  // The narrator reads the ending, a paragraph at a time.
+  const aloud = end.text.map((text): Line => ({ who: 'narrator', text }));
+  sound.preload(aloud);
+  let para = 0;
+  const read = () => {
+    if (phase() !== 'ending' || story !== ended) return;
+    if (sound.talking()) return void (revealTimer = window.setTimeout(read, 150));
+    if (para >= aloud.length) return;
+    const secs = sound.line('narrator', '', aloud[para++].text);
+    revealTimer = window.setTimeout(read, secs ? secs * 1000 + 350 : 0);
+  };
+  revealTimer = window.setTimeout(read, 900);
   if (story.track) void view.ready.then(() => phase() === 'ending' && story === ended && view.setTrail(trailTo(ended.chapters.length)));
 }
 $('#end-btn').addEventListener('click', showBoard);

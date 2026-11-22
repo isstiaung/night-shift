@@ -198,8 +198,92 @@ export function preload(lines: { who: string; label?: string; text: string; as?:
 /** The output of the chatter being played now, so it can be cut short. */
 let chatter: GainNode | null = null;
 
+/** What is heard behind a caller while they speak. Set per chapter; null for none. */
+export type Scene = 'cockpit' | 'cockpit-alarm' | 'storm' | 'glide';
+let scene: Scene | null = null;
+export function setScene(s: Scene | null) {
+  scene = s;
+}
+/** How loud the place is under the voice. Low: it is there to be felt, and the words come first. */
+const BED = 0.085;
+
+/**
+ * The place a caller is calling from, for as long as they are speaking: an engine drone,
+ * rushing air, a cockpit alarm. It comes over the same radio, so it is band-limited the same
+ * way, and it follows the static fader rather than the voice one.
+ */
+function ambience(kind: Scene, from: number, to: number): GainNode | null {
+  if (!ctx || !fxBus) return null;
+  const c = ctx;
+  const out = c.createGain();
+  out.gain.setValueAtTime(0, from);
+  out.gain.linearRampToValueAtTime(BED, from + 0.3);
+  out.gain.setValueAtTime(BED, to);
+  out.gain.linearRampToValueAtTime(0, to + 0.6);
+  const hp = c.createBiquadFilter();
+  hp.type = 'highpass';
+  hp.frequency.value = 300;
+  const lp = c.createBiquadFilter();
+  lp.type = 'lowpass';
+  lp.frequency.value = 3000;
+  hp.connect(lp).connect(out).connect(fxBus);
+  const end = to + 0.7;
+  const run = (n: AudioScheduledSourceNode) => (n.start(from), n.stop(end));
+  const part = (level: number) => {
+    const g = c.createGain();
+    g.gain.value = level;
+    g.connect(hp);
+    return g;
+  };
+  if (kind !== 'glide') {
+    // A single engine: a fundamental and its octave, a little apart so they beat.
+    for (const [f, level] of [[92, 0.55], [185.5, 0.22], [277, 0.1]] as const) {
+      const o = c.createOscillator();
+      o.type = 'sawtooth';
+      o.frequency.value = f;
+      o.connect(part(level));
+      run(o);
+    }
+  }
+  // Air: steady in a cockpit, loud and gusting in a storm, the only sound in a glide.
+  const air = c.createBufferSource();
+  air.buffer = noiseBuffer(c, 2);
+  air.loop = true;
+  const tone = c.createBiquadFilter();
+  tone.type = 'bandpass';
+  tone.frequency.value = kind === 'glide' ? 950 : kind === 'storm' ? 620 : 480;
+  tone.Q.value = 0.6;
+  const airLevel = part(kind === 'storm' ? 0.95 : kind === 'glide' ? 0.75 : 0.3);
+  air.connect(tone).connect(airLevel);
+  run(air);
+  if (kind === 'storm' || kind === 'glide') {
+    const gust = c.createOscillator();
+    gust.frequency.value = kind === 'storm' ? 0.45 : 0.2;
+    const depth = c.createGain();
+    depth.gain.value = airLevel.gain.value * 0.45;
+    gust.connect(depth).connect(airLevel.gain);
+    run(gust);
+  }
+  if (kind === 'cockpit-alarm' || kind === 'glide') {
+    // A warning tone, on and off about twice a second.
+    const beep = c.createOscillator();
+    beep.frequency.value = 1250;
+    const gate = part(0.07);
+    const pulse = c.createOscillator();
+    pulse.type = 'square';
+    pulse.frequency.value = 2.2;
+    const swing = c.createGain();
+    swing.gain.value = 0.07;
+    pulse.connect(swing).connect(gate.gain);
+    beep.connect(gate);
+    run(beep);
+    run(pulse);
+  }
+  return out;
+}
+
 /** The recordings on air now, if any. `turn` goes up whenever they are cut off or replaced. */
-let speaking: { srcs: AudioBufferSourceNode[]; gain: GainNode } | null = null;
+let speaking: { srcs: AudioBufferSourceNode[]; gain: GainNode; bed?: GainNode | null } | null = null;
 let turn = 0;
 /** Until when (audio clock) a recording holds the floor, counting the time it takes to load. */
 let floorUntil = 0;
@@ -220,13 +304,17 @@ export function hush() {
     chatter = null;
   }
   if (!ctx || !speaking) return;
-  const { srcs, gain } = speaking;
+  const { srcs, gain, bed } = speaking;
   speaking = null;
   gain.gain.setTargetAtTime(0, ctx.currentTime, 0.03);
+  if (bed) {
+    bed.gain.cancelScheduledValues(ctx.currentTime);
+    bed.gain.setTargetAtTime(0, ctx.currentTime, 0.05);
+  }
   for (const src of srcs) src.stop(ctx.currentTime + 0.2);
 }
 
-function speak(rec: { keys: string[]; gaps: number[]; seconds: number }, onAir = true) {
+function speak(rec: { keys: string[]; gaps: number[]; seconds: number }, onAir = true, where: Scene | null = null) {
   if (!ctx || !voiceBus) return;
   hush();
   const mine = turn;
@@ -246,6 +334,7 @@ function speak(rec: { keys: string[]; gaps: number[]; seconds: number }, onAir =
     gain.gain.value = 0.9;
     gain.connect(voiceBus);
     let t = ctx.currentTime + 0.06;
+    const from = t;
     const srcs = bufs.map((buf, i) => {
       const src = ctx!.createBufferSource();
       src.buffer = buf;
@@ -262,7 +351,7 @@ function speak(rec: { keys: string[]; gaps: number[]; seconds: number }, onAir =
       speaking = null;
       if (onAir) squelch(ctx.currentTime + 0.03, 0.11, 0.1);
     };
-    speaking = { srcs, gain };
+    speaking = { srcs, gain, bed: where ? ambience(where, from - 0.15, t) : null };
   });
 }
 
@@ -275,7 +364,8 @@ export function line(who: string, label: string, text: string, as?: string): num
   if (!ctx || !voiceBus || !enabled) return 0;
   const rec = levels.voice > 0 ? recording(who, label, text, as) : null;
   if (rec) {
-    speak(rec, who !== 'narrator');
+    // The place they are calling from is heard under the caller, not under a station or the narrator.
+    speak(rec, who !== 'narrator', who === 'voice' ? scene : null);
     return rec.seconds + 0.3;
   }
   // Narration without a recording is read, not heard.

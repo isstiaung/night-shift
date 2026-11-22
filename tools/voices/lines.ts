@@ -33,6 +33,13 @@ for (const s of stories)
     // The narrator also opens a chapter with how the last one went, and closes it with what happened.
     for (const t of [...Object.values(c.recap ?? {}), ...Object.values(c.outcome)]) add(NARRATOR, t);
   }
+// Every ending a case can reach, read by the narrator.
+const GRADES = ['fix', 'near', 'lost'] as const;
+for (const s of stories) {
+  const n = s.chapters.length;
+  for (let k = 0; k < 3 ** n; k++)
+    for (const t of s.ending(Array.from({ length: n }, (_, i) => GRADES[Math.floor(k / 3 ** i) % 3])).text) add(NARRATOR, t);
+}
 // What the player can ask in The Watch.
 for (const text of allAsks()) for (const v of YOUR_VOICES) add(`YOU~${v}`, text);
 // The phrases, digits and station names that run-time lines are joined from, per voice.

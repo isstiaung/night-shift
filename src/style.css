@@ -2292,3 +2292,39 @@ button.term:focus-visible {
   fill: #ffd1d2;
   stroke: #1a0507;
 }
+
+/* ---------------------------------------------------------- a finished case, to read again */
+.end-file {
+  max-width: 560px;
+  margin-top: 6px;
+}
+.end-file summary {
+  width: max-content;
+  padding: 6px 0;
+  color: var(--amber);
+  font: 500 14px var(--sans);
+  cursor: pointer;
+}
+.end-file summary:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+.end-file > div {
+  max-height: 46vh;
+  margin-top: 8px;
+  padding: 4px 18px 14px;
+  overflow-y: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: rgba(10, 13, 22, 0.94);
+}
+.end-file h3 {
+  margin: 20px 0 8px;
+  font: italic 400 21px var(--serif);
+}
+.end-file h3 span {
+  margin-left: 8px;
+  font: 12px var(--sans);
+  color: var(--ink-3);
+}

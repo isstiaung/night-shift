@@ -25,6 +25,8 @@ export interface Line {
   who: 'voice' | 'you' | 'station' | 'narrator' | 'ghost';
   label?: string;
   text: string;
+  /** Something another case will need: it goes into the notebook by itself when it is heard. */
+  keep?: boolean;
   /** Which recorded voice says a line joined from pieces (see voiceparts.ts). */
   as?: string;
 }
@@ -41,6 +43,8 @@ export interface Chapter {
   tools: Tool[];
   places: Place[];
   truth: LngLat;
+  /** What can be heard behind the caller when they speak: an engine, an alarm, the wind. */
+  scene?: 'cockpit' | 'cockpit-alarm' | 'storm' | 'glide';
   /** Storms the chapter talks about, drawn on the map. */
   weather?: { at: LngLat; km: number; name: string }[];
   /** If this chapter is looking for something other than the case's usual craft. */
@@ -197,6 +201,7 @@ export function buildUniverse(persona: Persona = {}): Story[] {
   const ghostLine = (from: Place, them = 'her'): Line => ({
     who: 'station',
     label: from.name.toUpperCase(),
+    keep: true,
     text: `One more thing, and it is not ${them}. There is a second signal underneath, a voice reading numbers. Its bearing is ${brg(from.at, GHOST)} from us. Probably nothing.`,
   });
 
@@ -213,6 +218,7 @@ export function buildUniverse(persona: Persona = {}): Story[] {
       lesson:
         'A radio station can tell which <b>direction</b> a signal came from, but not how far. Plot two bearings and she is where the lines cross.',
       places: [REY, LIS, STJ],
+      scene: 'cockpit-alarm',
       via: [pl('bkk', 'Bangkok', [100.5, 13.75]), pl('mnl', 'Manila', [121.0, 14.6]), pl('tyo', 'Tokyo', [139.65, 35.68]), pl('adk', 'Adak', [-176.6, 51.9]), pl('anc', 'Anchorage', [-149.9, 61.22]), pl('ywg', 'Winnipeg', [-97.14, 49.9]), STJ],
       truth,
       fixName: 'Hornbill, mid-Atlantic',
@@ -370,6 +376,7 @@ export function buildUniverse(persona: Persona = {}): Story[] {
       via: [BOM],
       // Off the coast between her and Kochi. She is out to sea on the north-west side of it.
       weather: [{ at: [74.0, 12.3], km: 330, name: 'Cyclone' }],
+      scene: 'storm',
       truth,
       fixName: 'Hornbill, in the storm',
       view: { center: [76, 14], zoom: 3.3 },
@@ -409,6 +416,8 @@ export function buildUniverse(persona: Persona = {}): Story[] {
       tools: ['bearing', 'sun', 'ring'],
       places: [mle, COK, PBL],
       via: [mle],
+      // The engine has stopped: wind over the airframe, and an alarm.
+      scene: 'glide',
       truth,
       fixName: 'Hornbill, in the water',
       view: { center: [76, 8], zoom: 3.6 },
@@ -485,7 +494,7 @@ export function buildUniverse(persona: Persona = {}): Story[] {
         { who: 'voice', label: 'CORAL STAR', text: 'No engine. No steering. We are a cork. The current has us, and I cannot tell you how fast.' },
         { who: 'station', label: 'ANDAMAN RADIO', text: `We hear her, just. Bearing ${brg(PBL.at, MARG_2, 1)}. This is Anjali on the Andaman desk. Tell her the islands are with her.` },
         ghostLine(PBL),
-        { who: 'voice', label: 'CORAL STAR', text: `One thing I can give you exactly. Sunrise. The top edge of the sun cleared the horizon at ${hhmm(MARG_2_SUNRISE)} GMT. I have timed more sunrises than you have had breakfasts.` },
+        { who: 'voice', label: 'CORAL STAR', keep: true, text: `One thing I can give you exactly. Sunrise. The top edge of the sun cleared the horizon at ${hhmm(MARG_2_SUNRISE)} GMT. I have timed more sunrises than you have had breakfasts.` },
         { who: 'narrator', text: 'You write the time down twice. You are not sure why. It feels like the kind of number that gets used again.' },
       ],
       outcome: {
@@ -646,7 +655,7 @@ export function buildUniverse(persona: Persona = {}): Story[] {
       day: utc(6, 27),
       dateLabel: '27 June · a quiet night',
       tools: ['bearing', 'ring', 'sun', 'sextant'],
-      lesson: 'Nobody is going to read you the numbers this time. They are in your <b>notebook</b>, or back in the cases where you first heard them.',
+      lesson: 'Nobody is going to read you the numbers this time. They are in your <b>notebook</b> (press N), under pinned radio traffic. A finished case can also be read again from its ending screen.',
       places: [LIS, PBL, LYR],
       truth: GHOST,
       craft: 'mast',

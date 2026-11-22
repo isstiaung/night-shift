@@ -5167,6 +5167,222 @@
    "seconds": 8.38,
    "text": "No engine. No steering. We are a cork. The current has us, and I cannot tell you how fast.",
    "heard": "No engine, no steering, we are a cork, the current has us and I cannot tell you how fast."
+  },
+  "3db3b97d": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 9.74,
+   "text": "They pull her out of the water that night, two hundred kilometres short of the runway she left from. She is on the radio before she is out of the survival blanket.",
+   "heard": "They pull her out of the water that night, two hundred kilometers short of the runway she left from. She is on the radio before she is out of the survival blanket."
+  },
+  "987a239d": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 0.992,
+   "seconds": 17.47,
+   "text": "\"All the way round,\" she says. \"You found me all the way round, with a pencil.\" A pause. \"My brother is on an ice floe with a dead beacon, and there is a boat that lost its mast in that storm. I gave them both your frequency. I hope that was all right.\"",
+   "heard": "all the way round, she says. You found me all the way round with a pencil, a pause. My brother is on an ice floor with a dead beacon, and there is a boat that lost its mast in that storm. I gave them both your frequency. I hope that was all right.\""
+  },
+  "a075597f": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 2.8,
+   "text": "They pull her out of the water a little before dawn.",
+   "heard": "They pull her out of the water a little before dawn."
+  },
+  "7a02eb91": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 0.996,
+   "seconds": 11.12,
+   "text": "You were not always right. But you were always there. She sends a photograph of the raft. On the back: \"I told some people about you. Expect calls.\"",
+   "heard": "You were not always right, but you were always there. She sends a photograph of the rafts. On the back, I told some people about you. Expect calls.\""
+  },
+  "ecc63ca9": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 0.845,
+   "seconds": 8.59,
+   "text": "A fishing boat finds her two days later, sunburnt and furious and alive, two hundred kilometres short of home.",
+   "heard": "A fishing boat finds her two days later, sunburnt and furious and alive, 200 kilometers short of home."
+  },
+  "35c487ed": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 0.995,
+   "seconds": 10.18,
+   "text": "A month on, a postcard reaches the radio club, addressed only to \"the night shift\". On the back, in block capitals: CHECK YOUR WORKING.",
+   "heard": "A month on, a postcard reaches the radio club, addressed only to the night shift. On the back, in block capitals, check, you're working."
+  },
+  "be50ab5e": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 8.73,
+   "text": "The Coral Star is towed into Mangaluru with her whale counts intact and her crew arguing about whose fault the mast was.",
+   "heard": "The coral star is towed into Mangaluru with her whale counts intact, and her crew arguing about whose fault the mast was."
+  },
+  "55b2301c": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 15.03,
+   "text": "Latha sends a chart of the Arabian Sea. Your three fixes are marked on it in red pencil, each with a small tick. Beside the last she has written: \"Anand says you found him too. Small world, for such a large one.\"",
+   "heard": "Latha sends a chart of the Arabian Sea. Your three fixes are marked on it in red pencil, each with a small tick. Beside the last she has written, Anand says you found him too. Small world for such a large one."
+  },
+  "9676d869": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 0.949,
+   "seconds": 7.94,
+   "text": "All four of the Coral Star’s crew come home. None of the credit is yours, and Latha makes sure you know it.",
+   "heard": "All four of the Koral Stars crew come home. None of the credit is yours and Lathamic sure you know it."
+  },
+  "6c88af9b": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 10.46,
+   "text": "She writes anyway. \"You were wrong at the end. You were right when it was dark and I needed someone to be. I have recommended you to nobody.\"",
+   "heard": "She writes anyway, you were wrong at the end, you were right when it was dark, and I needed someone to be. I have recommended you to nobody."
+  },
+  "af4bbbf1": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 0.995,
+   "seconds": 9.44,
+   "text": "The helicopter lifts them off a piece of ice the size of a tennis court. Tsering keeps the sextant. Anand keeps the empty pickle jar.",
+   "heard": "The helicopter lifts them off a piece of ice the size of a tennis court. Sering keeps the sextant, Anand keeps the empty pickle jar."
+  },
+  "262a6a3a": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 0.972,
+   "seconds": 10.8,
+   "text": "He calls once more, from the ship. \"There was another voice on our frequency, you know. Reading numbers. Tsering thinks it was counting us.\" He laughs. You do not.",
+   "heard": "He calls once more, from the ship, there was another voice on our frequency, you know, reading numbers, saying things it was counting us. He laughs, you do not."
+  },
+  "78f421be": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 7.12,
+   "text": "The icebreaker finds them in the end. Anand loses two toenails and none of his manners.",
+   "heard": "The icebreaker finds them in the end. Anand loses two toenails and none of his manners."
+  },
+  "eb5f96c9": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 4.34,
+   "text": "\"My sister says you are never wrong,\" he tells you. \"I intend to correct her.\"",
+   "heard": "My sister says you are never wrong. He tells you. I intend to correct her."
+  },
+  "42fb14d3": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 0.98,
+   "seconds": 11.94,
+   "text": "So now there are two of you: one on an atoll off Kerala, one on an island of your own, and around you both, the whole dark half of the world.",
+   "heard": "So now there are two of you, one on an atal of Kerala, one on an island of your own, and around you both, the whole dark half of the world."
+  },
+  "8bbdb2af": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 12.02,
+   "text": "The next night the frequency opens at the usual hour. Shanta reads you a bearing. Then a second voice comes up under the static, young and frightened, saying \"any station, any station\".",
+   "heard": "The next night, the frequency opens at the usual hour. Shanta reads you a bearing, then a second voice comes up under the static, young and frightened, saying, any station, any station."
+  },
+  "5e403c6f": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 0.97,
+   "text": "You pick up the pencil.",
+   "heard": "You pick up the pencil."
+  },
+  "3d71de2f": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 5.39,
+   "text": "Shanta does not give up on you. She has, she points out, nothing but time.",
+   "heard": "Shanta does not give up on you, she has, she points out, nothing but time."
+  },
+  "0da6e49f": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 0.954,
+   "seconds": 12.64,
+   "text": "The next night the frequency opens at the usual hour. She reads you a bearing, slowly, as if to a student. Then a second voice comes up under the static, saying \"any station, any station\".",
+   "heard": "The next night, the frequency opens at the usual hour. She reads you appearing slowly, as if to a student. Then a second voice comes up under the static, saying, Any station..."
+  },
+  "ed2c4601": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 6.8,
+   "text": "Kabir comes ashore in Esperance three days later with a sextant, a wet book and no balloon.",
+   "heard": "Kabir comes ashore in Esperance three days later with a sextant, a wet book and no balloon."
+  },
+  "92ccead6": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 13.41,
+   "text": "He writes to you both, care of a radio club and an atoll that is not on most maps. \"I am told there are two of you now. I should think the dark half of the world sleeps a little better for it.\"",
+   "heard": "He writes to you both, care of a radio club and an atoll that is not on most maps. I am told there are two of you now. I should think the dark half of the world sleeps a little better for it."
+  },
+  "424f5772": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 5.06,
+   "text": "Shanta reads it aloud on the air. Then she gives you a bearing. It is someone new.",
+   "heard": "Shanta reads it aloud on the air, then she gives you a bearing, it is someone new."
+  },
+  "41c4200e": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 5.93,
+   "text": "Kabir is fished out of the Southern Ocean a day late and entirely unbothered.",
+   "heard": "Kabir is fished out of the Southern Ocean a day late and entirely unbothered."
+  },
+  "b141753e": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 8.22,
+   "text": "\"You will get better,\" Shanta tells you afterwards. \"I did. It took eleven years.\" She gives you a bearing. It is someone new.",
+   "heard": "You will get better,\" Shanta tells you afterwards. I did. It took eleven years. She gives you a bearing. It is someone new."
   }
  }
 }
