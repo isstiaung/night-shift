@@ -28,3 +28,8 @@ dist-ssr
 
 # Voice tooling
 .venv-voices
+.env
+.env.*
+
+# Voice experiments: models, samples and test takes (large, local only)
+voicelab
