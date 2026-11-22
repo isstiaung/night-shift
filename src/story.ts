@@ -127,13 +127,13 @@ export const WHYS = [
   },
   {
     id: 'sea',
-    label: 'Thirty years at sea; houses keep too still',
+    label: 'I spent thirty years at sea, and houses keep too still',
     opening: 'Night shift. You volunteer on the distress radio because you spent thirty years at sea and cannot get used to a house that keeps still.',
     halima: 'You were a sailor. I can hear it in the way you say "bearing". You say it like a promise.',
   },
   {
     id: 'lost',
-    label: 'Someone once called and nobody was listening',
+    label: 'someone once called and nobody was listening',
     opening: 'Night shift. You volunteer on the distress radio because once, a long time ago, somebody you knew called for help on a night when nobody was listening.',
     halima: 'I know why you listen. I listen for the same reason. We will not discuss it.',
   },

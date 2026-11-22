@@ -396,7 +396,7 @@ callsign.addEventListener('input', () => {
 });
 function renderProfile() {
   if (document.activeElement !== callsign) callsign.value = save.profile.callsign;
-  callsign.placeholder = 'choose one';
+  callsign.placeholder = 'choose one…';
   $<HTMLSelectElement>('#level').value = save.profile.level;
   $<HTMLSelectElement>('#home').value = save.profile.home;
   $<HTMLSelectElement>('#why').value = save.profile.why;
@@ -409,10 +409,10 @@ function renderProfile() {
   const sorted = results.map((r) => r.km).sort((a, b) => a - b);
   const median = sorted.length ? sorted[Math.floor(sorted.length / 2)] : null;
   $('#rank-name').textContent = RANKS[idx][1];
-  $('#rank-stats').textContent =
-    `${fixes} good ${fixes === 1 ? 'fix' : 'fixes'} · ${sent} ${sent === 1 ? 'transmission' : 'transmissions'}` +
-    (median !== null ? ` · typical error ${fmtKm(median)}` : '') +
-    (next ? ` · ${next[0] - fixes} more for ${next[1]}` : '');
+  $('#rank-stats').textContent = sent
+    ? `${fixes} good ${fixes === 1 ? 'fix' : 'fixes'} from ${sent} ${sent === 1 ? 'transmission' : 'transmissions'}.` + (median !== null ? ` Typical error ${fmtKm(median)}.` : '')
+    : 'No transmissions yet.';
+  $('#rank-next').textContent = next ? `${next[0] - fixes} more good ${next[0] - fixes === 1 ? 'fix' : 'fixes'} to ${next[1]}` : 'The highest rank there is';
   const span = next ? (fixes - RANKS[idx][0]) / (next[0] - RANKS[idx][0]) : 1;
   $('#rank-fill').style.width = `${Math.round(span * 100)}%`;
 }
@@ -438,10 +438,10 @@ $('#your-voice').addEventListener('change', (e) => {
 });
 
 $('#home').innerHTML =
-  '<option value="">Your window looks out on…</option>' +
+  '<option value="">choose a view…</option>' +
   HOMES.map((h) => `<option value="${h.id}">${esc(h.window)}</option>`).join('');
 $('#why').innerHTML =
-  '<option value="">Why the night shift?</option>' +
+  '<option value="">choose a reason…</option>' +
   WHYS.map((w) => `<option value="${w.id}">${esc(w.label)}</option>`).join('');
 // Persona choices are written into the story text, so the cases are rebuilt.
 for (const key of ['home', 'why'] as const) {

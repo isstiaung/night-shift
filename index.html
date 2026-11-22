@@ -86,27 +86,31 @@
     <!-- The board: case select -->
     <section class="board" id="board">
       <div class="profile" id="profile">
-        <div class="who-fields">
-          <label>Callsign <input id="callsign" maxlength="24" spellcheck="false" autocomplete="off" /></label>
-          <label>Level
+        <div class="standing">
+          <b id="rank-name"></b>
+          <p id="rank-stats"></p>
+          <div class="rank-bar" role="progressbar" aria-label="Progress to the next rank"><i id="rank-fill"></i></div>
+          <p class="rank-next" id="rank-next"></p>
+        </div>
+        <div class="about">
+          <label><span>My callsign is</span><input id="callsign" maxlength="24" spellcheck="false" autocomplete="off" /></label>
+          <label><span>My window looks out on</span><select id="home"></select></label>
+          <label><span>I take the night shift because</span><select id="why"></select></label>
+          <label><span>On the radio I have</span>
+            <select id="your-voice">
+              <option value="a">a woman’s voice</option>
+              <option value="b">a man’s voice</option>
+              <option value="off">no voice, only radio chatter</option>
+            </select>
+          </label>
+          <label><span>Score my fixes as</span>
             <select id="level">
-              <option value="apprentice">Apprentice · forgiving</option>
-              <option value="operator">Operator · standard</option>
-              <option value="veteran">Veteran · half the margin</option>
+              <option value="apprentice">an apprentice, with a wide margin</option>
+              <option value="operator">an operator, with the standard margin</option>
+              <option value="veteran">a veteran, with half the margin</option>
             </select>
           </label>
         </div>
-        <div class="persona">
-          <select id="home" aria-label="What your window looks out on"></select>
-          <select id="why" aria-label="Why you take the night shift"></select>
-          <select id="your-voice" aria-label="Your voice on the radio">
-            <option value="a">Your voice: a woman’s</option>
-            <option value="b">Your voice: a man’s</option>
-            <option value="off">Your voice: none, just radio chatter</option>
-          </select>
-        </div>
-        <div class="rank"><b id="rank-name"></b><span id="rank-stats"></span></div>
-        <div class="rank-bar"><i id="rank-fill"></i></div>
       </div>
       <p class="kicker">The board</p>
       <h2 class="board-title">Open frequencies</h2>
