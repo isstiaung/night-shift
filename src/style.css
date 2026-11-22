@@ -2184,3 +2184,19 @@ button.term:focus-visible {
   font: inherit;
   list-style: disc;
 }
+
+/* ---------------------------------------------------------- no WebGL */
+.no-gl {
+  max-width: 34em;
+  margin: 8px 0 18px;
+  padding: 14px 16px;
+  border: 1px solid var(--amber);
+  border-radius: 12px;
+  background: rgba(20, 15, 4, 0.9);
+  font-size: 15px;
+  line-height: 1.5;
+}
+.no-gl p {
+  margin: 6px 0 0;
+  color: var(--ink-2);
+}

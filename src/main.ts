@@ -210,7 +210,30 @@ const careerResults = () =>
   Object.entries(save.stories).flatMap(([id, p]) => (id === 'watch' || id === 'drill' ? [] : p.results.filter(Boolean)));
 
 // ------------------------------------------------------------------ session state
-const view = new StoryMap($('#map'));
+/**
+ * The globe needs WebGL. Without it nothing else can start, so say so on the title screen
+ * instead of leaving a button that does nothing.
+ */
+function noGlobe(why: unknown): never {
+  $('#no-gl').hidden = false;
+  document.querySelector<HTMLElement>('.title-actions')!.style.display = 'none';
+  throw new Error(`The globe could not start: ${why instanceof Error ? why.message : String(why)}`);
+}
+const canDraw = () => {
+  try {
+    const c = document.createElement('canvas');
+    return !!(c.getContext('webgl2') || c.getContext('webgl'));
+  } catch {
+    return false;
+  }
+};
+if (!canDraw()) noGlobe('WebGL is not available');
+let view: StoryMap;
+try {
+  view = new StoryMap($('#map'));
+} catch (e) {
+  noGlobe(e);
+}
 let story: Story = universe[0];
 let chapter: Chapter = story.chapters[0];
 let plots: Plot[] = [];
