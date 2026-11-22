@@ -2264,3 +2264,31 @@ button.term:focus-visible {
     font-size: 16px;
   }
 }
+
+/* ---------------------------------------------------------- lines near the poles, drawn by hand */
+.polar-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+.polar-overlay path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.polar-overlay text {
+  text-anchor: middle;
+  paint-order: stroke;
+  stroke: #05070f;
+  stroke-width: 3px;
+  font: 11.5px var(--sans);
+  fill: #c9cede;
+}
+.polar-overlay .polar-note {
+  font-size: 13px;
+  fill: #ffd1d2;
+  stroke: #1a0507;
+}

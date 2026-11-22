@@ -546,7 +546,7 @@ export function buildUniverse(persona: Persona = {}): Story[] {
       places: [LYR, DIK],
       truth: VEGA_1,
       fixName: 'Himadri camp, first shot',
-      view: { center: [50, 82], zoom: 2.7 },
+      view: { center: [50, 82], zoom: 1.5 },
       grade: [150, 450],
       script: [
         { who: 'narrator', text: 'Go back three nights, to the hours after the storm. A new voice, with a way of speaking you have been hearing all week. The signal is thin and clean, the way they are from high latitudes.' },
@@ -580,7 +580,7 @@ export function buildUniverse(persona: Persona = {}): Story[] {
       places: [LYR, DIK, pl('v1', 'Himadri camp, first shot', VEGA_1)],
       truth: VEGA_2,
       fixName: 'Himadri camp, second shot',
-      view: { center: [50, 82], zoom: 2.7 },
+      view: { center: [50, 82], zoom: 1.5 },
       grade: [150, 450],
       requires: { story: 'marguerite', chapter: 2, hint: 'Anand timed his shot by something said on another frequency. You hear it in The Coral Star, chapter 2.' },
       script: [
@@ -619,7 +619,7 @@ export function buildUniverse(persona: Persona = {}): Story[] {
       places: [LYR, DIK, pl('v2', 'Himadri camp, second shot', VEGA_2)],
       truth: VEGA_3,
       fixName: 'Himadri ice camp, 24 June',
-      view: { center: [60, 80], zoom: 2.4 },
+      view: { center: [60, 80], zoom: 1.5 },
       grade: [150, 450],
       script: [
         { who: 'narrator', text: 'A lead is a crack in sea ice wide enough to lose a tent in. One opened under Himadri camp at four in the morning. In the night the wind had swung round and taken the ice west, twice as fast as before.' },

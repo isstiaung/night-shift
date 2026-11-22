@@ -164,6 +164,22 @@ layers on the `boundary` data), not by name, and logs an error if it finds none.
 `voicelab/test/t10.mjs` and `t12.mjs` (not committed) are the checks used: one lists every base-map
 border still drawn inside the two regions at seven zoom levels, the other takes tinted screenshots.
 
+## Near the poles
+
+The map's layers are built from flat-map tiles, which stop at about 85 degrees of latitude. A GeoJSON
+line that goes nearer a pole is dragged down onto that circle and comes out as a false loop. Markers
+and clicks are not affected: they work at any latitude.
+
+So `map.ts` keeps anything past `CAP` (84.6 degrees) out of the map's layers and draws it itself, on
+an SVG laid over the canvas (`drawPolar`, run on every frame the map paints). That covers plotted
+bearing lines and rings, the path travelled, and the red line from a guess to the true position. A
+point is drawn only if projecting it to the screen and back returns the same place, which is how the
+far side of the globe is left out.
+
+The map also measures zoom at the centre's latitude, where a flat map is stretched by 1/cos(latitude).
+At 82 degrees north the same zoom number shows a seventh of the ground. The Arctic chapters' views
+are set with that in mind, and `reveal()` takes the stretch back out when it frames a result.
+
 ## Voices
 
 Radio lines are MP3s in `public/voice/`, recorded ahead of time by `tools/voices/` (see its README). `sound.line()` resolves a line in three steps:

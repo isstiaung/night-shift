@@ -50,6 +50,47 @@ const multiLine = (parts: LngLat[][], props: Record<string, unknown> = {}): GeoJ
   geometry: { type: 'MultiLineString', coordinates: parts },
 });
 
+/**
+ * The map's own layers are built from flat-map tiles, which stop at about 85 degrees. A line that
+ * goes nearer a pole is dragged down onto that circle and comes out as a false loop. So anything
+ * past CAP is kept out of those layers and drawn here instead, straight onto the screen.
+ */
+const CAP = 84.6;
+const polar = (p: LngLat) => Math.abs(p[1]) > CAP;
+/** The stretches of a line the map can draw itself. */
+function below(line: LngLat[]): LngLat[][] {
+  const out: LngLat[][] = [];
+  let run: LngLat[] = [];
+  for (const p of line) {
+    if (!polar(p)) run.push(p);
+    else if (run.length) (out.push(run), (run = []));
+  }
+  if (run.length) out.push(run);
+  return out.filter((r) => r.length > 1);
+}
+/** The stretches it cannot, each with the point either side so that the joins meet. */
+function above(line: LngLat[]): LngLat[][] {
+  const out: LngLat[][] = [];
+  let run: LngLat[] | null = null;
+  line.forEach((p, i) => {
+    if (polar(p)) {
+      if (!run) run = i > 0 ? [line[i - 1]] : [];
+      run.push(p);
+    } else if (run) {
+      run.push(p);
+      out.push(run);
+      run = null;
+    }
+  });
+  if (run) out.push(run);
+  return out;
+}
+interface PolarLine {
+  pts: LngLat[];
+  color: string;
+  style: 'plot' | 'trail' | 'error';
+}
+
 export class StoryMap {
   map: MLMap;
   ready: Promise<void>;
@@ -59,6 +100,11 @@ export class StoryMap {
   private pin: maplibregl.Marker;
   private truth: maplibregl.Marker;
   private trail: TrailPoint[] = [];
+  /** What has to be drawn by hand near the poles, by what put it there. */
+  private polarLines: Record<string, PolarLine[]> = {};
+  private polarDots: TrailPoint[] = [];
+  private polarNote: { at: LngLat; text: string } | null = null;
+  private overlay: SVGSVGElement;
 
   constructor(container: HTMLElement) {
     this.map = new maplibregl.Map({
@@ -89,6 +135,12 @@ export class StoryMap {
     truthEl.className = 'truth';
     truthEl.innerHTML = '<span class="truth-dot"></span><span class="m-label">true position</span>';
     this.truth = new maplibregl.Marker({ element: truthEl, anchor: 'center' });
+
+    this.overlay = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    this.overlay.setAttribute('class', 'polar-overlay');
+    this.overlay.setAttribute('aria-hidden', 'true');
+    this.map.getCanvasContainer().appendChild(this.overlay);
+    this.map.on('render', () => this.drawPolar());
 
     this.map.on('click', (e) => {
       if (!this.pinEnabled) return;
@@ -342,6 +394,8 @@ export class StoryMap {
     this.pin.setDraggable(true);
     this.truth.remove();
     this.set('error', empty());
+    this.polarLines.error = [];
+    this.polarNote = null;
     this.setPlots([]);
     this.setSun(null);
     this.setTrail([]);
@@ -375,12 +429,16 @@ export class StoryMap {
   /** The way they have come so far: a dotted line through each known point, in order. */
   setTrail(points: TrailPoint[]) {
     this.trail = points;
-    const legs = points.slice(1).flatMap((p, i) => splitAntimeridian(greatCircle(points[i].at, p.at, 48)));
+    const whole = points.slice(1).map((p, i) => greatCircle(points[i].at, p.at, 48));
+    const legs = whole.flatMap((l) => splitAntimeridian(l).flatMap(below));
     this.set('trail', legs.length ? multiLine(legs) : empty());
     this.set('trail-pts', {
       type: 'FeatureCollection',
-      features: points.map((p) => ({ type: 'Feature', properties: { name: p.name ?? '' }, geometry: { type: 'Point', coordinates: p.at } })),
+      features: points.filter((p) => !polar(p.at)).map((p) => ({ type: 'Feature', properties: { name: p.name ?? '' }, geometry: { type: 'Point', coordinates: p.at } })),
     });
+    this.polarLines.trail = whole.flatMap((l) => above(l).map((pts) => ({ pts, color: '', style: 'trail' as const })));
+    this.polarDots = points.filter((p) => polar(p.at));
+    this.drawPolar();
   }
 
   /** Replace the station / place markers. */
@@ -407,19 +465,70 @@ export class StoryMap {
 
   // -------------------------------------------------------------- instruments
   setPlots(plots: Plot[]) {
+    const high: PolarLine[] = [];
     const features = plots.map((p, i) => {
       const color = PLOT_COLORS[i % PLOT_COLORS.length];
       if (p.kind === 'bearing') {
         const line: LngLat[] = [];
         // Nearly to the far side of the world: a caller can be further off than any one hemisphere.
         for (let km = 0; km <= 19500; km += 100) line.push(destination(p.from, p.deg, km));
-        return multiLine(splitAntimeridian(line), { color });
+        high.push(...above(line).map((pts) => ({ pts, color, style: 'plot' as const })));
+        return multiLine(splitAntimeridian(line).flatMap(below), { color });
       }
       const ring: LngLat[] = [];
-      for (let b = 0; b <= 360; b += 2) ring.push(destination(p.center, b, p.km));
-      return multiLine(splitAntimeridian(ring), { color });
+      for (let b = 0; b <= 360; b += 1) ring.push(destination(p.center, b, p.km));
+      high.push(...above(ring).map((pts) => ({ pts, color, style: 'plot' as const })));
+      return multiLine(splitAntimeridian(ring).flatMap(below), { color });
     });
     this.set('plots', { type: 'FeatureCollection', features });
+    this.polarLines.plots = high;
+    this.drawPolar();
+  }
+
+  /** Draw by hand whatever lies too near a pole for the map's own layers. Runs on every frame the map paints. */
+  private drawPolar() {
+    const lines = Object.values(this.polarLines).flat();
+    if (!lines.length && !this.polarDots.length && !this.polarNote) {
+      if (this.overlay.childElementCount) this.overlay.replaceChildren();
+      return;
+    }
+    const m = this.map;
+    // On screen and on the near side of the globe: a point on the far side reads back as somewhere else.
+    const see = (p: LngLat): [number, number] | null => {
+      const s = m.project(p);
+      const back = m.unproject(s);
+      const dLng = Math.abs(((back.lng - p[0] + 540) % 360) - 180) * Math.cos((p[1] * Math.PI) / 180);
+      return Math.abs(back.lat - p[1]) < 0.4 && dLng < 0.4 ? [s.x, s.y] : null;
+    };
+    const path = (pts: LngLat[]) => {
+      let d = '';
+      let pen = false;
+      for (const p of pts) {
+        const s = see(p);
+        if (!s) pen = false;
+        else (d += `${pen ? 'L' : 'M'}${s[0].toFixed(1)} ${s[1].toFixed(1)}`), (pen = true);
+      }
+      return d;
+    };
+    let svg = '';
+    for (const l of lines) {
+      const d = path(l.pts);
+      if (!d) continue;
+      if (l.style === 'plot') svg += `<path d="${d}" stroke="${l.color}" stroke-width="9" opacity="0.16"/><path d="${d}" stroke="${l.color}" stroke-width="2"/>`;
+      else if (l.style === 'trail') svg += `<path d="${d}" stroke="#ffd9a0" stroke-width="2.2" opacity="0.8" stroke-dasharray="1.4 4.4"/>`;
+      else svg += `<path d="${d}" stroke="#ff5a5f" stroke-width="2.2" stroke-dasharray="1 4.4"/>`;
+    }
+    for (const dot of this.polarDots) {
+      const s = see(dot.at);
+      if (!s) continue;
+      svg += `<circle cx="${s[0].toFixed(1)}" cy="${s[1].toFixed(1)}" r="3.6" fill="#0b0e18" stroke="#ffd9a0" stroke-width="1.6"/>`;
+      if (dot.name) svg += `<text x="${s[0].toFixed(1)}" y="${(s[1] + 17).toFixed(1)}" class="polar-name">${dot.name.replace(/[<&]/g, '')}</text>`;
+    }
+    if (this.polarNote) {
+      const s = see(this.polarNote.at);
+      if (s) svg += `<text x="${s[0].toFixed(1)}" y="${(s[1] - 10).toFixed(1)}" class="polar-note">${this.polarNote.text.replace(/[<&]/g, '')}</text>`;
+    }
+    this.overlay.innerHTML = svg;
   }
 
   setSun(when: Date | null) {
@@ -454,12 +563,19 @@ export class StoryMap {
     this.truth.setLngLat(truth).addTo(this.map);
     // The path now reaches where they really were.
     if (this.trail.length) this.setTrail([...this.trail, { at: truth }]);
-    this.set('error', multiLine(splitAntimeridian(greatCircle(guess, truth, 48)), { label: `${fmtKm(km)} off` }));
+    const miss = greatCircle(guess, truth, 48);
     const mid = greatCircle(guess, truth, 2)[1];
+    const drawn = splitAntimeridian(miss).flatMap(below);
+    this.set('error', drawn.length ? multiLine(drawn, { label: polar(mid) ? '' : `${fmtKm(km)} off` }) : empty());
+    this.polarLines.error = above(miss).map((pts) => ({ pts, color: '', style: 'error' as const }));
+    this.polarNote = polar(mid) ? { at: mid, text: `${fmtKm(km)} off` } : null;
+    this.drawPolar();
     const span = Math.max(km * 4, 2600);
     this.map.flyTo({
       center: mid,
-      zoom: Math.max(1.4, Math.min(6, Math.log2(70450 / span))) - (innerWidth < 900 ? 0.6 : 0),
+      // The map measures zoom at the centre's latitude, where a flat map is stretched by 1/cos(latitude).
+      // Near a pole that is a factor of ten or more, so take it back out or the result is off the screen.
+      zoom: Math.max(0.6, Math.min(6, Math.log2(70450 / span)) + Math.log2(Math.max(0.03, Math.cos((Math.min(89, Math.abs(mid[1])) * Math.PI) / 180)))) - (innerWidth < 900 ? 0.6 : 0),
       duration: 1800,
       padding: this.padding(),
     });
