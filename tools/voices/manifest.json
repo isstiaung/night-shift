@@ -18,7 +18,7 @@
   "YOU~a": "aparna_en_companion",
   "YOU~b": "deven_en_conversation",
   "ANDAMAN RADIO": "ishita_en_customer",
-  "HORNBILL": "shreya_hi_conversational",
+  "HORNBILL": "shreya_hi_news",
   "CORAL STAR": "sanchita_en_insurance",
   "SHANTA": "zarina_en_conversation"
  },
@@ -2233,15 +2233,6 @@
    "text": "\"Hold south, two hours to the river.\" She finds the lights of Timbuktu exactly where you said they would be.",
    "heard": "holds out two hours to the river. She finds the lights of Timbuktu exactly where you said they would be."
   },
-  "64e3191b": {
-   "label": "NARRATOR",
-   "voice": "shubh_en_narration_gentle",
-   "model": "bulbul:v4-flash",
-   "score": 0.956,
-   "seconds": 6.78,
-   "text": "Close enough. She wanders a while in the dark, then picks up the Niger and follows it in.",
-   "heard": "close enough, she wanders while in the dark, then picks up the Niza and follows it in."
-  },
   "3ab76e61": {
    "label": "NARRATOR",
    "voice": "shubh_en_narration_gentle",
@@ -2278,15 +2269,6 @@
    "text": "Since Timbuktu she calls you “night shift”, as if it were your name. You have decided not to correct her.",
    "heard": "Since Timbuktu, she calls Unite Shift, as if it were your name. You have decided not to correct her."
   },
-  "5662de60": {
-   "label": "NARRATOR",
-   "voice": "shubh_en_narration_gentle",
-   "model": "bulbul:v4-flash",
-   "score": 0.987,
-   "seconds": 6.35,
-   "text": "Since the Niger she calls you “night shift”, as if it were your name, with a small pause before it.",
-   "heard": "Since the nighter, she calls you Night Shift, as if it were your name, with a small pause before it."
-  },
   "e7429543": {
    "label": "NARRATOR",
    "voice": "shubh_en_narration_gentle",
@@ -2322,15 +2304,6 @@
    "seconds": 7.82,
    "text": "You put her on the wrong side of the ring. She burns an hour of spare fuel finding the coast and lands in silence.",
    "heard": "You put her on the wrong side of the ring, she burns an hour spare fuel finding the coast and lands in silence."
-  },
-  "3f6f195c": {
-   "label": "NARRATOR",
-   "voice": "shubh_en_narration_gentle",
-   "model": "bulbul:v4-flash",
-   "score": 1.0,
-   "seconds": 19.93,
-   "text": "The Arabian Sea, in the week the monsoon arrives. Haze from the water to the top of the sky, and no station that can hear her through it. She left Muscat two hours ago and has been turning round cloud ever since. It is the middle of your day. The night shift is whatever hours the lost keep.",
-   "heard": "the Arabian Sea. In the week, the monsoon arrives, haze from the water to the top of the sky, and no station that can hear her through it. She left Muscat two hours ago and has been turning round cloud ever since. It is the middle of your day. The night shift is whatever hours the lost keep."
   },
   "bc2f20fe": {
    "label": "NARRATOR",
@@ -2566,15 +2539,6 @@
    "text": "\"No,\" Latha says, kindly. \"That would put us in a mountain range. Try again tomorrow, night shift.\"",
    "heard": "No, lata says, kindly. That would put us in a mountain range. Try again tomorrow, night shift."
   },
-  "5dc535a1": {
-   "label": "NARRATOR",
-   "voice": "shubh_en_narration_gentle",
-   "model": "bulbul:v4-flash",
-   "score": 0.997,
-   "seconds": 11.39,
-   "text": "They turned back for the coast and got eight hours out of the engine. Then the engine room flooded. She is calling on the emergency radio from the life raft now, and its battery is dying.",
-   "heard": "They turned back for the coast and got eight hours out of the engine. Then the engine room flooded. She is calling on the emergency radio from the life rafts now and its battery is dying."
-  },
   "18e633a4": {
    "label": "NARRATOR",
    "voice": "shubh_en_narration_gentle",
@@ -2647,15 +2611,6 @@
    "text": "The freighter found them late, passed over water and batteries, and could not hold a tow. Adrift again.",
    "heard": "The freighter found them late, passed over water and batteries and could not hold a toe, a drift again."
   },
-  "c550ec29": {
-   "label": "NARRATOR",
-   "voice": "shubh_en_narration_gentle",
-   "model": "bulbul:v4-flash",
-   "score": 0.965,
-   "seconds": 7.93,
-   "text": "No freighter came. Another day adrift. Latha has stopped rationing the batteries, because there is one left.",
-   "heard": "No freighter came, another day adrift. Latha has stopped re-sting the batteries, because there is one left."
-  },
   "21b6a049": {
    "label": "NARRATOR",
    "voice": "shubh_en_narration_gentle",
@@ -2673,15 +2628,6 @@
    "seconds": 14.33,
    "text": "Go back three nights, to the hours after the storm. A new voice, with a way of speaking you have been hearing all week. The signal is thin and clean, the way they are from high latitudes.",
    "heard": "Go back three nights to the hours after the storm. A new voice with a way of speaking you have been hearing all week. The signal is thin and clean, the way they are from high latitudes."
-  },
-  "e8ce7462": {
-   "label": "NARRATOR",
-   "voice": "shubh_en_narration_gentle",
-   "model": "bulbul:v4-flash",
-   "score": 0.985,
-   "seconds": 8.48,
-   "text": "Your position is a week’s ski from where his own rough sums put them. He decides to trust neither and shoot again tomorrow.",
-   "heard": "Your position is a weak ski from where his own rough sums put them. He decides to trust neither and shoot again tomorrow."
   },
   "319716fc": {
    "label": "NARRATOR",
@@ -2718,15 +2664,6 @@
    "seconds": 9.74,
    "text": "Close. He takes your figure, averages it with a guess, and gets the direction of drift right anyway. It is not a good direction.",
    "heard": "close. He takes your figure, averages it with a guess and gets the direction of drift right anyway. It is not a good direction."
-  },
-  "fdac8c32": {
-   "label": "NARRATOR",
-   "voice": "shubh_en_narration_gentle",
-   "model": "bulbul:v4-flash",
-   "score": 1.0,
-   "seconds": 18.2,
-   "text": "A lead is a crack in sea ice wide enough to lose a tent in. One opened under Himadri camp at four in the morning. In the night the wind had swung round and taken the ice west, twice as fast as before.",
-   "heard": "A lead is a crack in sea ice, wide enough to lose a tent in. One opened under Himadri camp at four in the morning. In the night, the wind had swung round and taken the ice west, twice as fast as before."
   },
   "8d781f8f": {
    "label": "NARRATOR",
@@ -2809,42 +2746,6 @@
    "text": "The voice, when it finally speaks in sentences, is a woman’s, dry and unhurried.",
    "heard": "The voice, when it finally speaks in sentences, is of woman's, dry and unhurried."
   },
-  "a9c1742a": {
-   "label": "NARRATOR",
-   "voice": "shubh_en_narration_gentle",
-   "model": "bulbul:v4-flash",
-   "score": 1.0,
-   "seconds": 6.11,
-   "text": "You found her. You said so on the air, and for a whole day there was no answer at all.",
-   "heard": "You found her, you said so on the air, and for a whole day, there was no answer at all."
-  },
-  "cd08d61f": {
-   "label": "NARRATOR",
-   "voice": "shubh_en_narration_gentle",
-   "model": "bulbul:v4-flash",
-   "score": 1.0,
-   "seconds": 5.37,
-   "text": "You nearly found her. You said so on the air, and for a whole day there was no answer at all.",
-   "heard": "You nearly found her, you said so on the air and for a whole day there was no answer at all."
-  },
-  "a03be840": {
-   "label": "NARRATOR",
-   "voice": "shubh_en_narration_gentle",
-   "model": "bulbul:v4-flash",
-   "score": 1.0,
-   "seconds": 5.08,
-   "text": "You did not find her, quite. She let you stew for a day before she answered.",
-   "heard": "You did not find her, quite. She let you stew for a day before she answered."
-  },
-  "d8b3406f": {
-   "label": "NARRATOR",
-   "voice": "shubh_en_narration_gentle",
-   "model": "bulbul:v4-flash",
-   "score": 1.0,
-   "seconds": 7.93,
-   "text": "\"South of Madagascar,\" Kabir says, pleased. \"I had hoped so. The high winds should carry me east from here. Should.\"",
-   "heard": "South of Madagascar, Kabir says, pleased. I had hoped so. The high winds should carry me east from here, should.\""
-  },
   "037f13c5": {
    "label": "NARRATOR",
    "voice": "shubh_en_narration_gentle",
@@ -2925,15 +2826,6 @@
    "seconds": 8.12,
    "text": "The balloon has a tear in it. Kabir has been navigating by his own sums since noon on the fifth, and says they are holding up.",
    "heard": "The balloon has a tear in it. Kabir has been navigating by his own sums since noon on the fifth and says they are holding up."
-  },
-  "25cd8f95": {
-   "label": "NARRATOR",
-   "voice": "shubh_en_narration_gentle",
-   "model": "bulbul:v4-flash",
-   "score": 0.982,
-   "seconds": 9.76,
-   "text": "A fishing boat working far south of the Bight has him aboard before the capsule finishes sinking. He asks them to save the sextant first.",
-   "heard": "A fishing boat walking far south of the Bight has him aboard, before the capsule finishes sinking. He asks them to save the sextant first."
   },
   "d0392706": {
    "label": "NARRATOR",
@@ -3034,15 +2926,6 @@
    "text": "One more thing, and it is not him. There is a second signal underneath, a voice reading numbers. Its bearing is 121 from us. Probably nothing.",
    "heard": "One more thing, and it is not him. There is a second signal underneath, a voice reading numbers. Its bearing is 1-2-1 from us. Probably nothing."
   },
-  "f58d3c06": {
-   "label": "HIMADRI",
-   "voice": "dev_en_conversational",
-   "model": "bulbul:v4-flash",
-   "score": 0.997,
-   "seconds": 14.77,
-   "text": "I know. But we have had the shortwave on for company. There is a ship in trouble off the Indian coast, an old sailor on the radio. I heard her call her sunrise, to the minute. I took my shot on that exact word.",
-   "heard": "I know but we have had the short wave on for company. There is a ship in trouble of the Indian coast, an old sailor on the radio. I heard her call her sunrise to the minute. I took my shot on that exact word."
-  },
   "d6261ecf": {
    "label": "HIMADRI",
    "voice": "dev_en_conversational",
@@ -3060,15 +2943,6 @@
    "seconds": 16.16,
    "text": "Tsering has lent me her watch. Two shots. At 06:00 GMT the sun was 28.0 degrees up. At 12:00 GMT, 24.8.",
    "heard": "Sering has lent me her watch, two shots, at 0600 GMT, the sun was 28.0 degrees up at 1200 GMT, 24.8"
-  },
-  "21b01701": {
-   "label": "LONGYEARBYEN",
-   "voice": "6XVxc5pFxXre3breYJhP",
-   "model": "eleven_v4",
-   "score": 1.0,
-   "seconds": 3.57,
-   "text": "Nothing from us today. The band has gone dead on our side.",
-   "heard": "Nothing from us today. The band has gone dead on our side."
   },
   "cc579691": {
    "label": "DIKSON",
@@ -4440,15 +4314,6 @@
    "text": "\"More or less east\" is a lot of desert, Hornbill.",
    "heard": "more or less. East is a lot of desert. Hornbill."
   },
-  "eb0c6f8d": {
-   "label": "HORNBILL",
-   "voice": "shreya_hi_conversational",
-   "model": "bulbul:v4-flash",
-   "score": 1.0,
-   "seconds": 10.36,
-   "text": "Then try this. The sun just broke the horizon dead ahead. 02:03 GMT. And I crossed the Red Sea a long while back. It has been sand ever since.",
-   "heard": "Then try this, the sun just broke the horizon dead ahead, 0203 GMT and I crossed the Red Sea a long while back. It has been sand ever since."
-  },
   "e83eeecb": {
    "label": "HORNBILL",
    "voice": "shreya_hi_conversational",
@@ -4502,15 +4367,6 @@
    "seconds": 3.07,
    "text": "285, roughly. Very roughly.",
    "heard": "2, 8, 5, roughly, very roughly."
-  },
-  "68c74f2d": {
-   "label": "HORNBILL",
-   "voice": "shreya_hi_news",
-   "model": "bulbul:v4-flash",
-   "score": 0.975,
-   "seconds": 8.93,
-   "text": "There is a boat down there! Two masts, lights on. I just went over her so low I could read the name. Coral Star. God help them in this!",
-   "heard": "There is a boat down there, two masked lights on, I just went over her so low I could read the name. Coral star. God help them in this."
   },
   "81cfa26d": {
    "label": "HORNBILL",
@@ -4566,15 +4422,6 @@
    "text": "I can see the swells. Whoever you are. It was good to have someone out there.",
    "heard": "I can see the swells, whoever you are, it was good to have someone out there."
   },
-  "2f74ec08": {
-   "label": "NARRATOR",
-   "voice": "shubh_en_narration_gentle",
-   "model": "bulbul:v4-flash",
-   "score": 0.988,
-   "seconds": 13.58,
-   "text": "Go back to the small hours after the storm. Hornbill has been on the ground for hours and you are thinking about sleep when the frequency opens again. A different voice. Older, steadier, and very tired.",
-   "heard": "Go back to the small hours after the storm. Hornbill has been on the ground for hours and you are thinking about sleep when the frequency opens again, a different voice, older, sturdier and very tired."
-  },
   "429bb8eb": {
    "label": "CORAL STAR",
    "voice": "sanchita_en_insurance",
@@ -4584,15 +4431,6 @@
    "text": "Survey boat Coral Star out of Kochi, four people aboard, counting whales for the institute. The storm took the top of our mast and everything bolted to it. No GPS, no radar. I am Latha, the mate. I am told someone on this channel is good with a pencil.",
    "heard": "Survey board, coral star, out of Kochi, four people aboard, counting whales for the Institute. The storm took the top of a mast and everything bolted to it. No GPS, no radar. I am Latha, the mate. I am told someone on this channel is good with a pencil."
   },
-  "37a44dfd": {
-   "label": "CORAL STAR",
-   "voice": "sanchita_en_insurance",
-   "model": "bulbul:v4-flash",
-   "score": 0.981,
-   "seconds": 11.89,
-   "text": "A lunatic in a single-engine plane. She came over us at dusk last night, so low she nearly took the other mast. Hornbill, she called herself. Said to ask for the night shift.",
-   "heard": "a lunatic in a single-engine plane. She came over us at dusk last night. So low, she nearly took the other mast, hornbill, she called herself. Set to ask for the night shift."
-  },
   "202cc84a": {
    "label": "NARRATOR",
    "voice": "shubh_en_narration_gentle",
@@ -4601,15 +4439,6 @@
    "seconds": 6.32,
    "text": "You know exactly where Hornbill was at dusk last night. You put her there yourself.",
    "heard": "You know exactly where Hornbill was at dusk last night, you put her there yourself."
-  },
-  "8a640f56": {
-   "label": "CORAL STAR",
-   "voice": "sanchita_en_insurance",
-   "model": "bulbul:v4-flash",
-   "score": 0.967,
-   "seconds": 12.62,
-   "text": "Since she passed over: fourteen hours under engine at twenty kilometres an hour, heading 220, south-west, the whole time, to get clear of the coast. That much I am sure of.",
-   "heard": "Since she passed over 14 hours under engine at 20 km an hour, heading 220 south west the whole time to get clear of the coast. That much I am sure of."
   },
   "275ae1de": {
    "label": "ANDAMAN RADIO",
@@ -5177,24 +5006,6 @@
    "text": "They pull her out of the water that night, two hundred kilometres short of the runway she left from. She is on the radio before she is out of the survival blanket.",
    "heard": "They pull her out of the water that night, two hundred kilometers short of the runway she left from. She is on the radio before she is out of the survival blanket."
   },
-  "987a239d": {
-   "label": "NARRATOR",
-   "voice": "shubh_en_narration_gentle",
-   "model": "bulbul:v4-flash",
-   "score": 0.992,
-   "seconds": 17.47,
-   "text": "\"All the way round,\" she says. \"You found me all the way round, with a pencil.\" A pause. \"My brother is on an ice floe with a dead beacon, and there is a boat that lost its mast in that storm. I gave them both your frequency. I hope that was all right.\"",
-   "heard": "all the way round, she says. You found me all the way round with a pencil, a pause. My brother is on an ice floor with a dead beacon, and there is a boat that lost its mast in that storm. I gave them both your frequency. I hope that was all right.\""
-  },
-  "a075597f": {
-   "label": "NARRATOR",
-   "voice": "shubh_en_narration_gentle",
-   "model": "bulbul:v4-flash",
-   "score": 1.0,
-   "seconds": 2.8,
-   "text": "They pull her out of the water a little before dawn.",
-   "heard": "They pull her out of the water a little before dawn."
-  },
   "7a02eb91": {
    "label": "NARRATOR",
    "voice": "shubh_en_narration_gentle",
@@ -5230,15 +5041,6 @@
    "seconds": 8.73,
    "text": "The Coral Star is towed into Mangaluru with her whale counts intact and her crew arguing about whose fault the mast was.",
    "heard": "The coral star is towed into Mangaluru with her whale counts intact, and her crew arguing about whose fault the mast was."
-  },
-  "55b2301c": {
-   "label": "NARRATOR",
-   "voice": "shubh_en_narration_gentle",
-   "model": "bulbul:v4-flash",
-   "score": 1.0,
-   "seconds": 15.03,
-   "text": "Latha sends a chart of the Arabian Sea. Your three fixes are marked on it in red pencil, each with a small tick. Beside the last she has written: \"Anand says you found him too. Small world, for such a large one.\"",
-   "heard": "Latha sends a chart of the Arabian Sea. Your three fixes are marked on it in red pencil, each with a small tick. Beside the last she has written, Anand says you found him too. Small world for such a large one."
   },
   "9676d869": {
    "label": "NARRATOR",
@@ -5383,6 +5185,204 @@
    "seconds": 8.22,
    "text": "\"You will get better,\" Shanta tells you afterwards. \"I did. It took eleven years.\" She gives you a bearing. It is someone new.",
    "heard": "You will get better,\" Shanta tells you afterwards. I did. It took eleven years. She gives you a bearing. It is someone new."
+  },
+  "c17b5171": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 0.959,
+   "seconds": 7.87,
+   "text": "Close enough. She wanders a while in the dark, then picks up the Niger river and follows it in.",
+   "heard": "close enough. She wanders a while in the dark, then picks up the Naika river and follows it in."
+  },
+  "a0aeb0dd": {
+   "label": "HORNBILL",
+   "voice": "shreya_hi_conversational",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 13.9,
+   "text": "Then try this. The sun just broke the horizon, a little left of the nose. 02:03 GMT. And I crossed the Red Sea a long while back. It has been sand ever since.",
+   "heard": "Then try this. The sun just broke the horizon. A little left of the nose. 0203 GMT. And I crossed the Red Sea a long while back. It has been sand ever since."
+  },
+  "ced17cc3": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 7.51,
+   "text": "Since the river she calls you “night shift”, as if it were your name, with a small pause before it.",
+   "heard": "since the river she calls you Night Shift, as if it were your name with a small pause before it."
+  },
+  "3817b5e0": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 20.23,
+   "text": "The Arabian Sea, in the week the monsoon arrives. Haze from the water to the top of the sky, and no station that can hear her through it. She left Muscat two hours ago and has been turning round cloud ever since. It is nowhere near night. The night shift is whatever hours the lost keep.",
+   "heard": "The Arabian Sea, in the week, the monsoon arrives, haze from the water to the top of the sky and no station that can hear her through it. She left Muscat two hours ago and has been turning round cloud ever since. It is nowhere near night. The night shift is whatever hours the lost keep."
+  },
+  "6ee3807b": {
+   "label": "HORNBILL",
+   "voice": "shreya_hi_news",
+   "model": "bulbul:v4-flash",
+   "score": 0.991,
+   "seconds": 9.89,
+   "text": "There is a boat down there! Two masts, one of them broken, lights on. I just went over her so low I could read the name. Coral Star. God help them in this!",
+   "heard": "There is a boat down there, two masks, one of them broken lights on. I just went over her so low, I could read the name. Coral star, God help them in this."
+  },
+  "c09c3337": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 13.01,
+   "text": "Go back to the morning after the storm. Hornbill has been on the ground for hours and you have still not slept when the frequency opens again. A different voice. Older, steadier, and very tired.",
+   "heard": "Go back to the morning after the storm. Hornbill has been on the ground for hours and you have still not slept when the frequency opens again, a different voice, older, steadier and very tired."
+  },
+  "3d7dac65": {
+   "label": "CORAL STAR",
+   "voice": "sanchita_en_insurance",
+   "model": "bulbul:v4-flash",
+   "score": 0.996,
+   "seconds": 12.5,
+   "text": "A lunatic in a single-engine plane. She came over us at dusk last night, so low she nearly took the mast we had left. Hornbill, she called herself. Said to ask for the night shift.",
+   "heard": "lunatic in a single-engine plane. She came over us at dusk last night. So low she nearly took the mast we had left. Hornbill, she called herself, said to ask for the night shift."
+  },
+  "f20445fb": {
+   "label": "CORAL STAR",
+   "voice": "sanchita_en_insurance",
+   "model": "bulbul:v4-flash",
+   "score": 0.954,
+   "seconds": 11.38,
+   "text": "Since she passed over: fourteen hours under engine at twenty kilometres an hour, heading 220, south-west, the whole time, to get clear of the storm. That much I am sure of.",
+   "heard": "Since ship passed over 14 hours under engine at 20 km an hour, heading 220 south west the whole time to get clear of the storm, that much I am sure of."
+  },
+  "dd7910dd": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 12.42,
+   "text": "They turned back for the coast and got eight hours out of the engine. Then the engine room flooded. She is calling on the emergency radio now, the little hand-held one, and its battery is dying.",
+   "heard": "They turned back for the coast and got eight hours out of the engine. Then the engine room flooded. She is calling on the emergency radio now, the little handheld one, and its battery is dying."
+  },
+  "855dd60f": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 0.995,
+   "seconds": 8.21,
+   "text": "The freighter never found them. Another day adrift. Latha has stopped rationing the batteries, because there is one left.",
+   "heard": "the freighter never found them. Another day, a drift. Lata has stopped rationing the batteries, because there is one left."
+  },
+  "c0ec96a0": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 0.986,
+   "seconds": 8.23,
+   "text": "Your position is a week’s ski from where his own rough sums put them. He decides to trust neither and measure the sun again tomorrow.",
+   "heard": "Your position is a weak ski from where his own rough sums put them. He decides to trust neither and measure the sun again tomorrow.\""
+  },
+  "2b862122": {
+   "label": "HIMADRI",
+   "voice": "dev_en_conversational",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 15.15,
+   "text": "I know. But we have had the radio on for company. There is a ship in trouble off the Indian coast, an old sailor on the radio. I heard her call her sunrise, to the minute. I took my shot on that exact word.",
+   "heard": "I know. But we have had the radio on for company. There is a ship in trouble off the Indian coast. An old sailor on the radio. I heard her call her sunrise. To the minute, I took my shot on that exact word."
+  },
+  "f5ad7e76": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 0.987,
+   "seconds": 13.54,
+   "text": "A lead is a crack in sea ice wide enough to lose a tent in. One opened under Himadri camp at four in the morning. In the night the wind had swung round and taken the ice south-west, half as fast again.",
+   "heard": "A lead is a crack in sea ice wide enough to lose a tendon. One opened under Himadri camp at four in the morning. In the night, the wind had swung round and taken the ice southwest half as fast again."
+  },
+  "d344ee10": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 7.1,
+   "text": "You found the voice. You said so on the air, and for a whole day there was no answer at all.",
+   "heard": "You found the voice, you said so on the air, and for a whole day, there was no answer at all."
+  },
+  "1cea8e09": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 6.85,
+   "text": "You nearly found the voice. You said so on the air, and for a whole day there was no answer at all.",
+   "heard": "You nearly found the voice, you said so on the air and for a whole day there was no answer at all."
+  },
+  "c19b4858": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 4.86,
+   "text": "You did not find the voice, quite. It let you stew for a day before it answered.",
+   "heard": "You did not find the voice quite, it let you stew for a day before it answered."
+  },
+  "445adb15": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 9.79,
+   "text": "\"South-west of Madagascar,\" Kabir says, pleased. \"I had hoped so. The high winds should carry me east from here. Should.\"",
+   "heard": "Southwest of Madagascar, Kabir says, pleased. I had hoped so. The high winds should carry me east from here, should."
+  },
+  "edc60da2": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 0.984,
+   "seconds": 10.93,
+   "text": "A fishing boat working far south of the Great Australian Bight has him aboard before the capsule finishes sinking. He asks them to save the sextant first.",
+   "heard": "A fishing boat walking far south of the Great Australian Bight has him aboard. Before the capsule finishes sinking, he asks them to save the sextant first."
+  },
+  "a0f780ae": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 0.968,
+   "seconds": 19.27,
+   "text": "\"All the way round,\" she says. \"You found me all the way round, with a pencil.\" A pause. \"My brother lost his beacon on an ice floe, and there is a boat that lost its mast in that storm. I gave them both your frequency days ago. I hope that was all right.\"",
+   "heard": "the way round, she says. You found me all the way round with a pencil, a pause. My brother lost his beacon on an ice floor, and there is a boat that lost its mast in that storm. I gave them both here frequency, days ago. I hope that was all right.\""
+  },
+  "ec2a5e1e": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 4.66,
+   "text": "They pull her out of the water that night, cold and alive.",
+   "heard": "They pull her out of the water that night, cold and alive."
+  },
+  "828404ab": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 0.976,
+   "seconds": 13.92,
+   "text": "Latha sends a chart of the Arabian Sea. Your three positions are marked on it in red pencil. The good ones have a small tick. Beside the last she has written: \"Anand sends his regards. Small world, for such a large one.\"",
+   "heard": "Let us sense a chart of the Arabian sea. Your three positions are marked on it, in red pencil. The good ones have a small tick. Beside the last she has written, Anand sends his regards. Small world for such a large one."
+  },
+  "aca3704b": {
+   "label": "LONGYEARBYEN",
+   "voice": "6XVxc5pFxXre3breYJhP",
+   "model": "eleven_v4",
+   "score": 1.0,
+   "seconds": 3.32,
+   "text": "Nothing from us today. We cannot hear him from here.",
+   "heard": "Nothing from us today. We cannot hear him from here."
   }
  }
 }

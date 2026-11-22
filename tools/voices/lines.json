@@ -170,9 +170,9 @@
   "text": "\"Hold south, two hours to the river.\" She finds the lights of Timbuktu exactly where you said they would be."
  },
  {
-  "key": "64e3191b",
+  "key": "c17b5171",
   "label": "NARRATOR",
-  "text": "Close enough. She wanders a while in the dark, then picks up the Niger and follows it in."
+  "text": "Close enough. She wanders a while in the dark, then picks up the Niger river and follows it in."
  },
  {
   "key": "3ab76e61",
@@ -200,9 +200,9 @@
   "text": "\"More or less east\" is a lot of desert, Hornbill."
  },
  {
-  "key": "eb0c6f8d",
+  "key": "a0aeb0dd",
   "label": "HORNBILL",
-  "text": "Then try this. The sun just broke the horizon dead ahead. 02:03 GMT. And I crossed the Red Sea a long while back. It has been sand ever since."
+  "text": "Then try this. The sun just broke the horizon, a little left of the nose. 02:03 GMT. And I crossed the Red Sea a long while back. It has been sand ever since."
  },
  {
   "key": "fe97f1df",
@@ -215,9 +215,9 @@
   "text": "Since Timbuktu she calls you “night shift”, as if it were your name. You have decided not to correct her."
  },
  {
-  "key": "5662de60",
+  "key": "ced17cc3",
   "label": "NARRATOR",
-  "text": "Since the Niger she calls you “night shift”, as if it were your name, with a small pause before it."
+  "text": "Since the river she calls you “night shift”, as if it were your name, with a small pause before it."
  },
  {
   "key": "e7429543",
@@ -240,9 +240,9 @@
   "text": "You put her on the wrong side of the ring. She burns an hour of spare fuel finding the coast and lands in silence."
  },
  {
-  "key": "3f6f195c",
+  "key": "3817b5e0",
   "label": "NARRATOR",
-  "text": "The Arabian Sea, in the week the monsoon arrives. Haze from the water to the top of the sky, and no station that can hear her through it. She left Muscat two hours ago and has been turning round cloud ever since. It is the middle of your day. The night shift is whatever hours the lost keep."
+  "text": "The Arabian Sea, in the week the monsoon arrives. Haze from the water to the top of the sky, and no station that can hear her through it. She left Muscat two hours ago and has been turning round cloud ever since. It is nowhere near night. The night shift is whatever hours the lost keep."
  },
  {
   "key": "e83eeecb",
@@ -325,9 +325,9 @@
   "text": "285, roughly. Very roughly."
  },
  {
-  "key": "68c74f2d",
+  "key": "6ee3807b",
   "label": "HORNBILL",
-  "text": "There is a boat down there! Two masts, lights on. I just went over her so low I could read the name. Coral Star. God help them in this!"
+  "text": "There is a boat down there! Two masts, one of them broken, lights on. I just went over her so low I could read the name. Coral Star. God help them in this!"
  },
  {
   "key": "a39a6677",
@@ -435,9 +435,9 @@
   "text": "There is nothing where you sent them. They fly it twice."
  },
  {
-  "key": "2f74ec08",
+  "key": "c09c3337",
   "label": "NARRATOR",
-  "text": "Go back to the small hours after the storm. Hornbill has been on the ground for hours and you are thinking about sleep when the frequency opens again. A different voice. Older, steadier, and very tired."
+  "text": "Go back to the morning after the storm. Hornbill has been on the ground for hours and you have still not slept when the frequency opens again. A different voice. Older, steadier, and very tired."
  },
  {
   "key": "429bb8eb",
@@ -455,9 +455,9 @@
   "text": "Who told you that?"
  },
  {
-  "key": "37a44dfd",
+  "key": "3d7dac65",
   "label": "CORAL STAR",
-  "text": "A lunatic in a single-engine plane. She came over us at dusk last night, so low she nearly took the other mast. Hornbill, she called herself. Said to ask for the night shift."
+  "text": "A lunatic in a single-engine plane. She came over us at dusk last night, so low she nearly took the mast we had left. Hornbill, she called herself. Said to ask for the night shift."
  },
  {
   "key": "202cc84a",
@@ -465,9 +465,9 @@
   "text": "You know exactly where Hornbill was at dusk last night. You put her there yourself."
  },
  {
-  "key": "8a640f56",
+  "key": "f20445fb",
   "label": "CORAL STAR",
-  "text": "Since she passed over: fourteen hours under engine at twenty kilometres an hour, heading 220, south-west, the whole time, to get clear of the coast. That much I am sure of."
+  "text": "Since she passed over: fourteen hours under engine at twenty kilometres an hour, heading 220, south-west, the whole time, to get clear of the storm. That much I am sure of."
  },
  {
   "key": "984c3ba0",
@@ -485,9 +485,9 @@
   "text": "\"No,\" Latha says, kindly. \"That would put us in a mountain range. Try again tomorrow, night shift.\""
  },
  {
-  "key": "5dc535a1",
+  "key": "dd7910dd",
   "label": "NARRATOR",
-  "text": "They turned back for the coast and got eight hours out of the engine. Then the engine room flooded. She is calling on the emergency radio from the life raft now, and its battery is dying."
+  "text": "They turned back for the coast and got eight hours out of the engine. Then the engine room flooded. She is calling on the emergency radio now, the little hand-held one, and its battery is dying."
  },
  {
   "key": "0e98f386",
@@ -590,9 +590,9 @@
   "text": "The freighter found them late, passed over water and batteries, and could not hold a tow. Adrift again."
  },
  {
-  "key": "c550ec29",
+  "key": "855dd60f",
   "label": "NARRATOR",
-  "text": "No freighter came. Another day adrift. Latha has stopped rationing the batteries, because there is one left."
+  "text": "The freighter never found them. Another day adrift. Latha has stopped rationing the batteries, because there is one left."
  },
  {
   "key": "01a55ecc",
@@ -655,9 +655,9 @@
   "text": "\"Eighty-six and a half north,\" Anand says. \"Tsering owes me a jar of pickle. She said eighty-five.\""
  },
  {
-  "key": "e8ce7462",
+  "key": "c0ec96a0",
   "label": "NARRATOR",
-  "text": "Your position is a week’s ski from where his own rough sums put them. He decides to trust neither and shoot again tomorrow."
+  "text": "Your position is a week’s ski from where his own rough sums put them. He decides to trust neither and measure the sun again tomorrow."
  },
  {
   "key": "d0a76151",
@@ -685,9 +685,9 @@
   "text": "A sextant shot without a time is just a number, Anand."
  },
  {
-  "key": "f58d3c06",
+  "key": "2b862122",
   "label": "HIMADRI",
-  "text": "I know. But we have had the shortwave on for company. There is a ship in trouble off the Indian coast, an old sailor on the radio. I heard her call her sunrise, to the minute. I took my shot on that exact word."
+  "text": "I know. But we have had the radio on for company. There is a ship in trouble off the Indian coast, an old sailor on the radio. I heard her call her sunrise, to the minute. I took my shot on that exact word."
  },
  {
   "key": "d6261ecf",
@@ -735,9 +735,9 @@
   "text": "Your position makes the floe drift backwards against the wind. \"Ice does not do that,\" Anand says. \"Not even for you.\""
  },
  {
-  "key": "fdac8c32",
+  "key": "f5ad7e76",
   "label": "NARRATOR",
-  "text": "A lead is a crack in sea ice wide enough to lose a tent in. One opened under Himadri camp at four in the morning. In the night the wind had swung round and taken the ice west, twice as fast as before."
+  "text": "A lead is a crack in sea ice wide enough to lose a tent in. One opened under Himadri camp at four in the morning. In the night the wind had swung round and taken the ice south-west, half as fast again."
  },
  {
   "key": "725c1ef6",
@@ -750,9 +750,9 @@
   "text": "Tsering has lent me her watch. Two shots. At 06:00 GMT the sun was 28.0 degrees up. At 12:00 GMT, 24.8."
  },
  {
-  "key": "21b01701",
+  "key": "aca3704b",
   "label": "LONGYEARBYEN",
-  "text": "Nothing from us today. The band has gone dead on our side."
+  "text": "Nothing from us today. We cannot hear him from here."
  },
  {
   "key": "cc579691",
@@ -880,19 +880,19 @@
   "text": "You have found everyone else. Tell me where you are."
  },
  {
-  "key": "a9c1742a",
+  "key": "d344ee10",
   "label": "NARRATOR",
-  "text": "You found her. You said so on the air, and for a whole day there was no answer at all."
+  "text": "You found the voice. You said so on the air, and for a whole day there was no answer at all."
  },
  {
-  "key": "cd08d61f",
+  "key": "1cea8e09",
   "label": "NARRATOR",
-  "text": "You nearly found her. You said so on the air, and for a whole day there was no answer at all."
+  "text": "You nearly found the voice. You said so on the air, and for a whole day there was no answer at all."
  },
  {
-  "key": "a03be840",
+  "key": "c19b4858",
   "label": "NARRATOR",
-  "text": "You did not find her, quite. She let you stew for a day before she answered."
+  "text": "You did not find the voice, quite. It let you stew for a day before it answered."
  },
  {
   "key": "d76de64f",
@@ -935,9 +935,9 @@
   "text": "Bearing 084. Is that Shanta? We thought she was a rumour."
  },
  {
-  "key": "d8b3406f",
+  "key": "445adb15",
   "label": "NARRATOR",
-  "text": "\"South of Madagascar,\" Kabir says, pleased. \"I had hoped so. The high winds should carry me east from here. Should.\""
+  "text": "\"South-west of Madagascar,\" Kabir says, pleased. \"I had hoped so. The high winds should carry me east from here. Should.\""
  },
  {
   "key": "037f13c5",
@@ -1040,9 +1040,9 @@
   "text": "The balloon has a tear in it. Kabir has been navigating by his own sums since noon on the fifth, and says they are holding up."
  },
  {
-  "key": "25cd8f95",
+  "key": "edc60da2",
   "label": "NARRATOR",
-  "text": "A fishing boat working far south of the Bight has him aboard before the capsule finishes sinking. He asks them to save the sextant first."
+  "text": "A fishing boat working far south of the Great Australian Bight has him aboard before the capsule finishes sinking. He asks them to save the sextant first."
  },
  {
   "key": "d0392706",
@@ -1120,14 +1120,14 @@
   "text": "They pull her out of the water that night, two hundred kilometres short of the runway she left from. She is on the radio before she is out of the survival blanket."
  },
  {
-  "key": "987a239d",
+  "key": "a0f780ae",
   "label": "NARRATOR",
-  "text": "\"All the way round,\" she says. \"You found me all the way round, with a pencil.\" A pause. \"My brother is on an ice floe with a dead beacon, and there is a boat that lost its mast in that storm. I gave them both your frequency. I hope that was all right.\""
+  "text": "\"All the way round,\" she says. \"You found me all the way round, with a pencil.\" A pause. \"My brother lost his beacon on an ice floe, and there is a boat that lost its mast in that storm. I gave them both your frequency days ago. I hope that was all right.\""
  },
  {
-  "key": "a075597f",
+  "key": "ec2a5e1e",
   "label": "NARRATOR",
-  "text": "They pull her out of the water a little before dawn."
+  "text": "They pull her out of the water that night, cold and alive."
  },
  {
   "key": "7a02eb91",
@@ -1150,9 +1150,9 @@
   "text": "The Coral Star is towed into Mangaluru with her whale counts intact and her crew arguing about whose fault the mast was."
  },
  {
-  "key": "55b2301c",
+  "key": "828404ab",
   "label": "NARRATOR",
-  "text": "Latha sends a chart of the Arabian Sea. Your three fixes are marked on it in red pencil, each with a small tick. Beside the last she has written: \"Anand says you found him too. Small world, for such a large one.\""
+  "text": "Latha sends a chart of the Arabian Sea. Your three positions are marked on it in red pencil. The good ones have a small tick. Beside the last she has written: \"Anand sends his regards. Small world, for such a large one.\""
  },
  {
   "key": "9676d869",

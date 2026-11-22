@@ -276,7 +276,7 @@ export function buildUniverse(persona: Persona = {}): Story[] {
       ],
       outcome: {
         fix: '"Hold south, two hours to the river." She finds the lights of Timbuktu exactly where you said they would be.',
-        near: 'Close enough. She wanders a while in the dark, then picks up the Niger and follows it in.',
+        near: 'Close enough. She wanders a while in the dark, then picks up the Niger river and follows it in.',
         lost: 'She lands on a dry lakebed and spends a night in the cockpit before a salt caravan points her to a road. The record attempt is a day behind.',
       },
     });
@@ -293,7 +293,7 @@ export function buildUniverse(persona: Persona = {}): Story[] {
       title: 'Speed and time',
       recap: {
         fix: 'Since Timbuktu she calls you “night shift”, as if it were your name. You have decided not to correct her.',
-        near: 'Since the Niger she calls you “night shift”, as if it were your name, with a small pause before it.',
+        near: 'Since the river she calls you “night shift”, as if it were your name, with a small pause before it.',
         lost: 'Since the night on the lakebed she double-checks everything you say. Fair.',
       },
       day,
@@ -306,12 +306,13 @@ export function buildUniverse(persona: Persona = {}): Story[] {
       truth,
       fixName: 'Hornbill, over Arabia',
       view: { center: [47, 19], zoom: 3 },
-      grade: [150, 500],
+      // The ring and the sunrise line meet at a shallow angle here, so a minute's slip slides a long way: allow for it.
+      grade: [250, 600],
       script: [
         { who: 'narrator', text: 'From Timbuktu she crossed Africa to Khartoum. Tonight she is somewhere over Arabia, bound for Muscat. No station on this side of the world can hear her. You only have her at all because on some nights radio carries a very long way, and this is one of them.' },
         { who: 'voice', label: 'HORNBILL', text: `I took off from Khartoum four and a half hours ago. I have held ${kmh} kilometres an hour the whole way, more or less east.` },
         { who: 'you', label: 'YOU', text: '"More or less east" is a lot of desert, Hornbill.' },
-        { who: 'voice', label: 'HORNBILL', text: `Then try this. The sun just broke the horizon dead ahead. ${hhmm(rise)} GMT. And I crossed the Red Sea a long while back. It has been sand ever since.` },
+        { who: 'voice', label: 'HORNBILL', text: `Then try this. The sun just broke the horizon, a little left of the nose. ${hhmm(rise)} GMT. And I crossed the Red Sea a long while back. It has been sand ever since.` },
         { who: 'narrator', text: 'No bearings. Just a distance, a sunrise, and arithmetic.' },
       ],
       outcome: {
@@ -346,7 +347,7 @@ export function buildUniverse(persona: Persona = {}): Story[] {
       view: { center: [65, 20], zoom: 3.3 },
       grade: [150, 500],
       script: [
-        { who: 'narrator', text: 'The Arabian Sea, in the week the monsoon arrives. Haze from the water to the top of the sky, and no station that can hear her through it. She left Muscat two hours ago and has been turning round cloud ever since. It is the middle of your day. The night shift is whatever hours the lost keep.' },
+        { who: 'narrator', text: 'The Arabian Sea, in the week the monsoon arrives. Haze from the water to the top of the sky, and no station that can hear her through it. She left Muscat two hours ago and has been turning round cloud ever since. It is nowhere near night. The night shift is whatever hours the lost keep.' },
         { who: 'voice', label: 'HORNBILL', text: 'I have got nothing for you. Water. Haze. I have turned so many times I do not believe my own compass.' },
         { who: 'you', label: 'YOU', text: 'Look at the sun, Hornbill. Where is it?' },
         { who: 'voice', label: 'HORNBILL', text: `That is the strange thing. It is straight up. The plane is sitting exactly on top of its own shadow. ${hhmm(minute)} GMT.` },
@@ -387,7 +388,7 @@ export function buildUniverse(persona: Persona = {}): Story[] {
         { who: 'station', label: 'MUMBAI', text: `Bearing ${brg(BOM.at, truth, 2.5)}, give or take three degrees. The static is terrible.` },
         { who: 'station', label: 'KOCHI', text: `We make it ${brg(COK.at, truth, -2)}. Do not hold us to it.` },
         { who: 'station', label: 'ANDAMAN RADIO', text: `${brg(PBL.at, truth, 3)}, roughly. Very roughly.` },
-        { who: 'voice', label: 'HORNBILL', text: 'There is a boat down there! Two masts, lights on. I just went over her so low I could read the name. Coral Star. God help them in this!' },
+        { who: 'voice', label: 'HORNBILL', text: 'There is a boat down there! Two masts, one of them broken, lights on. I just went over her so low I could read the name. Coral Star. God help them in this!' },
         { who: 'narrator', text: 'Three lines that will not meet at a point. They will make a triangle. She is probably inside it.' },
       ],
       outcome: {
@@ -445,9 +446,9 @@ export function buildUniverse(persona: Persona = {}): Story[] {
     const storm = pl('kstorm', 'Hornbill’s storm fix', KESTREL_STORM);
     marguerite.push({
       n: 1,
-      title: 'Running lights',
+      title: 'Fourteen hours',
       day: utc(6, 22),
-      dateLabel: '22 June · early morning',
+      dateLabel: '22 June · morning',
       tools: ['bearing', 'ring', 'sun'],
       lesson:
         'The desk remembers. A position you fixed in another case appears here as a place. A ship’s <b>heading</b> plots like a bearing: a line from a known point.',
@@ -458,12 +459,12 @@ export function buildUniverse(persona: Persona = {}): Story[] {
       grade: [90, 260],
       requires: { story: 'kestrel', chapter: 5, hint: 'She is describing something you have not heard yet. It happens in Hornbill’s story, chapter 5.' },
       script: [
-        { who: 'narrator', text: 'Go back to the small hours after the storm. Hornbill has been on the ground for hours and you are thinking about sleep when the frequency opens again. A different voice. Older, steadier, and very tired.' },
+        { who: 'narrator', text: 'Go back to the morning after the storm. Hornbill has been on the ground for hours and you have still not slept when the frequency opens again. A different voice. Older, steadier, and very tired.' },
         { who: 'voice', label: 'CORAL STAR', text: 'Survey boat Coral Star out of Kochi, four people aboard, counting whales for the institute. The storm took the top of our mast and everything bolted to it. No GPS, no radar. I am Latha, the mate. I am told someone on this channel is good with a pencil.' },
         { who: 'you', label: 'YOU', text: 'Who told you that?' },
-        { who: 'voice', label: 'CORAL STAR', text: 'A lunatic in a single-engine plane. She came over us at dusk last night, so low she nearly took the other mast. Hornbill, she called herself. Said to ask for the night shift.' },
+        { who: 'voice', label: 'CORAL STAR', text: 'A lunatic in a single-engine plane. She came over us at dusk last night, so low she nearly took the mast we had left. Hornbill, she called herself. Said to ask for the night shift.' },
         { who: 'narrator', text: 'You know exactly where Hornbill was at dusk last night. You put her there yourself.' },
-        { who: 'voice', label: 'CORAL STAR', text: 'Since she passed over: fourteen hours under engine at twenty kilometres an hour, heading 220, south-west, the whole time, to get clear of the coast. That much I am sure of.' },
+        { who: 'voice', label: 'CORAL STAR', text: 'Since she passed over: fourteen hours under engine at twenty kilometres an hour, heading 220, south-west, the whole time, to get clear of the storm. That much I am sure of.' },
       ],
       outcome: {
         fix: '"That agrees with my own working to within a pencil width," Latha says. From her, you gather, this is high praise.',
@@ -490,7 +491,7 @@ export function buildUniverse(persona: Persona = {}): Story[] {
       view: { center: [80, 12], zoom: 3 },
       grade: [150, 450],
       script: [
-        { who: 'narrator', text: 'They turned back for the coast and got eight hours out of the engine. Then the engine room flooded. She is calling on the emergency radio from the life raft now, and its battery is dying.' },
+        { who: 'narrator', text: 'They turned back for the coast and got eight hours out of the engine. Then the engine room flooded. She is calling on the emergency radio now, the little hand-held one, and its battery is dying.' },
         { who: 'voice', label: 'CORAL STAR', text: 'No engine. No steering. We are a cork. The current has us, and I cannot tell you how fast.' },
         { who: 'station', label: 'ANDAMAN RADIO', text: `We hear her, just. Bearing ${brg(PBL.at, MARG_2, 1)}. This is Anjali on the Andaman desk. Tell her the islands are with her.` },
         ghostLine(PBL),
@@ -512,7 +513,7 @@ export function buildUniverse(persona: Persona = {}): Story[] {
       recap: {
         fix: 'The freighter gave them water, batteries and a tow line that parted in the first hour. They are adrift again, but not thirsty.',
         near: 'The freighter found them late, passed over water and batteries, and could not hold a tow. Adrift again.',
-        lost: 'No freighter came. Another day adrift. Latha has stopped rationing the batteries, because there is one left.',
+        lost: 'The freighter never found them. Another day adrift. Latha has stopped rationing the batteries, because there is one left.',
       },
       day: utc(6, 24),
       dateLabel: '24 June · dusk',
@@ -568,7 +569,7 @@ export function buildUniverse(persona: Persona = {}): Story[] {
       ],
       outcome: {
         fix: '"Eighty-six and a half north," Anand says. "Tsering owes me a jar of pickle. She said eighty-five."',
-        near: 'Your position is a week’s ski from where his own rough sums put them. He decides to trust neither and shoot again tomorrow.',
+        near: 'Your position is a week’s ski from where his own rough sums put them. He decides to trust neither and measure the sun again tomorrow.',
         lost: '"That is open water," Anand says. "I am fairly sure I would have noticed."',
       },
     });
@@ -596,7 +597,7 @@ export function buildUniverse(persona: Persona = {}): Story[] {
         { who: 'narrator', text: 'The floe is moving. The position you gave him a day ago is already wrong.' },
         { who: 'voice', label: 'HIMADRI', text: 'Bad news. My watch has frozen solid. I shot the sun again but I cannot tell you when.' },
         { who: 'you', label: 'YOU', text: 'A sextant shot without a time is just a number, Anand.' },
-        { who: 'voice', label: 'HIMADRI', text: 'I know. But we have had the shortwave on for company. There is a ship in trouble off the Indian coast, an old sailor on the radio. I heard her call her sunrise, to the minute. I took my shot on that exact word.' },
+        { who: 'voice', label: 'HIMADRI', text: 'I know. But we have had the radio on for company. There is a ship in trouble off the Indian coast, an old sailor on the radio. I heard her call her sunrise, to the minute. I took my shot on that exact word.' },
         { who: 'voice', label: 'HIMADRI', text: `The sun was ${alt} degrees up. Whatever time she said, that is my time.` },
         { who: 'station', label: 'LONGYEARBYEN', text: `Bearing ${brg(LYR.at, VEGA_2)} today. He is drifting east.` },
         { who: 'narrator', text: 'The same sun, at the same instant, seen from a drifting ship and a melting floe. You only need to remember what she said.' },
@@ -631,10 +632,10 @@ export function buildUniverse(persona: Persona = {}): Story[] {
       view: { center: [60, 80], zoom: 1.5 },
       grade: [150, 450],
       script: [
-        { who: 'narrator', text: 'A lead is a crack in sea ice wide enough to lose a tent in. One opened under Himadri camp at four in the morning. In the night the wind had swung round and taken the ice west, twice as fast as before.' },
+        { who: 'narrator', text: 'A lead is a crack in sea ice wide enough to lose a tent in. One opened under Himadri camp at four in the morning. In the night the wind had swung round and taken the ice south-west, half as fast again.' },
         { who: 'voice', label: 'HIMADRI', text: 'We are on the small half. Tsering saved the radio and the sextant. I saved the mango pickle. A helicopter can reach us from the icebreaker, once, if it knows where to go.' },
         { who: 'voice', label: 'HIMADRI', text: `Tsering has lent me her watch. Two shots. At 06:00 GMT the sun was ${a1} degrees up. At 12:00 GMT, ${a2}.` },
-        { who: 'station', label: 'LONGYEARBYEN', text: 'Nothing from us today. The band has gone dead on our side.' },
+        { who: 'station', label: 'LONGYEARBYEN', text: 'Nothing from us today. We cannot hear him from here.' },
         { who: 'station', label: 'DIKSON', text: `We have something. It is faint. Bearing ${brg(DIK.at, VEGA_3, 5)}, but I would not bet on it to better than ten degrees.` },
         { who: 'narrator', text: 'Two circles and one vague line. It will have to do.' },
       ],
@@ -655,7 +656,7 @@ export function buildUniverse(persona: Persona = {}): Story[] {
       day: utc(6, 27),
       dateLabel: '27 June · a quiet night',
       tools: ['bearing', 'ring', 'sun', 'sextant'],
-      lesson: 'Nobody is going to read you the numbers this time. They are in your <b>notebook</b> (press N), under pinned radio traffic. A finished case can also be read again from its ending screen.',
+      lesson: 'Nobody is going to read you the bearings this time. They are in your <b>notebook</b> (press N), under pinned radio traffic. A finished case can also be read again from its ending screen.',
       places: [LIS, PBL, LYR],
       truth: GHOST,
       craft: 'mast',
@@ -684,9 +685,9 @@ export function buildUniverse(persona: Persona = {}): Story[] {
       n: 2,
       title: 'Night shift',
       recap: {
-        fix: 'You found her. You said so on the air, and for a whole day there was no answer at all.',
-        near: 'You nearly found her. You said so on the air, and for a whole day there was no answer at all.',
-        lost: 'You did not find her, quite. She let you stew for a day before she answered.',
+        fix: 'You found the voice. You said so on the air, and for a whole day there was no answer at all.',
+        near: 'You nearly found the voice. You said so on the air, and for a whole day there was no answer at all.',
+        lost: 'You did not find the voice, quite. It let you stew for a day before it answered.',
       },
       day,
       dateLabel: '28 June · dawn',
@@ -744,7 +745,7 @@ export function buildUniverse(persona: Persona = {}): Story[] {
         { who: 'station', label: 'CAPE TOWN', text: `Bearing ${brg(CPT.at, truth)}. Is that Shanta? We thought she was a rumour.` },
       ],
       outcome: {
-        fix: '"South of Madagascar," Kabir says, pleased. "I had hoped so. The high winds should carry me east from here. Should."',
+        fix: '"South-west of Madagascar," Kabir says, pleased. "I had hoped so. The high winds should carry me east from here. Should."',
         near: 'Near enough for a man who cannot steer. He thanks you gravely and returns to watching the stars.',
         lost: '"I do not think so," Kabir says. "I would be able to see Kilimanjaro, and I cannot." Shanta sighs audibly.',
       },
@@ -820,7 +821,7 @@ export function buildUniverse(persona: Persona = {}): Story[] {
         { who: 'ghost', label: 'SHANTA', text: 'A morning shot, a bad bearing and a sunset. I have found people with less. So have you.' },
       ],
       outcome: {
-        fix: 'A fishing boat working far south of the Bight has him aboard before the capsule finishes sinking. He asks them to save the sextant first.',
+        fix: 'A fishing boat working far south of the Great Australian Bight has him aboard before the capsule finishes sinking. He asks them to save the sextant first.',
         near: 'The boats work a search line through the night and find him at first light, sitting on the capsule, reading.',
         lost: 'The boats search the wrong stretch of ocean. A Navy patrol aircraft finds him the next afternoon. He waves.',
       },
@@ -854,14 +855,14 @@ export function buildUniverse(persona: Persona = {}): Story[] {
             title: 'The night shift',
             text: [
               'They pull her out of the water that night, two hundred kilometres short of the runway she left from. She is on the radio before she is out of the survival blanket.',
-              '"All the way round," she says. "You found me all the way round, with a pencil." A pause. "My brother is on an ice floe with a dead beacon, and there is a boat that lost its mast in that storm. I gave them both your frequency. I hope that was all right."',
+              '"All the way round," she says. "You found me all the way round, with a pencil." A pause. "My brother lost his beacon on an ice floe, and there is a boat that lost its mast in that storm. I gave them both your frequency days ago. I hope that was all right."',
             ],
           };
         }
         return {
-          title: 'Before dawn',
+          title: 'Cold and alive',
           text: [
-            'They pull her out of the water a little before dawn.',
+            'They pull her out of the water that night, cold and alive.',
             'You were not always right. But you were always there. She sends a photograph of the raft. On the back: "I told some people about you. Expect calls."',
           ],
         };
@@ -889,7 +890,7 @@ export function buildUniverse(persona: Persona = {}): Story[] {
               title: 'Adequate',
               text: [
                 'The Coral Star is towed into Mangaluru with her whale counts intact and her crew arguing about whose fault the mast was.',
-                'Latha sends a chart of the Arabian Sea. Your three fixes are marked on it in red pencil, each with a small tick. Beside the last she has written: "Anand says you found him too. Small world, for such a large one."',
+                'Latha sends a chart of the Arabian Sea. Your three positions are marked on it in red pencil. The good ones have a small tick. Beside the last she has written: "Anand sends his regards. Small world, for such a large one."',
               ],
             },
     },
