@@ -171,6 +171,7 @@
         <div class="chap-no" id="chap-no"></div>
         <h2 id="chap-title"></h2>
         <div class="chap-date" id="chap-date"></div>
+        <div class="clock" id="clock" role="timer" aria-live="off" hidden></div>
       </header>
       <div class="script" id="script" aria-live="polite"></div>
       <footer class="log-foot" id="log-foot"></footer>
@@ -185,8 +186,10 @@
         <div class="row">
           <select id="b-from" aria-label="From"></select>
           <input id="b-deg" type="number" min="0" max="360" step="1" placeholder="000°" inputmode="numeric" aria-label="Bearing in degrees" />
+          <input id="b-spread" type="number" min="0" max="20" step="1" placeholder="±°" inputmode="numeric" aria-label="How rough the bearing is, in degrees either side (optional)" />
           <button class="btn sm" id="b-add">Plot</button>
         </div>
+        <p class="tip">a rough bearing? put its margin in ±</p>
       </section>
 
       <section class="tool" id="tool-ring">
@@ -219,6 +222,15 @@
           <button class="btn sm" id="x-add">Plot</button>
         </div>
         <p class="tip">uses the time set on the sun clock</p>
+      </section>
+
+      <section class="tool" id="tool-chart">
+        <h3>Chart</h3>
+        <div class="row between">
+          <button class="btn sm" id="ruler-btn" aria-pressed="false">Measure</button>
+          <label class="check"><input id="grid-on" type="checkbox" /> latitude / longitude grid</label>
+        </div>
+        <p class="tip" id="ruler-out" hidden></p>
       </section>
 
       <ul class="plots" id="plots"></ul>
@@ -269,6 +281,12 @@
           <li>A narrator tells the story between the radio calls. Voices and static have their own volume under <b>Sound</b>.</li>
           <li>The dotted line on the globe is the way they have come so far. It is not a clue to where they are now.</li>
           <li>All times are GMT. Speeds are kilometres an hour.</li>
+          <li><b>Hear a line again</b> with the small ▸ beside it.</li>
+          <li>Some calls are urgent and have a <b>clock</b>. It starts once the call has been heard. When it runs out, whatever you have marked is sent. Apprentices have no clock; veterans have less time.</li>
+          <li>A <b>hint</b> is there if you are stuck. Each one adds 30 km to your error.</li>
+          <li>Where two lines cross there is a white dot. Click near it and your mark snaps to it.</li>
+          <li><b>Measure</b> gives the distance and bearing between any two points you click. The <b>grid</b> shows latitude and longitude.</li>
+          <li>A finished chapter can be <b>played again</b> from the case's ending screen. Your best result is kept.</li>
           <li>Words with a dotted underline in the logbook are explained below. Click one to jump to it.</li>
         </ul>
         <button class="btn sm" id="tour-btn" hidden>Show me around the screen</button>

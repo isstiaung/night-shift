@@ -2408,3 +2408,121 @@ button.term:focus-visible {
   white-space: normal;
   font: 14.5px/1.4 var(--sans);
 }
+
+/* ---------------------------------------------------------- clock, hints, hear again, chart tools */
+.clock {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 3px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font: 600 13px var(--mono);
+  color: var(--ink-2);
+}
+.clock.low {
+  border-color: var(--red);
+  color: #ffd1d2;
+  animation: ping 1s ease-out infinite;
+}
+.say-btn {
+  margin: 0 6px 0 0;
+  padding: 0 5px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: none;
+  color: var(--ink-3);
+  font: 11px/1.5 var(--sans);
+  cursor: pointer;
+}
+.who .say-btn {
+  margin: 0 0 0 8px;
+}
+.say-btn:hover,
+.say-btn:focus-visible {
+  border-color: var(--amber);
+  color: var(--amber);
+}
+.note.hint {
+  border-color: rgba(94, 230, 208, 0.5);
+}
+.note.hint span {
+  color: var(--teal);
+}
+.line.timeup {
+  color: #ffd1d2;
+}
+#b-spread {
+  width: 54px;
+  flex: none;
+}
+#tool-chart .btn[aria-pressed='true'] {
+  border-color: var(--amber);
+  color: var(--amber);
+}
+.end-log .linkish {
+  margin-left: 12px;
+  font: 12.5px var(--sans);
+  color: var(--ink-3);
+}
+.end-log .linkish:hover {
+  color: var(--amber);
+}
+.goer {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(5, 7, 15, 0.9);
+  border: 1.5px solid var(--teal);
+}
+.goer svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: #c9fff5;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.goer svg .solid {
+  fill: #c9fff5;
+  stroke: none;
+}
+.polar-overlay .ice {
+  fill: rgba(214, 232, 255, 0.1);
+  stroke: rgba(214, 232, 255, 0.4);
+  stroke-width: 1.2;
+  stroke-dasharray: 2 5;
+}
+.polar-overlay .ice-edge {
+  stroke: rgba(214, 232, 255, 0.4);
+  stroke-width: 1.2;
+  stroke-dasharray: 2 5;
+}
+.polar-overlay .ice-name {
+  font-size: 11px;
+  letter-spacing: 0.24em;
+  fill: #b9cbe6;
+}
+.polar-overlay .grid-name {
+  font-size: 10.5px;
+  fill: #9fb0d0;
+}
+#tool-bearing .row select {
+  flex: 1 1 auto;
+  min-width: 96px;
+}
+#tool-bearing #b-deg {
+  width: 62px;
+  flex: none;
+}
+#tool-bearing #b-spread {
+  width: 46px;
+  padding-left: 6px;
+  padding-right: 4px;
+}
+.say-btn {
+  font-size: 13px;
+  line-height: 1.2;
+}

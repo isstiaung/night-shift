@@ -148,3 +148,36 @@ export function sunEventMinute(day: Date, p: LngLat, kind: 'rise' | 'set'): numb
 /** Minute of the day as HH:MM. */
 export const hhmm = (m: number) =>
   `${String(Math.floor(m / 60) % 24).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+
+/** Where two polylines on the globe cross, treating each step as a short great-circle arc. */
+export function crossings(a: LngLat[], b: LngLat[]): LngLat[] {
+  type V = [number, number, number];
+  const rad = Math.PI / 180;
+  const vec = ([lng, lat]: LngLat): V => [Math.cos(lat * rad) * Math.cos(lng * rad), Math.cos(lat * rad) * Math.sin(lng * rad), Math.sin(lat * rad)];
+  const cross = (u: V, v: V): V => [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]];
+  const dot = (u: V, v: V) => u[0] * v[0] + u[1] * v[1] + u[2] * v[2];
+  const A = a.map(vec);
+  const B = b.map(vec);
+  const out: LngLat[] = [];
+  for (let i = 0; i + 1 < A.length; i++) {
+    const n1 = cross(A[i], A[i + 1]);
+    const la = dot(A[i], A[i + 1]);
+    for (let j = 0; j + 1 < B.length; j++) {
+      // Far apart: the two steps cannot meet.
+      if (dot(A[i], B[j]) < 0.985) continue;
+      const n2 = cross(B[j], B[j + 1]);
+      let x = cross(n1, n2);
+      const len = Math.hypot(x[0], x[1], x[2]);
+      if (len < 1e-12) continue;
+      x = [x[0] / len, x[1] / len, x[2] / len];
+      if (dot(x, A[i]) < 0) x = [-x[0], -x[1], -x[2]];
+      const lb = dot(B[j], B[j + 1]);
+      // On both arcs: no further from either end than the arc is long.
+      const eps = 1e-9;
+      if (dot(x, A[i]) >= la - eps && dot(x, A[i + 1]) >= la - eps && dot(x, B[j]) >= lb - eps && dot(x, B[j + 1]) >= lb - eps) {
+        out.push([Math.atan2(x[1], x[0]) / rad, Math.asin(Math.max(-1, Math.min(1, x[2]))) / rad]);
+      }
+    }
+  }
+  return out;
+}

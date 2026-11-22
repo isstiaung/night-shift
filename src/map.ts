@@ -5,8 +5,11 @@ import 'maplibre-gl/dist/maplibre-gl.css';
 // pre-bundling breaks. Point it at the self-contained worker file explicitly.
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
 import {
+  bearing,
+  crossings,
   darknessPolygon,
   destination,
+  distanceKm,
   fmtKm,
   greatCircle,
   splitAntimeridian,
@@ -20,7 +23,7 @@ import { GEO_LINES, GEO_NAMES } from './geography';
 maplibregl.setWorkerUrl(workerUrl);
 
 export type Plot =
-  | { id: string; kind: 'bearing'; label: string; fromId: string; from: LngLat; deg: number }
+  | { id: string; kind: 'bearing'; label: string; fromId: string; from: LngLat; deg: number; /** A rough bearing: how many degrees either side. */ spread?: number }
   | { id: string; kind: 'ring'; label: string; center: LngLat; km: number };
 
 /** A point on the way someone has come: a start, a stop, or an earlier position. */
@@ -88,8 +91,17 @@ function above(line: LngLat[]): LngLat[][] {
 interface PolarLine {
   pts: LngLat[];
   color: string;
-  style: 'plot' | 'trail' | 'error';
+  style: 'plot' | 'edge' | 'trail' | 'error' | 'ruler' | 'grid';
 }
+
+/** Roughly where the Arctic pack ice ends in June, as [longitude, latitude] round the pole. */
+const ICE_EDGE: LngLat[] = [[0, 80.2], [15, 80.6], [30, 80.0], [45, 79.6], [60, 79.4], [75, 79.2], [90, 78.6], [105, 78.0], [120, 77.0], [135, 76.0], [150, 74.6], [165, 73.2], [180, 72.2], [-165, 71.8], [-150, 72.0], [-135, 72.4], [-120, 73.6], [-105, 75.4], [-90, 77.4], [-75, 79.0], [-60, 81.0], [-45, 82.2], [-30, 81.2], [-20, 79.0], [-10, 79.4]];
+const ICE: LngLat[] = ICE_EDGE.flatMap((p, i) => {
+  const q = ICE_EDGE[(i + 1) % ICE_EDGE.length];
+  const d = ((q[0] - p[0] + 540) % 360) - 180;
+  // Three steps between each pair, with a small wobble so the edge is not a polygon.
+  return [0, 1, 2].map((k): LngLat => [p[0] + (d * k) / 3, p[1] + ((q[1] - p[1]) * k) / 3 + (k === 1 ? 0.35 : k === 2 ? -0.25 : 0)]);
+});
 
 export class StoryMap {
   map: MLMap;
@@ -104,6 +116,18 @@ export class StoryMap {
   private polarLines: Record<string, PolarLine[]> = {};
   private polarDots: TrailPoint[] = [];
   private polarNote: { at: LngLat; text: string } | null = null;
+  private ice = false;
+  /** Where plotted lines cross each other and the day / night line. */
+  private crossed: LngLat[] = [];
+  private curves: LngLat[][] = [];
+  private sunLine: LngLat[] = [];
+  /** Measuring: the clicked points, and what to do with a finished measurement. */
+  rulerOn = false;
+  private ruler: LngLat[] = [];
+  onRuler: (r: { km: number; deg: number } | null) => void = () => {};
+  private gridOn = false;
+  private goer: maplibregl.Marker | null = null;
+  private going = 0;
   private overlay: SVGSVGElement;
 
   constructor(container: HTMLElement) {
@@ -143,8 +167,9 @@ export class StoryMap {
     this.map.on('render', () => this.drawPolar());
 
     this.map.on('click', (e) => {
+      const p = this.snap([e.lngLat.lng, e.lngLat.lat]);
+      if (this.rulerOn) return this.measure(p);
       if (!this.pinEnabled) return;
-      const p: LngLat = [e.lngLat.lng, e.lngLat.lat];
       this.setPin(p);
       this.onPin(p);
     });
@@ -164,7 +189,7 @@ export class StoryMap {
     });
     this.indiaView();
     this.atlas();
-    for (const id of ['night', 'terminator', 'subsolar', 'weather', 'trail', 'trail-pts', 'plots', 'error']) {
+    for (const id of ['grid', 'night', 'terminator', 'subsolar', 'weather', 'winds', 'trail', 'trail-pts', 'plots', 'cross', 'ruler', 'error']) {
       m.addSource(id, { type: 'geojson', data: empty() });
     }
     m.addLayer({
@@ -227,9 +252,39 @@ export class StoryMap {
       paint: { 'text-color': '#c9cede', 'text-halo-color': '#05070f', 'text-halo-width': 1.6 },
     });
     m.addLayer({
+      id: 'grid',
+      type: 'line',
+      source: 'grid',
+      layout: { visibility: 'none' },
+      paint: { 'line-color': '#8fa3c8', 'line-width': 0.7, 'line-opacity': 0.3 },
+    });
+    m.addLayer({
+      id: 'grid-names',
+      type: 'symbol',
+      source: 'grid',
+      layout: { visibility: 'none', 'symbol-placement': 'line', 'symbol-spacing': 420, 'text-field': ['get', 'name'], 'text-font': ['Noto Sans Regular'], 'text-size': 10.5 },
+      paint: { 'text-color': '#9fb0d0', 'text-halo-color': '#05070f', 'text-halo-width': 1.4 },
+    });
+    m.addLayer({
+      id: 'winds',
+      type: 'line',
+      source: 'winds',
+      layout: { 'line-cap': 'round' },
+      paint: { 'line-color': '#9fb4d8', 'line-width': 1.4, 'line-opacity': 0.5, 'line-dasharray': [4, 3] },
+    });
+    m.addLayer({
+      id: 'winds-names',
+      type: 'symbol',
+      source: 'winds',
+      layout: { 'symbol-placement': 'line', 'symbol-spacing': 260, 'text-field': ['get', 'name'], 'text-font': ['Noto Sans Regular'], 'text-size': 11.5, 'text-letter-spacing': 0.1, 'text-keep-upright': false },
+      paint: { 'text-color': '#c4d2ec', 'text-halo-color': '#05070f', 'text-halo-width': 1.5 },
+    });
+    const whole = ['!=', ['get', 'edge'], true] as maplibregl.FilterSpecification;
+    m.addLayer({
       id: 'plots-glow',
       type: 'line',
       source: 'plots',
+      filter: whole,
       layout: { 'line-cap': 'round', 'line-join': 'round' },
       paint: { 'line-color': ['get', 'color'], 'line-width': 9, 'line-opacity': 0.16, 'line-blur': 4 },
     });
@@ -237,8 +292,36 @@ export class StoryMap {
       id: 'plots',
       type: 'line',
       source: 'plots',
+      filter: whole,
       layout: { 'line-cap': 'round', 'line-join': 'round' },
       paint: { 'line-color': ['get', 'color'], 'line-width': 2 },
+    });
+    // The two edges of a rough bearing: the caller is somewhere between them.
+    m.addLayer({
+      id: 'plots-edge',
+      type: 'line',
+      source: 'plots',
+      filter: ['==', ['get', 'edge'], true],
+      paint: { 'line-color': ['get', 'color'], 'line-width': 1.2, 'line-opacity': 0.75, 'line-dasharray': [2, 3] },
+    });
+    m.addLayer({
+      id: 'ruler',
+      type: 'line',
+      source: 'ruler',
+      paint: { 'line-color': '#ffffff', 'line-width': 1.6, 'line-dasharray': [2, 2] },
+    });
+    m.addLayer({
+      id: 'ruler-ends',
+      type: 'circle',
+      source: 'ruler',
+      filter: ['==', ['geometry-type'], 'Point'],
+      paint: { 'circle-radius': 4, 'circle-color': '#ffffff', 'circle-stroke-color': '#05070f', 'circle-stroke-width': 1.5 },
+    });
+    m.addLayer({
+      id: 'cross',
+      type: 'circle',
+      source: 'cross',
+      paint: { 'circle-radius': 4.5, 'circle-color': '#05070f', 'circle-stroke-color': '#ffffff', 'circle-stroke-width': 2 },
     });
     m.addLayer({
       id: 'subsolar-glow',
@@ -400,6 +483,12 @@ export class StoryMap {
     this.setSun(null);
     this.setTrail([]);
     this.setWeather([]);
+    this.setWinds([]);
+    this.setIce(false);
+    this.setRuler(false);
+    cancelAnimationFrame(this.going);
+    this.goer?.remove();
+    this.goer = null;
     this.pinEnabled = false;
   }
 
@@ -409,6 +498,7 @@ export class StoryMap {
     this.clear();
     this.setTrail(trail);
     this.setWeather(ch.weather ?? []);
+    this.setWinds(ch.winds ?? []);
     this.pinEnabled = true;
     this.showPlaces(ch.places);
     this.map.flyTo({ center: ch.view.center, zoom: this.fitZoom(ch.view.zoom), duration: 2200, padding: this.padding() });
@@ -466,6 +556,7 @@ export class StoryMap {
   // -------------------------------------------------------------- instruments
   setPlots(plots: Plot[]) {
     const high: PolarLine[] = [];
+    const curves: LngLat[][] = [];
     const features = plots.map((p, i) => {
       const color = PLOT_COLORS[i % PLOT_COLORS.length];
       if (p.kind === 'bearing') {
@@ -473,22 +564,144 @@ export class StoryMap {
         // Nearly to the far side of the world: a caller can be further off than any one hemisphere.
         for (let km = 0; km <= 19500; km += 100) line.push(destination(p.from, p.deg, km));
         high.push(...above(line).map((pts) => ({ pts, color, style: 'plot' as const })));
-        return multiLine(splitAntimeridian(line).flatMap(below), { color });
+        curves.push(line.slice(1));
+        const parts = [multiLine(splitAntimeridian(line).flatMap(below), { color })];
+        // A rough bearing is a wedge: the same line swung each way by its margin.
+        for (const side of p.spread ? [-p.spread, p.spread] : []) {
+          const edge: LngLat[] = [];
+          for (let km = 0; km <= 19500; km += 100) edge.push(destination(p.from, p.deg + side, km));
+          high.push(...above(edge).map((pts) => ({ pts, color, style: 'edge' as const })));
+          parts.push(multiLine(splitAntimeridian(edge).flatMap(below), { color, edge: true }));
+        }
+        return parts;
       }
       const ring: LngLat[] = [];
       for (let b = 0; b <= 360; b += 1) ring.push(destination(p.center, b, p.km));
       high.push(...above(ring).map((pts) => ({ pts, color, style: 'plot' as const })));
-      return multiLine(splitAntimeridian(ring).flatMap(below), { color });
+      curves.push(ring);
+      return [multiLine(splitAntimeridian(ring).flatMap(below), { color })];
     });
-    this.set('plots', { type: 'FeatureCollection', features });
+    this.set('plots', { type: 'FeatureCollection', features: features.flat() });
     this.polarLines.plots = high;
+    this.curves = curves;
+    this.cross();
+  }
+
+  /** Mark every place where two plotted lines, or a line and the day / night line, cross. */
+  private cross() {
+    const all = this.sunLine.length ? [...this.curves, this.sunLine] : this.curves;
+    const found: LngLat[] = [];
+    for (let i = 0; i < all.length; i++)
+      for (let j = i + 1; j < all.length; j++)
+        for (const x of crossings(all[i], all[j])) if (!found.some((f) => distanceKm(f, x) < 25)) found.push(x);
+    this.crossed = found;
+    this.set('cross', { type: 'FeatureCollection', features: found.filter((x) => !polar(x)).map((x) => ({ type: 'Feature', properties: {}, geometry: { type: 'Point', coordinates: x } })) });
     this.drawPolar();
+  }
+
+  /** A click close to a crossing means the crossing. */
+  private snap(p: LngLat): LngLat {
+    const at = this.map.project(p);
+    let best: LngLat = p;
+    let near = 14;
+    for (const x of this.crossed) {
+      const s = this.map.project(x);
+      const d = Math.hypot(s.x - at.x, s.y - at.y);
+      if (d < near) [near, best] = [d, x];
+    }
+    return best;
+  }
+
+  // -------------------------------------------------------------- ruler, grid, ice, winds
+  setRuler(on: boolean) {
+    this.rulerOn = on;
+    this.ruler = [];
+    this.set('ruler', empty());
+    this.polarLines.ruler = [];
+    this.onRuler(null);
+    this.map.getCanvas().style.cursor = on ? 'cell' : '';
+    this.drawPolar();
+  }
+  private measure(p: LngLat) {
+    if (this.ruler.length >= 2) this.ruler = [];
+    this.ruler.push(p);
+    const [a, b] = this.ruler;
+    const line = b ? greatCircle(a, b, 64) : [];
+    this.set('ruler', {
+      type: 'FeatureCollection',
+      features: [
+        ...this.ruler.filter((x) => !polar(x)).map((x) => ({ type: 'Feature' as const, properties: {}, geometry: { type: 'Point' as const, coordinates: x } })),
+        ...(b ? [multiLine(splitAntimeridian(line).flatMap(below))] : []),
+      ],
+    });
+    this.polarLines.ruler = above(line).map((pts) => ({ pts, color: '', style: 'ruler' as const }));
+    this.onRuler(b ? { km: distanceKm(a, b), deg: bearing(a, b) } : null);
+    this.drawPolar();
+  }
+
+  /** Lines of latitude and longitude every ten degrees, with their numbers. */
+  setGrid(on: boolean) {
+    this.gridOn = on;
+    if (on && !(this.map.getSource('grid') as GeoJSONSource & { _made?: boolean })._made) {
+      const f: GeoJSON.Feature[] = [];
+      for (let lat = -80; lat <= 80; lat += 10)
+        for (const from of [-180, -90, 0, 90])
+          f.push({ type: 'Feature', properties: { name: lat ? `${Math.abs(lat)}°${lat > 0 ? 'N' : 'S'}` : '0°' }, geometry: { type: 'LineString', coordinates: Array.from({ length: 19 }, (_, i) => [from + i * 5, lat]) } });
+      for (let lng = -180; lng < 180; lng += 10)
+        for (const [s, n] of [[-84, 0], [0, 84]])
+          f.push({ type: 'Feature', properties: { name: lng ? `${Math.abs(lng)}°${lng > 0 ? 'E' : 'W'}` : '0°' }, geometry: { type: 'LineString', coordinates: Array.from({ length: 15 }, (_, i) => [lng, s + (i * (n - s)) / 14]) } });
+      this.set('grid', { type: 'FeatureCollection', features: f });
+      (this.map.getSource('grid') as GeoJSONSource & { _made?: boolean })._made = true;
+    }
+    for (const id of ['grid', 'grid-names']) this.map.setLayoutProperty(id, 'visibility', on ? 'visible' : 'none');
+    // Past the cap the map cannot draw: the last two parallels and the meridians' ends, north and south.
+    const ends: PolarLine[] = [];
+    if (on)
+      for (const sign of [1, -1]) {
+        for (const lat of [86, 88]) ends.push({ pts: Array.from({ length: 73 }, (_, i): LngLat => [-180 + i * 5, lat * sign]), color: '', style: 'grid' });
+        for (let lng = -180; lng < 180; lng += 30) ends.push({ pts: [[lng, 84 * sign], [lng, 86 * sign], [lng, 88 * sign], [lng, 89.6 * sign]], color: '', style: 'grid' });
+      }
+    this.polarLines.grid = ends;
+    this.drawPolar();
+  }
+  setIce(on: boolean) {
+    this.ice = on;
+    this.drawPolar();
+  }
+  setWinds(winds: { from: LngLat; to: LngLat; name: string }[]) {
+    this.set('winds', {
+      type: 'FeatureCollection',
+      features: winds.map((w) => ({ type: 'Feature' as const, properties: { name: `${w.name}  →` }, geometry: { type: 'LineString' as const, coordinates: greatCircle(w.from, w.to, 48) } })),
+    });
+  }
+
+  /** Send a craft along a route: the rescue going out to the mark, or someone flying on. */
+  send(craft: Craft, route: LngLat[], ms = 5200) {
+    cancelAnimationFrame(this.going);
+    this.goer?.remove();
+    const el = document.createElement('div');
+    el.className = 'goer';
+    el.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${CRAFT[craft]}</svg>`;
+    const marker = new maplibregl.Marker({ element: el, anchor: 'center' }).setLngLat(route[0]).addTo(this.map);
+    this.goer = marker;
+    const path = route.slice(1).flatMap((p, i) => greatCircle(route[i], p, 60));
+    const t0 = performance.now();
+    const step = (now: number) => {
+      const t = Math.min(1, (now - t0) / ms);
+      // Ease out: quick away, slow to arrive.
+      const k = 1 - (1 - t) ** 2;
+      marker.setLngLat(path[Math.min(path.length - 1, Math.floor(k * (path.length - 1)))]);
+      if (t < 1 && this.goer === marker) this.going = requestAnimationFrame(step);
+    };
+    this.going = requestAnimationFrame(step);
   }
 
   /** Draw by hand whatever lies too near a pole for the map's own layers. Runs on every frame the map paints. */
   private drawPolar() {
     const lines = Object.values(this.polarLines).flat();
-    if (!lines.length && !this.polarDots.length && !this.polarNote) {
+    const dots = this.crossed.filter(polar);
+    const ends = this.ruler.filter(polar);
+    if (!lines.length && !this.polarDots.length && !this.polarNote && !this.ice && !dots.length && !ends.length) {
       if (this.overlay.childElementCount) this.overlay.replaceChildren();
       return;
     }
@@ -511,10 +724,21 @@ export class StoryMap {
       return d;
     };
     let svg = '';
+    if (this.ice) {
+      const seen = ICE.map(see);
+      // The whole edge in view: fill it. Otherwise only the part of the edge that can be seen.
+      if (seen.every(Boolean)) svg += `<path class="ice" d="M${seen.map((q) => `${q![0].toFixed(1)} ${q![1].toFixed(1)}`).join('L')}Z"/>`;
+      else svg += `<path class="ice-edge" d="${path([...ICE, ICE[0]])}"/>`;
+      const tag = see([118, 81.5]);
+      if (tag) svg += `<text x="${tag[0].toFixed(1)}" y="${tag[1].toFixed(1)}" class="ice-name">SEA ICE</text>`;
+    }
     for (const l of lines) {
       const d = path(l.pts);
       if (!d) continue;
       if (l.style === 'plot') svg += `<path d="${d}" stroke="${l.color}" stroke-width="9" opacity="0.16"/><path d="${d}" stroke="${l.color}" stroke-width="2"/>`;
+      else if (l.style === 'edge') svg += `<path d="${d}" stroke="${l.color}" stroke-width="1.2" opacity="0.75" stroke-dasharray="4 6"/>`;
+      else if (l.style === 'ruler') svg += `<path d="${d}" stroke="#fff" stroke-width="1.6" stroke-dasharray="4 4"/>`;
+      else if (l.style === 'grid') svg += `<path d="${d}" stroke="#8fa3c8" stroke-width="0.7" opacity="0.3"/>`;
       else if (l.style === 'trail') svg += `<path d="${d}" stroke="#ffd9a0" stroke-width="2.2" opacity="0.8" stroke-dasharray="1.4 4.4"/>`;
       else svg += `<path d="${d}" stroke="#ff5a5f" stroke-width="2.2" stroke-dasharray="1 4.4"/>`;
     }
@@ -523,6 +747,16 @@ export class StoryMap {
       if (!s) continue;
       svg += `<circle cx="${s[0].toFixed(1)}" cy="${s[1].toFixed(1)}" r="3.6" fill="#0b0e18" stroke="#ffd9a0" stroke-width="1.6"/>`;
       if (dot.name) svg += `<text x="${s[0].toFixed(1)}" y="${(s[1] + 17).toFixed(1)}" class="polar-name">${dot.name.replace(/[<&]/g, '')}</text>`;
+    }
+    for (const x of [...dots, ...ends]) {
+      const s = see(x);
+      if (s) svg += `<circle cx="${s[0].toFixed(1)}" cy="${s[1].toFixed(1)}" r="4.5" fill="#05070f" stroke="#fff" stroke-width="2"/>`;
+    }
+    if (this.gridOn) {
+      for (const lat of [86, 88]) {
+        const s = see([30, lat]);
+        if (s) svg += `<text x="${s[0].toFixed(1)}" y="${(s[1] - 4).toFixed(1)}" class="grid-name">${lat}°N</text>`;
+      }
     }
     if (this.polarNote) {
       const s = see(this.polarNote.at);
@@ -536,12 +770,16 @@ export class StoryMap {
       this.set('night', empty());
       this.set('terminator', empty());
       this.set('subsolar', empty());
+      this.sunLine = [];
+      this.cross();
       return;
     }
     const poly = darknessPolygon(when, 0);
     this.set('night', { type: 'Feature', properties: {}, geometry: { type: 'Polygon', coordinates: [poly] } });
     // The polygon's last three points just close it over the pole; the rest is the day/night line.
     this.set('terminator', multiLine([poly.slice(0, -3)]));
+    this.sunLine = poly.slice(0, -3);
+    this.cross();
     const s = sunPosition(when);
     this.set('subsolar', { type: 'Feature', properties: {}, geometry: { type: 'Point', coordinates: [s.lng, s.lat] } });
   }

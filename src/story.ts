@@ -11,6 +11,8 @@ import {
 
 export type Tool = 'bearing' | 'ring' | 'sun' | 'sextant';
 export type Grade = 'fix' | 'near' | 'lost';
+/** What is heard behind a caller while they speak. */
+export type Scene = 'cockpit' | 'cockpit-alarm' | 'storm' | 'glide' | 'sea' | 'ice' | 'balloon';
 /** What the person you are looking for is in, or what the thing is. Drawn at the true position once you transmit. */
 export type Craft = 'plane' | 'boat' | 'camp' | 'balloon' | 'buoy' | 'mast' | 'home';
 
@@ -44,7 +46,17 @@ export interface Chapter {
   places: Place[];
   truth: LngLat;
   /** What can be heard behind the caller when they speak: an engine, an alarm, the wind. */
-  scene?: 'cockpit' | 'cockpit-alarm' | 'storm' | 'glide';
+  scene?: Scene;
+  /** High winds the chapter talks about, drawn as an arrowed line. */
+  winds?: { from: LngLat; to: LngLat; name: string }[];
+  /** How long there is to answer once the call has been heard, in seconds, at the standard level. */
+  seconds?: number;
+  /** Who goes out to your mark once you transmit, and from where. */
+  rescue?: { from: LngLat; craft: Craft };
+  /** Where they fly or sail on to afterwards, if they are still under way. */
+  onward?: LngLat;
+  /** A nudge, then the working. Each one used costs 30 km. */
+  hints?: string[];
   /** Storms the chapter talks about, drawn on the map. */
   weather?: { at: LngLat; km: number; name: string }[];
   /** If this chapter is looking for something other than the case's usual craft. */
@@ -88,6 +100,10 @@ export interface Story {
   unlockAfter: string[];
   chapters: Chapter[];
   craft?: Craft;
+  /** Heard behind the caller in every chapter, unless the chapter says otherwise. */
+  scene?: Scene;
+  /** Draw the Arctic sea ice. */
+  ice?: boolean;
   /** Draw the way they have come: the start, each stop and each earlier position. */
   track?: { from?: Place };
   ending: (grades: Grade[]) => { title: string; text: string[] };
@@ -224,6 +240,12 @@ export function buildUniverse(persona: Persona = {}): Story[] {
       via: [pl('bkk', 'Bangkok', [100.5, 13.75]), pl('mnl', 'Manila', [121.0, 14.6]), pl('tyo', 'Tokyo', [139.65, 35.68]), pl('adk', 'Adak', [-176.6, 51.9]), pl('anc', 'Anchorage', [-149.9, 61.22]), pl('ywg', 'Winnipeg', [-97.14, 49.9]), STJ],
       truth,
       fixName: 'Hornbill, mid-Atlantic',
+      seconds: 360,
+      onward: [-8.92, 52.7],
+      hints: [
+        'Two stations each gave a direction. Plot both with the bearing tool.',
+        `Reykjavík ${brg(REY.at, truth)} and Lisbon ${brg(LIS.at, truth)}. She is where the two lines cross.`,
+      ],
       view: { center: [-30, 50], zoom: 2.6 },
       grade: [150, 500],
       script: [
@@ -264,6 +286,13 @@ export function buildUniverse(persona: Persona = {}): Story[] {
       via: [pl('snn', 'Shannon', [-8.92, 52.7])],
       truth,
       fixName: 'Hornbill, Sahara',
+      seconds: 360,
+      scene: 'cockpit',
+      onward: [-3.0, 16.77],
+      hints: [
+        'One bearing gives a line. Her sunset gives a second: set the sun clock to the time on her watch.',
+        `Lisbon ${brg(LIS.at, truth)}, and the sun clock at ${hhmm(set)} with the day / night line showing. Mark where they cross.`,
+      ],
       view: { center: [-5, 28], zoom: 2.8 },
       grade: [150, 500],
       script: [
@@ -307,6 +336,13 @@ export function buildUniverse(persona: Persona = {}): Story[] {
       via: [pl('tom', 'Timbuktu', [-3.0, 16.77]), krt],
       truth,
       fixName: 'Hornbill, over Arabia',
+      seconds: 420,
+      scene: 'cockpit',
+      onward: [58.41, 23.59],
+      hints: [
+        'Speed × time is a distance. Draw it as a ring round Khartoum, then use her sunrise.',
+        `A ring of ${Math.round(4.5 * kmh)} km round Khartoum, and the sun clock at ${hhmm(rise)}. Of the two crossings, she is the one to the east.`,
+      ],
       view: { center: [47, 19], zoom: 3 },
       // The ring and the sunrise line meet at a shallow angle here, so a minute's slip slides a long way: allow for it.
       grade: [250, 600],
@@ -346,6 +382,14 @@ export function buildUniverse(persona: Persona = {}): Story[] {
       via: [pl('mct', 'Muscat', [58.41, 23.59])],
       truth,
       fixName: 'Hornbill, under the sun',
+      seconds: 360,
+      scene: 'cockpit',
+      weather: [{ at: [66.5, 20.2], km: 640, name: 'Monsoon haze' }],
+      onward: [72.88, 19.08],
+      hints: [
+        'Where on Earth is the sun straight overhead at that moment?',
+        `Set the sun clock to ${hhmm(minute)} and turn on the day / night line. The bright dot is where the sun is overhead. She is under it.`,
+      ],
       view: { center: [65, 20], zoom: 3.3 },
       grade: [150, 500],
       script: [
@@ -382,6 +426,12 @@ export function buildUniverse(persona: Persona = {}): Story[] {
       scene: 'storm',
       truth,
       fixName: 'Hornbill, in the storm',
+      seconds: 270,
+      onward: [73.51, 4.18],
+      hints: [
+        'Three rough bearings. Give each one its margin in the ± box and look for where the wedges overlap.',
+        `Mumbai ${brg(BOM.at, truth, 2.5)}, Kochi ${brg(COK.at, truth, -2)}, Andaman Radio ${brg(PBL.at, truth, 3)}. Mark the middle of the small triangle they make.`,
+      ],
       view: { center: [76, 14], zoom: 3.3 },
       grade: [260, 700],
       script: [
@@ -423,6 +473,12 @@ export function buildUniverse(persona: Persona = {}): Story[] {
       scene: 'glide',
       truth,
       fixName: 'Hornbill, in the water',
+      seconds: 210,
+      rescue: { from: COK.at, craft: 'plane' },
+      hints: [
+        'She gave a speed and a time out of Malé, and the minute of sunset. The station is only a rough check.',
+        `A ring of ${Math.round((1 + 10 / 60) * kmh)} km round Malé, and the sun clock at ${hhmm(set)}. She is where they meet, north-east of Malé.`,
+      ],
       view: { center: [76, 8], zoom: 3.6 },
       grade: [120, 400],
       script: [
@@ -457,6 +513,12 @@ export function buildUniverse(persona: Persona = {}): Story[] {
       places: [storm, COK, BOM],
       truth: MARG_1,
       fixName: 'Coral Star, after the storm',
+      seconds: 420,
+      weather: [{ at: [75.3, 14.4], km: 250, name: 'Cyclone, moving inland' }],
+      hints: [
+        'Hours × speed is a distance, and she held one heading from a place you have already fixed.',
+        'From “Hornbill’s storm fix”: a heading line of 220, and a ring of 280 km. Mark where they cross.',
+      ],
       view: { center: [73, 13], zoom: 3.8 },
       grade: [90, 260],
       requires: { story: 'kestrel', chapter: 5, hint: 'She is describing something you have not heard yet. It happens in Hornbill’s story, chapter 5.' },
@@ -490,6 +552,12 @@ export function buildUniverse(persona: Persona = {}): Story[] {
       places: [PBL, COK, pl('m1', 'Coral Star, 22 June', MARG_1)],
       truth: MARG_2,
       fixName: 'Coral Star, adrift',
+      seconds: 300,
+      rescue: { from: destination(MARG_2, 250, 150), craft: 'boat' },
+      hints: [
+        'One bearing and one sunrise.',
+        `Andaman Radio ${brg(PBL.at, MARG_2, 1)}, and the sun clock at ${hhmm(MARG_2_SUNRISE)} with the day / night line showing.`,
+      ],
       view: { center: [80, 12], zoom: 3 },
       grade: [150, 450],
       script: [
@@ -523,6 +591,12 @@ export function buildUniverse(persona: Persona = {}): Story[] {
       places: [pl('ice', 'Himadri ice camp, 24 June', VEGA_3), PBL, COK],
       truth: MARG_3,
       fixName: 'Coral Star, off Mangaluru',
+      seconds: 240,
+      rescue: { from: [74.85, 12.87], craft: 'boat' },
+      hints: [
+        'Anand is due north of her, and you know where Anand is. Then use her sunset.',
+        `A bearing of 180 from “Himadri ice camp”, and the sun clock at ${hhmm(set)}.`,
+      ],
       view: { center: [73, 28], zoom: 1.9 },
       grade: [150, 450],
       requires: { story: 'vega', chapter: 3, hint: 'Latha is talking to someone on the ice whose position you have not fixed yet. That happens in Himadri Drift, chapter 3.' },
@@ -558,6 +632,11 @@ export function buildUniverse(persona: Persona = {}): Story[] {
       places: [LYR, DIK],
       truth: VEGA_1,
       fixName: 'Himadri camp, first shot',
+      seconds: 480,
+      hints: [
+        'Set the sun clock to the time of his sight first. Then the sextant gives a circle, and the station a line.',
+        `Sun clock at 00:00, sextant ${alt}. Longyearbyen ${brg(LYR.at, VEGA_1)}. He is at the crossing nearest Longyearbyen.`,
+      ],
       view: { center: [50, 82], zoom: 1.5 },
       grade: [150, 450],
       script: [
@@ -592,6 +671,11 @@ export function buildUniverse(persona: Persona = {}): Story[] {
       places: [LYR, DIK, pl('v1', 'Himadri camp, first shot', VEGA_1)],
       truth: VEGA_2,
       fixName: 'Himadri camp, second shot',
+      seconds: 420,
+      hints: [
+        'He took the sight at the moment Latha called her sunrise. That time is in your notebook.',
+        `Sun clock at ${hhmm(MARG_2_SUNRISE)}, sextant ${alt}. Longyearbyen ${brg(LYR.at, VEGA_2)}.`,
+      ],
       view: { center: [50, 82], zoom: 1.5 },
       grade: [150, 450],
       requires: { story: 'marguerite', chapter: 2, hint: 'Anand timed his shot by something said on another frequency. You hear it in The Coral Star, chapter 2.' },
@@ -631,6 +715,12 @@ export function buildUniverse(persona: Persona = {}): Story[] {
       places: [LYR, DIK, pl('v2', 'Himadri camp, second shot', VEGA_2)],
       truth: VEGA_3,
       fixName: 'Himadri ice camp, 24 June',
+      seconds: 270,
+      rescue: { from: destination(VEGA_3, 200, 260), craft: 'plane' },
+      hints: [
+        'Two sights make two circles. Set the sun clock before plotting each one.',
+        `Sun clock at 06:00, sextant ${a1}. Then sun clock at 12:00, sextant ${a2}. Of the two crossings, he is the one Dikson points at.`,
+      ],
       view: { center: [60, 80], zoom: 1.5 },
       grade: [150, 450],
       script: [
@@ -663,6 +753,10 @@ export function buildUniverse(persona: Persona = {}): Story[] {
       truth: GHOST,
       craft: 'mast',
       fixName: 'The voice',
+      hints: [
+        'Three stations each gave you a bearing on the voice, in three different cases. They are in your notebook.',
+        `Lisbon ${brg(LIS.at, GHOST)}, Andaman Radio ${brg(PBL.at, GHOST)}, Longyearbyen ${brg(LYR.at, GHOST)}.`,
+      ],
       view: { center: [60, 30], zoom: 2.2 },
       grade: [200, 600],
       script: [
@@ -699,6 +793,10 @@ export function buildUniverse(persona: Persona = {}): Story[] {
       needsHome: true,
       craft: 'home',
       fixName: 'You',
+      hints: [
+        'Her bearing is from “The voice”. Then your own sunrise.',
+        `From “The voice”: ${brg(GHOST, HOME)}. Sun clock at ${hhmm(rise)} with the day / night line showing.`,
+      ],
       view: { center: destination(GHOST, bearing(GHOST, HOME), distanceKm(GHOST, HOME) / 2), zoom: 1.7 },
       grade: [150, 500],
       script: [
@@ -739,6 +837,12 @@ export function buildUniverse(persona: Persona = {}): Story[] {
       places: [ISLAND, CPT, PER],
       truth,
       fixName: 'Marigold, first night',
+      seconds: 420,
+      winds: [{ from: [28, -33], to: [112, -41], name: 'high westerly winds' }],
+      hints: [
+        'Two stations, two bearings.',
+        `Shanta’s atoll ${brg(GHOST, truth)}, Cape Town ${brg(CPT.at, truth)}.`,
+      ],
       view: { center: [45, -15], zoom: 2.5 },
       grade: [150, 450],
       script: [
@@ -781,6 +885,12 @@ export function buildUniverse(persona: Persona = {}): Story[] {
       },
       truth,
       fixName: 'Marigold, at noon',
+      seconds: 420,
+      winds: [{ from: [28, -33], to: [112, -41], name: 'high westerly winds' }],
+      hints: [
+        'At noon the sun is due north of him: he is straight below the bright dot on the map, on the sextant circle.',
+        `Sun clock at ${hhmm(noon)} with the day / night line on. Sextant ${shot(at(day, noon), truth)}. He is due south of the bright dot, where the circle passes.`,
+      ],
       view: { center: [75, -15], zoom: 2.4 },
       grade: [150, 450],
       script: [
@@ -815,6 +925,13 @@ export function buildUniverse(persona: Persona = {}): Story[] {
       },
       truth,
       fixName: 'Marigold, in the sea',
+      seconds: 240,
+      weather: [{ at: [125.5, -39.2], km: 560, name: 'Cloud' }],
+      rescue: { from: destination(truth, 330, 190), craft: 'boat' },
+      hints: [
+        'A morning sight and a sunset. Set the sun clock for each in turn.',
+        `Sun clock at 01:00, sextant ${shot(at(day, 60), truth)}. Then sun clock at ${hhmm(set)} with the day / night line on. Hobart’s bearing is only a rough check.`,
+      ],
       view: { center: [128, -30], zoom: 2.7 },
       grade: [130, 420],
       script: [
@@ -880,6 +997,7 @@ export function buildUniverse(persona: Persona = {}): Story[] {
       unlockAfter: ['kestrel'],
       chapters: marguerite,
       craft: 'boat',
+      scene: 'sea',
       track: {},
       ending: (g) =>
         g[g.length - 1] === 'lost'
@@ -906,6 +1024,8 @@ export function buildUniverse(persona: Persona = {}): Story[] {
       unlockAfter: ['kestrel'],
       chapters: vega,
       craft: 'camp',
+      scene: 'ice',
+      ice: true,
       track: {},
       ending: (g) =>
         g[g.length - 1] === 'lost'
@@ -958,6 +1078,7 @@ export function buildUniverse(persona: Persona = {}): Story[] {
       unlockAfter: ['numbers'],
       chapters: halcyon,
       craft: 'balloon',
+      scene: 'balloon',
       track: { from: pl('hyd', 'Hyderabad', [78.47, 17.38]) },
       ending: (g) =>
         g[g.length - 1] === 'lost'
@@ -981,8 +1102,8 @@ export function buildUniverse(persona: Persona = {}): Story[] {
 }
 
 /** `leniency` scales the error thresholds: above 1 is more forgiving. */
-export function gradeFix(ch: Chapter, guess: LngLat, leniency = 1): { km: number; grade: Grade } {
-  const km = distanceKm(guess, ch.truth);
+export function gradeFix(ch: Chapter, guess: LngLat, leniency = 1, extraKm = 0): { km: number; grade: Grade } {
+  const km = distanceKm(guess, ch.truth) + extraKm;
   return { km, grade: km <= ch.grade[0] * leniency ? 'fix' : km <= ch.grade[1] * leniency ? 'near' : 'lost' };
 }
 

@@ -199,7 +199,8 @@ export function preload(lines: { who: string; label?: string; text: string; as?:
 let chatter: GainNode | null = null;
 
 /** What is heard behind a caller while they speak. Set per chapter; null for none. */
-export type Scene = 'cockpit' | 'cockpit-alarm' | 'storm' | 'glide';
+import type { Scene } from './story';
+export type { Scene };
 let scene: Scene | null = null;
 export function setScene(s: Scene | null) {
   scene = s;
@@ -235,7 +236,18 @@ function ambience(kind: Scene, from: number, to: number): GainNode | null {
     g.connect(hp);
     return g;
   };
-  if (kind !== 'glide') {
+  // [engine, air level, air pitch in Hz, gusts per second, alarm]
+  const mix: Record<Scene, [boolean, number, number, number, boolean]> = {
+    cockpit: [true, 0.3, 480, 0, false],
+    'cockpit-alarm': [true, 0.3, 480, 0, true],
+    storm: [true, 0.95, 620, 0.45, false],
+    glide: [false, 0.75, 950, 0.2, true],
+    sea: [false, 0.85, 330, 0.11, false],
+    ice: [false, 0.7, 820, 0.3, false],
+    balloon: [false, 0.22, 1500, 0.08, false],
+  };
+  const [engine, airAmount, airPitch, gusts, alarm] = mix[kind];
+  if (engine) {
     // A single engine: a fundamental and its octave, a little apart so they beat.
     for (const [f, level] of [[92, 0.55], [185.5, 0.22], [277, 0.1]] as const) {
       const o = c.createOscillator();
@@ -245,26 +257,26 @@ function ambience(kind: Scene, from: number, to: number): GainNode | null {
       run(o);
     }
   }
-  // Air: steady in a cockpit, loud and gusting in a storm, the only sound in a glide.
+  // Air or water: steady in a cockpit, gusting in a storm, a slow swell at sea, thin and far off under a balloon.
   const air = c.createBufferSource();
   air.buffer = noiseBuffer(c, 2);
   air.loop = true;
   const tone = c.createBiquadFilter();
   tone.type = 'bandpass';
-  tone.frequency.value = kind === 'glide' ? 950 : kind === 'storm' ? 620 : 480;
+  tone.frequency.value = airPitch;
   tone.Q.value = 0.6;
-  const airLevel = part(kind === 'storm' ? 0.95 : kind === 'glide' ? 0.75 : 0.3);
+  const airLevel = part(airAmount);
   air.connect(tone).connect(airLevel);
   run(air);
-  if (kind === 'storm' || kind === 'glide') {
+  if (gusts) {
     const gust = c.createOscillator();
-    gust.frequency.value = kind === 'storm' ? 0.45 : 0.2;
+    gust.frequency.value = gusts;
     const depth = c.createGain();
-    depth.gain.value = airLevel.gain.value * 0.45;
+    depth.gain.value = airAmount * (kind === 'sea' ? 0.6 : 0.45);
     gust.connect(depth).connect(airLevel.gain);
     run(gust);
   }
-  if (kind === 'cockpit-alarm' || kind === 'glide') {
+  if (alarm) {
     // A warning tone, on and off about twice a second.
     const beep = c.createOscillator();
     beep.frequency.value = 1250;
@@ -288,6 +300,15 @@ let turn = 0;
 /** Until when (audio clock) a recording holds the floor, counting the time it takes to load. */
 let floorUntil = 0;
 const LOAD_PATIENCE = 6;
+
+/** Is there a recording for this line? */
+export const hasVoice = (who: string, label: string, text: string, as?: string) => !!recording(who, label, text, as);
+
+/** One soft tick, for the last seconds of a countdown. */
+export function tick() {
+  if (!ctx || !enabled) return;
+  tone(880, ctx.currentTime, 0.05, 0.05, 'square');
+}
 
 /** Is a recorded line still loading or being said? The script waits for it. */
 export const talking = () => !!ctx && ctx.state === 'running' && ctx.currentTime < floorUntil;

@@ -32,12 +32,12 @@ const save = (stories, profile = {}) => ({ v: 2, rev: 2, notes: '', pins: [], si
 const allDone = () => Object.fromEntries([['drill', { chapter: 1, results: [R(10, 'fix')] }], ...CASES.map(([id, , n]) => [id, { chapter: n, results: Array(n).fill(R(40, 'fix')) }])]);
 const fails = [];
 const check = (name, ok, detail = '') => { console.log(`${ok ? '  ok ' : 'FAIL '} ${name}${detail ? '  ' + detail : ''}`); if (!ok) fails.push(name); };
-async function open(stories, hash = '', vp = { width: 1440, height: 900 }) {
+async function open(stories, hash = '', vp = { width: 1440, height: 900 }, profile = {}) {
   const page = await (await browser.newContext({ viewport: vp })).newPage(); page.errs = [];
   page.on('pageerror', (e) => page.errs.push(String(e)));
   page.on('console', (m) => m.type() === 'error' && !/Failed to load resource/.test(m.text()) && page.errs.push(m.text().slice(0, 200)));
   page.on('dialog', (d) => d.accept());
-  if (stories) await page.addInitScript((s) => { if (!sessionStorage.getItem('seeded')) { localStorage.setItem('night-shift:v2', s); sessionStorage.setItem('seeded', '1'); } }, JSON.stringify(save(stories)));
+  if (stories) await page.addInitScript((s) => { if (!sessionStorage.getItem('seeded')) { localStorage.setItem('night-shift:v2', s); sessionStorage.setItem('seeded', '1'); } }, JSON.stringify(save(stories, profile)));
   await page.goto(URL + hash, { waitUntil: 'commit' }); await page.waitForTimeout(2600);
   return page;
 }
@@ -86,6 +86,38 @@ for (const [id, slug, n] of CASES) for (let ch = 0; ch < n; ch++) {
       const a = m.project([bx[0], bx[3]]), c = m.project([bx[2], bx[1]]); return m.queryRenderedFeatures([[a.x, a.y], [c.x, c.y]], { layers: L.map((l) => l.id) }).length; }, box); }
   check('no base-map border inside Jammu and Kashmir or Arunachal Pradesh', left === 0, `${left} found`);
   check('the India-view border layers are present', await p.evaluate(() => !!window.__map.getLayer('india-view') && !!window.__map.getLayer('borders-world'))); await p.close(); }
+
+// 6. the desk: rough bearings, crossing dots, ruler, grid, hints, hear again, the clock, rescue, playing again
+{ const done = allDone(); done.kestrel = { chapter: 4, results: Array(4).fill(R(40, 'fix')) };
+  const p = await open(done, '#/case/hornbill', undefined, { level: 'operator' }); await showAll(p);
+  check('a clock starts once the call is heard (operator)', await p.isVisible('#clock'), await p.textContent('#clock'));
+  check('spoken lines can be heard again', (await p.locator('#script .say-btn').count()) >= 3);
+  const t = await p.locator('#script').innerText(); const mum = t.match(/Bearing (\d{3}), give or take/)?.[1]; const koc = t.match(/We make it (\d{3})/)?.[1];
+  await p.selectOption('#b-from', { label: 'Mumbai' }); await p.fill('#b-deg', mum ?? ''); await p.fill('#b-spread', '3'); await p.click('#b-add');
+  await p.selectOption('#b-from', { label: 'Kochi' }); await p.fill('#b-deg', koc ?? ''); await p.click('#b-add'); await p.waitForTimeout(900);
+  const st = await p.evaluate(() => { const m = window.__map; const f = m.getSource('plots').serialize().data.features; return { edges: f.filter((x) => x.properties.edge).length, dots: m.getSource('cross').serialize().data.features.map((x) => x.geometry.coordinates), storm: m.getSource('weather').serialize().data.features.length }; });
+  check('a rough bearing is drawn as a wedge', st.edges === 2 && /± 3/.test(await p.locator('#plots').innerText()), `${st.edges} edge lines`);
+  check('a dot marks where the two lines cross', st.dots.length === 1, JSON.stringify(st.dots));
+  check('the storm is drawn in the storm chapter', st.storm > 0);
+  await p.click('#hint-btn'); await p.waitForTimeout(200); check('a hint appears when asked for', (await p.locator('#script .note.hint').count()) === 1);
+  await p.click('#ruler-btn'); await clickAt(p, [72.88, 19.08]); await clickAt(p, [76.27, 9.93]); await p.waitForTimeout(300);
+  const ruler = await p.textContent('#ruler-out'); check('the ruler measures Mumbai to Kochi', /1,0\d\d km/.test(ruler ?? ''), ruler); await p.click('#ruler-btn');
+  await p.check('#grid-on'); await p.waitForTimeout(300); check('the grid switches on', await p.evaluate(() => window.__map.getLayoutProperty('grid', 'visibility') === 'visible')); await p.uncheck('#grid-on');
+  if (st.dots[0]) await clickAt(p, st.dots[0], 7, 5); await p.waitForTimeout(300);
+  const snapped = await p.evaluate(() => document.querySelector('#fix-read').textContent); const want = st.dots[0] ? `${Math.abs(st.dots[0][1]).toFixed(1)}` : 'x';
+  check('a click near the dot snaps the mark onto it', (snapped ?? '').includes(want), `${snapped} vs dot at ${want}`);
+  await p.click('#send-btn'); await p.waitForTimeout(3200);
+  check('the hint is charged for', /plus 30 km for a hint/.test(await p.locator('.verdict').innerText()), (await p.locator('.verdict').innerText()).replace(/\n/g, ' '));
+  check('she flies on after the result', (await p.locator('.goer').count()) === 1);
+  check('no page errors at the desk', !p.errs.length, p.errs[0] ?? ''); await p.close(); }
+{ const done = allDone(); done.vega = { chapter: 0, results: [] }; const p = await open(done, '#/case/himadri-drift'); await showAll(p); await p.waitForTimeout(2500);
+  check('sea ice is drawn in the Arctic case', (await p.locator('.polar-overlay .ice, .polar-overlay .ice-edge').count()) > 0); check('no clock for an apprentice', await p.isHidden('#clock')); await p.close(); }
+{ const p = await open(allDone(), '#/case/hornbill'); await p.waitForTimeout(600); await p.click('#end-log [data-again] >> nth=0'); await p.waitForTimeout(900); await showAll(p);
+  check('a finished chapter can be played again', ((await p.textContent('#chap-no')) ?? '').includes('chapter 1'));
+  await clickAt(p, [-36.5, 52]); await p.waitForTimeout(300); await p.click('#send-btn'); await p.waitForTimeout(900);
+  check('and the way out is back to the ending', (await p.textContent('#next-btn')) === 'Back to the ending');
+  const kept = await p.evaluate(() => JSON.parse(localStorage.getItem('night-shift:v2')).stories.kestrel.results[0].km); check('the better result is kept', kept < 40, `${kept.toFixed(1)} km`);
+  check('no page errors playing again', !p.errs.length, p.errs[0] ?? ''); await p.close(); }
 
 await browser.close(); stop();
 console.log(fails.length ? `\n${fails.length} failed: ${fails.join('; ')}` : '\nall checks passed');

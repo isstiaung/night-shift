@@ -88,11 +88,34 @@ the distance-ring tool), and plain meanings for the words on the radio: GMT, bea
 fix, heading, sextant and the rest. In the logbook those words have a dotted
 underline: point at one for its meaning, or click it to open the Guide there.
 
+### At the desk
+
+- **Rough bearings.** When a station says "give or take three degrees", put the 3 in the ± box. The
+  bearing is drawn with two dashed edges, and the caller is between them.
+- **Crossing dots.** Where two of your lines cross, or a line crosses the day / night line, there is
+  a white dot. A click near it puts your mark exactly on it.
+- **Measure.** Click two points for the distance and bearing between them.
+- **Grid.** Latitude and longitude every ten degrees.
+- **Hear it again.** Every spoken line has a small ▸ beside it.
+- **Hints.** Once the call has been heard, a hint is on offer: first a nudge, then the working.
+  Each one adds 30 km to your error.
+- **The clock.** Urgent calls give you between three and a half and eight minutes, starting once the
+  call has been heard. When it runs out, whatever you have marked is sent; with nothing marked, the
+  search starts where your map was centred. Apprentices have no clock and veterans have seven tenths
+  of the time. The Numbers and The Watch are not timed this way.
+- **Play it again.** A finished chapter can be replayed from the case's ending screen. The better
+  result is kept.
+
+After you transmit, the map shows what happens next: the rescue goes out to your mark, and on to
+them if you were near enough, or the traveller flies on to the next stop.
+
 ### What the globe shows
 
 Besides countries and towns, the globe names the oceans, seas and landmarks that people on the
 radio mention (the Red Sea, the Arabian Sea, the Sahara), and draws the Equator, the two tropics
-and the polar circles as dashed lines. A storm a chapter talks about is drawn where it is. If a
+and the polar circles as dashed lines. Storms, haze, cloud and high winds that a chapter talks about are
+drawn where they are, and the Arctic case shows the sea ice. Each case also has the sound of its place
+under the caller: an engine, the sea, wind over ice. If a
 caller names something that is not on the map, add it to `src/geography.ts`.
 
 ### Their path
@@ -228,6 +251,7 @@ src/geography.ts  names of seas, oceans and landmarks, and the lines of latitude
 src/borders.gen.ts  borders around India as India recognises them (generated)
 src/live.ts       Open water: the real-time shift (ships, storms, antenna, planes)
 src/land.gen.ts   a one-degree land/sea table, so a drifting ship is never put ashore
+tools/check/      a browser run-through of the whole game: node tools/check/play.mjs
 src/guide.ts      the Guide: walkthrough, word meanings, unit converter
 src/sound.ts      radio sound: recorded voices, plus hiss and beeps synthesised with Web Audio
 src/voiceparts.ts how run-time lines (The Watch, player cases) break into recorded pieces

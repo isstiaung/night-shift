@@ -460,6 +460,8 @@ $('#erase-btn').addEventListener('click', () => {
 
 // ------------------------------------------------------------------ the board
 function showBoard() {
+  replaying = false;
+  stopClock();
   setRoute('/board');
   sound.hush();
   sound.setScene(null);
@@ -655,6 +657,7 @@ function startWatch() {
 }
 
 function openStory(id: string) {
+  replaying = false;
   story = storyById(id);
   setRoute(`/case/${slugOf(story)}`);
   if (isDone(story)) showEnding(false);
@@ -721,6 +724,87 @@ function coach() {
   $('#coach-text').textContent = text;
   el.hidden = false;
 }
+
+// ------------------------------------------------------------------ clock, hints, ruler
+/** Playing a finished chapter again: the better result is kept and the way out is back to the ending. */
+let replaying = false;
+const HINT_KM = 30;
+let hintsUsed = 0;
+let clockTick = 0;
+let clockLeft = 0;
+function stopClock() {
+  clearInterval(clockTick);
+  clockTick = 0;
+  $('#clock').hidden = true;
+}
+const showClock = () => {
+  const el = $('#clock');
+  el.hidden = false;
+  el.textContent = `${Math.floor(clockLeft / 60)}:${String(clockLeft % 60).padStart(2, '0')} left`;
+  el.classList.toggle('low', clockLeft <= 30);
+};
+/**
+ * Urgent calls have a clock. It starts once the call has been heard, so listening is never
+ * what costs you. Apprentices have none; veterans get seven tenths of the time.
+ */
+function startClock() {
+  stopClock();
+  const level = save.profile.level;
+  if (!chapter.seconds || level === 'apprentice' || story.id === 'watch') return;
+  clockLeft = Math.round(chapter.seconds * (level === 'veteran' ? 0.7 : 1));
+  const mine = chapter;
+  showClock();
+  clockTick = window.setInterval(() => {
+    if (chapter !== mine || phase() !== 'play') return stopClock();
+    // Not while being shown round the screen.
+    if (tourOpen()) return;
+    clockLeft--;
+    showClock();
+    if (clockLeft <= 10 && clockLeft > 0) sound.tick();
+    if (clockLeft > 0) return;
+    stopClock();
+    // Out of time: whatever is marked goes. With nothing marked, the search starts where the chart was centred.
+    if (!pin) {
+      const c = view.map.getCenter();
+      pin = [c.lng, c.lat];
+      view.setPin(pin);
+    }
+    $('#script').insertAdjacentHTML('beforeend', '<p class="line line-narrator timeup">Out of time. What you had marked is what they get.</p>');
+    sendBtn.click();
+  }, 1000);
+}
+/** A nudge, then the working. Offered once the call has been heard. */
+function offerHint() {
+  const hints = chapter.hints;
+  if (!hints?.length || phase() !== 'play') return;
+  $('#log-foot').innerHTML = `<button class="btn ghost wide" id="hint-btn">Stuck? Take a hint (adds ${HINT_KM} km)</button>`;
+  $('#hint-btn').addEventListener('click', () => {
+    const box = $('#script');
+    box.insertAdjacentHTML('beforeend', `<div class="note hint"><span>Hint ${hintsUsed + 1} of ${hints.length}</span>${esc(hints[hintsUsed])}</div>`);
+    box.scrollTo({ top: box.scrollHeight, behavior: 'smooth' });
+    hintsUsed++;
+    const btn = $('#hint-btn');
+    if (hintsUsed >= hints.length) btn.remove();
+    else btn.textContent = `Still stuck? The working (adds another ${HINT_KM} km)`;
+  });
+}
+function setRuler(on: boolean) {
+  view.setRuler(on);
+  $('#ruler-btn').setAttribute('aria-pressed', String(on));
+  $('#ruler-btn').textContent = on ? 'Stop measuring' : 'Measure';
+  const out = $('#ruler-out');
+  out.hidden = !on;
+  out.textContent = 'Click two points on the map.';
+}
+view.onRuler = (r) => {
+  if (!view.rulerOn) return;
+  $('#ruler-out').textContent = r ? `${fmtKm(r.km)}, bearing ${String(Math.round(r.deg) % 360).padStart(3, '0')} from the first point to the second` : 'Click two points on the map.';
+};
+$('#ruler-btn').addEventListener('click', () => {
+  setRuler(!view.rulerOn);
+  if (view.rulerOn) setPanel('map');
+});
+$<HTMLInputElement>('#grid-on').addEventListener('change', (e) => view.setGrid((e.target as HTMLInputElement).checked));
 
 // ------------------------------------------------------------------ chapter flow
 /**
@@ -811,8 +895,11 @@ function startChapter(i: number) {
   setPhase('play');
   setPanel('story');
   sound.setBed(true);
-  sound.setScene(chapter.scene ?? null);
-  view.setChapter(chapter, trailTo(i));
+  sound.setScene(chapter.scene ?? story.scene ?? null);
+  stopClock();
+  hintsUsed = 0;
+  void view.setChapter(chapter, trailTo(i)).then(() => view.setIce(!!story.ice));
+  setRuler(false);
   setupDesk();
   // The very first call waits while a newcomer is shown round the screen.
   if (!save.profile.toured && !hasProgress()) {
@@ -856,6 +943,8 @@ function playScript() {
       }
       box.classList.remove('revealing');
       $('#all-btn')?.remove();
+      offerHint();
+      startClock();
       box.scrollTo({ top: box.scrollHeight, behavior: 'smooth' });
       coach();
       if (chapter.asks) openAsks();
@@ -926,9 +1015,11 @@ function putLine(idx: number) {
     l.who === 'narrator'
       ? ''
       : `<button class="pin-btn ${pinned ? 'on' : ''}" data-pin="${idx}" title="Pin to notebook" aria-pressed="${pinned}">${pinned ? 'pinned' : 'pin'}</button>`;
+  // Anything that was spoken can be heard again.
+  const sayBtn = sound.hasVoice(l.who, l.label ?? '', l.text, l.as) ? `<button class="say-btn" data-say="${idx}" title="Hear this again" aria-label="Hear this again">▸</button>` : '';
   box.insertAdjacentHTML(
     'beforeend',
-    `<p class="line line-${l.who}">${l.label ? `<span class="who">${esc(youLabel(l))}${pinBtn}</span>` : ''}${gloss(esc(l.text), termsSeen)}</p>`,
+    `<p class="line line-${l.who}">${l.label ? `<span class="who">${esc(youLabel(l))}${sayBtn}${pinBtn}</span>` : sayBtn}${gloss(esc(l.text), termsSeen)}</p>`,
   );
   box.scrollTo({ top: box.scrollHeight, behavior: 'smooth' });
 }
@@ -1029,6 +1120,14 @@ function openAsks() {
 $('#script').addEventListener('click', (e) => {
   // A word with a meaning opens the Guide; it is not a request for the next line.
   if ((e.target as HTMLElement).closest('.term')) return;
+  const again = (e.target as HTMLElement).closest<HTMLElement>('[data-say]');
+  if (again) {
+    const l = chapter.script[Number(again.dataset.say)];
+    sound.unlock();
+    // Only once the call has been heard through: before that, the line is still on its way.
+    if (l && !$('#script').classList.contains('revealing')) sound.line(l.who, l.label ?? '', l.text, l.as);
+    return;
+  }
   const btn = (e.target as HTMLElement).closest<HTMLElement>('[data-pin]');
   if (!btn) return nextLine();
   const idx = Number(btn.dataset.pin);
@@ -1051,6 +1150,7 @@ const bFrom = $<HTMLSelectElement>('#b-from');
 const bDeg = $<HTMLInputElement>('#b-deg');
 const rFrom = $<HTMLSelectElement>('#r-from');
 const rKm = $<HTMLInputElement>('#r-km');
+const bSpread = $<HTMLInputElement>('#b-spread');
 const sTime = $<HTMLInputElement>('#s-time');
 const sOn = $<HTMLInputElement>('#s-on');
 const xAlt = $<HTMLInputElement>('#x-alt');
@@ -1080,7 +1180,7 @@ function setupDesk() {
   const options = ordered.map((p) => `<option value="${p.id}">${esc(p.name)}</option>`).join('');
   bFrom.innerHTML = options;
   rFrom.innerHTML = chapter.places.map((p) => `<option value="${p.id}">${esc(p.name)}</option>`).join('');
-  bDeg.value = rKm.value = xAlt.value = '';
+  bDeg.value = bSpread.value = rKm.value = xAlt.value = '';
   sOn.checked = false;
   sTime.value = '720';
   updateSun();
@@ -1117,17 +1217,19 @@ function addBearing() {
   const deg = num(bDeg);
   const from = chapter.places.find((p) => p.id === bFrom.value);
   if (!from || !Number.isFinite(deg) || deg < 0 || deg > 360) return shake(bDeg);
+  const spread = Math.max(0, Math.min(20, Number(bSpread.value) || 0));
   // One line per origin: re-plotting replaces the old one.
   plots = plots.filter((p) => !(p.kind === 'bearing' && p.fromId === from.id));
   plots.push({
     id: `p${++plotSeq}`,
     kind: 'bearing',
     fromId: from.id,
-    label: `${from.name} ${String(Math.round(deg)).padStart(3, '0')}°`,
+    label: `${from.name} ${String(Math.round(deg)).padStart(3, '0')}°${spread ? ` ± ${spread}` : ''}`,
     from: from.at,
     deg,
+    ...(spread ? { spread } : {}),
   });
-  bDeg.value = '';
+  bDeg.value = bSpread.value = '';
   sound.plot();
   renderPlots();
 }
@@ -1161,6 +1263,7 @@ $('#b-add').addEventListener('click', addBearing);
 $('#r-add').addEventListener('click', addRing);
 $('#x-add').addEventListener('click', addSextant);
 bDeg.addEventListener('keydown', (e) => e.key === 'Enter' && addBearing());
+bSpread.addEventListener('keydown', (e) => e.key === 'Enter' && addBearing());
 rKm.addEventListener('keydown', (e) => e.key === 'Enter' && addRing());
 xAlt.addEventListener('keydown', (e) => e.key === 'Enter' && addSextant());
 
@@ -1203,13 +1306,27 @@ view.onPin = (p) => {
 sendBtn.addEventListener('click', () => {
   if (!pin || phase() !== 'play') return;
   finishScript();
-  const { km, grade } = gradeFix(chapter, pin, LENIENCY[save.profile.level]);
+  stopClock();
+  $('#hint-btn')?.remove();
+  const penalty = hintsUsed * HINT_KM;
+  const { km, grade } = gradeFix(chapter, pin, LENIENCY[save.profile.level], penalty);
   const p = progress(story.id);
-  p.results[chapter.n - 1] = { km, grade };
+  // Playing a chapter again keeps whichever result was better.
+  const before = p.results[chapter.n - 1];
+  if (!replaying || !before || km < before.km) p.results[chapter.n - 1] = { km, grade };
   p.chapter = Math.max(p.chapter, chapter.n);
   persist();
   renderNotebook();
-  view.reveal(chapter.truth, pin, km, { craft: chapter.craft ?? story.craft, name: chapter.fixName.split(',')[0] });
+  const craft = chapter.craft ?? story.craft;
+  view.reveal(chapter.truth, pin, km - penalty, { craft, name: chapter.fixName.split(',')[0] });
+  // Someone goes out to the mark, and on to them if it was near enough. Or they fly on to wherever is next.
+  const mark = pin;
+  const sent = chapter;
+  window.setTimeout(() => {
+    if (chapter !== sent || phase() !== 'result') return;
+    if (sent.rescue) view.send(sent.rescue.craft, [sent.rescue.from, mark, ...(grade === 'lost' ? [] : [sent.truth])]);
+    else if (sent.onward && craft) view.send(craft, [sent.truth, sent.onward], 7000);
+  }, 2000);
   setPhase('result');
   setPanel('story');
   sound.transmit(grade);
@@ -1224,7 +1341,7 @@ sendBtn.addEventListener('click', () => {
     'beforeend',
     `<div class="verdict v-${grade}">
       <span class="v-badge">${GRADE_LABEL[grade]}</span>
-      <span class="v-km">${fmtKm(km)} from the true position</span>
+      <span class="v-km">${fmtKm(km - penalty)} from the true position${penalty ? `, plus ${penalty} km for ${hintsUsed === 1 ? 'a hint' : `${hintsUsed} hints`}` : ''}</span>
     </div>
     <p class="line line-narrator outcome">${gloss(esc(chapter.outcome[grade]), termsSeen)}</p>
     <p class="logged">Logged in your notebook: ${esc(chapter.fixName)}, ${fmtPos(chapter.truth)}</p>`,
@@ -1232,6 +1349,10 @@ sendBtn.addEventListener('click', () => {
   box.scrollTo({ top: box.scrollHeight, behavior: 'smooth' });
   let label = last ? 'Close the case' : `Chapter ${chapter.n + 1} →`;
   let go = () => (last ? showEnding(true) : startChapter(chapter.n));
+  if (replaying) {
+    label = 'Back to the ending';
+    go = () => showEnding(false);
+  }
   if (story.id === 'drill') {
     persist();
     label = isSolved('kestrel', 1) ? 'Back to the board' : `Take your first real call: ${storyById('kestrel').title} →`;
@@ -1283,7 +1404,7 @@ function showEnding(justClosed: boolean) {
   $('#end-log').innerHTML = story.chapters
     .map((c, i) => {
       const r = p.results[i];
-      return `<li class="v-${r?.grade ?? 'lost'}"><span>${c.n}. ${esc(c.title)}</span><b>${r ? fmtKm(r.km) : '—'}</b><i>${r ? GRADE_LABEL[r.grade] : ''}</i></li>`;
+      return `<li class="v-${r?.grade ?? 'lost'}"><span>${c.n}. ${esc(c.title)}</span><b>${r ? fmtKm(r.km) : '—'}</b><i>${r ? GRADE_LABEL[r.grade] : ''}</i><button class="linkish" data-again="${i}">play again</button></li>`;
     })
     .join('');
   // The whole case, to read again: later cases lean on things said in earlier ones.
@@ -1320,6 +1441,12 @@ function showEnding(justClosed: boolean) {
   if (story.track) void view.ready.then(() => phase() === 'ending' && story === ended && view.setTrail(trailTo(ended.chapters.length)));
 }
 $('#end-btn').addEventListener('click', showBoard);
+$('#end-log').addEventListener('click', (e) => {
+  const i = (e.target as HTMLElement).closest<HTMLElement>('[data-again]')?.dataset.again;
+  if (i === undefined) return;
+  replaying = true;
+  startChapter(Number(i));
+});
 // Share a finished case: the phone's own share sheet where there is one, otherwise the text is copied.
 $('#share-btn').addEventListener('click', async () => {
   const p = progress(story.id);
