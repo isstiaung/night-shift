@@ -102,6 +102,16 @@ have come: where they set out, each stop, and each earlier position. When you
 transmit, the line is drawn on to where they really were. The ending screen shows
 the whole journey.
 
+### The address
+
+The address follows where you are, so a refresh comes back to the same screen and the browser's
+back and forward buttons work: `#/board`, `#/case/hornbill`, `#/watch`, `#/open-water`,
+`#/compose`, `#/radio-check`. A link to a case opens it at the chapter you are on; a link to a case
+you have not unlocked opens the board. Progress is not in the address: it stays in the browser.
+
+A finished case has a **Share** button on its ending screen. On a phone it opens the share sheet;
+elsewhere it copies a line of text with your result and a link to the game.
+
 ### Notebook
 
 Press **N**. It holds your own typed notes, any radio message you pinned (hover a

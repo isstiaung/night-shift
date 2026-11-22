@@ -283,8 +283,52 @@ function idleGlobe(leftPad: number) {
   });
 }
 
+// ------------------------------------------------------------------ the address
+/**
+ * The address says where you are, so a refresh comes back to the same screen, back and forward
+ * work, and a case can be linked to: #/board, #/case/hornbill, #/watch, #/open-water,
+ * #/compose, #/radio-check. The title screen has no hash. Shared signals keep their own
+ * #signal= and #reply= links.
+ */
+const slugOf = (s: Story) =>
+  s.id.startsWith('sig-') ? s.id : s.title.toLowerCase().replace(/^the /, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+/** Where the game is now, as a path. */
+let route = '';
+/** True while the address is driving the screen, so that screens do not write it back. */
+let routing = false;
+const hashFor = (path: string) => location.pathname + location.search + (path ? `#${path}` : '');
+function setRoute(path: string) {
+  route = path;
+  if (routing || location.hash === (path ? `#${path}` : '')) return;
+  history.pushState(null, '', hashFor(path));
+}
+/** Go to whatever the address says. Anything it cannot honour (a locked case, a typo) becomes the nearest real screen. */
+function navigate() {
+  if (openSharedLink()) return;
+  const [, kind, arg] = location.hash.match(/^#\/([a-z-]+)(?:\/([\w-]+))?$/) ?? [];
+  routing = true;
+  try {
+    // Leave a live shift properly first, so its clock, sound and map handlers stop.
+    if (phase() === 'live' && kind !== 'open-water') $('#lv-back').click();
+    const target = kind === 'case' ? universe.find((s) => slugOf(s) === arg) : undefined;
+    if (kind === 'case' && target && isUnlocked(target)) openStory(target.id);
+    else if (kind === 'radio-check') startDrill();
+    else if (kind === 'watch' && isDone(storyById('kestrel'))) startWatch();
+    else if (kind === 'open-water') phase() === 'live' || startOpenWater();
+    else if (kind === 'compose') showCompose();
+    else if (kind) showBoard();
+    else showTitle();
+  } finally {
+    routing = false;
+  }
+  // The address now names the screen that is really showing.
+  if (location.hash !== (route ? `#${route}` : '')) history.replaceState(null, '', hashFor(route));
+}
+window.addEventListener('popstate', navigate);
+
 // ------------------------------------------------------------------ title
 function showTitle() {
+  setRoute('');
   setPhase('title');
   $('#ending').hidden = true;
   clearTimeout(revealTimer);
@@ -316,6 +360,7 @@ $('#erase-btn').addEventListener('click', () => {
 
 // ------------------------------------------------------------------ the board
 function showBoard() {
+  setRoute('/board');
   sound.hush();
   sound.setScene(null);
   setPhase('board');
@@ -476,6 +521,7 @@ for (const key of ['home', 'why'] as const) {
 
 /** The guided practice signal. Always starts clean. */
 function startDrill() {
+  setRoute('/radio-check');
   story = theDrill.story;
   save.stories.drill = { chapter: 0, results: [] };
   startChapter(0);
@@ -483,6 +529,7 @@ function startDrill() {
 
 /** The live shift. It runs itself; this only hands it the map and takes back the score. */
 function startOpenWater() {
+  setRoute('/open-water');
   sound.unlock();
   stopDrift?.();
   setPhase('live');
@@ -500,6 +547,7 @@ function startOpenWater() {
 
 /** Tonight's generated signal. A failed night is reshuffled, not repeated. */
 function startWatch() {
+  setRoute('/watch');
   story = watchStory(save.watch.level, save.watch.attempt);
   watchKey = `watch-${save.watch.level}-${save.watch.attempt}`;
   save.stories.watch = { chapter: 0, results: [] };
@@ -508,6 +556,7 @@ function startWatch() {
 
 function openStory(id: string) {
   story = storyById(id);
+  setRoute(`/case/${slugOf(story)}`);
   if (isDone(story)) showEnding(false);
   else startChapter(progress(id).chapter);
 }
@@ -1142,6 +1191,29 @@ function showEnding(justClosed: boolean) {
   if (story.track) void view.ready.then(() => phase() === 'ending' && story === ended && view.setTrail(trailTo(ended.chapters.length)));
 }
 $('#end-btn').addEventListener('click', showBoard);
+// Share a finished case: the phone's own share sheet where there is one, otherwise the text is copied.
+$('#share-btn').addEventListener('click', async () => {
+  const p = progress(story.id);
+  const got = p.results.filter(Boolean);
+  const fixes = got.filter((r) => r.grade === 'fix').length;
+  const sorted = got.map((r) => r.km).sort((a, b) => a - b);
+  const typical = sorted.length ? fmtKm(sorted[Math.floor(sorted.length / 2)]) : '';
+  const url = location.origin + location.pathname;
+  const text =
+    `I closed “${story.title}” on The Night Shift: ${fixes} good ${fixes === 1 ? 'fix' : 'fixes'} out of ${story.chapters.length}` +
+    (typical ? `, usually within ${typical}.` : '.') +
+    ' People call in lost and you find them on a globe with a radio, a pencil and the sun.';
+  const btn = $('#share-btn');
+  if (navigator.share) {
+    try {
+      await navigator.share({ title: 'The Night Shift', text, url });
+    } catch {
+      /* closed the share sheet: nothing to do */
+    }
+    return;
+  }
+  copyText(`${text}\n${url}`, btn, 'Share', 'Copied. Paste it anywhere');
+});
 $('#reply-btn').addEventListener('click', () => {
   const code = encodeReply({ id: story.id, by: save.profile.callsign || 'Someone', r: progress(story.id).results.filter(Boolean) });
   copyLink(`#reply=${code}`, $('#reply-btn'), 'Copy reply link');
@@ -1291,6 +1363,7 @@ const field = (id: string) => $<HTMLInputElement>(`#${id}`);
 cStation.innerHTML = STATIONS.map((s) => `<option value="${s.id}">${esc(s.name)}</option>`).join('');
 
 function showCompose(keep = false) {
+  setRoute('/compose');
   setPhase('compose');
   $('#coach').hidden = true;
   stopDrift?.();
@@ -1501,7 +1574,6 @@ function openSharedLink(): boolean {
   $('#signals').scrollIntoView({ block: 'center' });
   return true;
 }
-window.addEventListener('hashchange', openSharedLink);
 
 // Development only: lets automated playthroughs find the true position on screen.
 if (import.meta.env.DEV) {
@@ -1576,4 +1648,6 @@ renderSound();
 document.addEventListener('pointerdown', () => sound.unlock(), { once: true });
 
 renderNotebook();
-if (!openSharedLink()) showTitle();
+// A link straight into a screen waits for the map to be ready; until then the title shows.
+if (/^#\//.test(location.hash)) void view.ready.then(navigate);
+else navigate();
