@@ -2396,3 +2396,15 @@ button.term:focus-visible {
 .save-link .linkish {
   color: var(--amber);
 }
+.home-pick {
+  display: grid;
+  gap: 8px;
+  margin-top: 14px;
+}
+.home-pick .btn {
+  height: auto;
+  padding: 11px 14px;
+  text-align: left;
+  white-space: normal;
+  font: 14.5px/1.4 var(--sans);
+}

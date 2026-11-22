@@ -59,6 +59,8 @@ export interface Chapter {
   outcome: Record<Grade, string>;
   /** Opening line that depends on how the previous chapter in this case went. */
   recap?: Record<Grade, string>;
+  /** This chapter is about the player's own desk, so they must have said what their window looks out on. */
+  needsHome?: boolean;
   /** A chapter in another case that must be solved first, because this one uses what it taught you. */
   requires?: { story: string; chapter: number; hint: string };
   /**
@@ -694,6 +696,7 @@ export function buildUniverse(persona: Persona = {}): Story[] {
       tools: ['bearing', 'ring', 'sun', 'sextant'],
       places: [pl('ghost', 'The voice', GHOST), LIS, PBL],
       truth: HOME,
+      needsHome: true,
       craft: 'home',
       fixName: 'You',
       view: { center: destination(GHOST, bearing(GHOST, HOME), distanceKm(GHOST, HOME) / 2), zoom: 1.7 },
@@ -706,7 +709,8 @@ export function buildUniverse(persona: Persona = {}): Story[] {
         ...(why ? [{ who: 'ghost' as const, label: 'SHANTA', text: why.halima }] : []),
         { who: 'you', label: 'YOU', text: 'Why not just help?' },
         { who: 'ghost', label: 'SHANTA', text: `I am old, and all I had left to send was numbers. You were the only one who wrote them down. So: a last exercise. I have had a direction-finder on you since your first night. Your bearing from me is ${brg(GHOST, HOME)}. And the sun came up at your window this morning at ${hhmm(rise)} GMT. I know, because you yawn on the air.` },
-        { who: 'ghost', label: 'SHANTA', text: 'You have found everyone else. Tell me where you are.' },
+        { who: 'ghost', label: 'SHANTA', text: 'You have found everyone else. I know exactly where you are. Now prove that you do. No looking out of the window: a bearing and a sunrise, like anyone else. Find yourself.' },
+        { who: 'narrator', text: 'She is not asking. She is setting an exam, and the answer is your own chair.' },
       ],
       outcome: {
         fix: `${home.reveal} You put the pin on your own roof. "There you are," Shanta says. "Same time tomorrow, night shift."`,

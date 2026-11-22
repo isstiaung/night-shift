@@ -4728,15 +4728,6 @@
    "text": "I am old, and all I had left to send was numbers. You were the only one who wrote them down. So: a last exercise. I have had a direction-finder on you since your first night. Your bearing from me is 099. And the sun came up at your window this morning at 23:36 GMT. I know, because you yawn on the air.",
    "heard": "I'm old and all I had left to send was numbers. You were the only one who wrote them down. So a last exercise I've had a direction finder on you since your first night. Your bearing from me is 0.99. And the sun came up at your window this morning at two, three, three, six GMT. I know because you yawn on the air."
   },
-  "b10dace8": {
-   "label": "SHANTA",
-   "voice": "zarina_en_conversation",
-   "model": "bulbul:v4-flash",
-   "score": 0.975,
-   "seconds": 2.13,
-   "text": "You have found everyone else. Tell me where you are.",
-   "heard": "You've found everyone else. Tell me where you are."
-  },
   "d76de64f": {
    "label": "NARRATOR",
    "voice": "shubh_en_narration_gentle",
@@ -5383,6 +5374,24 @@
    "seconds": 3.32,
    "text": "Nothing from us today. We cannot hear him from here.",
    "heard": "Nothing from us today. We cannot hear him from here."
+  },
+  "7d2190b8": {
+   "label": "SHANTA",
+   "voice": "zarina_en_conversation",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 11.67,
+   "text": "You have found everyone else. I know exactly where you are. Now prove that you do. No looking out of the window: a bearing and a sunrise, like anyone else. Find yourself.",
+   "heard": "You have found everyone else. I know exactly where you are. Now prove that you do. No looking out of the window, a bearing and a sunrise like anyone else. Find yourself."
+  },
+  "1c4f9748": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 5.44,
+   "text": "She is not asking. She is setting an exam, and the answer is your own chair.",
+   "heard": "She is not asking, she is setting an exam and the answer is your own chair."
   }
  }
 }

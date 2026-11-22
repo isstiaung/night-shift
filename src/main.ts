@@ -758,6 +758,35 @@ function startChapter(i: number) {
   $('#chap-date').textContent = chapter.dateLabel;
   $('#log-foot').innerHTML = '';
 
+  if (chapter.needsHome && !save.profile.home) {
+    // The chapter asks you to find your own desk. Nobody should be sent looking for a window they never chose.
+    setPhase('blocked');
+    $('#script').classList.remove('revealing');
+    clearTimeout(revealTimer);
+    finishScript = () => {};
+    nextLine = () => {};
+    view.clear();
+    $('#script').innerHTML = `<div class="blocked">
+      <span>One thing first</span>
+      <p>This one is about your own desk. What does your window look out on?</p>
+      <div class="home-pick">${HOMES.map((h) => `<button class="btn" data-home="${h.id}">${esc(h.window)}</button>`).join('')}</div>
+    </div>`;
+    $('#script')
+      .querySelector('.home-pick')!
+      .addEventListener('click', (e) => {
+        const id = (e.target as HTMLElement).closest<HTMLElement>('[data-home]')?.dataset.home;
+        if (!id) return;
+        e.stopPropagation();
+        save.profile.home = id;
+        persist();
+        // The cases are written around where the desk is: build them again, then carry on.
+        rebuildUniverse();
+        renderNotebook();
+        story = storyById(story.id);
+        startChapter(i);
+      });
+    return;
+  }
   const req = chapter.requires;
   if (req && !isSolved(req.story, req.chapter)) {
     // This chapter leans on something learned in another case.
