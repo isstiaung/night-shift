@@ -126,7 +126,7 @@ function rebuildUniverse() {
 /** Goes up when built-in chapters change so much that half-finished progress no longer fits. */
 const SCRIPT_REV = 2;
 /**
- * Revision 2 rerouted Kingfisher from chapter 3 on and moved the Malabar Star. Finished
+ * Revision 2 rerouted Hornbill from chapter 3 on and moved the Coral Star. Finished
  * cases stay finished. A case left part-way goes back to the last chapter that is unchanged.
  */
 function migrate(s: Save): Save {

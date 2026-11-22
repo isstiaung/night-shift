@@ -50,7 +50,7 @@ python tools/voices/eleven.py          # the foreign stations
 npm run voices:check                   # confirm nothing is left without a recording
 ```
 
-Useful flags for `bulbul.py`: name roles to limit the run (`bulbul.py NARRATOR KAMALA`), `--force` to
+Useful flags for `bulbul.py`: name roles to limit the run (`bulbul.py NARRATOR SHANTA`), `--force` to
 record the named roles again, `--weak` to retake anything that read back badly.
 
 ## Casting and delivery

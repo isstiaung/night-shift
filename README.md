@@ -35,15 +35,15 @@ voices does: see [tools/voices/README.md](tools/voices/README.md)). To put it on
 
 | Case | Who | Chapters | Opens | What it adds |
 | --- | --- | --- | --- | --- |
-| **Kingfisher** | Meera, a pilot flying solo round the world, Kochi to Kochi. The game joins her on day nine, over the Atlantic | 6 | at the start | Bearings, the sun clock, distance rings. The tutorial. |
-| **The Malabar Star** | Latha, mate of a survey boat out of Kochi | 3 | after Kingfisher | Uses a position you fixed in Kingfisher's story. |
-| **Himadri Drift** | Dr. Rahul (Meera's brother) and Tsering, on Arctic ice | 3 | after Kingfisher | The sextant. |
-| **The Numbers** | Kamala, on an atoll in the Lakshadweep Sea | 2 | after the two above | Gives you no numbers. They are in the other three cases. |
-| **Marigold** | Kabir, balloonist | 3 | after The Numbers | Kamala is now one of your stations. The noon sight. |
-| **The Watch** | a stranger every night | endless | after Kingfisher | Generated signals that get harder. |
+| **Hornbill** | Meera, a pilot flying solo round the world, Kochi to Kochi. The game joins her on day nine, over the Atlantic | 6 | at the start | Bearings, the sun clock, distance rings. The tutorial. |
+| **The Coral Star** | Latha, mate of a survey boat out of Kochi | 3 | after Hornbill | Uses a position you fixed in Hornbill's story. |
+| **Himadri Drift** | Dr. Anand (Meera's brother) and Tsering, on Arctic ice | 3 | after Hornbill | The sextant. |
+| **The Numbers** | Shanta, on an atoll in the Lakshadweep Sea | 2 | after the two above | Gives you no numbers. They are in the other three cases. |
+| **Marigold** | Kabir, balloonist | 3 | after The Numbers | Shanta is now one of your stations. The noon sight. |
+| **The Watch** | a stranger every night | endless | after Hornbill | Generated signals that get harder. |
 
-The Malabar Star and Himadri Drift are threaded: Himadri chapter 2 needs a time
-spoken in Malabar Star chapter 2, and Malabar Star chapter 3 needs a position from
+The Coral Star and Himadri Drift are threaded: Himadri chapter 2 needs a time
+spoken in Coral Star chapter 2, and Coral Star chapter 3 needs a position from
 Himadri chapter 3. A chapter that depends on something you have not heard yet says
 so and points you to the right case.
 
@@ -244,11 +244,11 @@ title screen.
   tested in the Safari and Chrome engines with iPhone 14 and Pixel 7 profiles,
   not on physical devices.
 - The voices, the narrator included, are machine-generated: Sarvam's Bulbul v4 for the Indian cast
-  and the narrator. Each take was checked by transcribing it back, which confirms the words but not
+  and the narrator, ElevenLabs v4 for the foreign stations. Each take was checked by transcribing it back, which confirms the words but not
   the accent or the acting. The cast was chosen by ear from samples; nobody has listened to every line.
   The narrator does not read the ending screens, or anything in The Watch, Open water or player-made cases.
-- The foreign station operators (Lisbon, Reykjavík and so on) still have Indian-accented voices.
-  Voices with local accents are planned.
+- The foreign station operators are ElevenLabs library voices cloned from speakers with the accent of
+  the place. Reykjavík is a Nordic voice: the library has no Icelandic one.
 - Bulbul cannot make a man sound alarmed, so the man caller in The Watch is tense and controlled.
 - Lines in The Watch and in player-made cases are joined from recorded phrases and
   digits, so they sound more clipped than the built-in cases. Free text a player

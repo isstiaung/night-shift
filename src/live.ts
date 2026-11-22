@@ -72,9 +72,9 @@ const LANES: [string, string][] = [
   ['cpt', 'per'], ['cmb', 'per'], ['bom', 'mba'], ['cok', 'mba'], ['hob', 'per'],
   ['tyo', 'hnl'], ['hnl', 'ppt'], ['hnl', 'anc'], ['ppt', 'akl'], ['akl', 'hob'], ['lim', 'ppt'], ['hnl', 'lim'], ['akl', 'hnl'],
 ];
-const NAMES = ['Kaveri', 'Konkan', 'Nilgiri', 'Mandovi', 'Periyar', 'Chilika', 'Jasmine', 'Coral', 'Pearl', 'Dolphin', 'Seagull', 'Monsoon', 'Lagoon', 'Tamarind', 'Saffron', 'Mango', 'Pepper', 'Cardamom', 'Clove', 'Ginger'];
+const NAMES = ['Pelican', 'Konkan', 'Nilgiri', 'Heron', 'Tern', 'Chilika', 'Jasmine', 'Reef', 'Pearl', 'Dolphin', 'Seagull', 'Monsoon', 'Lagoon', 'Tamarind', 'Vanilla', 'Mango', 'Pepper', 'Cardamom', 'Clove', 'Ginger'];
 /** Names for ships that replace ones that were lost, and for extra ships on busy nights. */
-const MORE_NAMES = ['Lotus', 'Banyan', 'Neem', 'Teak', 'Sandal', 'Mulberry', 'Palmyra', 'Cashew', 'Nutmeg', 'Turmeric', 'Cinnamon', 'Fennel', 'Anchor', 'Lantern', 'Compass', 'Driftwood'];
+const MORE_NAMES = ['Hibiscus', 'Banyan', 'Neem', 'Teak', 'Sandal', 'Mulberry', 'Palmyra', 'Cashew', 'Nutmeg', 'Turmeric', 'Cinnamon', 'Fennel', 'Anchor', 'Lantern', 'Compass', 'Driftwood'];
 const AIRFIELDS = STATIONS.filter((s) => s.id !== 'cmb');
 const GEOMAGNETIC_POLES: LngLat[] = [[-72.7, 80.7], [107.3, -80.7]];
 /** Big cities, for lights on the night side. */

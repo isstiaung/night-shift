@@ -64,3 +64,10 @@ Write for someone who has never been on a boat. Times are GMT, speeds are kilome
 a radio signal is a signal. The only instrument words are bearing, fix, heading and sextant, and the
 Guide explains each. If a line needs a new term, add it to `TERMS` in `src/guide.ts`.
 People have a first name only.
+
+## Names
+
+This is meant to be a game nobody has a reason to argue with. Before adding a name, check it is not
+a current politician's, a party's symbol or colour, a trademark, a river or region in an active
+dispute, or a place that has been officially renamed (use a neutral name such as "Andaman Radio").
+Birds, trees, spices and ordinary first names are safe ground.

@@ -33,13 +33,13 @@ SEED0 = 5 if RETAKE else 1
 CLEAR = " The recording is very clear and close, with no background noise."
 # Each character: voices to audition (the first to read cleanly is cast), and how they speak.
 CAST = {
-    "KINGFISHER": (["Mary"], "{n} speaks in a low, tense, slightly fast voice, a pilot under strain who stays in control."),
-    "MALABAR STAR": (["Swapna", "Gauri", "Nisha"], "{n} speaks slowly in a low, dry, weathered voice, an old sailor who is never in a hurry."),
-    "KAMALA": (["Kavya", "Meera", "Priya"], "{n} speaks slowly and deliberately in a low, calm, slightly amused voice, an elderly woman."),
+    "HORNBILL": (["Mary"], "{n} speaks in a low, tense, slightly fast voice, a pilot under strain who stays in control."),
+    "CORAL STAR": (["Swapna", "Gauri", "Nisha"], "{n} speaks slowly in a low, dry, weathered voice, an old sailor who is never in a hurry."),
+    "SHANTA": (["Kavya", "Meera", "Priya"], "{n} speaks slowly and deliberately in a low, calm, slightly amused voice, an elderly woman."),
     "HIMADRI": (["Thoma", "Raghav", "Ravi"], "{n} speaks in a warm, precise, good-humoured voice at a moderate pace, a scientist."),
     "MARIGOLD": (["Kabir", "Vikas", "Tarun"], "{n} speaks slowly in a very calm, gentle, unhurried voice, almost serene."),
     "NARRATOR": (["Meera", "Gauri", "Thoiba"], "{n} speaks at a slightly fast, natural pace in a calm, low, warm voice, a storyteller reading aloud late at night."),
-    "PORT BLAIR": (["Sneha", "Riya", "Tisha"], "{n} speaks in a bright, brisk, friendly voice at a moderate pace, a radio operator."),
+    "ANDAMAN RADIO": (["Sneha", "Riya", "Tisha"], "{n} speaks in a bright, brisk, friendly voice at a moderate pace, a radio operator."),
 }
 OPERATOR = "{n} speaks in a flat, calm, professional voice at a moderate pace, a radio operator reading out an instrument."
 # Voices for lines joined at run time from recorded pieces (src/voiceparts.ts).

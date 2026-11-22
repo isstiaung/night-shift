@@ -34,7 +34,7 @@ Chapter { n, title, day, script[], tools[], places[], truth, grade, outcome, req
 - `requires` gates one chapter on one chapter of another case. This is what
   threads cases together.
 - `places` are what the instruments can start from. A chapter can list a position
-  the player fixed elsewhere (e.g. "Kingfisher's storm fix") as a place.
+  the player fixed elsewhere (e.g. "Hornbill's storm fix") as a place.
 
 ## Why the clues are always solvable
 
@@ -50,7 +50,7 @@ first, including the ones shared between cases, and computes every clue from the
 The instruments in `map.ts` draw with the same functions from `geo.ts`, so plotted
 lines pass through the true position by construction. Cross-case clues work the
 same way: Himadri Drift chapter 2's sextant reading is computed at the sunrise minute
-spoken in Malabar Star chapter 2.
+spoken in Coral Star chapter 2.
 
 ## Persona
 

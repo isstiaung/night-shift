@@ -28,11 +28,11 @@ ALARM = dict(pace=1.15, pitch=0.1, temperature=1.0)
 JOY = dict(pace=1.15, pitch=0.2, temperature=1.0)
 CAST = {
     "NARRATOR": dict(speaker="shubh_en_narration_gentle", clean=True, pace=1.1, pitch=0.0, temperature=0.6),
-    "KAMALA": dict(speaker="zarina_en_conversation", **CALM),
-    "MALABAR STAR": dict(speaker=LATHA, **CALM),
+    "SHANTA": dict(speaker="zarina_en_conversation", **CALM),
+    "CORAL STAR": dict(speaker=LATHA, **CALM),
     "HIMADRI": dict(speaker="dev_en_conversational", **CALM),
     "MARIGOLD": dict(speaker="sarang_en_narration", pace=0.95, pitch=0.0, temperature=0.6),
-    "PORT BLAIR": dict(speaker="ishita_en_customer", **CALM),
+    "ANDAMAN RADIO": dict(speaker="ishita_en_customer", **CALM),
     "KOCHI": dict(speaker="roopa_en_conversational", **CALM),
     "MUMBAI": dict(speaker="kalpit_en_edtech", **CALM),
     # The foreign stations are recorded by eleven.py, in voices with the accent of the place.
@@ -51,7 +51,7 @@ SHORT = lambda t: len(t) < 40 and not t.endswith(("!", "?"))  # the set phrases,
 
 
 def role(label: str, text: str):
-    if label == "KINGFISHER":
+    if label == "HORNBILL":
         if text.startswith(MEERA_ALARM): return dict(speaker="shreya_hi_news", **ALARM)
         return dict(speaker="shreya_hi_conversational", pace=1.0, pitch=0.0, temperature=0.7)
     if label == "~caller-a":  # a woman: alarmed when in trouble
