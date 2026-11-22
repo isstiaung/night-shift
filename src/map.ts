@@ -15,6 +15,7 @@ import {
 } from './geo';
 import type { Chapter, Craft, Place } from './story';
 import { BOX, INDIA_VIEW } from './borders.gen';
+import { GEO_LINES, GEO_NAMES } from './geography';
 
 maplibregl.setWorkerUrl(workerUrl);
 
@@ -110,7 +111,8 @@ export class StoryMap {
       'atmosphere-blend': ['interpolate', ['linear'], ['zoom'], 0, 1, 5, 1, 7, 0],
     });
     this.indiaView();
-    for (const id of ['night', 'terminator', 'subsolar', 'trail', 'trail-pts', 'plots', 'error']) {
+    this.atlas();
+    for (const id of ['night', 'terminator', 'subsolar', 'weather', 'trail', 'trail-pts', 'plots', 'error']) {
       m.addSource(id, { type: 'geojson', data: empty() });
     }
     m.addLayer({
@@ -130,6 +132,20 @@ export class StoryMap {
       type: 'line',
       source: 'terminator',
       paint: { 'line-color': '#ffcf6b', 'line-width': 2.2 },
+    });
+    m.addLayer({
+      id: 'weather',
+      type: 'fill',
+      source: 'weather',
+      paint: { 'fill-color': '#9fb4d8', 'fill-opacity': ['get', 'opacity'] },
+    });
+    m.addLayer({
+      id: 'weather-label',
+      type: 'symbol',
+      source: 'weather',
+      filter: ['has', 'name'],
+      layout: { 'text-field': ['get', 'name'], 'text-font': ['Noto Sans Regular'], 'text-size': 12.5, 'text-letter-spacing': 0.12, 'text-transform': 'uppercase', 'text-allow-overlap': true },
+      paint: { 'text-color': '#dfe8fa', 'text-halo-color': '#05070f', 'text-halo-width': 1.6 },
     });
     m.addLayer({
       id: 'trail',
@@ -273,6 +289,47 @@ export class StoryMap {
     m.addLayer({ id: 'india-view', type: 'line', source: 'india-view', minzoom: CLOSE, layout, paint } as maplibregl.LayerSpecification, after);
   }
 
+  /** Names of seas, oceans and landmarks, and the great lines of latitude. See geography.ts. */
+  private atlas() {
+    const m = this.map;
+    // Above the map's own labels: where two names would collide the later layer wins, and a sea a caller
+    // has just named matters more than one more town.
+    const under = undefined;
+    m.addSource('geo-lines', { type: 'geojson', data: GEO_LINES });
+    m.addSource('geo-names', { type: 'geojson', data: GEO_NAMES });
+    m.addLayer({ id: 'geo-lines', type: 'line', source: 'geo-lines', paint: { 'line-color': '#8fa3c8', 'line-width': 1, 'line-opacity': 0.34, 'line-dasharray': [3, 5] } }, under);
+    m.addLayer(
+      {
+        id: 'geo-line-names',
+        type: 'symbol',
+        source: 'geo-lines',
+        layout: { 'symbol-placement': 'line-center', 'text-field': ['get', 'name'], 'text-font': ['Noto Sans Regular'], 'text-size': 10.5, 'text-letter-spacing': 0.14, 'text-transform': 'uppercase', 'text-offset': [0, -0.8] },
+        paint: { 'text-color': '#8fa3c8', 'text-opacity': 0.75, 'text-halo-color': '#05070f', 'text-halo-width': 1.4 },
+      },
+      under,
+    );
+    m.addLayer(
+      {
+        id: 'geo-names',
+        type: 'symbol',
+        source: 'geo-names',
+        // Oceans from the start; seas and deserts a little closer in; small features closer still.
+        filter: ['>=', ['zoom'], ['match', ['get', 'size'], 3, 0, 2, 1.6, 2.6]],
+        layout: {
+          'text-field': ['get', 'name'],
+          'text-font': ['Noto Sans Regular'],
+          'text-size': ['match', ['get', 'size'], 3, 13.5, 2, 11.5, 10.5],
+          'text-letter-spacing': ['match', ['get', 'size'], 3, 0.28, 2, 0.16, 0.08],
+          'text-transform': 'uppercase',
+          'text-max-width': 7,
+          'text-padding': 6,
+        },
+        paint: { 'text-color': '#7f9cc4', 'text-opacity': 0.85, 'text-halo-color': '#05070f', 'text-halo-width': 1.4 },
+      },
+      under,
+    );
+  }
+
   private set(id: string, data: GeoJSON.GeoJSON) {
     (this.map.getSource(id) as GeoJSONSource | undefined)?.setData(data);
   }
@@ -288,6 +345,7 @@ export class StoryMap {
     this.setPlots([]);
     this.setSun(null);
     this.setTrail([]);
+    this.setWeather([]);
     this.pinEnabled = false;
   }
 
@@ -296,9 +354,22 @@ export class StoryMap {
     await this.ready;
     this.clear();
     this.setTrail(trail);
+    this.setWeather(ch.weather ?? []);
     this.pinEnabled = true;
     this.showPlaces(ch.places);
     this.map.flyTo({ center: ch.view.center, zoom: this.fitZoom(ch.view.zoom), duration: 2200, padding: this.padding() });
+  }
+
+  /** Storms a chapter talks about: soft rings that thicken towards the middle, with a name. */
+  setWeather(storms: { at: LngLat; km: number; name: string }[]) {
+    const disc = (at: LngLat, km: number): LngLat[] => Array.from({ length: 49 }, (_, i) => destination(at, i * 7.5, km));
+    this.set('weather', {
+      type: 'FeatureCollection',
+      features: storms.flatMap((s) => [
+        ...[1, 0.72, 0.46, 0.22].map((f) => ({ type: 'Feature' as const, properties: { opacity: 0.075 }, geometry: { type: 'Polygon' as const, coordinates: [disc(s.at, s.km * f)] } })),
+        { type: 'Feature' as const, properties: { name: s.name, opacity: 0 }, geometry: { type: 'Polygon' as const, coordinates: [disc(s.at, s.km * 0.2)] } },
+      ]),
+    });
   }
 
   /** The way they have come so far: a dotted line through each known point, in order. */

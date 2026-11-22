@@ -4579,19 +4579,19 @@
    "label": "CORAL STAR",
    "voice": "sanchita_en_insurance",
    "model": "bulbul:v4-flash",
-   "score": 0.971,
-   "seconds": 16.81,
+   "score": 0.982,
+   "seconds": 16.0,
    "text": "Survey boat Coral Star out of Kochi, four people aboard, counting whales for the institute. The storm took the top of our mast and everything bolted to it. No GPS, no radar. I am Latha, the mate. I am told someone on this channel is good with a pencil.",
-   "heard": "Survey boat, coral star, out of Kuchy, four people aboard, counting whales for the Institute. The storm took the top of Phamast and everything bolted to it. No GPS, no radar. I'm Lata, the mate. I'm told someone on this channel is good with a pencil."
+   "heard": "Survey board, coral star, out of Kochi, four people aboard, counting whales for the Institute. The storm took the top of a mast and everything bolted to it. No GPS, no radar. I am Latha, the mate. I am told someone on this channel is good with a pencil."
   },
   "37a44dfd": {
    "label": "CORAL STAR",
    "voice": "sanchita_en_insurance",
    "model": "bulbul:v4-flash",
-   "score": 1.0,
-   "seconds": 11.53,
+   "score": 0.981,
+   "seconds": 11.89,
    "text": "A lunatic in a single-engine plane. She came over us at dusk last night, so low she nearly took the other mast. Hornbill, she called herself. Said to ask for the night shift.",
-   "heard": "A lunatic in a single-engine plane. She came over us at dusk last night. So low she nearly took the other mast, Hornbill. She called herself, said to ask for the night shift."
+   "heard": "a lunatic in a single-engine plane. She came over us at dusk last night. So low, she nearly took the other mast, hornbill, she called herself. Set to ask for the night shift."
   },
   "202cc84a": {
    "label": "NARRATOR",
@@ -4607,18 +4607,9 @@
    "voice": "sanchita_en_insurance",
    "model": "bulbul:v4-flash",
    "score": 0.967,
-   "seconds": 13.24,
+   "seconds": 12.62,
    "text": "Since she passed over: fourteen hours under engine at twenty kilometres an hour, heading 220, south-west, the whole time, to get clear of the coast. That much I am sure of.",
-   "heard": "Since she passed over, 14 hours under engine, at 20 km an hour, heading 220 south west the whole time, to get clear of the coast, that much I'm sure of."
-  },
-  "002116fe": {
-   "label": "CORAL STAR",
-   "voice": "sanchita_en_insurance",
-   "model": "bulbul:v4-flash",
-   "score": 1.0,
-   "seconds": 6.3,
-   "text": "No engine, no steering. We are a cork. The current has us and I cannot tell you how fast.",
-   "heard": "No engine, no steering, we are a cork, the current has us and I cannot tell you how fast"
+   "heard": "Since she passed over 14 hours under engine at 20 km an hour, heading 220 south west the whole time to get clear of the coast. That much I am sure of."
   },
   "275ae1de": {
    "label": "ANDAMAN RADIO",
@@ -4642,10 +4633,10 @@
    "label": "CORAL STAR",
    "voice": "sanchita_en_insurance",
    "model": "bulbul:v4-flash",
-   "score": 0.975,
-   "seconds": 12.76,
+   "score": 0.959,
+   "seconds": 14.54,
    "text": "One thing I can give you exactly. Sunrise. The top edge of the sun cleared the horizon at 00:55 GMT. I have timed more sunrises than you have had breakfasts.",
-   "heard": "One thing I can give you exactly. Surandai's, the top edge of the sun, cleared the horizon at 0055 GMT. I have timed more sunrises than you have had breakfasts."
+   "heard": "One thing I can give you exactly, Sarayans, the top edge of the sun cleared the horizon at 0055 GMT. I have timed more sunrises than you have had breakfast."
   },
   "3d45edbb": {
    "label": "NARRATOR",
@@ -4678,10 +4669,10 @@
    "label": "CORAL STAR",
    "voice": "sanchita_en_insurance",
    "model": "bulbul:v4-flash",
-   "score": 0.98,
-   "seconds": 8.99,
+   "score": 0.985,
+   "seconds": 10.01,
    "text": "Night shift, I have made a friend. A scientist on an ice floe. We have been comparing the sun to pass the time, like two old sailors.",
-   "heard": "Night shift I have made a friend, a scientist on an ice floe, we have been comparing the sun to pass the time, like two old sealers."
+   "heard": "Night shift, I have made a friend, a scientist on an ice floor. We have been comparing the sun to pass the time, like two old sailors."
   },
   "9d9fd98f": {
    "label": "HIMADRI",
@@ -4715,9 +4706,9 @@
    "voice": "sanchita_en_insurance",
    "model": "bulbul:v4-flash",
    "score": 1.0,
-   "seconds": 8.8,
+   "seconds": 10.71,
    "text": "Then here is the other half. The sun went under at 13:32 GMT. That is my last transmission. Batteries.",
-   "heard": "Then here is the other half. The sun went under at 1332 GMT. That is my last transmission. Batteries."
+   "heard": "Then here is the other half. The sun went under at 1332 GMT. That is my last transmission, batteries."
   },
   "01a55ecc": {
    "label": "NARRATOR",
@@ -5167,6 +5158,15 @@
    "seconds": 4.58,
    "text": "Bearing 084. Is that Shanta? We thought she was a rumour.",
    "heard": "Bearing 084. Is that Shanta? We thought she was a rumour."
+  },
+  "0e98f386": {
+   "label": "CORAL STAR",
+   "voice": "sanchita_en_insurance",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 8.38,
+   "text": "No engine. No steering. We are a cork. The current has us, and I cannot tell you how fast.",
+   "heard": "No engine, no steering, we are a cork, the current has us and I cannot tell you how fast."
   }
  }
 }

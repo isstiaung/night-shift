@@ -69,6 +69,12 @@ export const TERMS: Term[] = [
     name: 'Why the lines curve',
     text: 'A bearing line is the shortest path across a globe. It looks straight on the globe and curved on a flat map.',
   },
+  {
+    id: 'equator',
+    name: 'Equator and the tropics',
+    match: 'equator|Tropic of Cancer|Tropic of Capricorn',
+    text: 'Dashed lines round the globe. The Equator is halfway between the poles. The Tropic of Cancer (north) and the Tropic of Capricorn (south) mark how far from the Equator the sun is ever straight overhead. Around 21 June it is overhead on the Tropic of Cancer.',
+  },
   { id: 'floe', name: 'Floe', match: 'floes?', text: 'A sheet of floating sea ice. It drifts with wind and current, so a camp on one moves.' },
   { id: 'knot', name: 'Knot', text: 'A speed used at sea and in the air: 1.852 km/h. The stories here give speeds in kilometres an hour, but the converter above knows knots too.' },
 ];

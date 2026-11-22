@@ -88,6 +88,13 @@ the distance-ring tool), and plain meanings for the words on the radio: GMT, bea
 fix, heading, sextant and the rest. In the logbook those words have a dotted
 underline: point at one for its meaning, or click it to open the Guide there.
 
+### What the globe shows
+
+Besides countries and towns, the globe names the oceans, seas and landmarks that people on the
+radio mention (the Red Sea, the Arabian Sea, the Sahara), and draws the Equator, the two tropics
+and the polar circles as dashed lines. A storm a chapter talks about is drawn where it is. If a
+caller names something that is not on the map, add it to `src/geography.ts`.
+
 ### Their path
 
 In the cases that follow someone across the map, a dotted line shows the way they
@@ -200,6 +207,8 @@ src/main.ts       flow, instruments UI, notebook, profile, composer, save/load
 src/story.ts      the cases, persona, the Watch generator, the shared-case format, grading
 src/map.ts        the globe: instrument layers, markers, camera
 src/geo.ts        spherical maths: bearings, great circles, sun position
+src/geography.ts  names of seas, oceans and landmarks, and the lines of latitude
+src/borders.gen.ts  borders around India as India recognises them (generated)
 src/live.ts       Open water: the real-time shift (ships, storms, antenna, planes)
 src/land.gen.ts   a one-degree land/sea table, so a drifting ship is never put ashore
 src/guide.ts      the Guide: walkthrough, word meanings, unit converter

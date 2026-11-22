@@ -58,6 +58,12 @@ order the player can actually follow.
 
 After editing, play the chapter through once: `npm run dev`.
 
+## Everything named must be on the map
+
+If a line mentions a sea, a desert, a river, a mountain or a town, the player must be able to find it.
+Towns go in the chapter's `places` (or `via`). Seas, oceans and landmarks go in `src/geography.ts`;
+the base map labels none of them. A storm goes in the chapter's `weather`.
+
 ## Plain words
 
 Write for someone who has never been on a boat. Times are GMT, speeds are kilometres an hour, and

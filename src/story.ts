@@ -41,6 +41,8 @@ export interface Chapter {
   tools: Tool[];
   places: Place[];
   truth: LngLat;
+  /** Storms the chapter talks about, drawn on the map. */
+  weather?: { at: LngLat; km: number; name: string }[];
   /** If this chapter is looking for something other than the case's usual craft. */
   craft?: Craft;
   /** Places they are known to have passed through since the last chapter, in order. Drawn as their path. */
@@ -250,7 +252,7 @@ export function buildUniverse(persona: Persona = {}): Story[] {
       tools: ['bearing', 'sun'],
       lesson:
         'At any instant, sunset is happening along one <b>line</b> across the Earth. Set the sun clock to the time she gives and she is somewhere on that line.',
-      places: [LIS, st('dkr', 'Dakar', -17.47, 14.72)],
+      places: [LIS, st('dkr', 'Dakar', -17.47, 14.72), pl('tom', 'Timbuktu', [-3.0, 16.77])],
       via: [pl('snn', 'Shannon', [-8.92, 52.7])],
       truth,
       fixName: 'Hornbill, Sahara',
@@ -366,6 +368,8 @@ export function buildUniverse(persona: Persona = {}): Story[] {
       tools: ['bearing', 'sun', 'ring'],
       places: [BOM, COK, PBL],
       via: [BOM],
+      // Off the coast between her and Kochi. She is out to sea on the north-west side of it.
+      weather: [{ at: [74.0, 12.3], km: 330, name: 'Cyclone' }],
       truth,
       fixName: 'Hornbill, in the storm',
       view: { center: [76, 14], zoom: 3.3 },
@@ -478,7 +482,7 @@ export function buildUniverse(persona: Persona = {}): Story[] {
       grade: [150, 450],
       script: [
         { who: 'narrator', text: 'They turned back for the coast and got eight hours out of the engine. Then the engine room flooded. She is calling on the emergency radio from the life raft now, and its battery is dying.' },
-        { who: 'voice', label: 'CORAL STAR', text: 'No engine, no steering. We are a cork. The current has us and I cannot tell you how fast.' },
+        { who: 'voice', label: 'CORAL STAR', text: 'No engine. No steering. We are a cork. The current has us, and I cannot tell you how fast.' },
         { who: 'station', label: 'ANDAMAN RADIO', text: `We hear her, just. Bearing ${brg(PBL.at, MARG_2, 1)}. This is Anjali on the Andaman desk. Tell her the islands are with her.` },
         ghostLine(PBL),
         { who: 'voice', label: 'CORAL STAR', text: `One thing I can give you exactly. Sunrise. The top edge of the sun cleared the horizon at ${hhmm(MARG_2_SUNRISE)} GMT. I have timed more sunrises than you have had breakfasts.` },
