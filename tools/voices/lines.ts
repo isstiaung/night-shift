@@ -4,11 +4,12 @@
  * Add --check to report lines with no recording (and --strict to fail on them).
  */
 import { writeFileSync } from 'node:fs';
-import { buildUniverse, drill, HOMES, WHYS } from '../../src/story.ts';
+import { allAsks, buildUniverse, drill, HOMES, WHYS } from '../../src/story.ts';
 import { voiceKey } from '../../src/voicekey.ts';
 import { allParts } from '../../src/voiceparts.ts';
 
 const NARRATOR = 'NARRATOR'; // the same label src/sound.ts looks narration up under
+const YOUR_VOICES = ['a', 'b']; // and the player's two voices: YOU~a, YOU~b
 
 const out = new Map<string, { key: string; label: string; text: string }>();
 const add = (label: string, text: string) => {
@@ -23,6 +24,8 @@ for (const s of stories)
   {
     for (const l of c.script) {
       if (l.who === 'narrator') add(NARRATOR, l.text);
+      // The player's own lines, once in each voice they can choose.
+      if (l.who === 'you') for (const v of YOUR_VOICES) add(`YOU~${v}`, l.text);
       // Your own lines are yours; the numbers station is tones.
       if (l.who === 'narrator' || l.who === 'you' || l.label === 'UNKNOWN' || !l.label) continue;
       add(l.label, l.text);
@@ -30,6 +33,8 @@ for (const s of stories)
     // The narrator also opens a chapter with how the last one went, and closes it with what happened.
     for (const t of [...Object.values(c.recap ?? {}), ...Object.values(c.outcome)]) add(NARRATOR, t);
   }
+// What the player can ask in The Watch.
+for (const text of allAsks()) for (const v of YOUR_VOICES) add(`YOU~${v}`, text);
 // The phrases, digits and station names that run-time lines are joined from, per voice.
 for (const { voice, bit } of allParts()) add(`~${voice}`, bit);
 

@@ -106,6 +106,8 @@ transmitted on.
 At the top of the board:
 
 - **Callsign.** Signs your lines in the story and the cases you send.
+- **Your voice.** Your own lines on the radio are spoken in a woman's or a man's voice, or
+  left as radio chatter.
 - **Rank.** Volunteer to Lighthouse. Rises with every good fix, in cases, the
   Watch and shared signals alike.
 - **Level.** Apprentice allows 1.75× the standard error, Operator is standard,
@@ -250,6 +252,6 @@ title screen.
 - Bulbul cannot make a man sound alarmed, so the man caller in The Watch is tense and controlled.
 - Lines in The Watch and in player-made cases are joined from recorded phrases and
   digits, so they sound more clipped than the built-in cases. Free text a player
-  writes, and your own lines, are not spoken: they play as synthetic radio chatter.
+  writes is not spoken: it plays as synthetic radio chatter.
 - Editing a line's text orphans its recording. `npm run voices:check` lists any line
   without one; the build prints the same warning.

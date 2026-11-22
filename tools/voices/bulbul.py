@@ -38,6 +38,9 @@ CAST = {
     # The foreign stations are recorded by eleven.py, in voices with the accent of the place.
     "~operator-a": dict(speaker="nachiket_en_ads", **CALM),
     "~operator-b": dict(speaker="neha_en_customer", **CALM),
+    # The player, in the voice they chose on the board: a woman or a man.
+    "YOU~a": dict(speaker="aparna_en_companion", **CALM),
+    "YOU~b": dict(speaker="deven_en_conversation", **CALM),
 }
 # The callers in The Watch and Open water. One person each, in more than one style of the same voice.
 RELIEF = ("I can hear the plane", "Flare away", "You are right over us")

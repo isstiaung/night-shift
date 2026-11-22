@@ -20,6 +20,16 @@
   "text": "Kochi has it too. Bearing 052 from us."
  },
  {
+  "key": "f02ef7f9",
+  "label": "YOU~a",
+  "text": "Two bearings. Stand by."
+ },
+ {
+  "key": "7780146c",
+  "label": "YOU~b",
+  "text": "Two bearings. Stand by."
+ },
+ {
   "key": "e1810d68",
   "label": "NARRATOR",
   "text": "\"That is our buoy,\" Anjali says. \"Good. The real ones will be frightened and they will not give you tidy numbers. But it is always this: lines on a chart, and where they cross.\" A pause. \"There is a pilot due over the Atlantic tomorrow night. Kingfisher. Listen for her.\""
@@ -53,6 +63,16 @@
   "key": "612f8644",
   "label": "KINGFISHER",
   "text": "Any station. Any station! This is Kingfisher. Single engine, solo, out of Kochi, flying round the world. Three hours out of Newfoundland, for Ireland. My tracker is dead. So is the GPS. I am over the Atlantic, and I do not know which part of it! Is anyone there? Please. Is anyone there?"
+ },
+ {
+  "key": "83485164",
+  "label": "YOU~a",
+  "text": "Kingfisher, I hear you. Keep transmitting. I will get you a position."
+ },
+ {
+  "key": "98214885",
+  "label": "YOU~b",
+  "text": "Kingfisher, I hear you. Keep transmitting. I will get you a position."
  },
  {
   "key": "6e6c4747",
@@ -110,6 +130,16 @@
   "text": "One more thing, and it is not her. There is a second signal underneath, a voice reading numbers. Its bearing is 087 from us. Probably nothing."
  },
  {
+  "key": "11e67d17",
+  "label": "YOU~a",
+  "text": "Kingfisher, one bearing is not enough. Tell me what you see."
+ },
+ {
+  "key": "fb99e9f8",
+  "label": "YOU~b",
+  "text": "Kingfisher, one bearing is not enough. Tell me what you see."
+ },
+ {
   "key": "2819d99d",
   "label": "KINGFISHER",
   "text": "The sun. It is sitting right on the horizon, half gone. My watch says 18:56 GMT."
@@ -160,6 +190,16 @@
   "text": "I took off from Khartoum four and a half hours ago. I have held 460 kilometres an hour the whole way, more or less east."
  },
  {
+  "key": "614fa9c3",
+  "label": "YOU~a",
+  "text": "\"More or less east\" is a lot of desert, Kingfisher."
+ },
+ {
+  "key": "657ce772",
+  "label": "YOU~b",
+  "text": "\"More or less east\" is a lot of desert, Kingfisher."
+ },
+ {
   "key": "8976548b",
   "label": "KINGFISHER",
   "text": "Then try this. The sun just broke the horizon dead ahead. 02:03 GMT. And I crossed the Red Sea a long while back. It has been sand ever since."
@@ -208,6 +248,16 @@
   "key": "b4c900b9",
   "label": "KINGFISHER",
   "text": "I have got nothing for you. Water. Haze. I have turned so many times I do not believe my own compass."
+ },
+ {
+  "key": "f6d4a2c7",
+  "label": "YOU~a",
+  "text": "Look at the sun, Kingfisher. Where is it?"
+ },
+ {
+  "key": "f9ea6ee2",
+  "label": "YOU~b",
+  "text": "Look at the sun, Kingfisher. Where is it?"
  },
  {
   "key": "f9541376",
@@ -325,6 +375,16 @@
   "text": "Engine is gone! The oil pressure went, and then everything went. I am gliding. I am going to put her in the water!"
  },
  {
+  "key": "e484be75",
+  "label": "YOU~a",
+  "text": "Kingfisher, give me everything you have. Everything."
+ },
+ {
+  "key": "a1aa7aa2",
+  "label": "YOU~b",
+  "text": "Kingfisher, give me everything you have. Everything."
+ },
+ {
   "key": "101770d1",
   "label": "KINGFISHER",
   "text": "One hour ten out of Malé, at 430 kilometres an hour. Heading a little east of north, for home! The sun is going down, right now. 13:16 GMT."
@@ -383,6 +443,16 @@
   "key": "92a85a29",
   "label": "MALABAR STAR",
   "text": "Survey boat Malabar Star out of Kochi, four people aboard, counting whales for the institute. The storm took the top of our mast and everything bolted to it. No GPS, no radar. I am Latha, the mate. I am told someone on this channel is good with a pencil."
+ },
+ {
+  "key": "ebb3c33b",
+  "label": "YOU~a",
+  "text": "Who told you that?"
+ },
+ {
+  "key": "8e59cb28",
+  "label": "YOU~b",
+  "text": "Who told you that?"
  },
  {
   "key": "3fa01934",
@@ -490,6 +560,16 @@
   "text": "Rahul here. The ice split under us this morning and we are waiting on a helicopter, so there is nothing to do but look at the sun. We worked it out between us. Her noon and my noon fall at the same instant. That puts us on the same north–south line. From where I am standing, the Malabar Star is due south. One-eight-zero, straight down the map."
  },
  {
+  "key": "ea4ea1bd",
+  "label": "YOU~a",
+  "text": "I know where you are standing, Rahul."
+ },
+ {
+  "key": "5e6a9d3c",
+  "label": "YOU~b",
+  "text": "I know where you are standing, Rahul."
+ },
+ {
   "key": "03f15cc9",
   "label": "MALABAR STAR",
   "text": "Then here is the other half. The sun went under at 13:32 GMT. That is my last transmission. Batteries."
@@ -540,6 +620,16 @@
   "text": "This is ice camp Himadri, two of us on sea ice: myself, Doctor Rahul, and my colleague Tsering. Indian Arctic programme. Our beacon went through a crack in the floe yesterday. My sister Meera says you find people."
  },
  {
+  "key": "42297ecf",
+  "label": "YOU~a",
+  "text": "Your sister is asleep in the Maldives, under the wing of a plane held together by optimism."
+ },
+ {
+  "key": "ccdc8c2e",
+  "label": "YOU~b",
+  "text": "Your sister is asleep in the Maldives, under the wing of a plane held together by optimism."
+ },
+ {
   "key": "34022734",
   "label": "HIMADRI",
   "text": "That sounds like Meera. Listen: there is no sunrise here to give you. It has not set since March. But I have a sextant and I know how to use it."
@@ -583,6 +673,16 @@
   "key": "49dd2802",
   "label": "HIMADRI",
   "text": "Bad news. My watch has frozen solid. I shot the sun again but I cannot tell you when."
+ },
+ {
+  "key": "932c2b3b",
+  "label": "YOU~a",
+  "text": "A sextant shot without a time is just a number, Rahul."
+ },
+ {
+  "key": "cc9235e4",
+  "label": "YOU~b",
+  "text": "A sextant shot without a time is just a number, Rahul."
  },
  {
   "key": "f58d3c06",
@@ -715,6 +815,16 @@
   "text": "Lisbon, when Kingfisher was over the desert. Port Blair, when the Malabar Star was adrift. Longyearbyen, on Rahul’s first night."
  },
  {
+  "key": "5848dc04",
+  "label": "YOU~a",
+  "text": "Three bearings is a position."
+ },
+ {
+  "key": "c608e589",
+  "label": "YOU~b",
+  "text": "Three bearings is a position."
+ },
+ {
   "key": "827931f0",
   "label": "NARRATOR",
   "text": "A coral atoll in the Lakshadweep Sea. A wireless station that closed in 1994. You key the microphone and say, to nobody: \"I know where you are.\" The numbers stop."
@@ -748,6 +858,16 @@
   "key": "cd5ff8c0",
   "label": "KAMALA",
   "text": "I kept this station for the wireless service for thirty years. When they closed it I stayed, and I kept listening. I plot everyone you plot. I wanted to see if you were any good. You are, mostly."
+ },
+ {
+  "key": "1664ad40",
+  "label": "YOU~a",
+  "text": "Why not just help?"
+ },
+ {
+  "key": "3093943b",
+  "label": "YOU~b",
+  "text": "Why not just help?"
  },
  {
   "key": "2ce4b5e1",
@@ -993,6 +1113,536 @@
   "key": "69e79539",
   "label": "NARRATOR",
   "text": "A green rock in the South Pacific with one landing place and forty-odd people. You put the pin on your own roof. \"There you are,\" Kamala says. \"Same time tomorrow, night shift.\""
+ },
+ {
+  "key": "e6ef4579",
+  "label": "YOU~a",
+  "text": "Reykjavík, night shift. Do you have a bearing on that signal?"
+ },
+ {
+  "key": "2b6b4b10",
+  "label": "YOU~b",
+  "text": "Reykjavík, night shift. Do you have a bearing on that signal?"
+ },
+ {
+  "key": "cebf4533",
+  "label": "YOU~a",
+  "text": "How far do you make it to Reykjavík?"
+ },
+ {
+  "key": "f6045f34",
+  "label": "YOU~b",
+  "text": "How far do you make it to Reykjavík?"
+ },
+ {
+  "key": "6b466076",
+  "label": "YOU~a",
+  "text": "Lisbon, night shift. Do you have a bearing on that signal?"
+ },
+ {
+  "key": "8d26a431",
+  "label": "YOU~b",
+  "text": "Lisbon, night shift. Do you have a bearing on that signal?"
+ },
+ {
+  "key": "7880b018",
+  "label": "YOU~a",
+  "text": "How far do you make it to Lisbon?"
+ },
+ {
+  "key": "5e29cfc5",
+  "label": "YOU~b",
+  "text": "How far do you make it to Lisbon?"
+ },
+ {
+  "key": "2591707c",
+  "label": "YOU~a",
+  "text": "Longyearbyen, night shift. Do you have a bearing on that signal?"
+ },
+ {
+  "key": "b1834e5b",
+  "label": "YOU~b",
+  "text": "Longyearbyen, night shift. Do you have a bearing on that signal?"
+ },
+ {
+  "key": "140d9cca",
+  "label": "YOU~a",
+  "text": "How far do you make it to Longyearbyen?"
+ },
+ {
+  "key": "4603298b",
+  "label": "YOU~b",
+  "text": "How far do you make it to Longyearbyen?"
+ },
+ {
+  "key": "ef02c599",
+  "label": "YOU~a",
+  "text": "Dikson, night shift. Do you have a bearing on that signal?"
+ },
+ {
+  "key": "0f5d981e",
+  "label": "YOU~b",
+  "text": "Dikson, night shift. Do you have a bearing on that signal?"
+ },
+ {
+  "key": "5cde6919",
+  "label": "YOU~a",
+  "text": "How far do you make it to Dikson?"
+ },
+ {
+  "key": "5e231a74",
+  "label": "YOU~b",
+  "text": "How far do you make it to Dikson?"
+ },
+ {
+  "key": "f5de6d64",
+  "label": "YOU~a",
+  "text": "Port Blair, night shift. Do you have a bearing on that signal?"
+ },
+ {
+  "key": "31f78b8f",
+  "label": "YOU~b",
+  "text": "Port Blair, night shift. Do you have a bearing on that signal?"
+ },
+ {
+  "key": "756d0f4e",
+  "label": "YOU~a",
+  "text": "How far do you make it to Port Blair?"
+ },
+ {
+  "key": "4c0c2a03",
+  "label": "YOU~b",
+  "text": "How far do you make it to Port Blair?"
+ },
+ {
+  "key": "aaa5a91d",
+  "label": "YOU~a",
+  "text": "Singapore, night shift. Do you have a bearing on that signal?"
+ },
+ {
+  "key": "e28ef488",
+  "label": "YOU~b",
+  "text": "Singapore, night shift. Do you have a bearing on that signal?"
+ },
+ {
+  "key": "8847efd3",
+  "label": "YOU~a",
+  "text": "How far do you make it to Singapore?"
+ },
+ {
+  "key": "431bdac8",
+  "label": "YOU~b",
+  "text": "How far do you make it to Singapore?"
+ },
+ {
+  "key": "1726dca4",
+  "label": "YOU~a",
+  "text": "Perth, night shift. Do you have a bearing on that signal?"
+ },
+ {
+  "key": "74bc9f81",
+  "label": "YOU~b",
+  "text": "Perth, night shift. Do you have a bearing on that signal?"
+ },
+ {
+  "key": "111e1ac8",
+  "label": "YOU~a",
+  "text": "How far do you make it to Perth?"
+ },
+ {
+  "key": "f8fe9313",
+  "label": "YOU~b",
+  "text": "How far do you make it to Perth?"
+ },
+ {
+  "key": "985616db",
+  "label": "YOU~a",
+  "text": "Kochi, night shift. Do you have a bearing on that signal?"
+ },
+ {
+  "key": "2f2b0536",
+  "label": "YOU~b",
+  "text": "Kochi, night shift. Do you have a bearing on that signal?"
+ },
+ {
+  "key": "974ad719",
+  "label": "YOU~a",
+  "text": "How far do you make it to Kochi?"
+ },
+ {
+  "key": "1b9b8d1e",
+  "label": "YOU~b",
+  "text": "How far do you make it to Kochi?"
+ },
+ {
+  "key": "0cf171ca",
+  "label": "YOU~a",
+  "text": "Colombo, night shift. Do you have a bearing on that signal?"
+ },
+ {
+  "key": "ffdbb587",
+  "label": "YOU~b",
+  "text": "Colombo, night shift. Do you have a bearing on that signal?"
+ },
+ {
+  "key": "514f4bee",
+  "label": "YOU~a",
+  "text": "How far do you make it to Colombo?"
+ },
+ {
+  "key": "5ada11a9",
+  "label": "YOU~b",
+  "text": "How far do you make it to Colombo?"
+ },
+ {
+  "key": "846d9a32",
+  "label": "YOU~a",
+  "text": "Mumbai, night shift. Do you have a bearing on that signal?"
+ },
+ {
+  "key": "74de2a91",
+  "label": "YOU~b",
+  "text": "Mumbai, night shift. Do you have a bearing on that signal?"
+ },
+ {
+  "key": "876f9f68",
+  "label": "YOU~a",
+  "text": "How far do you make it to Mumbai?"
+ },
+ {
+  "key": "ae663ec1",
+  "label": "YOU~b",
+  "text": "How far do you make it to Mumbai?"
+ },
+ {
+  "key": "81bccb2b",
+  "label": "YOU~a",
+  "text": "St. John's, night shift. Do you have a bearing on that signal?"
+ },
+ {
+  "key": "dbc5d678",
+  "label": "YOU~b",
+  "text": "St. John's, night shift. Do you have a bearing on that signal?"
+ },
+ {
+  "key": "06b805a3",
+  "label": "YOU~a",
+  "text": "How far do you make it to St. John's?"
+ },
+ {
+  "key": "a156398e",
+  "label": "YOU~b",
+  "text": "How far do you make it to St. John's?"
+ },
+ {
+  "key": "d92f79e0",
+  "label": "YOU~a",
+  "text": "Dakar, night shift. Do you have a bearing on that signal?"
+ },
+ {
+  "key": "24299575",
+  "label": "YOU~b",
+  "text": "Dakar, night shift. Do you have a bearing on that signal?"
+ },
+ {
+  "key": "db4e85b4",
+  "label": "YOU~a",
+  "text": "How far do you make it to Dakar?"
+ },
+ {
+  "key": "e8aeee5f",
+  "label": "YOU~b",
+  "text": "How far do you make it to Dakar?"
+ },
+ {
+  "key": "3bc35026",
+  "label": "YOU~a",
+  "text": "Cape Town, night shift. Do you have a bearing on that signal?"
+ },
+ {
+  "key": "87c78423",
+  "label": "YOU~b",
+  "text": "Cape Town, night shift. Do you have a bearing on that signal?"
+ },
+ {
+  "key": "11283f6a",
+  "label": "YOU~a",
+  "text": "How far do you make it to Cape Town?"
+ },
+ {
+  "key": "b15dce05",
+  "label": "YOU~b",
+  "text": "How far do you make it to Cape Town?"
+ },
+ {
+  "key": "55e84151",
+  "label": "YOU~a",
+  "text": "Nairobi, night shift. Do you have a bearing on that signal?"
+ },
+ {
+  "key": "27d2c1bc",
+  "label": "YOU~b",
+  "text": "Nairobi, night shift. Do you have a bearing on that signal?"
+ },
+ {
+  "key": "0c89d9d7",
+  "label": "YOU~a",
+  "text": "How far do you make it to Nairobi?"
+ },
+ {
+  "key": "aad7733c",
+  "label": "YOU~b",
+  "text": "How far do you make it to Nairobi?"
+ },
+ {
+  "key": "d4314466",
+  "label": "YOU~a",
+  "text": "Tahiti, night shift. Do you have a bearing on that signal?"
+ },
+ {
+  "key": "3bdb8a71",
+  "label": "YOU~b",
+  "text": "Tahiti, night shift. Do you have a bearing on that signal?"
+ },
+ {
+  "key": "7aeb7200",
+  "label": "YOU~a",
+  "text": "How far do you make it to Tahiti?"
+ },
+ {
+  "key": "64b95c65",
+  "label": "YOU~b",
+  "text": "How far do you make it to Tahiti?"
+ },
+ {
+  "key": "03fdb99f",
+  "label": "YOU~a",
+  "text": "Honolulu, night shift. Do you have a bearing on that signal?"
+ },
+ {
+  "key": "f3f5d3d8",
+  "label": "YOU~b",
+  "text": "Honolulu, night shift. Do you have a bearing on that signal?"
+ },
+ {
+  "key": "e34a82f3",
+  "label": "YOU~a",
+  "text": "How far do you make it to Honolulu?"
+ },
+ {
+  "key": "05d85492",
+  "label": "YOU~b",
+  "text": "How far do you make it to Honolulu?"
+ },
+ {
+  "key": "993b572b",
+  "label": "YOU~a",
+  "text": "Anchorage, night shift. Do you have a bearing on that signal?"
+ },
+ {
+  "key": "612870e6",
+  "label": "YOU~b",
+  "text": "Anchorage, night shift. Do you have a bearing on that signal?"
+ },
+ {
+  "key": "5362c561",
+  "label": "YOU~a",
+  "text": "How far do you make it to Anchorage?"
+ },
+ {
+  "key": "38733c3e",
+  "label": "YOU~b",
+  "text": "How far do you make it to Anchorage?"
+ },
+ {
+  "key": "ed69ddc0",
+  "label": "YOU~a",
+  "text": "Halifax, night shift. Do you have a bearing on that signal?"
+ },
+ {
+  "key": "2e187945",
+  "label": "YOU~b",
+  "text": "Halifax, night shift. Do you have a bearing on that signal?"
+ },
+ {
+  "key": "3c36014c",
+  "label": "YOU~a",
+  "text": "How far do you make it to Halifax?"
+ },
+ {
+  "key": "bd0c9fef",
+  "label": "YOU~b",
+  "text": "How far do you make it to Halifax?"
+ },
+ {
+  "key": "2b962f18",
+  "label": "YOU~a",
+  "text": "Miami, night shift. Do you have a bearing on that signal?"
+ },
+ {
+  "key": "a8181705",
+  "label": "YOU~b",
+  "text": "Miami, night shift. Do you have a bearing on that signal?"
+ },
+ {
+  "key": "35d754cc",
+  "label": "YOU~a",
+  "text": "How far do you make it to Miami?"
+ },
+ {
+  "key": "2afd24c7",
+  "label": "YOU~b",
+  "text": "How far do you make it to Miami?"
+ },
+ {
+  "key": "4d8a119c",
+  "label": "YOU~a",
+  "text": "Lima, night shift. Do you have a bearing on that signal?"
+ },
+ {
+  "key": "e23d042b",
+  "label": "YOU~b",
+  "text": "Lima, night shift. Do you have a bearing on that signal?"
+ },
+ {
+  "key": "9f5d4da2",
+  "label": "YOU~a",
+  "text": "How far do you make it to Lima?"
+ },
+ {
+  "key": "6cbab15b",
+  "label": "YOU~b",
+  "text": "How far do you make it to Lima?"
+ },
+ {
+  "key": "d1195fb7",
+  "label": "YOU~a",
+  "text": "Ushuaia, night shift. Do you have a bearing on that signal?"
+ },
+ {
+  "key": "5c33cbba",
+  "label": "YOU~b",
+  "text": "Ushuaia, night shift. Do you have a bearing on that signal?"
+ },
+ {
+  "key": "28d883a5",
+  "label": "YOU~a",
+  "text": "How far do you make it to Ushuaia?"
+ },
+ {
+  "key": "2da01f3a",
+  "label": "YOU~b",
+  "text": "How far do you make it to Ushuaia?"
+ },
+ {
+  "key": "faffd45d",
+  "label": "YOU~a",
+  "text": "Recife, night shift. Do you have a bearing on that signal?"
+ },
+ {
+  "key": "b8b26bfa",
+  "label": "YOU~b",
+  "text": "Recife, night shift. Do you have a bearing on that signal?"
+ },
+ {
+  "key": "2394be25",
+  "label": "YOU~a",
+  "text": "How far do you make it to Recife?"
+ },
+ {
+  "key": "be73c338",
+  "label": "YOU~b",
+  "text": "How far do you make it to Recife?"
+ },
+ {
+  "key": "6499b76d",
+  "label": "YOU~a",
+  "text": "Tokyo, night shift. Do you have a bearing on that signal?"
+ },
+ {
+  "key": "5286b764",
+  "label": "YOU~b",
+  "text": "Tokyo, night shift. Do you have a bearing on that signal?"
+ },
+ {
+  "key": "907cb1b7",
+  "label": "YOU~a",
+  "text": "How far do you make it to Tokyo?"
+ },
+ {
+  "key": "79c0ff68",
+  "label": "YOU~b",
+  "text": "How far do you make it to Tokyo?"
+ },
+ {
+  "key": "402bd3f8",
+  "label": "YOU~a",
+  "text": "Auckland, night shift. Do you have a bearing on that signal?"
+ },
+ {
+  "key": "c2477ceb",
+  "label": "YOU~b",
+  "text": "Auckland, night shift. Do you have a bearing on that signal?"
+ },
+ {
+  "key": "29653b02",
+  "label": "YOU~a",
+  "text": "How far do you make it to Auckland?"
+ },
+ {
+  "key": "b10d62e7",
+  "label": "YOU~b",
+  "text": "How far do you make it to Auckland?"
+ },
+ {
+  "key": "3dcfbf73",
+  "label": "YOU~a",
+  "text": "Hobart, night shift. Do you have a bearing on that signal?"
+ },
+ {
+  "key": "3024a998",
+  "label": "YOU~b",
+  "text": "Hobart, night shift. Do you have a bearing on that signal?"
+ },
+ {
+  "key": "2f5f61fb",
+  "label": "YOU~a",
+  "text": "How far do you make it to Hobart?"
+ },
+ {
+  "key": "02151f26",
+  "label": "YOU~b",
+  "text": "How far do you make it to Hobart?"
+ },
+ {
+  "key": "bf5da4b4",
+  "label": "YOU~a",
+  "text": "What time did the sun come up?"
+ },
+ {
+  "key": "72d9af67",
+  "label": "YOU~b",
+  "text": "What time did the sun come up?"
+ },
+ {
+  "key": "21c2ed19",
+  "label": "YOU~a",
+  "text": "What time did the sun go down?"
+ },
+ {
+  "key": "e0c28376",
+  "label": "YOU~b",
+  "text": "What time did the sun go down?"
+ },
+ {
+  "key": "d6e70957",
+  "label": "YOU~a",
+  "text": "Read me that sun sight."
+ },
+ {
+  "key": "025e4cd2",
+  "label": "YOU~b",
+  "text": "Read me that sun sight."
  },
  {
   "key": "3f13aacf",

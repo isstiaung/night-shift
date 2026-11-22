@@ -11,8 +11,10 @@ They are made on a developer's machine and committed. The browser never calls a 
 - **Recorded as pieces:** The Watch and the clue lines of player-made cases. Their text is built at run time
   from set phrases, digits and station names, so each piece is recorded once per voice and the game joins them.
   `src/voiceparts.ts` defines the pieces; labels beginning `~` in `lines.json` are pieces.
+- **Your own lines:** the player's lines in the built-in cases and the questions they can ask in
+  The Watch, once in each voice the player can choose (labels `YOU~a`, `YOU~b`).
 - **Ship chatter:** the lines of ordinary traffic in Open water (`CHATTER` in `src/voiceparts.ts`).
-- **Not recorded:** ending screens, your own lines, the numbers station (tones) and free text a player writes.
+- **Not recorded:** ending screens, the numbers station (tones) and free text a player writes.
 
 A recording is found by a hash of the speaker label and the exact text (`src/voicekey.ts`).
 **Changing a line's text, or a position that changes a bearing or time in it, orphans its recording**:

@@ -1227,6 +1227,19 @@ function mulberry32(seed: number) {
 }
 
 const WATCH_CALLS = ['Kaveri', 'Konkan', 'Nilgiri', 'Mandovi', 'Periyar', 'Chilika', 'Jasmine', 'Coral', 'Pearl', 'Dolphin', 'Seagull', 'Monsoon'];
+/**
+ * What the player says when asking for a clue in The Watch. They carry no caller name or time,
+ * so there are few enough of them to record in the player's own voice.
+ */
+export const ASK = {
+  bearing: (name: string) => `${name}, night shift. Do you have a bearing on that signal?`,
+  far: (name: string) => `How far do you make it to ${name}?`,
+  sun: (w: 'rise' | 'set') => `What time did the sun ${w === 'rise' ? 'come up' : 'go down'}?`,
+  sight: 'Read me that sun sight.',
+};
+/** Every question the player can put in The Watch. */
+export const allAsks = () => [...STATIONS.flatMap((s) => [ASK.bearing(s.name), ASK.far(s.name)]), ASK.sun('rise'), ASK.sun('set'), ASK.sight];
+
 export const WATCH_TROUBLE = [
   'Lost the mast and the antenna with it. This handheld radio is all I have.',
   'The chart screen is a black rectangle. Paper charts went overboard an hour ago.',
@@ -1450,13 +1463,13 @@ export function watchStory(level: number, attempt: number): Story {
         const name = c.k === 'b' || c.k === 'r' ? station(c.s)!.name : '';
         const [q, you] =
           c.k === 'b'
-            ? [`Ask ${name} for a bearing`, `${name}, night shift. Do you have a bearing on that signal?`]
+            ? [`Ask ${name} for a bearing`, ASK.bearing(name)]
             : c.k === 'r'
-              ? [`Ask how far they are from ${name}`, `${call}, how far do you make it to ${name}?`]
+              ? [`Ask how far they are from ${name}`, ASK.far(name)]
               : c.k === 's'
-                ? [`Ask when the sun ${c.w === 'rise' ? 'rose' : 'set'}`, `${call}, what time did the sun ${c.w === 'rise' ? 'come up' : 'go down'}?`]
+                ? [`Ask when the sun ${c.w === 'rise' ? 'rose' : 'set'}`, ASK.sun(c.w)]
                 : c.k === 'x'
-                  ? [`Ask for their ${hhmm(c.m)} sun sight`, `${call}, read me your ${hhmm(c.m)} GMT sun sight.`]
+                  ? [`Ask for their ${hhmm(c.m)} sun sight`, ASK.sight]
                   : ['', ''];
         return { q, you, answer: answers[i] };
       }),

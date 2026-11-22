@@ -76,7 +76,7 @@ interface Save {
   stories: Record<string, Progress>;
   notes: string;
   pins: Pin[];
-  profile: { callsign: string; level: Level; home: string; why: string; sound: boolean; volVoice: number; volFx: number; /** Has been shown round the screen. */ toured?: boolean };
+  profile: { callsign: string; level: Level; home: string; why: string; sound: boolean; volVoice: number; volFx: number; /** Has been shown round the screen. */ toured?: boolean; /** Whose voice says the player's lines: 'a', 'b' or 'off'. */ voice?: string };
   /** The endless mode: which night you are on and how it has gone. */
   watch: {
     level: number; attempt: number; streak: number; best: number; fixes: number; total: number;
@@ -285,6 +285,7 @@ $('#skip-btn').addEventListener('click', () => {
 $('#erase-btn').addEventListener('click', () => {
   if (!confirm('Erase every case, pinned line and note? This cannot be undone.')) return;
   save = freshSave();
+  sound.setYourVoice('a');
   persist();
   rebuildUniverse();
   renderNotebook();
@@ -397,6 +398,7 @@ function renderProfile() {
   $<HTMLSelectElement>('#level').value = save.profile.level;
   $<HTMLSelectElement>('#home').value = save.profile.home;
   $<HTMLSelectElement>('#why').value = save.profile.why;
+  $<HTMLSelectElement>('#your-voice').value = save.profile.voice ?? 'a';
   const results = careerResults();
   const fixes = results.filter((r) => r.grade === 'fix').length + save.watch.fixes;
   const sent = results.length + save.watch.total;
@@ -421,6 +423,16 @@ $('#back-btn').addEventListener('click', showBoard);
 $('#level').addEventListener('change', (e) => {
   save.profile.level = (e.target as HTMLSelectElement).value as Level;
   persist();
+});
+
+sound.setYourVoice(save.profile.voice ?? 'a');
+$('#your-voice').addEventListener('change', (e) => {
+  save.profile.voice = (e.target as HTMLSelectElement).value;
+  sound.setYourVoice(save.profile.voice);
+  persist();
+  // Let them hear who they have chosen.
+  sound.unlock();
+  if (save.profile.voice !== 'off') sound.line('you', 'YOU', 'Two bearings. Stand by.');
 });
 
 $('#home').innerHTML =

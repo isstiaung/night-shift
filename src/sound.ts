@@ -151,6 +151,14 @@ function clip(key: string): Promise<AudioBuffer | null> {
   return c;
 }
 
+/** Which recorded voice speaks the player's own lines: 'a' (a woman), 'b' (a man), or '' for none. */
+let yours = '';
+export const YOUR_VOICES = ['a', 'b'];
+export const yourLabel = (v: string) => `YOU~${v}`;
+export function setYourVoice(v: string) {
+  yours = YOUR_VOICES.includes(v) ? v : '';
+}
+
 /** The label narration is recorded under. */
 export const NARRATOR = 'NARRATOR';
 
@@ -160,7 +168,8 @@ const gapAfter = (bit: string) => (/^\d$/.test(bit) ? 0.05 : 0.11);
 /** The recordings that make up a line, in order, and how long they take; null if it has none. */
 function recording(who: string, label: string, text: string, as?: string): { keys: string[]; gaps: number[]; seconds: number } | null {
   // Narration has no speaker label on the page; its recordings are filed under one name.
-  const whole = voiceKey(who === 'narrator' ? NARRATOR : label, text);
+  // The player's lines are recorded once per voice they can choose, whatever their callsign is.
+  const whole = voiceKey(who === 'narrator' ? NARRATOR : who === 'you' && yours ? yourLabel(yours) : label, text);
   let keys = [whole];
   let gaps = [0];
   if (!VOICES.has(whole)) {

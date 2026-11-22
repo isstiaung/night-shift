@@ -14,7 +14,9 @@
   "LONGYEARBYEN": "sophia_en_conversational",
   "DIKSON": "girish_en_documentary",
   "CAPE TOWN": "amelia_en_conversational",
-  "HOBART": "simran_en_customer"
+  "HOBART": "simran_en_customer",
+  "YOU~a": "aparna_en_companion",
+  "YOU~b": "deven_en_conversation"
  },
  "lines": {
   "16044991": {
@@ -3991,6 +3993,1176 @@
     0.0,
     0.0
    ]
+  },
+  "f02ef7f9": {
+   "label": "YOU~a",
+   "voice": "aparna_en_companion",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 2.69,
+   "text": "Two bearings. Stand by.",
+   "heard": "Two bearings stand by."
+  },
+  "7780146c": {
+   "label": "YOU~b",
+   "voice": "deven_en_conversation",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 1.67,
+   "text": "Two bearings. Stand by.",
+   "heard": "Two bearings, stand by."
+  },
+  "83485164": {
+   "label": "YOU~a",
+   "voice": "aparna_en_companion",
+   "model": "bulbul:v4-flash",
+   "score": 0.981,
+   "seconds": 4.26,
+   "text": "Kingfisher, I hear you. Keep transmitting. I will get you a position.",
+   "heard": "Kingfisher, I hear you, keep transmitting, I will get your position."
+  },
+  "98214885": {
+   "label": "YOU~b",
+   "voice": "deven_en_conversation",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 5.01,
+   "text": "Kingfisher, I hear you. Keep transmitting. I will get you a position.",
+   "heard": "Kingfisher, I hear you, keep transmitting, I will get you a position."
+  },
+  "11e67d17": {
+   "label": "YOU~a",
+   "voice": "aparna_en_companion",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 4.66,
+   "text": "Kingfisher, one bearing is not enough. Tell me what you see.",
+   "heard": "Kingfisher, one bearing is not enough, tell me what you see."
+  },
+  "fb99e9f8": {
+   "label": "YOU~b",
+   "voice": "deven_en_conversation",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 3.88,
+   "text": "Kingfisher, one bearing is not enough. Tell me what you see.",
+   "heard": "Kingfisher, one bearing is not enough, tell me what you see."
+  },
+  "614fa9c3": {
+   "label": "YOU~a",
+   "voice": "aparna_en_companion",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 4.29,
+   "text": "\"More or less east\" is a lot of desert, Kingfisher.",
+   "heard": "More or less east is a lot of desert, Kingfisher."
+  },
+  "657ce772": {
+   "label": "YOU~b",
+   "voice": "deven_en_conversation",
+   "model": "bulbul:v4-flash",
+   "score": 0.947,
+   "seconds": 4.32,
+   "text": "\"More or less east\" is a lot of desert, Kingfisher.",
+   "heard": "More or less, East is Lord of Desert Kingfisher."
+  },
+  "f6d4a2c7": {
+   "label": "YOU~a",
+   "voice": "aparna_en_companion",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 2.57,
+   "text": "Look at the sun, Kingfisher. Where is it?",
+   "heard": "Look at the Sun Kingfisher, where is it?"
+  },
+  "f9ea6ee2": {
+   "label": "YOU~b",
+   "voice": "deven_en_conversation",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 3.19,
+   "text": "Look at the sun, Kingfisher. Where is it?",
+   "heard": "Look at the sun, Kingfisher, where is it?"
+  },
+  "e484be75": {
+   "label": "YOU~a",
+   "voice": "aparna_en_companion",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 4.74,
+   "text": "Kingfisher, give me everything you have. Everything.",
+   "heard": "Kingfisher, give me everything you have, everything."
+  },
+  "a1aa7aa2": {
+   "label": "YOU~b",
+   "voice": "deven_en_conversation",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 5.05,
+   "text": "Kingfisher, give me everything you have. Everything.",
+   "heard": "Kingfisher, give me everything you have, everything."
+  },
+  "ebb3c33b": {
+   "label": "YOU~a",
+   "voice": "aparna_en_companion",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 1.01,
+   "text": "Who told you that?",
+   "heard": "Who told you that?"
+  },
+  "8e59cb28": {
+   "label": "YOU~b",
+   "voice": "deven_en_conversation",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 0.8,
+   "text": "Who told you that?",
+   "heard": "Who told you that?"
+  },
+  "ea4ea1bd": {
+   "label": "YOU~a",
+   "voice": "aparna_en_companion",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 2.19,
+   "text": "I know where you are standing, Rahul.",
+   "heard": "I know where you are standing Rahul."
+  },
+  "5e6a9d3c": {
+   "label": "YOU~b",
+   "voice": "deven_en_conversation",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 1.63,
+   "text": "I know where you are standing, Rahul.",
+   "heard": "I know where you are standing Rahul."
+  },
+  "42297ecf": {
+   "label": "YOU~a",
+   "voice": "aparna_en_companion",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 6.86,
+   "text": "Your sister is asleep in the Maldives, under the wing of a plane held together by optimism.",
+   "heard": "Your sister is asleep in the Maldives, under the wing of a plane, held together by optimism."
+  },
+  "ccdc8c2e": {
+   "label": "YOU~b",
+   "voice": "deven_en_conversation",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 6.93,
+   "text": "Your sister is asleep in the Maldives, under the wing of a plane held together by optimism.",
+   "heard": "Your sister is asleep in the Maldives, under the wing of a plane, held together by optimism."
+  },
+  "932c2b3b": {
+   "label": "YOU~a",
+   "voice": "aparna_en_companion",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 4.89,
+   "text": "A sextant shot without a time is just a number, Rahul.",
+   "heard": "A sextant shot without a time is just a number, Rahul."
+  },
+  "cc9235e4": {
+   "label": "YOU~b",
+   "voice": "deven_en_conversation",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 2.94,
+   "text": "A sextant shot without a time is just a number, Rahul.",
+   "heard": "A sextant shot without a time is just a number Rahul."
+  },
+  "5848dc04": {
+   "label": "YOU~a",
+   "voice": "aparna_en_companion",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 2.2,
+   "text": "Three bearings is a position.",
+   "heard": "three bearings is a position."
+  },
+  "c608e589": {
+   "label": "YOU~b",
+   "voice": "deven_en_conversation",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 1.4,
+   "text": "Three bearings is a position.",
+   "heard": "3 bearings is a position."
+  },
+  "1664ad40": {
+   "label": "YOU~a",
+   "voice": "aparna_en_companion",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 1.29,
+   "text": "Why not just help?",
+   "heard": "Why not just help?"
+  },
+  "3093943b": {
+   "label": "YOU~b",
+   "voice": "deven_en_conversation",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 1.39,
+   "text": "Why not just help?",
+   "heard": "Why not just help?"
+  },
+  "e6ef4579": {
+   "label": "YOU~a",
+   "voice": "aparna_en_companion",
+   "model": "bulbul:v4-flash",
+   "score": 0.958,
+   "seconds": 4.59,
+   "text": "Reykjavík, night shift. Do you have a bearing on that signal?",
+   "heard": "Ray Kravik, Night Shift, do you have a bearing on that signal?"
+  },
+  "2b6b4b10": {
+   "label": "YOU~b",
+   "voice": "deven_en_conversation",
+   "model": "bulbul:v4-flash",
+   "score": 0.938,
+   "seconds": 3.73,
+   "text": "Reykjavík, night shift. Do you have a bearing on that signal?",
+   "heard": "Rehiravik, night shift, do you have a bearing on that signal?"
+  },
+  "cebf4533": {
+   "label": "YOU~a",
+   "voice": "aparna_en_companion",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 2.1,
+   "text": "How far do you make it to Reykjavík?",
+   "heard": "How far do you make it to Reykjavik?"
+  },
+  "f6045f34": {
+   "label": "YOU~b",
+   "voice": "deven_en_conversation",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 2.39,
+   "text": "How far do you make it to Reykjavík?",
+   "heard": "How far do you make it to Reykjavik?"
+  },
+  "6b466076": {
+   "label": "YOU~a",
+   "voice": "aparna_en_companion",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 3.52,
+   "text": "Lisbon, night shift. Do you have a bearing on that signal?",
+   "heard": "Lisbon night shift. Do you have a bearing on that signal?"
+  },
+  "8d26a431": {
+   "label": "YOU~b",
+   "voice": "deven_en_conversation",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 3.74,
+   "text": "Lisbon, night shift. Do you have a bearing on that signal?",
+   "heard": "Lisbon night shift. Do you have a bearing on that signal?"
+  },
+  "7880b018": {
+   "label": "YOU~a",
+   "voice": "aparna_en_companion",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 1.77,
+   "text": "How far do you make it to Lisbon?",
+   "heard": "How far do you make it to Lisbon?"
+  },
+  "5e29cfc5": {
+   "label": "YOU~b",
+   "voice": "deven_en_conversation",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 2.76,
+   "text": "How far do you make it to Lisbon?",
+   "heard": "How far do you make it to Lisbon?"
+  },
+  "2591707c": {
+   "label": "YOU~a",
+   "voice": "aparna_en_companion",
+   "model": "bulbul:v4-flash",
+   "score": 0.971,
+   "seconds": 8.04,
+   "text": "Longyearbyen, night shift. Do you have a bearing on that signal?",
+   "heard": "Long year buy-in, night shift, do you have a bearing on that signal?"
+  },
+  "b1834e5b": {
+   "label": "YOU~b",
+   "voice": "deven_en_conversation",
+   "model": "bulbul:v4-flash",
+   "score": 0.98,
+   "seconds": 4.16,
+   "text": "Longyearbyen, night shift. Do you have a bearing on that signal?",
+   "heard": "Long year by an night shift, do you have a bearing on that signal?"
+  },
+  "140d9cca": {
+   "label": "YOU~a",
+   "voice": "aparna_en_companion",
+   "model": "bulbul:v4-flash",
+   "score": 0.671,
+   "seconds": 2.79,
+   "text": "How far do you make it to Longyearbyen?",
+   "heard": "How far do you make it too long you're by?"
+  },
+  "4603298b": {
+   "label": "YOU~b",
+   "voice": "deven_en_conversation",
+   "model": "bulbul:v4-flash",
+   "score": 0.933,
+   "seconds": 2.77,
+   "text": "How far do you make it to Longyearbyen?",
+   "heard": "How far do you make it too... ...longer by n?"
+  },
+  "ef02c599": {
+   "label": "YOU~a",
+   "voice": "aparna_en_companion",
+   "model": "bulbul:v4-flash",
+   "score": 0.966,
+   "seconds": 5.84,
+   "text": "Dikson, night shift. Do you have a bearing on that signal?",
+   "heard": "Dixon night shift. Do you have a bearing on that signal?"
+  },
+  "0f5d981e": {
+   "label": "YOU~b",
+   "voice": "deven_en_conversation",
+   "model": "bulbul:v4-flash",
+   "score": 0.966,
+   "seconds": 2.89,
+   "text": "Dikson, night shift. Do you have a bearing on that signal?",
+   "heard": "Dixon, Night Shift, do you have a bearing on that signal?"
+  },
+  "5cde6919": {
+   "label": "YOU~a",
+   "voice": "aparna_en_companion",
+   "model": "bulbul:v4-flash",
+   "score": 0.939,
+   "seconds": 2.65,
+   "text": "How far do you make it to Dikson?",
+   "heard": "How far do you make it to Dixon?"
+  },
+  "5e231a74": {
+   "label": "YOU~b",
+   "voice": "deven_en_conversation",
+   "model": "bulbul:v4-flash",
+   "score": 0.939,
+   "seconds": 2.04,
+   "text": "How far do you make it to Dikson?",
+   "heard": "How far do you make it to Dixon?"
+  },
+  "f5de6d64": {
+   "label": "YOU~a",
+   "voice": "aparna_en_companion",
+   "model": "bulbul:v4-flash",
+   "score": 0.968,
+   "seconds": 3.86,
+   "text": "Port Blair, night shift. Do you have a bearing on that signal?",
+   "heard": "Port Blay. Night Shift. Do you have a bearing on that signal?"
+  },
+  "31f78b8f": {
+   "label": "YOU~b",
+   "voice": "deven_en_conversation",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 4.34,
+   "text": "Port Blair, night shift. Do you have a bearing on that signal?",
+   "heard": "Port Blair night shift. Do you have a bearing on that signal?"
+  },
+  "756d0f4e": {
+   "label": "YOU~a",
+   "voice": "aparna_en_companion",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 2.55,
+   "text": "How far do you make it to Port Blair?",
+   "heard": "How far do you make it to Port Blair?"
+  },
+  "4c0c2a03": {
+   "label": "YOU~b",
+   "voice": "deven_en_conversation",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 2.19,
+   "text": "How far do you make it to Port Blair?",
+   "heard": "How far do you make it to Port Blair?"
+  },
+  "aaa5a91d": {
+   "label": "YOU~a",
+   "voice": "aparna_en_companion",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 4.31,
+   "text": "Singapore, night shift. Do you have a bearing on that signal?",
+   "heard": "Singapore night shift. Do you have a bearing on that signal?"
+  },
+  "e28ef488": {
+   "label": "YOU~b",
+   "voice": "deven_en_conversation",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 4.45,
+   "text": "Singapore, night shift. Do you have a bearing on that signal?",
+   "heard": "Singapore, night shift, do you have a bearing on that signal?"
+  },
+  "8847efd3": {
+   "label": "YOU~a",
+   "voice": "aparna_en_companion",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 2.09,
+   "text": "How far do you make it to Singapore?",
+   "heard": "How far do you make it to Singapore?"
+  },
+  "431bdac8": {
+   "label": "YOU~b",
+   "voice": "deven_en_conversation",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 2.54,
+   "text": "How far do you make it to Singapore?",
+   "heard": "How far do you make it to Singapore?"
+  },
+  "1726dca4": {
+   "label": "YOU~a",
+   "voice": "aparna_en_companion",
+   "model": "bulbul:v4-flash",
+   "score": 0.93,
+   "seconds": 4.3,
+   "text": "Perth, night shift. Do you have a bearing on that signal?",
+   "heard": "But night shift, do you have a bearing on that signal?"
+  },
+  "74bc9f81": {
+   "label": "YOU~b",
+   "voice": "deven_en_conversation",
+   "model": "bulbul:v4-flash",
+   "score": 0.93,
+   "seconds": 4.06,
+   "text": "Perth, night shift. Do you have a bearing on that signal?",
+   "heard": "But night shift, do you have a bearing on that signal?"
+  },
+  "111e1ac8": {
+   "label": "YOU~a",
+   "voice": "aparna_en_companion",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 1.98,
+   "text": "How far do you make it to Perth?",
+   "heard": "How far do you make it to Perth?"
+  },
+  "f8fe9313": {
+   "label": "YOU~b",
+   "voice": "deven_en_conversation",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 2.17,
+   "text": "How far do you make it to Perth?",
+   "heard": "How far do you make it to Perth?"
+  },
+  "985616db": {
+   "label": "YOU~a",
+   "voice": "aparna_en_companion",
+   "model": "bulbul:v4-flash",
+   "score": 0.955,
+   "seconds": 4.68,
+   "text": "Kochi, night shift. Do you have a bearing on that signal?",
+   "heard": "Kuchy? Night shift? Do you have a bearing on that signal?"
+  },
+  "2f2b0536": {
+   "label": "YOU~b",
+   "voice": "deven_en_conversation",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 4.07,
+   "text": "Kochi, night shift. Do you have a bearing on that signal?",
+   "heard": "Kochi night shift. Do you have a bearing on that signal?"
+  },
+  "974ad719": {
+   "label": "YOU~a",
+   "voice": "aparna_en_companion",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 2.2,
+   "text": "How far do you make it to Kochi?",
+   "heard": "How far do you make it to Kochi?"
+  },
+  "1b9b8d1e": {
+   "label": "YOU~b",
+   "voice": "deven_en_conversation",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 1.63,
+   "text": "How far do you make it to Kochi?",
+   "heard": "How far do you make it to Kochi?"
+  },
+  "0cf171ca": {
+   "label": "YOU~a",
+   "voice": "aparna_en_companion",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 5.36,
+   "text": "Colombo, night shift. Do you have a bearing on that signal?",
+   "heard": "Colombo night shift. Do you have a bearing on that signal?"
+  },
+  "ffdbb587": {
+   "label": "YOU~b",
+   "voice": "deven_en_conversation",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 4.68,
+   "text": "Colombo, night shift. Do you have a bearing on that signal?",
+   "heard": "Colombo Night Shift Do you have a bearing on that signal?"
+  },
+  "514f4bee": {
+   "label": "YOU~a",
+   "voice": "aparna_en_companion",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 1.61,
+   "text": "How far do you make it to Colombo?",
+   "heard": "How far do you make it to Colombo?"
+  },
+  "5ada11a9": {
+   "label": "YOU~b",
+   "voice": "deven_en_conversation",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 1.44,
+   "text": "How far do you make it to Colombo?",
+   "heard": "How far do you make it to Colombo?"
+  },
+  "846d9a32": {
+   "label": "YOU~a",
+   "voice": "aparna_en_companion",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 3.96,
+   "text": "Mumbai, night shift. Do you have a bearing on that signal?",
+   "heard": "Mumbai, night shift. Do you have a bearing on that signal?"
+  },
+  "74de2a91": {
+   "label": "YOU~b",
+   "voice": "deven_en_conversation",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 4.28,
+   "text": "Mumbai, night shift. Do you have a bearing on that signal?",
+   "heard": "Mumbai night shift. Do you have a bearing on that signal?"
+  },
+  "876f9f68": {
+   "label": "YOU~a",
+   "voice": "aparna_en_companion",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 2.25,
+   "text": "How far do you make it to Mumbai?",
+   "heard": "How far do you make it to Mumbai?"
+  },
+  "ae663ec1": {
+   "label": "YOU~b",
+   "voice": "deven_en_conversation",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 2.22,
+   "text": "How far do you make it to Mumbai?",
+   "heard": "How far do you make it to Mumbai?"
+  },
+  "81bccb2b": {
+   "label": "YOU~a",
+   "voice": "aparna_en_companion",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 4.42,
+   "text": "St. John's, night shift. Do you have a bearing on that signal?",
+   "heard": "St. John's night shift. Do you have a bearing on that signal?"
+  },
+  "dbc5d678": {
+   "label": "YOU~b",
+   "voice": "deven_en_conversation",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 3.8,
+   "text": "St. John's, night shift. Do you have a bearing on that signal?",
+   "heard": "St. John's night shift. Do you have a bearing on that signal?"
+  },
+  "06b805a3": {
+   "label": "YOU~a",
+   "voice": "aparna_en_companion",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 2.31,
+   "text": "How far do you make it to St. John's?",
+   "heard": "How far do you make it to St. John's?"
+  },
+  "a156398e": {
+   "label": "YOU~b",
+   "voice": "deven_en_conversation",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 2.06,
+   "text": "How far do you make it to St. John's?",
+   "heard": "How far do you make it to St. John's?"
+  },
+  "d92f79e0": {
+   "label": "YOU~a",
+   "voice": "aparna_en_companion",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 4.58,
+   "text": "Dakar, night shift. Do you have a bearing on that signal?",
+   "heard": "Dakar. Night shift. Do you have a bearing on that signal?"
+  },
+  "24299575": {
+   "label": "YOU~b",
+   "voice": "deven_en_conversation",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 3.75,
+   "text": "Dakar, night shift. Do you have a bearing on that signal?",
+   "heard": "Dakar? Night shift? Do you have a bearing on that signal?"
+  },
+  "db4e85b4": {
+   "label": "YOU~a",
+   "voice": "aparna_en_companion",
+   "model": "bulbul:v4-flash",
+   "score": 0.958,
+   "seconds": 2.03,
+   "text": "How far do you make it to Dakar?",
+   "heard": "How far do you make it to Dhaka?"
+  },
+  "e8aeee5f": {
+   "label": "YOU~b",
+   "voice": "deven_en_conversation",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 2.18,
+   "text": "How far do you make it to Dakar?",
+   "heard": "How far do you make it to Dakar?"
+  },
+  "3bc35026": {
+   "label": "YOU~a",
+   "voice": "aparna_en_companion",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 4.41,
+   "text": "Cape Town, night shift. Do you have a bearing on that signal?",
+   "heard": "Cape Town. Night shift. Do you have a bearing on that signal?"
+  },
+  "87c78423": {
+   "label": "YOU~b",
+   "voice": "deven_en_conversation",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 3.9,
+   "text": "Cape Town, night shift. Do you have a bearing on that signal?",
+   "heard": "Cape Town, Night Shift, do you have a bearing on that signal?"
+  },
+  "11283f6a": {
+   "label": "YOU~a",
+   "voice": "aparna_en_companion",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 2.45,
+   "text": "How far do you make it to Cape Town?",
+   "heard": "How far do you make it to Cape Town?"
+  },
+  "b15dce05": {
+   "label": "YOU~b",
+   "voice": "deven_en_conversation",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 1.93,
+   "text": "How far do you make it to Cape Town?",
+   "heard": "How far do you make it to Cape Town?"
+  },
+  "55e84151": {
+   "label": "YOU~a",
+   "voice": "aparna_en_companion",
+   "model": "bulbul:v4-flash",
+   "score": 0.946,
+   "seconds": 4.06,
+   "text": "Nairobi, night shift. Do you have a bearing on that signal?",
+   "heard": "Night Obi, night shift, do you have a bearing on that signal?"
+  },
+  "27d2c1bc": {
+   "label": "YOU~b",
+   "voice": "deven_en_conversation",
+   "model": "bulbul:v4-flash",
+   "score": 0.946,
+   "seconds": 3.88,
+   "text": "Nairobi, night shift. Do you have a bearing on that signal?",
+   "heard": "Night, Obi. Night shift. Do you have a bearing on that signal?"
+  },
+  "0c89d9d7": {
+   "label": "YOU~a",
+   "voice": "aparna_en_companion",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 2.74,
+   "text": "How far do you make it to Nairobi?",
+   "heard": "How far do you make it to Nairobi?"
+  },
+  "aad7733c": {
+   "label": "YOU~b",
+   "voice": "deven_en_conversation",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 1.62,
+   "text": "How far do you make it to Nairobi?",
+   "heard": "How far do you make it to Nairobi?"
+  },
+  "d4314466": {
+   "label": "YOU~a",
+   "voice": "aparna_en_companion",
+   "model": "bulbul:v4-flash",
+   "score": 0.932,
+   "seconds": 4.48,
+   "text": "Tahiti, night shift. Do you have a bearing on that signal?",
+   "heard": "Didi night shift do you have a bearing on that signal?"
+  },
+  "3bdb8a71": {
+   "label": "YOU~b",
+   "voice": "deven_en_conversation",
+   "model": "bulbul:v4-flash",
+   "score": 0.933,
+   "seconds": 5.19,
+   "text": "Tahiti, night shift. Do you have a bearing on that signal?",
+   "heard": "Tahiti, taint shift, do you have a bearing on that signal?"
+  },
+  "7aeb7200": {
+   "label": "YOU~a",
+   "voice": "aparna_en_companion",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 2.19,
+   "text": "How far do you make it to Tahiti?",
+   "heard": "How far do you make it to Tahiti?"
+  },
+  "64b95c65": {
+   "label": "YOU~b",
+   "voice": "deven_en_conversation",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 1.63,
+   "text": "How far do you make it to Tahiti?",
+   "heard": "How far do you make it to Tahiti?"
+  },
+  "03fdb99f": {
+   "label": "YOU~a",
+   "voice": "aparna_en_companion",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 4.81,
+   "text": "Honolulu, night shift. Do you have a bearing on that signal?",
+   "heard": "Honolulu. Night shift. Do you have a bearing on that signal?"
+  },
+  "f3f5d3d8": {
+   "label": "YOU~b",
+   "voice": "deven_en_conversation",
+   "model": "bulbul:v4-flash",
+   "score": 0.968,
+   "seconds": 3.56,
+   "text": "Honolulu, night shift. Do you have a bearing on that signal?",
+   "heard": "On a Lulu. Night shift. Do you have a bearing on that signal?"
+  },
+  "e34a82f3": {
+   "label": "YOU~a",
+   "voice": "aparna_en_companion",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 2.66,
+   "text": "How far do you make it to Honolulu?",
+   "heard": "How far do you make it to Honolulu?"
+  },
+  "05d85492": {
+   "label": "YOU~b",
+   "voice": "deven_en_conversation",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 2.22,
+   "text": "How far do you make it to Honolulu?",
+   "heard": "How far do you make it to Honolulu?"
+  },
+  "993b572b": {
+   "label": "YOU~a",
+   "voice": "aparna_en_companion",
+   "model": "bulbul:v4-flash",
+   "score": 0.989,
+   "seconds": 5.15,
+   "text": "Anchorage, night shift. Do you have a bearing on that signal?",
+   "heard": "Anchorage. Night shift. Do you have bearing on that signal?"
+  },
+  "612870e6": {
+   "label": "YOU~b",
+   "voice": "deven_en_conversation",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 3.75,
+   "text": "Anchorage, night shift. Do you have a bearing on that signal?",
+   "heard": "Anchorage night shift, do you have a bearing on that signal?"
+  },
+  "5362c561": {
+   "label": "YOU~a",
+   "voice": "aparna_en_companion",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 1.93,
+   "text": "How far do you make it to Anchorage?",
+   "heard": "How far do you make it to Anchorage?"
+  },
+  "38733c3e": {
+   "label": "YOU~b",
+   "voice": "deven_en_conversation",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 1.77,
+   "text": "How far do you make it to Anchorage?",
+   "heard": "How far do you make it to Anchorage?"
+  },
+  "ed69ddc0": {
+   "label": "YOU~a",
+   "voice": "aparna_en_companion",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 4.12,
+   "text": "Halifax, night shift. Do you have a bearing on that signal?",
+   "heard": "Halifax, night shift, do you have a bearing on that signal?"
+  },
+  "2e187945": {
+   "label": "YOU~b",
+   "voice": "deven_en_conversation",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 4.94,
+   "text": "Halifax, night shift. Do you have a bearing on that signal?",
+   "heard": "Halifax? Night shift? Do you have a bearing on that signal?"
+  },
+  "3c36014c": {
+   "label": "YOU~a",
+   "voice": "aparna_en_companion",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 3.08,
+   "text": "How far do you make it to Halifax?",
+   "heard": "How far do you make it to Halifax?"
+  },
+  "bd0c9fef": {
+   "label": "YOU~b",
+   "voice": "deven_en_conversation",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 1.8,
+   "text": "How far do you make it to Halifax?",
+   "heard": "How far do you make it to Halifax?"
+  },
+  "2b962f18": {
+   "label": "YOU~a",
+   "voice": "aparna_en_companion",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 4.46,
+   "text": "Miami, night shift. Do you have a bearing on that signal?",
+   "heard": "Miami night shift. Do you have a bearing on that signal?"
+  },
+  "a8181705": {
+   "label": "YOU~b",
+   "voice": "deven_en_conversation",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 3.89,
+   "text": "Miami, night shift. Do you have a bearing on that signal?",
+   "heard": "Miami night shift. Do you have a bearing on that signal?"
+  },
+  "35d754cc": {
+   "label": "YOU~a",
+   "voice": "aparna_en_companion",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 2.26,
+   "text": "How far do you make it to Miami?",
+   "heard": "How far do you make it to Miami?"
+  },
+  "2afd24c7": {
+   "label": "YOU~b",
+   "voice": "deven_en_conversation",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 1.41,
+   "text": "How far do you make it to Miami?",
+   "heard": "How far do you make it to Miami?"
+  },
+  "4d8a119c": {
+   "label": "YOU~a",
+   "voice": "aparna_en_companion",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 4.22,
+   "text": "Lima, night shift. Do you have a bearing on that signal?",
+   "heard": "Lima. Night shift. Do you have a bearing on that signal?"
+  },
+  "e23d042b": {
+   "label": "YOU~b",
+   "voice": "deven_en_conversation",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 5.04,
+   "text": "Lima, night shift. Do you have a bearing on that signal?",
+   "heard": "Lima. Night shift. Do you have a bearing on that signal?"
+  },
+  "9f5d4da2": {
+   "label": "YOU~a",
+   "voice": "aparna_en_companion",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 2.98,
+   "text": "How far do you make it to Lima?",
+   "heard": "How far do you make it to Lima?"
+  },
+  "6cbab15b": {
+   "label": "YOU~b",
+   "voice": "deven_en_conversation",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 2.68,
+   "text": "How far do you make it to Lima?",
+   "heard": "How far do you make it to Lima?"
+  },
+  "d1195fb7": {
+   "label": "YOU~a",
+   "voice": "aparna_en_companion",
+   "model": "bulbul:v4-flash",
+   "score": 0.935,
+   "seconds": 4.64,
+   "text": "Ushuaia, night shift. Do you have a bearing on that signal?",
+   "heard": "Shovaya night shift. Do you have a bearing on that signal?"
+  },
+  "5c33cbba": {
+   "label": "YOU~b",
+   "voice": "deven_en_conversation",
+   "model": "bulbul:v4-flash",
+   "score": 0.967,
+   "seconds": 4.23,
+   "text": "Ushuaia, night shift. Do you have a bearing on that signal?",
+   "heard": "Ushaya, night shift, do you have a bearing on that signal?"
+  },
+  "28d883a5": {
+   "label": "YOU~a",
+   "voice": "aparna_en_companion",
+   "model": "bulbul:v4-flash",
+   "score": 0.962,
+   "seconds": 2.15,
+   "text": "How far do you make it to Ushuaia?",
+   "heard": "How far do you make it to Ushuaya?"
+  },
+  "2da01f3a": {
+   "label": "YOU~b",
+   "voice": "deven_en_conversation",
+   "model": "bulbul:v4-flash",
+   "score": 0.943,
+   "seconds": 1.53,
+   "text": "How far do you make it to Ushuaia?",
+   "heard": "How far do you make it to Ushuwaya?"
+  },
+  "faffd45d": {
+   "label": "YOU~a",
+   "voice": "aparna_en_companion",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 3.66,
+   "text": "Recife, night shift. Do you have a bearing on that signal?",
+   "heard": "Recife, night shift, do you have a bearing on that signal?"
+  },
+  "b8b26bfa": {
+   "label": "YOU~b",
+   "voice": "deven_en_conversation",
+   "model": "bulbul:v4-flash",
+   "score": 0.957,
+   "seconds": 4.23,
+   "text": "Recife, night shift. Do you have a bearing on that signal?",
+   "heard": "Receive a night shift. Do you have a bearing on that signal?"
+  },
+  "2394be25": {
+   "label": "YOU~a",
+   "voice": "aparna_en_companion",
+   "model": "bulbul:v4-flash",
+   "score": 0.92,
+   "seconds": 2.16,
+   "text": "How far do you make it to Recife?",
+   "heard": "How far do you make it to recity?"
+  },
+  "be73c338": {
+   "label": "YOU~b",
+   "voice": "deven_en_conversation",
+   "model": "bulbul:v4-flash",
+   "score": 0.96,
+   "seconds": 2.02,
+   "text": "How far do you make it to Recife?",
+   "heard": "How far do you make it to recipe?"
+  },
+  "6499b76d": {
+   "label": "YOU~a",
+   "voice": "aparna_en_companion",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 4.58,
+   "text": "Tokyo, night shift. Do you have a bearing on that signal?",
+   "heard": "Tokyo night shift, do you have a bearing on that signal?"
+  },
+  "5286b764": {
+   "label": "YOU~b",
+   "voice": "deven_en_conversation",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 2.92,
+   "text": "Tokyo, night shift. Do you have a bearing on that signal?",
+   "heard": "Tokyo night shift, do you have a bearing on that signal?"
+  },
+  "907cb1b7": {
+   "label": "YOU~a",
+   "voice": "aparna_en_companion",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 2.25,
+   "text": "How far do you make it to Tokyo?",
+   "heard": "How far do you make it to Tokyo?"
+  },
+  "79c0ff68": {
+   "label": "YOU~b",
+   "voice": "deven_en_conversation",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 2.14,
+   "text": "How far do you make it to Tokyo?",
+   "heard": "How far do you make it to Tokyo?"
+  },
+  "402bd3f8": {
+   "label": "YOU~a",
+   "voice": "aparna_en_companion",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 3.93,
+   "text": "Auckland, night shift. Do you have a bearing on that signal?",
+   "heard": "Auckland night shift. Do you have a bearing on that signal?"
+  },
+  "c2477ceb": {
+   "label": "YOU~b",
+   "voice": "deven_en_conversation",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 3.39,
+   "text": "Auckland, night shift. Do you have a bearing on that signal?",
+   "heard": "Auckland night shift. Do you have a bearing on that signal?"
+  },
+  "29653b02": {
+   "label": "YOU~a",
+   "voice": "aparna_en_companion",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 2.45,
+   "text": "How far do you make it to Auckland?",
+   "heard": "How far do you make it to Auckland?"
+  },
+  "b10d62e7": {
+   "label": "YOU~b",
+   "voice": "deven_en_conversation",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 1.64,
+   "text": "How far do you make it to Auckland?",
+   "heard": "How far do you make it to Auckland?"
+  },
+  "3dcfbf73": {
+   "label": "YOU~a",
+   "voice": "aparna_en_companion",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 3.8,
+   "text": "Hobart, night shift. Do you have a bearing on that signal?",
+   "heard": "Hobart Night Shift. Do you have a bearing on that signal?"
+  },
+  "3024a998": {
+   "label": "YOU~b",
+   "voice": "deven_en_conversation",
+   "model": "bulbul:v4-flash",
+   "score": 0.935,
+   "seconds": 3.73,
+   "text": "Hobart, night shift. Do you have a bearing on that signal?",
+   "heard": "How about night shift? Do you have a bearing on that signal?"
+  },
+  "2f5f61fb": {
+   "label": "YOU~a",
+   "voice": "aparna_en_companion",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 3.3,
+   "text": "How far do you make it to Hobart?",
+   "heard": "How far do you make it to Hobart?"
+  },
+  "02151f26": {
+   "label": "YOU~b",
+   "voice": "deven_en_conversation",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 1.43,
+   "text": "How far do you make it to Hobart?",
+   "heard": "How far do you make it to Hobart?"
+  },
+  "bf5da4b4": {
+   "label": "YOU~a",
+   "voice": "aparna_en_companion",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 2.16,
+   "text": "What time did the sun come up?",
+   "heard": "What time did the sun come up?"
+  },
+  "72d9af67": {
+   "label": "YOU~b",
+   "voice": "deven_en_conversation",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 1.56,
+   "text": "What time did the sun come up?",
+   "heard": "What time did the sun come up?"
+  },
+  "21c2ed19": {
+   "label": "YOU~a",
+   "voice": "aparna_en_companion",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 1.79,
+   "text": "What time did the sun go down?",
+   "heard": "What time did the sun go down?"
+  },
+  "e0c28376": {
+   "label": "YOU~b",
+   "voice": "deven_en_conversation",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 1.34,
+   "text": "What time did the sun go down?",
+   "heard": "What time did the sun go down?"
+  },
+  "d6e70957": {
+   "label": "YOU~a",
+   "voice": "aparna_en_companion",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 1.98,
+   "text": "Read me that sun sight.",
+   "heard": "Read me that sun sight."
+  },
+  "025e4cd2": {
+   "label": "YOU~b",
+   "voice": "deven_en_conversation",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 1.22,
+   "text": "Read me that sun sight.",
+   "heard": "Read me that, Sun-Sight."
   }
  }
 }
