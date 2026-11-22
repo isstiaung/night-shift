@@ -112,6 +112,13 @@ you have not unlocked opens the board. Progress is not in the address: it stays 
 A finished case has a **Share** button on its ending screen. On a phone it opens the share sheet;
 elsewhere it copies a line of text with your result and a link to the game.
 
+### Moving to another device
+
+Under your profile on the board, **Copy my save link** packs your progress, notebook and profile
+into a link. Open it in another browser or on your phone to carry on there. It is a snapshot from
+the moment you copy it, not a sync, and anyone you send it to gets a copy of your notes. If the
+other browser already has progress, it asks before replacing it.
+
 ### Notebook
 
 Press **N**. It holds your own typed notes, any radio message you pinned (hover a
@@ -276,7 +283,7 @@ Every voice is computer-generated. No actors were recorded.
   minutes.
 - Composed cases use a fixed list of stations and are checked only for "each
   chapter has enough clues". Two nearly parallel lines make an unfair puzzle.
-- No accounts: a profile lives in one browser and does not sync. Two tabs in the same
+- No accounts: a profile lives in one browser and does not sync. A save link copies it across by hand. Two tabs in the same
   browser share one save and pick up each other's changes.
 - Place names are the weakest recordings: the checker hears "Recife" and "Dikson" back as something else.
 - Pinned lines keep the text they had when pinned. If a case's wording changes in

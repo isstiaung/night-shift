@@ -2388,3 +2388,11 @@ button.term:focus-visible {
   margin: 0 0 14px;
   font: italic 400 19px/1.4 var(--serif);
 }
+.save-link {
+  margin: 12px 0 0;
+  font: 13px/1.4 var(--sans);
+  color: var(--ink-3);
+}
+.save-link .linkish {
+  color: var(--amber);
+}

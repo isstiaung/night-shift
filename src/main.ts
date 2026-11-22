@@ -3,6 +3,7 @@ import { fmtKm, hhmm, R_KM, sunPosition, type LngLat } from './geo';
 import { PLOT_COLORS, StoryMap, type Plot, type TrailPoint } from './map';
 import { freshMemory, startLive, type LiveMemory } from './live';
 import * as sound from './sound';
+import { packSave, unpackSave } from './savelink';
 import { gloss, guideOpen, initGuide, startTour, toggleGuide, tourOpen } from './guide';
 import {
   buildUniverse,
@@ -304,6 +305,7 @@ function setRoute(path: string) {
 }
 /** Go to whatever the address says. Anything it cannot honour (a locked case, a typo) becomes the nearest real screen. */
 function navigate() {
+  if (/^#save=/.test(location.hash)) return void openSaveLink();
   if (openSharedLink()) return;
   const [, kind, arg] = location.hash.match(/^#\/([a-z-]+)(?:\/([\w-]+))?$/) ?? [];
   routing = true;
@@ -325,6 +327,104 @@ function navigate() {
   if (location.hash !== (route ? `#${route}` : '')) history.replaceState(null, '', hashFor(route));
 }
 window.addEventListener('popstate', navigate);
+
+// ------------------------------------------------------------------ carrying a save in a link
+/**
+ * A save from a link is somebody else's text until proved otherwise: take only the fields a save
+ * has, each of the type and size it should be, and drop the rest.
+ */
+function cleanSave(raw: unknown): Save | null {
+  const o = raw as Record<string, unknown> | null;
+  if (!o || typeof o !== 'object' || o.v !== 2 || !o.stories || typeof o.stories !== 'object') return null;
+  const str = (v: unknown, max: number) => (typeof v === 'string' ? v.slice(0, max) : '');
+  const int = (v: unknown, max = 100000) => (typeof v === 'number' && Number.isFinite(v) ? Math.max(0, Math.min(max, Math.floor(v))) : 0);
+  const unit = (v: unknown, d: number) => (typeof v === 'number' && v >= 0 && v <= 1 ? v : d);
+  const list = (v: unknown, max: number) => (Array.isArray(v) ? v.slice(0, max) : []);
+  const codes = (v: unknown) => list(v, 60).filter((x): x is string => typeof x === 'string' && x.length < 6000 && /^[\w-]+$/.test(x));
+  const f = freshSave();
+  const stories: Save['stories'] = {};
+  for (const [id, p] of Object.entries(o.stories as Record<string, { chapter?: unknown; results?: unknown }>).slice(0, 80)) {
+    if (!/^[\w-]{1,48}$/.test(id) || !p || typeof p !== 'object') continue;
+    const results = list(p.results, 24).map((r) => {
+      const x = r as { km?: unknown; grade?: unknown } | null;
+      return x && typeof x.km === 'number' && Number.isFinite(x.km) && x.km >= 0 && ['fix', 'near', 'lost'].includes(x.grade as string)
+        ? ({ km: x.km, grade: x.grade } as Result)
+        : (undefined as unknown as Result);
+    });
+    stories[id] = { chapter: int(p.chapter, 24), results };
+  }
+  const pr = (o.profile ?? {}) as Record<string, unknown>;
+  const w = (o.watch ?? {}) as Record<string, unknown>;
+  const lv = o.live as Record<string, unknown> | undefined;
+  const pos = (v: unknown): v is LngLat => Array.isArray(v) && v.length === 2 && v.every((n) => typeof n === 'number' && Number.isFinite(n));
+  return {
+    v: 2,
+    rev: typeof o.rev === 'number' ? o.rev : undefined,
+    stories,
+    notes: str(o.notes, 20000),
+    pins: list(o.pins, 300)
+      .map((p) => p as Record<string, unknown>)
+      .filter((p) => p && typeof p === 'object')
+      .map((p) => ({ key: str(p.key, 80), src: str(p.src, 80), label: str(p.label, 40), text: str(p.text, 600) })),
+    profile: {
+      callsign: str(pr.callsign, 24),
+      level: (['apprentice', 'operator', 'veteran'] as const).find((l) => l === pr.level) ?? 'operator',
+      home: str(pr.home, 24),
+      why: str(pr.why, 24),
+      sound: pr.sound !== false,
+      volVoice: unit(pr.volVoice, f.profile.volVoice),
+      volFx: unit(pr.volFx, f.profile.volFx),
+      toured: pr.toured === true,
+      voice: ['a', 'b', 'off'].find((x) => x === pr.voice),
+    },
+    watch: { level: Math.max(1, int(w.level)), attempt: int(w.attempt), streak: int(w.streak), best: int(w.best), fixes: int(w.fixes), total: int(w.total) },
+    live: lv
+      ? {
+          best: int(lv.best),
+          shifts: int(lv.shifts),
+          fleet: Object.fromEntries(Object.entries((lv.fleet ?? {}) as Record<string, unknown>).slice(0, 60).filter(([k, n]) => /^\d{1,3}$/.test(k) && typeof n === 'string').map(([k, n]) => [Number(k), str(n, 40)])),
+          friends: list(lv.friends, 120).filter((x): x is string => typeof x === 'string').map((x) => x.slice(0, 40)),
+          lost: list(lv.lost, 120)
+            .map((x) => x as { name?: unknown; at?: unknown })
+            .filter((x) => x && typeof x === 'object' && pos(x.at))
+            .map((x) => ({ name: str(x.name, 40), at: x.at as LngLat })),
+        }
+      : undefined,
+    signals: codes(o.signals),
+    mine: list(o.mine, 60).filter((x): x is string => typeof x === 'string' && /^[\w-]{1,48}$/.test(x)),
+    replies: codes(o.replies),
+  };
+}
+
+/** Open a #save= link: show what it carries, ask before replacing anything, then start from it. */
+async function openSaveLink() {
+  const code = location.hash.slice('#save='.length);
+  history.replaceState(null, '', hashFor(''));
+  const incoming = cleanSave(await unpackSave(code));
+  if (!incoming) {
+    alert('That save link is damaged or incomplete, so nothing was changed.');
+    return navigate();
+  }
+  const got = Object.values(incoming.stories).flatMap((p) => p.results.filter(Boolean));
+  const fixes = got.filter((r) => r.grade === 'fix').length + incoming.watch.fixes;
+  const what = `${fixes} good ${fixes === 1 ? 'fix' : 'fixes'}${incoming.profile.callsign ? `, callsign ${incoming.profile.callsign}` : ''}`;
+  if (hasProgress() && !confirm(`This link carries a saved game (${what}).\n\nReplace the progress in this browser with it? What is here now will be lost.`)) return navigate();
+  try {
+    localStorage.setItem(KEY, JSON.stringify(incoming));
+  } catch {
+    alert('This browser would not store the save, so nothing was changed.');
+    return navigate();
+  }
+  // Start again from the new save, on the board, so every part of the game reads it fresh.
+  history.replaceState(null, '', hashFor('/board'));
+  location.reload();
+}
+$('#save-link-btn').addEventListener('click', async () => {
+  // The night's unfinished questions and the tab bookkeeping are not worth carrying.
+  const { ask: _ask, ...watch } = save.watch;
+  const code = await packSave({ ...save, watch });
+  copyText(`${location.origin}${location.pathname}#save=${code}`, $('#save-link-btn'), 'Copy my save link', 'Copied. Open it on the other device');
+});
 
 // ------------------------------------------------------------------ title
 function showTitle() {
