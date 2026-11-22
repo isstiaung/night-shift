@@ -241,6 +241,21 @@ Everything the player does is stored in that browser's `localStorage`. Nothing i
 sent anywhere. Clearing site data erases it; so does "Erase all progress" on the
 title screen.
 
+## Credits
+
+The game shows these under **Credits**, on the title screen and in the Guide.
+
+- **Built with** [Claude](https://claude.com), by Anthropic: the code, the writing and the puzzles.
+- **The narrator, the cast and the callers:** [Sarvam AI](https://www.sarvam.ai), Bulbul v4.
+- **The station operators abroad:** [ElevenLabs](https://elevenlabs.io), Eleven v4, with voices from its Voice Library.
+- **The globe:** [MapLibre GL JS](https://maplibre.org). Tiles served by [OpenFreeMap](https://openfreemap.org),
+  © [OpenMapTiles](https://openmaptiles.org), data © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors.
+- **Borders and shaded relief:** [Natural Earth](https://www.naturalearthdata.com).
+- **Typefaces:** Fraunces, Instrument Sans, JetBrains Mono and Noto Sans, under the SIL Open Font License.
+- **Checking the recordings:** Whisper, through faster-whisper.
+
+Every voice is computer-generated. No actors were recorded.
+
 ## Known limits
 
 - The Earth is treated as a perfect sphere and sunrise/sunset ignore atmospheric

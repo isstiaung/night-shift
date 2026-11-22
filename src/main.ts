@@ -1202,6 +1202,10 @@ function toggleNotebook(open = notebook.hidden) {
   if (open) renderNotebook();
 }
 nbToggle.addEventListener('click', () => toggleNotebook());
+// Credits open from the title screen and from the Guide.
+document.addEventListener('click', (e) => {
+  if ((e.target as HTMLElement).closest('[data-credits]')) $<HTMLDialogElement>('#credits').showModal();
+});
 initGuide({
   // Not during a Watch call: the caller's battery keeps draining.
   canTour: () => ['play', 'result'].includes(phase()) && !chapter?.asks,

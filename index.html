@@ -80,7 +80,7 @@
         <b>The globe cannot be drawn in this browser.</b>
         <p>The game draws a 3D globe with WebGL, and this browser has it switched off or unavailable. Turn on hardware acceleration (in Chrome: Settings, System, “Use graphics acceleration when available”), restart the browser, and reload this page. Or try another browser.</p>
       </div>
-      <p class="fine">Five cases, an endless watch, and signals from friends. Everything saves in this browser.</p>
+      <p class="fine">Five cases, an endless watch, and signals from friends. Everything saves in this browser. <button class="linkish" type="button" data-credits>Credits</button></p>
     </section>
 
     <!-- The board: case select -->
@@ -295,8 +295,32 @@
 
         <h3>Words on the radio</h3>
         <dl class="g-terms" id="g-terms"></dl>
+        <p class="g-credits"><button class="linkish" type="button" data-credits>Credits</button></p>
       </div>
     </aside>
+
+    <!-- Credits -->
+    <dialog class="credits" id="credits" aria-labelledby="credits-title">
+      <h2 id="credits-title">Credits</h2>
+      <p class="credits-lede">Every voice in this game is computer-generated. No actors were recorded for it.</p>
+      <dl>
+        <dt>Built with</dt>
+        <dd><a href="https://claude.com" target="_blank" rel="noopener">Claude</a>, by Anthropic: the code, the writing and the puzzles.</dd>
+        <dt>The narrator, the cast and the callers</dt>
+        <dd><a href="https://www.sarvam.ai" target="_blank" rel="noopener">Sarvam AI</a>, Bulbul v4.</dd>
+        <dt>The station operators abroad</dt>
+        <dd><a href="https://elevenlabs.io" target="_blank" rel="noopener">ElevenLabs</a>, Eleven v4, with voices from its Voice Library.</dd>
+        <dt>The globe</dt>
+        <dd><a href="https://maplibre.org" target="_blank" rel="noopener">MapLibre GL JS</a>. Map tiles served by <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a>, © <a href="https://openmaptiles.org" target="_blank" rel="noopener">OpenMapTiles</a>, data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors.</dd>
+        <dt>Borders and shaded relief</dt>
+        <dd><a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a>. Borders are drawn as India recognises them.</dd>
+        <dt>Typefaces</dt>
+        <dd>Fraunces, Instrument Sans, JetBrains Mono and Noto Sans, all under the SIL Open Font License.</dd>
+        <dt>Checking the recordings</dt>
+        <dd>Each take was transcribed back with Whisper to confirm its words.</dd>
+      </dl>
+      <form method="dialog"><button class="btn sm primary">Close</button></form>
+    </dialog>
 
     <!-- First-run walkthrough: points at each part of the screen -->
     <div class="tour" id="tour" hidden>
