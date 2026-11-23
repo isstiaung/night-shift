@@ -23,9 +23,9 @@
   "SHANTA": "zarina_en_conversation",
   "MAGPIE": "ritu_en_reels",
   "COAST GUARD": "ashwin_en_sports",
-  "TERN": "sunny_en_social",
+  "TERN": "ElevenLabs: Vihan, Indian",
   "DOCTOR": "shabana_en_edtech",
-  "BANYAN": "girish_en_documentary"
+  "BANYAN": "rohan_en_recovery"
  },
  "lines": {
   "16044991": {
@@ -5677,15 +5677,6 @@
    "text": "A bad night starts quietly. A small voice, a long way out in the Bay of Bengal.",
    "heard": "A bad night starts quietly, a small voice, a long way out in the bay of Bengal."
   },
-  "dc9da7b9": {
-   "label": "TERN",
-   "voice": "sunny_en_social",
-   "model": "bulbul:v4-flash",
-   "score": 0.869,
-   "seconds": 21.2,
-   "text": "Yacht Tern, two aboard, out of the Andamans for Chennai. This is Ishaan. My sister Diya has a pain low on her right side and a fever, and it is getting worse by the hour. We lost the antenna at the top of the mast last week, and the GPS went with it. We need a doctor, and I cannot tell one where to come.",
-   "heard": "Yacht, turn to our board, out of the Andaman's for Chennai, this is Ishan, my sister Diya has a pain low on her right side and a fever, and it is getting worse by the hour. We lost the antenna at the top of the mast last week, and the GPS went with it. We need a doctor, and I cannot tell one where to come."
-  },
   "eb55f66a": {
    "label": "ANDAMAN RADIO",
    "voice": "ishita_en_customer",
@@ -5697,12 +5688,12 @@
   },
   "4769b2ed": {
    "label": "TERN",
-   "voice": "sunny_en_social",
-   "model": "bulbul:v4-flash",
+   "voice": "bUTE2M5LdnqaUCd5tJB3",
+   "model": "eleven_v4",
    "score": 1.0,
-   "seconds": 5.16,
+   "seconds": 5.92,
    "text": "The sun has just gone under. 12:36 GMT. Is that any use to you?",
-   "heard": "The sun has just gone under, 1,2,3,6 GMT. Is that any use to you?"
+   "heard": "The sun has just gone under. One, two, three, six GMT. Is that any use to you?"
   },
   "511798be": {
    "label": "YOU~a",
@@ -5859,12 +5850,12 @@
   },
   "2f14b77d": {
    "label": "TERN",
-   "voice": "sunny_en_social",
-   "model": "bulbul:v4-flash",
-   "score": 0.994,
-   "seconds": 8.59,
+   "voice": "bUTE2M5LdnqaUCd5tJB3",
+   "model": "eleven_v4",
+   "score": 0.988,
+   "seconds": 7.08,
    "text": "There is not a breath of wind, and we have diesel for five hours at 10 kilometres an hour. After that we are a raft.",
-   "heard": "There is not a breath of wind and we have diesel for 5 hours at 10 km an hour. After that we are raft."
+   "heard": "There is not a breath of wing, and we have diesel for 5 hours at 10 km an hour. After that, we are a raft."
   },
   "f25cb150": {
    "label": "DOCTOR",
@@ -6390,12 +6381,12 @@
   },
   "dc6c9b67": {
    "label": "TERN",
-   "voice": "sunny_en_social",
-   "model": "bulbul:v4-flash",
+   "voice": "bUTE2M5LdnqaUCd5tJB3",
+   "model": "eleven_v4",
    "score": 1.0,
-   "seconds": 5.71,
+   "seconds": 5.99,
    "text": "The sun has just gone under. 12:34 GMT. Is that any use to you?",
-   "heard": "the sun has just gone under. 1,2,3,4 GMT? Is that any use to you?"
+   "heard": "The sun has just gone under. One, two, three, four, GMT. Is that any use to you?"
   },
   "49df5e11": {
    "label": "DOCTOR",
@@ -6606,12 +6597,12 @@
   },
   "5f00d59a": {
    "label": "TERN",
-   "voice": "sunny_en_social",
-   "model": "bulbul:v4-flash",
+   "voice": "bUTE2M5LdnqaUCd5tJB3",
+   "model": "eleven_v4",
    "score": 1.0,
-   "seconds": 5.82,
+   "seconds": 5.44,
    "text": "The sun has just gone under. 12:35 GMT. Is that any use to you?",
-   "heard": "The sun has just gone under, 1, 2, 3, 5 GMT, is that any use to you?"
+   "heard": "The sun has just gone under. One, two, three, five GMT. Is that any use to you?"
   },
   "e69c24f3": {
    "label": "DOCTOR",
@@ -7047,12 +7038,12 @@
   },
   "a55c72ff": {
    "label": "TERN",
-   "voice": "sunny_en_social",
-   "model": "bulbul:v4-flash",
+   "voice": "bUTE2M5LdnqaUCd5tJB3",
+   "model": "eleven_v4",
    "score": 1.0,
-   "seconds": 18.49,
+   "seconds": 17.2,
    "text": "The sun has just gone under. 12:34 GMT. I took a sun shot at midday. I needed something to do with my hands. At 06:00 GMT it stood 81.1 degrees up. We have not moved since: there is no wind at all. Is that any use to you?",
-   "heard": "The sun has just gone under. 1,2,3,4 GMT. I took a sun shot at midday. I needed something to do with my hands. At 0600 GMT, it stood 81.1 degrees up. We have not moved since there is no wind at all. Is that any use to you?"
+   "heard": "The sun has just gone under. 1, 2, 3, 4 GMT. I took a sun shot at midday. I needed something to do with my hands. At 0600 GMT, it stood 81.1 degrees up. We have not moved since. There is no wind at all. Is that any use to you?"
   },
   "19e7b366": {
    "label": "ANDAMAN RADIO",
@@ -7209,12 +7200,12 @@
   },
   "18a1aa29": {
    "label": "TERN",
-   "voice": "sunny_en_social",
-   "model": "bulbul:v4-flash",
+   "voice": "bUTE2M5LdnqaUCd5tJB3",
+   "model": "eleven_v4",
    "score": 1.0,
-   "seconds": 18.4,
+   "seconds": 17.09,
    "text": "The sun has just gone under. 12:35 GMT. I took a sun shot at midday. I needed something to do with my hands. At 06:00 GMT it stood 77.7 degrees up. We have not moved since: there is no wind at all. Is that any use to you?",
-   "heard": "The sun has just gone under, 1235 GMT, I took a sun shot at midday, I needed something to do with my hands at 0600 GMT, it stood 77.7 degrees up, we have not moved since, there is no wind at all, is that any use to you?"
+   "heard": "The sun has just gone under. 1, 2, 3, 5 GMT. I took a sun shot at midday. I needed something to do with my hands. At 0600 GMT, it stood 77.7 degrees up. We have not moved since. There is no wind at all. Is that any use to you?"
   },
   "575bee2a": {
    "label": "DOCTOR",
@@ -7335,12 +7326,12 @@
   },
   "1cd591e0": {
    "label": "TERN",
-   "voice": "sunny_en_social",
-   "model": "bulbul:v4-flash",
+   "voice": "bUTE2M5LdnqaUCd5tJB3",
+   "model": "eleven_v4",
    "score": 1.0,
-   "seconds": 16.44,
+   "seconds": 17.55,
    "text": "The sun has just gone under. 12:36 GMT. I took a sun shot at midday. I needed something to do with my hands. At 06:00 GMT it stood 79.3 degrees up. We have not moved since: there is no wind at all. Is that any use to you?",
-   "heard": "The sun has just gone under, 1236 GMT, I took a sun shot at midday, I needed something to do with my hands at 0600 GMT, it stood 79.3 degrees up, we have not moved since, there is no wind at all, is that any use to you?"
+   "heard": "The sun has just gone under. 1, 2, 3, 6 GMT. I took a sun shot at midday. I needed something to do with my hands. At 0600 GMT, it stood 79.3 degrees up. We have not moved since. There is no wind at all. Is that any use to you?"
   },
   "c2f846de": {
    "label": "DOCTOR",
@@ -7551,12 +7542,12 @@
   },
   "ffc2816c": {
    "label": "TERN",
-   "voice": "sunny_en_social",
-   "model": "bulbul:v4-flash",
-   "score": 0.993,
-   "seconds": 7.19,
+   "voice": "bUTE2M5LdnqaUCd5tJB3",
+   "model": "eleven_v4",
+   "score": 1.0,
+   "seconds": 6.12,
    "text": "There is not a breath of wind, and we have diesel for 50 kilometres. After that we are a raft.",
-   "heard": "There is not a breath of wind, and we have diesel for 50 km, after that we are a rafts."
+   "heard": "There is not a breath of wind, and we have diesel for 50 kilometers. After that, we are a raft."
   },
   "1fb0804d": {
    "label": "SHANTA",
@@ -8298,84 +8289,93 @@
   },
   "d0e439a0": {
    "label": "BANYAN",
-   "voice": "girish_en_documentary",
+   "voice": "rohan_en_recovery",
    "model": "bulbul:v4-flash",
-   "score": 0.885,
-   "seconds": 22.51,
+   "score": 0.902,
+   "seconds": 21.29,
    "text": "Freighter Banyan, out of Trincomalee for Yangon. This is Arun, the mate. We have a sick bay, a steady deck and a cook who used to be a nurse. We also have a navigation set that died at supper. We are twenty-two hours and fifty minutes out of Trincomalee at 28 kilometres an hour, heading north-east.",
-   "heard": "Freighter Benson, out of Trincormius for Yangon, this is Arun, the mate, we have a sick bay, a steady deck and a cook who used to be a nurse. We also have a navigation set that died at supper. We are 22 hours and 50 minutes out of Trincamy at 28 km an hour, heading North East."
+   "heard": "Fredto Banyan out of Tranquemli for Yangon. This is Arun, the mate. We have a sickbay, a steady deck and a cook who used to be a nurse. We also have a navigation set that died at supper. We are 22 hours and 50 minutes out of Tranquemli at 28 kilometers an hour heading northeast."
   },
   "0a4e118a": {
    "label": "BANYAN",
-   "voice": "girish_en_documentary",
+   "voice": "rohan_en_recovery",
    "model": "bulbul:v4-flash",
-   "score": 1.0,
-   "seconds": 7.83,
+   "score": 0.98,
+   "seconds": 7.38,
    "text": "And the Pole Star is 12.1 degrees up, by the second mate’s sextant. He is very proud of that sextant.",
-   "heard": "and the pole star is 12.1 degrees up by the second mate's sextant. He is very proud of that sextant."
+   "heard": "and the pole star is 12.1 degrees up by the second made sextant. He is very proud of that sextant."
   },
   "8790e45b": {
    "label": "BANYAN",
-   "voice": "girish_en_documentary",
+   "voice": "rohan_en_recovery",
    "model": "bulbul:v4-flash",
-   "score": 0.947,
-   "seconds": 8.06,
+   "score": 0.993,
+   "seconds": 7.53,
    "text": "The doctor wants Diya on a table within five hours. That gives us five hours at 28 kilometres an hour.",
-   "heard": "The doctor wants the eye on a table within 5 hours. That gives us 5 hours at 28 km an hour."
+   "heard": "The doctor wants DIA on a table within 5 hours. That gives us 5 hours at 28 km an hour."
   },
   "98ad217e": {
    "label": "BANYAN",
-   "voice": "girish_en_documentary",
+   "voice": "rohan_en_recovery",
    "model": "bulbul:v4-flash",
-   "score": 0.889,
-   "seconds": 21.83,
+   "score": 0.883,
+   "seconds": 20.43,
    "text": "Freighter Banyan, out of Trincomalee for Yangon. This is Arun, the mate. We have a sick bay, a steady deck and a cook who used to be a nurse. We also have a navigation set that died at supper. We are twenty-nine hours and forty minutes out of Trincomalee at 28 kilometres an hour, heading north-east.",
-   "heard": "Freighter Banas, out of Trinkomali for Yangon. This is Arun, the mate. We have a sickbay, a steady deck and a cook who used to be a nurse. We also have a navigation set that died at supper. We are 29 hours and 40 minutes out of Trinkomali at 28 km an hour. Heading North East."
+   "heard": "Freighter Bannen out of Tranquillie for Yangon. This is Arun the mate. We have a sick bay, a steady deck and a cook who used to be a nurse. We also have a navigation set that died at supper. We are 29 hours and 40 minutes out of Tranquillie at 28 km an hour heading north-east."
   },
   "ec401a40": {
    "label": "BANYAN",
-   "voice": "girish_en_documentary",
+   "voice": "rohan_en_recovery",
    "model": "bulbul:v4-flash",
-   "score": 1.0,
-   "seconds": 8.49,
+   "score": 0.98,
+   "seconds": 7.24,
    "text": "And the Pole Star is 13.6 degrees up, by the second mate’s sextant. He is very proud of that sextant.",
-   "heard": "and the pole star is 13.6 degrees up by the second mate's sextant. He is very proud of that sextant."
+   "heard": "And the pole star is 13.6 degrees up by the second made sextant. He is very proud of that sextant."
   },
   "42b63f33": {
    "label": "BANYAN",
-   "voice": "girish_en_documentary",
+   "voice": "rohan_en_recovery",
    "model": "bulbul:v4-flash",
-   "score": 0.837,
-   "seconds": 19.7,
+   "score": 0.933,
+   "seconds": 19.24,
    "text": "Freighter Banyan, out of Trincomalee for Yangon. This is Arun, the mate. We have a sick bay, a steady deck and a cook who used to be a nurse. We also have a navigation set that died at supper. We are eighteen hours out of Trincomalee at 28 kilometres an hour, heading north-east.",
-   "heard": "Freeta Baniyan, out of Trincomalee, for young gone. This is Arun, the mate. We have a sick bay, a steady deck, and a cook who used to be a nurse. We also have a navigation set that died at supper. We are 18 hours out of Trincomalee, at 28 km an hour, heading north-east."
+   "heard": "Freight of Banyan, out of Trinkomli for Yangon. This is Arun, the mate. We have a sick bay, a steady deck and a cook who used to be a nurse. We also have a navigation set that died at supper. We are 18 hours out of Trinkomli at 28 km an hour heading north-east."
   },
   "f9f18589": {
    "label": "BANYAN",
-   "voice": "girish_en_documentary",
+   "voice": "rohan_en_recovery",
    "model": "bulbul:v4-flash",
    "score": 0.893,
-   "seconds": 7.64,
+   "seconds": 8.06,
    "text": "And the Pole Star is 10.6 degrees up, by the second mate’s sextant. He is very proud of that sextant.",
-   "heard": "And the pole star is 10.6 degrees up by the second mate's sextant. He is very proud of that sextant."
+   "heard": "and the pole star is 10.6 degrees up by the second mate's sextant. He is very proud of that sextant."
   },
   "75765798": {
    "label": "BANYAN",
-   "voice": "girish_en_documentary",
+   "voice": "rohan_en_recovery",
    "model": "bulbul:v4-flash",
    "score": 1.0,
-   "seconds": 6.23,
+   "seconds": 4.59,
    "text": "I would give you a star, but the cloud has come down. There is not one to be had.",
-   "heard": "I would give you a star, but the cloud has come down. There is not one to be had."
+   "heard": "I would give you a star, but the cloud has come down, there is not one to be had."
   },
   "2074d531": {
    "label": "BANYAN",
-   "voice": "girish_en_documentary",
+   "voice": "rohan_en_recovery",
    "model": "bulbul:v4-flash",
-   "score": 1.0,
-   "seconds": 7.87,
+   "score": 0.993,
+   "seconds": 7.18,
    "text": "The doctor wants Diya on a table within five hours. That gives us 140 kilometres of sailing.",
-   "heard": "The doctor wants Diya on a table within five hours. That gives us 140 kilometers of sailing."
+   "heard": "The doctor wants DIA on a table within 5 hours. That gives us 140 kilometers of sailing."
+  },
+  "fd4c441b": {
+   "label": "TERN",
+   "voice": "bUTE2M5LdnqaUCd5tJB3",
+   "model": "eleven_v4",
+   "score": 0.996,
+   "seconds": 16.54,
+   "text": "This is the yacht Tern, two aboard, out of the Andamans for Chennai. My name is Ishaan. My sister Diya has a pain low on her right side and a fever, and it is getting worse by the hour. We lost the antenna at the top of the mast last week, and the GPS went with it. We need a doctor, and I cannot tell one where to come.",
+   "heard": "This is the yacht turn, two aboard, out of the andamans for Chennai. My name is Ishaan. My sister Diya has a pain low on her right side and a fever and it is getting worse by the hour. We lost the antenna at the top of the mast last week and the GPS went with it. We need a doctor and I cannot tell one where to come."
   }
  }
 }

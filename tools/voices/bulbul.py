@@ -38,10 +38,10 @@ CAST = {
     # The Magpie: a thief who is enjoying herself. Rohan: the coast guard officer chasing her.
     "MAGPIE": dict(speaker="ritu_en_reels", pace=1.05, pitch=0.05, temperature=0.9),
     "COAST GUARD": dict(speaker="ashwin_en_sports", **CALM),
-    # Three Lights: Ishaan on the yacht, Doctor Nila in the seaplane, Joseph on the freighter.
-    "TERN": dict(speaker="sunny_en_social", pace=1.1, pitch=0.0, temperature=0.8),
+    # Three Lights: Doctor Nila in the seaplane, Arun on the freighter. Ishaan on the yacht is recorded by eleven.py:
+    # Bulbul has no frightened man.
     "DOCTOR": dict(speaker="shabana_en_edtech", **CALM),
-    "BANYAN": dict(speaker="girish_en_documentary", **CALM),
+    "BANYAN": dict(speaker="rohan_en_recovery", **CALM),
     # The foreign stations are recorded by eleven.py, in voices with the accent of the place.
     "~operator-a": dict(speaker="nachiket_en_ads", **CALM),
     "~operator-b": dict(speaker="neha_en_customer", **CALM),

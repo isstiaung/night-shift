@@ -1173,7 +1173,7 @@ export function buildUniverse(persona: Persona = {}, v: Variant = { level: 'oper
       grade: [120, 380],
       script: lines(
         narrator('A bad night starts quietly. A small voice, a long way out in the Bay of Bengal.'),
-        say('voice', 'TERN', 'Yacht Tern, two aboard, out of the Andamans for Chennai. This is Ishaan. My sister Diya has a pain low on her right side and a fever, and it is getting worse by the hour. We lost the antenna at the top of the mast last week, and the GPS went with it. We need a doctor, and I cannot tell one where to come.'),
+        say('voice', 'TERN', 'This is the yacht Tern, two aboard, out of the Andamans for Chennai. My name is Ishaan. My sister Diya has a pain low on her right side and a fever, and it is getting worse by the hour. We lost the antenna at the top of the mast last week, and the GPS went with it. We need a doctor, and I cannot tell one where to come.'),
         V ? say('station', 'ANDAMAN RADIO', 'Anjali, Andaman Radio. We can hear the Tern, but our direction-finder is down for repair. Of all the nights.') : say('station', 'ANDAMAN RADIO', `Anjali, Andaman Radio. We have the Tern. Bearing ${bP.s}.`, bP.m),
         A && say('station', 'KOCHI', `Kochi hears her, faintly. Bearing ${bK.s}.`, bK.m),
         V

@@ -27,6 +27,8 @@ VOICES = {
     "DIKSON": ("XjdmlV0OFXfXE6Mg2Sb7", "Vlad, Russian"),
     "CAPE TOWN": ("FSjbVsYdGQ5KJ6l0Ul2r", "Declan, South African"),
     "HOBART": ("IKne3meq5aSn9XLyUdCD", "Charlie, Australian (a built-in voice)"),
+    # Ishaan, on the yacht Tern: an Indian voice that can sound frightened, which Bulbul's men cannot.
+    "TERN": ("bUTE2M5LdnqaUCd5tJB3", "Vihan, Indian"),
 }
 
 
@@ -51,9 +53,13 @@ def call(path: str, body: dict, raw=False):
     raise RuntimeError(msg)
 
 
-def synth(text: str, voice_id: str) -> tuple[bytes, str]:
+# How a role is to be played. Said to the model in square brackets; it is not spoken.
+DIRECTION = {"TERN": "[frightened, breathless, urgent] "}
+
+
+def synth(text: str, voice_id: str, direction: str = "") -> tuple[bytes, str]:
     try:
-        return call(f"/text-to-speech/{voice_id}?output_format=mp3_44100_128", {"text": spoken(text), "model_id": MODEL}, raw=True), MODEL
+        return call(f"/text-to-speech/{voice_id}?output_format=mp3_44100_128", {"text": direction + spoken(text), "model_id": MODEL}, raw=True), MODEL
     except RuntimeError as e:
         raise SystemExit(f"ElevenLabs refused: {e}")
 
@@ -73,7 +79,7 @@ if __name__ == "__main__":
         vid, who = VOICES[l["label"]]
         best = None
         for _ in range(3):  # each call is a fresh performance
-            audio, model = synth(l["text"], vid)
+            audio, model = synth(l["text"], vid, DIRECTION.get(l["label"], ""))
             src = tmp / "t.mp3"
             src.write_bytes(audio)
             segs, _ = ears.transcribe(str(src), beam_size=5)
