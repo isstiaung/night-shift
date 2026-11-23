@@ -165,9 +165,9 @@
   "text": "She reached Ireland on fumes and has not forgiven you. She took off again anyway."
  },
  {
-  "key": "1787e940",
+  "key": "0c303c77",
   "label": "NARRATOR",
-  "text": "\"Hold south, two hours to the river.\" She finds the lights of Timbuktu exactly where you said they would be."
+  "text": "\"Hold south for the river.\" She finds the lights of Timbuktu exactly where you said they would be."
  },
  {
   "key": "c17b5171",
@@ -285,9 +285,9 @@
   "text": "She found Muscat the hard way, an hour into her spare fuel. She has not mentioned it. You both know."
  },
  {
-  "key": "6eba2d44",
+  "key": "4d8d98ae",
   "label": "NARRATOR",
-  "text": "\"You are over open water, south-west of Karachi. Steer south-east for Mumbai.\" She does not ask how you know. She has stopped asking."
+  "text": "\"You are over open water, east of Muscat. Steer south-east for Mumbai.\" She does not ask how you know. She has stopped asking."
  },
  {
   "key": "1ff6ec52",
@@ -325,9 +325,9 @@
   "text": "285, roughly. Very roughly."
  },
  {
-  "key": "6ee3807b",
+  "key": "fc3703b6",
   "label": "HORNBILL",
-  "text": "There is a boat down there! Two masts, one of them broken, lights on. I just went over her so low I could read the name. Coral Star. God help them in this!"
+  "text": "There is a boat down there! Two masts, one of them broken, lights on. I just went over her so low I could read the name. Coral Star. I hope someone is looking out for them!"
  },
  {
   "key": "a39a6677",
@@ -440,9 +440,9 @@
   "text": "Go back to the morning after the storm. Hornbill has been on the ground for hours and you have still not slept when the frequency opens again. A different voice. Older, steadier, and very tired."
  },
  {
-  "key": "429bb8eb",
+  "key": "a5c3cf98",
   "label": "CORAL STAR",
-  "text": "Survey boat Coral Star out of Kochi, four people aboard, counting whales for the institute. The storm took the top of our mast and everything bolted to it. No GPS, no radar. I am Latha, the mate. I am told someone on this channel is good with a pencil."
+  "text": "Survey boat Coral Star out of Kochi, four people aboard, counting whales for the institute. The storm took the top of our mast and everything bolted to it. No GPS, no radar. I am Latha, the mate. I am told someone on this frequency is good with a pencil."
  },
  {
   "key": "ebb3c33b",
@@ -455,9 +455,9 @@
   "text": "Who told you that?"
  },
  {
-  "key": "3d7dac65",
+  "key": "da3dd529",
   "label": "CORAL STAR",
-  "text": "A lunatic in a single-engine plane. She came over us at dusk last night, so low she nearly took the mast we had left. Hornbill, she called herself. Said to ask for the night shift."
+  "text": "A daredevil in a single-engine plane. She came over us at dusk last night, so low she nearly took what was left of our mast. Hornbill, she called herself. Said to ask for the night shift."
  },
  {
   "key": "202cc84a",
@@ -530,9 +530,9 @@
   "text": "Latha has decided to keep her own working and use yours as a second opinion."
  },
  {
-  "key": "3d45edbb",
+  "key": "2dfa7870",
   "label": "NARRATOR",
-  "text": "Andaman Radio relays your position to a freighter a hundred and fifty kilometres off. It turns toward them before Latha has finished her tea."
+  "text": "Andaman Radio relays your position to a freighter a hundred and fifty kilometres off. It turns towards them before Latha has finished her tea."
  },
  {
   "key": "b0a192eb",
@@ -555,9 +555,9 @@
   "text": "Night shift, I have made a friend. A scientist on an ice floe. We have been comparing the sun to pass the time, like two old sailors."
  },
  {
-  "key": "9d9fd98f",
+  "key": "1e427fa1",
   "label": "HIMADRI",
-  "text": "Anand here. The ice split under us this morning and we are waiting on a helicopter, so there is nothing to do but look at the sun. We worked it out between us. Her noon and my noon fall at the same instant. That puts us on the same north–south line. From where I am standing, the Coral Star is due south. One-eight-zero, straight down the map."
+  "text": "Anand here. The ice split under us this morning and we are waiting on a helicopter, so there is nothing to do but look at the sun. We worked it out between us. Her noon and my noon fall at the same instant. That puts us on the same north to south line. From where I am standing, the Coral Star is due south. One-eight-zero, straight down the map."
  },
  {
   "key": "3baf4357",
@@ -610,9 +610,9 @@
   "text": "The coast guard ship comes back alone. It is a fishing boat out of Malpe that finds the Coral Star two days later, by accident."
  },
  {
-  "key": "ff35c3ea",
+  "key": "80e5bbe1",
   "label": "NARRATOR",
-  "text": "Go back three nights, to the hours after the storm. A new voice, with a way of speaking you have been hearing all week. The signal is thin and clean, the way they are from high latitudes."
+  "text": "Go back three nights, to the hours after the storm. A new voice, with a way of speaking you have been hearing all week. The signal is thin and clean, the way signals are from the far north."
  },
  {
   "key": "ee5addc6",
@@ -685,9 +685,9 @@
   "text": "A sextant shot without a time is just a number, Anand."
  },
  {
-  "key": "2b862122",
+  "key": "02f34959",
   "label": "HIMADRI",
-  "text": "I know. But we have had the radio on for company. There is a ship in trouble off the Indian coast, an old sailor on the radio. I heard her call her sunrise, to the minute. I took my shot on that exact word."
+  "text": "I know. But we have had the radio on for company. There is a boat in trouble off the Indian coast, and an old sailor calling from it. I heard her call her sunrise, to the minute. I took my shot on that exact word."
  },
  {
   "key": "d6261ecf",
@@ -700,9 +700,9 @@
   "text": "Bearing 020 today. He is drifting east."
  },
  {
-  "key": "c8028a19",
+  "key": "ccc2bac1",
   "label": "NARRATOR",
-  "text": "The same sun, at the same instant, seen from a drifting ship and a melting floe. You only need to remember what she said."
+  "text": "The same sun, at the same instant, seen from a drifting boat and a melting floe. You only need to remember what she said."
  },
  {
   "key": "d68c5617",
@@ -720,9 +720,9 @@
   "text": "Anand has not written your first position down. He is being very kind about it."
  },
  {
-  "key": "df6211cf",
+  "key": "034f34e2",
   "label": "NARRATOR",
-  "text": "You give him the position and the drift: south and east, sixty kilometres in a day. Sea ice should not move that fast. He plots it and goes quiet. The drift is toward open water."
+  "text": "You give him the position and the drift: south and east, some sixty kilometres in a day. Sea ice should not move that fast. He plots it and goes quiet. The drift is towards open water."
  },
  {
   "key": "e80eb131",
@@ -735,9 +735,9 @@
   "text": "Your position makes the floe drift backwards against the wind. \"Ice does not do that,\" Anand says. \"Not even for you.\""
  },
  {
-  "key": "f5ad7e76",
+  "key": "8dc3476e",
   "label": "NARRATOR",
-  "text": "A lead is a crack in sea ice wide enough to lose a tent in. One opened under Himadri camp at four in the morning. In the night the wind had swung round and taken the ice south-west, half as fast again."
+  "text": "A lead is a crack in sea ice wide enough to lose a tent in. One opened under Himadri camp early this morning. In the night the wind had swung round and taken the ice south-west, faster than before."
  },
  {
   "key": "725c1ef6",
@@ -755,9 +755,9 @@
   "text": "Nothing from us today. We cannot hear him from here."
  },
  {
-  "key": "cc579691",
+  "key": "73cde5c0",
   "label": "DIKSON",
-  "text": "We have something. It is faint. Bearing 002, but I would not bet on it to better than ten degrees."
+  "text": "We have something. It is faint. Bearing 002, but it could be ten degrees out either way."
  },
  {
   "key": "8d781f8f",
@@ -775,9 +775,9 @@
   "text": "Your last position gave Anand the drift, roughly. Then the wind swung round."
  },
  {
-  "key": "da4b6b08",
+  "key": "4de6b8d5",
   "label": "NARRATOR",
-  "text": "After your last position Anand stopped trusting the drift figures. Then the wind swung round, and nobody saw this coming."
+  "text": "After your last position Anand stopped trusting the drift figures. Then the wind swung round, and nobody saw that coming."
  },
  {
   "key": "c397e175",
@@ -905,9 +905,9 @@
   "text": "The last island of India, closer to Sumatra than to the mainland. You put the pin on your own roof. \"There you are,\" Shanta says. \"Same time tomorrow, night shift.\""
  },
  {
-  "key": "4eb7edc0",
+  "key": "4ff0697e",
   "label": "NARRATOR",
-  "text": "You miss your own island by a few hundred kilometres. Shanta laughs for some time. \"You can find a raft in the Arabian Sea but not your own chair. Same time tomorrow.\""
+  "text": "You miss your own island by a few hundred kilometres. Shanta laughs for some time. \"You can find a drifting boat in the Arabian Sea but not your own chair. Same time tomorrow.\""
  },
  {
   "key": "2608acbc",
@@ -940,9 +940,9 @@
   "text": "Bearing 084. Is that Shanta? We thought she was a rumour."
  },
  {
-  "key": "d8b3406f",
+  "key": "84a1701c",
   "label": "NARRATOR",
-  "text": "\"South of Madagascar,\" Kabir says, pleased. \"I had hoped so. The high winds should carry me east from here. Should.\""
+  "text": "\"South of Madagascar, more or less,\" Kabir says, pleased. \"I had hoped so. The high winds should carry me east from here. Should.\""
  },
  {
   "key": "037f13c5",
@@ -975,9 +975,9 @@
   "text": "At its highest it stood 29.2 degrees above the horizon, due north of me. The time was 07:05 GMT."
  },
  {
-  "key": "628c1b9b",
+  "key": "19b7dc1f",
   "label": "NARRATOR",
-  "text": "One shot. But a shot at noon is worth two: it tells you his distance from the sun, and that the sun is exactly north."
+  "text": "One shot. But a shot at noon is worth two: it tells you how far he is from the spot under the sun, and that the sun is exactly north."
  },
  {
   "key": "f2da94bb",
@@ -1055,9 +1055,9 @@
   "text": "The boats work a search line through the night and find him at first light, sitting on the capsule, reading."
  },
  {
-  "key": "13231c10",
+  "key": "52350fb2",
   "label": "NARRATOR",
-  "text": "The boats search the wrong stretch of ocean. A Navy patrol aircraft finds him the next afternoon. He waves."
+  "text": "The boats search the wrong stretch of ocean. A patrol aircraft finds him the next afternoon. He waves."
  },
  {
   "key": "c8c23b24",
@@ -1075,9 +1075,9 @@
   "text": "Good evening, coast guard! This is the Magpie. Yes, I have your lamp. No, you may not have it back. It is a lovely night up here, and you will never find me."
  },
  {
-  "key": "3d5164ae",
+  "key": "bcf9b828",
   "label": "COAST GUARD",
-  "text": "This is Rohan, coast guard cutter Kadamba. Night shift, they tell me you find people who want to be found. This one does not. Can you do it anyway?"
+  "text": "This is Rohan, coast guard ship Sandpiper. Night shift, they tell me you find people who want to be found. This one does not. Can you do it anyway?"
  },
  {
   "key": "af8d68b7",
@@ -1090,9 +1090,9 @@
   "text": "Keep her talking."
  },
  {
-  "key": "3fee7940",
+  "key": "75600392",
   "label": "MAGPIE",
-  "text": "I do not even need your satellites. The Pole Star is sitting 6.4 degrees above the sea, just off my left wingtip, and that is all the navigation a person needs."
+  "text": "I do not even need your satellites. The Pole Star is sitting 6.4 degrees above the sea, ahead of my left wing, and that is all the navigation a person needs."
  },
  {
   "key": "3021e356",
@@ -1105,14 +1105,14 @@
   "text": "She has just told you how far north she is. She does not seem to know that she has."
  },
  {
-  "key": "d06342fb",
+  "key": "d15ecc28",
   "label": "NARRATOR",
-  "text": "Rohan plots it and whistles. \"Off the Horn of Africa and going north. I can have the cutter across her path by tomorrow night.\" On the radio, the Magpie is singing."
+  "text": "Rohan plots it and whistles. \"Off the Horn of Africa and going north. I can have the ship across her path by tomorrow night.\" On the radio, the Magpie is singing."
  },
  {
-  "key": "d9bce4c5",
+  "key": "25b06262",
   "label": "NARRATOR",
-  "text": "Close enough to know which sea she is over. Rohan turns the cutter north and hopes."
+  "text": "Close enough to know which sea she is over. Rohan turns the ship north and hopes."
  },
  {
   "key": "a4f81b4e",
@@ -1140,9 +1140,9 @@
   "text": "One. I flew 774 kilometres from where your clever friend had me last night."
  },
  {
-  "key": "94f1b437",
+  "key": "0eab45a8",
   "label": "MAGPIE",
-  "text": "Two. The sun went into the sea at 15:27 GMT. I watched it go."
+  "text": "Two. The sun went into the sea at 14:03 GMT. I watched it go."
  },
  {
   "key": "23f95d0f",
@@ -1160,9 +1160,9 @@
   "text": "Plot everything she said. The truth will agree with itself."
  },
  {
-  "key": "83560172",
+  "key": "eff37ddf",
   "label": "NARRATOR",
-  "text": "The Magpie flew on through the night with the cutter’s lights somewhere behind her, and did not sound worried."
+  "text": "The Magpie flew on through the night with the ship’s lights somewhere behind her, and did not sound worried."
  },
  {
   "key": "2059e9c7",
@@ -1190,14 +1190,19 @@
   "text": "You believed the lie. The patrol plane circles an empty sea while the Magpie reads the shipping forecast aloud in a silly voice."
  },
  {
-  "key": "69c253db",
-  "label": "COAST GUARD",
-  "text": "She left the lagoon at 14:10 GMT and turned onto 093. That seaplane makes 250 kilometres an hour and not one more. I can have the cutter in place by 19:00 GMT. Tell me where she will be then, not where she is now."
+  "key": "eca8ce89",
+  "label": "NARRATOR",
+  "text": "Rohan gambled yesterday that she would turn east, and has been sailing that way ever since. For once the coast guard is ahead of her."
  },
  {
-  "key": "ae987677",
+  "key": "05b00983",
+  "label": "COAST GUARD",
+  "text": "She left the lagoon at 14:10 GMT and turned onto a heading of 093. That seaplane makes 250 kilometres an hour and not one more. I can have my ship in place by 19:00 GMT. Tell me where she will be then, not where she is now."
+ },
+ {
+  "key": "11851af6",
   "label": "SHANTA",
-  "text": "That heading runs straight to my atoll. The lens was cut for my lighthouse. They took it away when the station closed. I did not ask anyone to bring it back."
+  "text": "That heading runs straight to my atoll. The lens was cut for the lighthouse here. They took it away when the station closed. I did not ask anyone to bring it back."
  },
  {
   "key": "0a2e7af5",
@@ -1220,19 +1225,19 @@
   "text": "The patrol plane found the right lagoon in the end, a day late. The fishermen there watched her take off, and one of them looked at his watch."
  },
  {
-  "key": "b5f5ccbf",
+  "key": "313846cc",
   "label": "NARRATOR",
-  "text": "The cutter is sitting across her path with every light on when she comes over the horizon. A pause on the radio. \"Oh, well done,\" says the Magpie, and lands beside it."
+  "text": "The ship is sitting across her path with every light on when she comes over the horizon. A pause on the radio. \"Oh, well done,\" says the Magpie, and lands beside it."
  },
  {
-  "key": "cfc850cc",
+  "key": "fea9d0e6",
   "label": "NARRATOR",
-  "text": "The cutter is forty kilometres off her line. She sees its lights, laughs, and then, to everyone’s surprise, turns toward it and lands."
+  "text": "The ship is forty kilometres off her line. She sees its lights, laughs, and then, to everyone’s surprise, turns towards it and lands."
  },
  {
-  "key": "a8eafef5",
+  "key": "07397abe",
   "label": "NARRATOR",
-  "text": "The cutter waits in the wrong sea. She flies on to the atoll alone, and Shanta, who has never once asked you for anything, asks Rohan to come slowly."
+  "text": "The ship waits in the wrong sea. She flies on to the atoll alone, and Shanta, who has never once asked you for anything, asks Rohan to come slowly."
  },
  {
   "key": "3371fa7a",
@@ -1240,9 +1245,9 @@
   "text": "A bad night starts quietly. A small voice, a long way out in the Bay of Bengal."
  },
  {
-  "key": "186b71c7",
+  "key": "dc9da7b9",
   "label": "TERN",
-  "text": "Yacht Tern, two aboard, out of Port Blair for Chennai. This is Ishaan. My sister Diya has a pain low on her right side and a fever, and it is getting worse by the hour. We lost the aerial at the top of the mast last week, and the GPS went with it. We need a doctor, and I cannot tell one where to come."
+  "text": "Yacht Tern, two aboard, out of the Andamans for Chennai. This is Ishaan. My sister Diya has a pain low on her right side and a fever, and it is getting worse by the hour. We lost the antenna at the top of the mast last week, and the GPS went with it. We need a doctor, and I cannot tell one where to come."
  },
  {
   "key": "eb55f66a",
@@ -1270,29 +1275,29 @@
   "text": "First, find the patient."
  },
  {
-  "key": "88af0616",
+  "key": "e3101a35",
   "label": "NARRATOR",
-  "text": "You have the Tern to within a pencil point. Now she needs a doctor, and the doctor is somewhere over the same sea."
+  "text": "You have the Tern to within a pencil point. Now Diya needs a doctor, and the doctor is somewhere over the same sea."
  },
  {
-  "key": "78a6ab5b",
+  "key": "3166767c",
   "label": "NARRATOR",
-  "text": "You have the Tern, roughly. Roughly will not do for long. Now she needs a doctor."
+  "text": "You have the Tern, roughly. Roughly will not do for long. Now Diya needs a doctor."
  },
  {
-  "key": "5386e096",
+  "key": "7777acd2",
   "label": "NARRATOR",
-  "text": "That is not where the Tern is, and Anjali says so. She gives you a corrected position and no time to feel bad about it."
+  "text": "That is not where the Tern is. A fishing boat that passed her at dusk says so, and gives Anjali a better position. There is no time to feel bad about it."
  },
  {
-  "key": "0372941b",
+  "key": "d97105be",
   "label": "NARRATOR",
-  "text": "Anjali has found a doctor. Finding the doctor’s aeroplane is another matter."
+  "text": "Anjali has found a doctor. Finding the doctor’s plane is another matter."
  },
  {
-  "key": "70ef7cc0",
+  "key": "70f1772e",
   "label": "DOCTOR",
-  "text": "This is Doctor Nila, in the back of a seaplane out of Chennai with a surgical kit on my knees. The pilot says we have been flying for two hours and twenty-six minutes at 230 kilometres an hour, above solid cloud. He also says his compass is a liar. Where are we?"
+  "text": "This is Doctor Nila, in the back of a seaplane out of Chennai with a surgical kit on my knees. The pilot says we have been flying for two hours and twenty-five minutes at 230 kilometres an hour, above solid cloud. He also says he does not believe his compass. Where are we?"
  },
  {
   "key": "d36ab867",
@@ -1310,59 +1315,59 @@
   "text": "Near enough that the pilot stops arguing with his compass and starts arguing with you."
  },
  {
-  "key": "de805398",
+  "key": "824ab54b",
   "label": "NARRATOR",
-  "text": "\"That would put us over Sri Lanka,\" the doctor says. \"I can see for myself that we are over a great deal of water.\""
+  "text": "\"That would put us over Sri Lanka,\" the doctor says. \"The pilot may not trust his compass, but he is sure he has not turned that far south.\""
  },
  {
-  "key": "449ba18b",
+  "key": "791dac66",
   "label": "NARRATOR",
-  "text": "A seaplane cannot land beside a yacht in the dark and operate on a chart table. There has to be a ship. Anjali has found one of those too."
+  "text": "Even if the seaplane found the yacht, nobody can operate on a chart table. There has to be a ship. Anjali has found one of those too."
  },
  {
-  "key": "edd08bc7",
-  "label": "KAVERI",
-  "text": "Freighter Kaveri, out of Trincomalee for Kolkata. This is Joseph, the mate. We have a sick bay, a steady deck and a cook who used to be a nurse. We also have a navigation set that died at supper. We are twenty-two hours and fifty-one minutes out of Trincomalee at 28 kilometres an hour, heading north-east."
+  "key": "d0e439a0",
+  "label": "BANYAN",
+  "text": "Freighter Banyan, out of Trincomalee for Yangon. This is Arun, the mate. We have a sick bay, a steady deck and a cook who used to be a nurse. We also have a navigation set that died at supper. We are twenty-two hours and fifty minutes out of Trincomalee at 28 kilometres an hour, heading north-east."
  },
  {
-  "key": "2d18b4dd",
-  "label": "KAVERI",
+  "key": "0a4e118a",
+  "label": "BANYAN",
   "text": "And the Pole Star is 12.1 degrees up, by the second mate’s sextant. He is very proud of that sextant."
  },
  {
-  "key": "208b7a43",
+  "key": "7964299a",
   "label": "NARRATOR",
-  "text": "\"That is where I would have put us,\" Joseph says. \"I am glad one of us is sure.\""
+  "text": "\"That is where I would have put us,\" Arun says. \"I am glad one of us is sure.\""
  },
  {
-  "key": "d1e27202",
+  "key": "0c2d68ed",
   "label": "NARRATOR",
-  "text": "Close enough for a ship that size. Joseph says he will keep a lookout and a light on."
+  "text": "Close enough for a ship that size. Arun says he will keep a lookout and a light on."
  },
  {
-  "key": "3a4581cf",
+  "key": "33bdbe02",
   "label": "NARRATOR",
-  "text": "Joseph reads your position back slowly, the way you read back something you are not going to use."
+  "text": "Arun reads your position back slowly, the way you read back something you are not going to use."
  },
  {
-  "key": "70b2bf97",
+  "key": "70954690",
   "label": "NARRATOR",
-  "text": "Three positions on the chart: a yacht, a seaplane and a freighter. None of them can reach either of the others. But each of them can move a little."
+  "text": "Three positions on the chart: a yacht with her sails down, a seaplane sitting on the water to save fuel, and a freighter with her engines stopped. None of them can reach either of the others. But each of them can move a little."
  },
  {
-  "key": "42b6d559",
+  "key": "2f14b77d",
   "label": "TERN",
-  "text": "We have diesel for five hours at 10 kilometres an hour. After that we are a raft."
+  "text": "There is not a breath of wind, and we have diesel for five hours at 10 kilometres an hour. After that we are a raft."
  },
  {
-  "key": "db041ae5",
+  "key": "f25cb150",
   "label": "DOCTOR",
-  "text": "The pilot says we have fuel for 230 kilometres and not one more."
+  "text": "The pilot says we have fuel for 230 kilometres. He was firm about it."
  },
  {
-  "key": "38c644f5",
-  "label": "KAVERI",
-  "text": "The doctor wants her on a table by five in the morning. That gives us five hours at 28 kilometres an hour."
+  "key": "8790e45b",
+  "label": "BANYAN",
+  "text": "The doctor wants Diya on a table within five hours. That gives us five hours at 28 kilometres an hour."
  },
  {
   "key": "b7d5b956",
@@ -1380,9 +1385,9 @@
   "text": "Three rings. Find where they meet."
  },
  {
-  "key": "bd39579c",
+  "key": "cbc759a6",
   "label": "NARRATOR",
-  "text": "The Kaveri stops her engines in a patch of sea with nothing to recommend it. Twenty minutes later a yacht motors out of the dark on one side, and a seaplane lands on the other. Diya is on the table before the hour is up."
+  "text": "The seaplane is already down and waiting, lights on, when the Banyan stops her engines in a patch of sea with nothing to recommend it. Twenty minutes later a yacht motors out of the dark. Diya is on the table before the hour is up."
  },
  {
   "key": "cedebc5b",
@@ -1390,9 +1395,9 @@
   "text": "The seaplane lands with its fuel warning lit and waits for the others to find it. They do. The doctor operates an hour later than she wanted to, and says so."
  },
  {
-  "key": "ff9c3573",
+  "key": "e0bd3c5a",
   "label": "NARRATOR",
-  "text": "The place you chose is out of reach for one of them. The Kaveri steams through the night to fetch the Tern herself, and the seaplane is towed in at dawn. Diya keeps her appendix until breakfast, which is cutting it fine."
+  "text": "The place you chose is out of reach for one of them. The Banyan steams through the night to fetch the Tern herself, and the seaplane is towed in at dawn. Diya keeps her appendix until breakfast, which is cutting it fine."
  },
  {
   "key": "46d7d9e1",
@@ -1400,9 +1405,9 @@
   "text": "August. The monsoon has settled into steady rain, and the frequency has been quiet for a week. Then Latha calls. Latha does not call to chat."
  },
  {
-  "key": "08b5e7d4",
+  "key": "a3d9c47b",
   "label": "CORAL STAR",
-  "text": "Night shift. The Coral Star is back at sea with a new mast, counting whales. This morning we pulled something else out of the water. A cork life ring, very old. The paint has nearly gone, but you can still read the name. Pelican."
+  "text": "Night shift. The Coral Star is back at sea with a new mast, counting whales. This morning we pulled something else out of the water. A cork lifebuoy, very old. The paint has nearly gone, but you can still read the name. Pelican."
  },
  {
   "key": "4fc307b5",
@@ -1410,14 +1415,24 @@
   "text": "Say that name again."
  },
  {
-  "key": "b3aa8221",
-  "label": "SHANTA",
-  "text": "The Pelican was the mail boat for the islands. She struck a reef on the fourth of June, 1987, and went down in the night. All eleven aboard got off. I know, because I took the call. Nobody ever found the wreck. Her bell is still on it."
+  "key": "9e1426fe",
+  "label": "CORAL STAR",
+  "text": "Pelican."
  },
  {
-  "key": "6a013be5",
+  "key": "cc9fb147",
+  "label": "SHANTA",
+  "text": "The Pelican was the mail boat for the islands. She struck a reef on the fourth of June, 1987, and went down in the night. All eleven aboard got off. I know, because I took the call. The charts of those reefs were kilometres out in those days, and they searched the wrong one. Nobody ever found the wreck. Her bell is still on it."
+ },
+ {
+  "key": "3ab4f202",
   "label": "CORAL STAR",
-  "text": "I have marked where we found the ring. Now, currents are my trade. That cyclone in June is what tore it loose, forty-one days ago. Since then the current here has set toward 150, steadily, at half a kilometre an hour."
+  "text": "I have marked where we found it. Now, currents are my trade. The storm’s own currents died within the week. What is left is the slow, steady one underneath."
+ },
+ {
+  "key": "f15782e2",
+  "label": "CORAL STAR",
+  "text": "That cyclone in June is what tore it loose, forty-one days ago. Since then the current here has run towards 150 degrees, south-east, steadily, at half a kilometre an hour."
  },
  {
   "key": "ba3547db",
@@ -1450,9 +1465,9 @@
   "text": "\"The Pelican never went there in her life,\" Shanta says. \"Run it again. Backwards means backwards.\""
  },
  {
-  "key": "e6db7101",
+  "key": "136eb9a7",
   "label": "SHANTA",
-  "text": "I kept every log. Here. The fourth of June, 1987. The Pelican left Mangaluru at first light for the islands, and at noon her mate sent me his sun sight, as he did every day. He was a careful man."
+  "text": "I kept every log. Here. The fourth of June, 1987. The Pelican left Mangaluru late the night before for the islands, and at noon her mate sent me his sun shot, as he did every day. He was a careful man."
  },
  {
   "key": "d49ed4b5",
@@ -1485,9 +1500,9 @@
   "text": "Shanta is gone from the frequency for an hour. When she comes back there is the sound of paper, and she does not mention your first try."
  },
  {
-  "key": "34dffd38",
+  "key": "bf3189a5",
   "label": "NARRATOR",
-  "text": "A point on the open sea, a morning’s steaming out of Mangaluru. Thirty-nine years late, the Pelican’s noon position goes onto a chart."
+  "text": "A point on the open sea, a night’s sailing out of Mangaluru. Thirty-nine years late, the Pelican’s noon position goes onto a chart."
  },
  {
   "key": "4311be32",
@@ -1500,9 +1515,9 @@
   "text": "\"He was a careful man,\" Shanta says. \"You are making him look careless.\""
  },
  {
-  "key": "2a1e06a6",
+  "key": "b80b03f5",
   "label": "SHANTA",
-  "text": "Nine in the evening. \"Pelican to station. We have struck a reef. Nine hours since our noon position, holding 259 at 16 kilometres an hour the whole way. Taking to the boats.\" That was the last of her."
+  "text": "Her last call, nine hours after that noon shot. Pelican to station. We have struck a reef. Nine hours since our noon position, on a heading of 259 at 16 kilometres an hour the whole way. Taking to the boats. That was the last of her."
  },
  {
   "key": "495d395c",
@@ -1510,9 +1525,9 @@
   "text": "A start, a course and a distance. And a piece of cork that has been trying to tell someone for thirty-nine years."
  },
  {
-  "key": "3bb135a5",
+  "key": "a64d3392",
   "label": "NARRATOR",
-  "text": "One entry left in the log. Shanta reads it without any expression at all, which is how you know."
+  "text": "One entry left in the log. Shanta reads it without any expression at all, which is how you know it matters."
  },
  {
   "key": "3173daf3",
@@ -1520,14 +1535,14 @@
   "text": "Shanta gives you the noon position herself, from the mate’s own working. One entry left in the log. She reads it without any expression at all."
  },
  {
-  "key": "19c473a9",
+  "key": "22b88fbc",
   "label": "NARRATOR",
-  "text": "Divers from the Coral Star go down on your mark at slack water and find her in twenty metres, upright, with coral growing through the wheelhouse. The bell comes up on the second dive."
+  "text": "Divers from the Coral Star go down on your mark when the tide is still and find her in twenty metres, upright, with coral growing through the wheelhouse. The bell comes up on the second dive."
  },
  {
-  "key": "67233ca1",
+  "key": "e66caa72",
   "label": "NARRATOR",
-  "text": "The divers search a week of slack tides around your mark before one of them sees a boiler through the coral. The bell takes two more days."
+  "text": "The divers search around your mark for a week before one of them sees a boiler through the coral. The bell takes two more days."
  },
  {
   "key": "9cd3bc27",
@@ -1580,9 +1595,9 @@
   "text": "I am old, and all I had left to send was numbers. You were the only one who wrote them down. So: a last exercise. I have had a direction-finder on you since your first night. Your bearing from me is 182. And the sun came up at your window this morning at 03:23 GMT. I know, because you yawn on the air."
  },
  {
-  "key": "03be2bb7",
+  "key": "d8bc32d6",
   "label": "NARRATOR",
-  "text": "A French scrap of rock in the southern Indian Ocean, where the wind has a name and the trees do not exist. You put the pin on your own roof. \"There you are,\" Shanta says. \"Same time tomorrow, night shift.\""
+  "text": "A windswept French island in the southern Indian Ocean, where the wind has a name and the trees do not exist. You put the pin on your own roof. \"There you are,\" Shanta says. \"Same time tomorrow, night shift.\""
  },
  {
   "key": "a1faf1ab",
@@ -1665,6 +1680,11 @@
   "text": "Bearing 016 today. He is drifting east."
  },
  {
+  "key": "6b0679c4",
+  "label": "NARRATOR",
+  "text": "A lead is a crack in sea ice wide enough to lose a tent in. One opened under Himadri camp early this morning. In the night the wind had swung round and taken the ice south, faster than before."
+ },
+ {
   "key": "d8a3a3be",
   "label": "SHANTA",
   "text": "His bearing from my atoll is 211."
@@ -1690,9 +1710,9 @@
   "text": "Below the cloud now. The sun is setting. 08:28 GMT. It is really very beautiful."
  },
  {
-  "key": "85854e4a",
+  "key": "2722c07e",
   "label": "MAGPIE",
-  "text": "I do not even need your satellites. The Pole Star is sitting 8.0 degrees above the sea, just off my left wingtip, and that is all the navigation a person needs."
+  "text": "I do not even need your satellites. The Pole Star is sitting 8 degrees above the sea, ahead of my left wing, and that is all the navigation a person needs."
  },
  {
   "key": "121f7585",
@@ -1700,9 +1720,9 @@
   "text": "Cape Town. We have your seaplane. Bearing 044."
  },
  {
-  "key": "e3e68b9e",
+  "key": "f6aab204",
   "label": "MAGPIE",
-  "text": "One. I flew 1168 kilometres from where your clever friend had me last night."
+  "text": "One. I flew 2268 kilometres from where your clever friend had me last night."
  },
  {
   "key": "79dfc67d",
@@ -1720,9 +1740,9 @@
   "text": "Cape Town. Bearing 041. We would not lie to you."
  },
  {
-  "key": "4bb322ba",
+  "key": "74aa0278",
   "label": "COAST GUARD",
-  "text": "She left the lagoon at 14:10 GMT and turned onto 092. That seaplane makes 250 kilometres an hour and not one more. I can have the cutter in place by 19:00 GMT. Tell me where she will be then, not where she is now."
+  "text": "She left the lagoon at 14:10 GMT and turned onto a heading of 092. That seaplane makes 250 kilometres an hour and not one more. I can have my ship in place by 19:00 GMT. Tell me where she will be then, not where she is now."
  },
  {
   "key": "db43464b",
@@ -1735,9 +1755,9 @@
   "text": "The sun has just gone under. 12:34 GMT. Is that any use to you?"
  },
  {
-  "key": "b53a9059",
+  "key": "49df5e11",
   "label": "DOCTOR",
-  "text": "This is Doctor Nila, in the back of a seaplane out of Chennai with a surgical kit on my knees. The pilot says we have been flying for two hours and thirty-three minutes at 230 kilometres an hour, above solid cloud. He also says his compass is a liar. Where are we?"
+  "text": "This is Doctor Nila, in the back of a seaplane out of Chennai with a surgical kit on my knees. The pilot says we have been flying for two hours and thirty-five minutes at 230 kilometres an hour, above solid cloud. He also says he does not believe his compass. Where are we?"
  },
  {
   "key": "1ffb1417",
@@ -1745,13 +1765,13 @@
   "text": "We have the seaplane. Bearing 272."
  },
  {
-  "key": "c64a6c3c",
-  "label": "KAVERI",
-  "text": "Freighter Kaveri, out of Trincomalee for Kolkata. This is Joseph, the mate. We have a sick bay, a steady deck and a cook who used to be a nurse. We also have a navigation set that died at supper. We are twenty-nine hours and thirty-seven minutes out of Trincomalee at 28 kilometres an hour, heading north-east."
+  "key": "98ad217e",
+  "label": "BANYAN",
+  "text": "Freighter Banyan, out of Trincomalee for Yangon. This is Arun, the mate. We have a sick bay, a steady deck and a cook who used to be a nurse. We also have a navigation set that died at supper. We are twenty-nine hours and forty minutes out of Trincomalee at 28 kilometres an hour, heading north-east."
  },
  {
-  "key": "55f83c23",
-  "label": "KAVERI",
+  "key": "ec401a40",
+  "label": "BANYAN",
   "text": "And the Pole Star is 13.6 degrees up, by the second mate’s sextant. He is very proud of that sextant."
  },
  {
@@ -1760,9 +1780,9 @@
   "text": "He wrote: at 07:06 GMT the sun was at its highest, 79.9 degrees above the horizon, due north of the ship."
  },
  {
-  "key": "a122161b",
+  "key": "4b9e87e2",
   "label": "SHANTA",
-  "text": "Nine in the evening. \"Pelican to station. We have struck a reef. Nine hours since our noon position, holding 252 at 16 kilometres an hour the whole way. Taking to the boats.\" That was the last of her."
+  "text": "Her last call, nine hours after that noon shot. Pelican to station. We have struck a reef. Nine hours since our noon position, on a heading of 252 at 16 kilometres an hour the whole way. Taking to the boats. That was the last of her."
  },
  {
   "key": "9886b054",
@@ -1830,14 +1850,14 @@
   "text": "Bearing 022 today. He is drifting east."
  },
  {
-  "key": "b2e03736",
-  "label": "SHANTA",
-  "text": "His bearing from my atoll is 220."
+  "key": "cf95dec2",
+  "label": "NARRATOR",
+  "text": "A lead is a crack in sea ice wide enough to lose a tent in. One opened under Himadri camp early this morning. In the night the wind had swung round and taken the ice west, faster than before."
  },
  {
-  "key": "942809b1",
-  "label": "CAPE TOWN",
-  "text": "Bearing 076. Is that Shanta? We thought she was a rumour."
+  "key": "789a1242",
+  "label": "SHANTA",
+  "text": "His bearing from my atoll is 215."
  },
  {
   "key": "eb28cc2b",
@@ -1860,9 +1880,9 @@
   "text": "Below the cloud now. The sun is setting. 07:50 GMT. It is really very beautiful."
  },
  {
-  "key": "4ad150d5",
+  "key": "130f4253",
   "label": "MAGPIE",
-  "text": "I do not even need your satellites. The Pole Star is sitting 5.0 degrees above the sea, just off my left wingtip, and that is all the navigation a person needs."
+  "text": "I do not even need your satellites. The Pole Star is sitting 5 degrees above the sea, ahead of my left wing, and that is all the navigation a person needs."
  },
  {
   "key": "0c7e1672",
@@ -1875,14 +1895,14 @@
   "text": "Two. The sun went into the sea at 14:45 GMT. I watched it go."
  },
  {
-  "key": "b1027556",
+  "key": "be53b142",
   "label": "MAGPIE",
-  "text": "Three. The Pole Star is up already, 14.9 degrees above the water."
+  "text": "Three. The Pole Star is up already, 33.4 degrees above the water."
  },
  {
-  "key": "68fcf0b8",
+  "key": "f8b3f606",
   "label": "COAST GUARD",
-  "text": "She left the lagoon at 14:10 GMT and turned onto 124. That seaplane makes 250 kilometres an hour and not one more. I can have the cutter in place by 19:00 GMT. Tell me where she will be then, not where she is now."
+  "text": "She left the lagoon at 14:10 GMT and turned onto a heading of 124. That seaplane makes 250 kilometres an hour and not one more. I can have my ship in place by 19:00 GMT. Tell me where she will be then, not where she is now."
  },
  {
   "key": "211247a9",
@@ -1895,9 +1915,9 @@
   "text": "The sun has just gone under. 12:35 GMT. Is that any use to you?"
  },
  {
-  "key": "a95d76cf",
+  "key": "e69c24f3",
   "label": "DOCTOR",
-  "text": "This is Doctor Nila, in the back of a seaplane out of Chennai with a surgical kit on my knees. The pilot says we have been flying for two hours and forty-four minutes at 230 kilometres an hour, above solid cloud. He also says his compass is a liar. Where are we?"
+  "text": "This is Doctor Nila, in the back of a seaplane out of Chennai with a surgical kit on my knees. The pilot says we have been flying for two hours and forty-five minutes at 230 kilometres an hour, above solid cloud. He also says he does not believe his compass. Where are we?"
  },
  {
   "key": "7a70a01d",
@@ -1905,13 +1925,13 @@
   "text": "We have the seaplane. Bearing 252."
  },
  {
-  "key": "84d4015b",
-  "label": "KAVERI",
-  "text": "Freighter Kaveri, out of Trincomalee for Kolkata. This is Joseph, the mate. We have a sick bay, a steady deck and a cook who used to be a nurse. We also have a navigation set that died at supper. We are eighteen hours and three minutes out of Trincomalee at 28 kilometres an hour, heading north-east."
+  "key": "42b63f33",
+  "label": "BANYAN",
+  "text": "Freighter Banyan, out of Trincomalee for Yangon. This is Arun, the mate. We have a sick bay, a steady deck and a cook who used to be a nurse. We also have a navigation set that died at supper. We are eighteen hours out of Trincomalee at 28 kilometres an hour, heading north-east."
  },
  {
-  "key": "6c757b96",
-  "label": "KAVERI",
+  "key": "f9f18589",
+  "label": "BANYAN",
   "text": "And the Pole Star is 10.6 degrees up, by the second mate’s sextant. He is very proud of that sextant."
  },
  {
@@ -1920,9 +1940,9 @@
   "text": "He wrote: at 07:05 GMT the sun was at its highest, 79.5 degrees above the horizon, due north of the ship."
  },
  {
-  "key": "c09ab17c",
+  "key": "491eb7b3",
   "label": "SHANTA",
-  "text": "Nine in the evening. \"Pelican to station. We have struck a reef. Nine hours since our noon position, holding 239 at 16 kilometres an hour the whole way. Taking to the boats.\" That was the last of her."
+  "text": "Her last call, nine hours after that noon shot. Pelican to station. We have struck a reef. Nine hours since our noon position, on a heading of 239 at 16 kilometres an hour the whole way. Taking to the boats. That was the last of her."
  },
  {
   "key": "c8551196",
@@ -1995,9 +2015,9 @@
   "text": "One thing I can give you exactly. Sunrise. The top edge of the sun cleared the horizon at 00:57 GMT. I have timed more sunrises than you have had breakfasts."
  },
  {
-  "key": "34a6bdc6",
+  "key": "9d97434d",
   "label": "CORAL STAR",
-  "text": "Then here is the other half. The sun went under at 13:36 GMT. That is my last transmission. Batteries."
+  "text": "Then here is the other half. The sun went under at 13:37 GMT. That is my last transmission. Batteries."
  },
  {
   "key": "cc35bd1f",
@@ -2005,9 +2025,9 @@
   "text": "Tsering has lent me her watch. Two shots. At 06:00 GMT the sun was 28.2 degrees up. At 12:00 GMT, 24.9."
  },
  {
-  "key": "d8782e7a",
+  "key": "994d5147",
   "label": "DIKSON",
-  "text": "We have something. It is faint. Bearing 001, but I would not bet on it to better than ten degrees."
+  "text": "We have something. It is faint. Bearing 001, but it could be ten degrees out either way."
  },
  {
   "key": "abf4c778",
@@ -2015,14 +2035,19 @@
   "text": "Sixteen north, seventy and a half east. Thirteen and a half north, seventy and a half east. Those were my numbers. Do you recognise them?"
  },
  {
-  "key": "9611eddf",
-  "label": "HORNBILL",
-  "text": "Any station. Any station! This is Hornbill. Single engine, solo, out of Kochi, flying round the world. My tracker is dead. So is the GPS. I left St. John’s three hours and thirty-five minutes ago and I have held 420 kilometres an hour. I am over the Atlantic, and I do not know which part of it! Is anyone there? Please. Is anyone there?"
+  "key": "daa9b781",
+  "label": "NARRATOR",
+  "text": "Some hours later, under the noise, a voice."
  },
  {
-  "key": "4f9f8466",
+  "key": "60209c3d",
+  "label": "HORNBILL",
+  "text": "Any station. Any station! This is Hornbill. Single engine, solo, out of Kochi, flying round the world. My tracker is dead. So is the GPS. I left Saint John’s three hours and thirty-five minutes ago and I have held 420 kilometres an hour. I am over the Atlantic, and I do not know which part of it! Is anyone there? Please. Is anyone there?"
+ },
+ {
+  "key": "8f620a24",
   "label": "REYKJAVÍK",
-  "text": "Nothing here. The northern lights are out tonight and we are deaf."
+  "text": "Nothing here. There is a magnetic storm tonight and we are deaf."
  },
  {
   "key": "f93ac386",
@@ -2035,6 +2060,11 @@
   "text": "Nothing from her tonight. We are still listening."
  },
  {
+  "key": "bc967d58",
+  "label": "LISBON",
+  "text": "One more thing, and it is not her. There is another signal on that frequency, a voice reading numbers. Its bearing is 087 from us. Probably nothing."
+ },
+ {
   "key": "76a6bfa7",
   "label": "YOU~a",
   "text": "Hornbill, nobody has a bearing on you. Tell me everything you know."
@@ -2045,9 +2075,9 @@
   "text": "Hornbill, nobody has a bearing on you. Tell me everything you know."
  },
  {
-  "key": "44b04b2a",
+  "key": "5f8c0ae3",
   "label": "HORNBILL",
-  "text": "I left Shannon at 12:26 GMT and I have held 430 kilometres an hour, south the whole way. And the sun: it is sitting right on the horizon, half gone. My watch says 19:14 GMT."
+  "text": "I left Shannon at 12:26 GMT and I have held 430 kilometres an hour, south as near as I can judge. And the sun: it is sitting right on the horizon, half gone. My watch says 19:14 GMT."
  },
  {
   "key": "5789ee6f",
@@ -2055,9 +2085,9 @@
   "text": "No bearing at all. A distance and a sunset."
  },
  {
-  "key": "25869643",
+  "key": "857b884d",
   "label": "HORNBILL",
-  "text": "I took off from Khartoum four and a half hours ago. 415 kilometres an hour for the first two hours, then 460 once the wind got behind me. More or less east the whole way."
+  "text": "I took off from Khartoum four and a half hours ago. 415 kilometres an hour for the first two hours, then 460 kilometres an hour once the wind got behind me. More or less east the whole way."
  },
  {
   "key": "b9161665",
@@ -2095,19 +2125,24 @@
   "text": "At exactly midnight GMT, the sun stood 22.4 degrees above the horizon. I waited, and shot it again at 06:00 GMT. It stood 26.2."
  },
  {
-  "key": "758c07b1",
+  "key": "2a4ffa24",
   "label": "LONGYEARBYEN",
-  "text": "We hear him, but the direction-finder is iced solid. No bearing tonight. He is somewhere east of north from us, if that helps."
+  "text": "We hear him, but he is too faint for a bearing tonight. He is a little east of north from us, if that helps."
  },
  {
-  "key": "a12a0bc4",
+  "key": "f413d8c4",
+  "label": "LONGYEARBYEN",
+  "text": "One more thing, and it is not him. There is another signal on that frequency, a voice reading numbers. Its bearing is 121 from us. Probably nothing."
+ },
+ {
+  "key": "bc33db23",
   "label": "HIMADRI",
-  "text": "One thing more. Tsering has been pacing the drift against a line of flags. She makes it 54 kilometres from where you put us the first night."
+  "text": "One thing more. Tsering has been reckoning the drift from the wind. She makes it 54 kilometres from where you put us the first night."
  },
  {
-  "key": "2df85200",
+  "key": "6f2a87f8",
   "label": "LONGYEARBYEN",
-  "text": "We hear him, but no bearing worth giving today. He is drifting east."
+  "text": "We hear him, but no bearing worth giving today. He is drifting south-east."
  },
  {
   "key": "39075204",
@@ -2115,9 +2150,9 @@
   "text": "We have something. It is faint. Too faint for a bearing. I am sorry."
  },
  {
-  "key": "0fdf37af",
+  "key": "e0d1924f",
   "label": "NARRATOR",
-  "text": "Two circles and nothing else. The ice went south-west from yesterday’s position. It will have to do."
+  "text": "Two circles and nothing else. They cross in two places, and only one of them has any ice on it. It will have to do."
  },
  {
   "key": "1ee9b0f3",
@@ -2125,9 +2160,9 @@
   "text": "Something there, but too faint to swing the antenna on. Is that Shanta? We thought she was a rumour."
  },
  {
-  "key": "da63f5d3",
+  "key": "e68dd157",
   "label": "MARIGOLD",
-  "text": "I can offer one thing. I shot the sun this morning, while it was still climbing. At 07:00 GMT it stood 27.1 degrees above the horizon."
+  "text": "I can offer one thing. I shot the sun this morning, while it was still climbing. At 07:00 GMT it stood 27.1 degrees above the horizon. The winds dropped away after that, and I have hardly moved since."
  },
  {
   "key": "fb31665a",
@@ -2145,9 +2180,9 @@
   "text": "A morning shot and a sunset. I have found people with less. So have you."
  },
  {
-  "key": "e60b08b2",
+  "key": "b8656cd6",
   "label": "MAGPIE",
-  "text": "I left Mombasa at 12:08 GMT, and I have not dropped below 260 kilometres an hour since. Catch that in a boat."
+  "text": "I left Mombasa at 11:50 GMT, it is 19:30 now, and I have held 250 kilometres an hour ever since. Catch that in a boat."
  },
  {
   "key": "2243cce3",
@@ -2170,14 +2205,19 @@
   "text": "Cape Town. Nothing tonight. You are on your own with her."
  },
  {
-  "key": "8a65f7aa",
+  "key": "af4999c3",
   "label": "COAST GUARD",
-  "text": "She left the lagoon at 14:10 GMT. Nobody saw which way she turned. That seaplane makes 250 kilometres an hour and not one more. I can have the cutter in place by 19:00 GMT. Tell me where she will be then, not where she is now."
+  "text": "She left the lagoon at 14:10 GMT. The fishermen saw her go, but not which way she turned once she was up. That seaplane makes 250 kilometres an hour and not one more. I can have my ship in place by 19:00 GMT. Tell me where she will be then, not where she is now."
  },
  {
-  "key": "7318dabf",
+  "key": "50622cbe",
   "label": "SHANTA",
-  "text": "I know which way she turned. That lens was cut for one lighthouse. Mine. They took it away when the station closed. She is flying it straight back to my atoll."
+  "text": "I know which way she turned. That lens was cut for one lighthouse: the one on my atoll. They took it away when the station closed. She is flying it straight back to my atoll."
+ },
+ {
+  "key": "f0bb4190",
+  "label": "NARRATOR",
+  "text": "A start, a destination, a speed and a time. Mark where the line runs out."
  },
  {
   "key": "d803fdbb",
@@ -2185,9 +2225,9 @@
   "text": "Anjali, Andaman Radio. We can hear the Tern, but our direction-finder is down for repair. Of all the nights."
  },
  {
-  "key": "b670b7f6",
+  "key": "a55c72ff",
   "label": "TERN",
-  "text": "The sun has just gone under. 12:34 GMT. And I shot it at midday, to keep my mind off things: at 06:00 GMT it stood 81.1 degrees up. Is that any use to you?"
+  "text": "The sun has just gone under. 12:34 GMT. I took a sun shot at midday. I needed something to do with my hands. At 06:00 GMT it stood 81.1 degrees up. We have not moved since: there is no wind at all. Is that any use to you?"
  },
  {
   "key": "19e7b366",
@@ -2195,19 +2235,19 @@
   "text": "Still no direction-finder. I am sorry, Doctor."
  },
  {
-  "key": "f3febf71",
+  "key": "67185af4",
   "label": "DOCTOR",
-  "text": "There is a gap in the cloud above us. The pilot says the Pole Star is 11.8 degrees up. He seems pleased with himself."
+  "text": "One thing more. Up here above the cloud the pilot can see the Pole Star. He says it is 11.8 degrees up. He seems pleased with himself."
  },
  {
-  "key": "e6bd8267",
-  "label": "KAVERI",
+  "key": "75765798",
+  "label": "BANYAN",
   "text": "I would give you a star, but the cloud has come down. There is not one to be had."
  },
  {
-  "key": "a8c90446",
+  "key": "f9ebb54b",
   "label": "ANDAMAN RADIO",
-  "text": "Anjali again. The direction-finder is back, after a fashion. The Kaveri is on 291, give or take three degrees."
+  "text": "Anjali again. The direction-finder is back, after a fashion. The Banyan is on 291, give or take three degrees."
  },
  {
   "key": "66d9dd38",
@@ -2215,9 +2255,9 @@
   "text": "The pilot says we have fuel for one more hour at 230 kilometres an hour, and not a minute over."
  },
  {
-  "key": "0dfb391f",
+  "key": "8272c293",
   "label": "CORAL STAR",
-  "text": "I have marked where we found the ring. Now, currents are my trade. That cyclone in June is what tore it loose, forty-one days ago. Since then the current here has set toward 150. For the first twenty days at seven tenths of a kilometre an hour, and for the twenty-one since at three tenths."
+  "text": "That cyclone in June is what tore it loose, forty-one days ago. Since then the current here has run towards 150 degrees, south-east. For the first twenty-one days at six tenths of a kilometre an hour, and for the twenty since at four tenths."
  },
  {
   "key": "d14d143d",
@@ -2225,24 +2265,24 @@
   "text": "He wrote: sun at its highest, 79.9 degrees above the horizon, due north of the ship, at 12:36 by the ship’s clock. The Pelican kept Indian time, five and a half hours ahead of GMT."
  },
  {
-  "key": "0eaa2e1b",
+  "key": "3defe33d",
   "label": "SHANTA",
-  "text": "Nine in the evening. \"Pelican to station. We have struck a reef. Nine hours since our noon position, at 16 kilometres an hour, on the one course we have held all day from Mangaluru. Taking to the boats.\" That was the last of her."
+  "text": "Her last call, nine hours after that noon shot. Pelican to station. We have struck a reef. Nine hours since our noon position, at 16 kilometres an hour, on the one course we have held since Mangaluru. Taking to the boats. That was the last of her."
  },
  {
-  "key": "f353677d",
+  "key": "d5764cbf",
   "label": "HORNBILL",
-  "text": "Any station. Any station! This is Hornbill. Single engine, solo, out of Kochi, flying round the world. My tracker is dead. So is the GPS. I left St. John’s two hours and thirty-nine minutes ago and I have held 420 kilometres an hour. I am over the Atlantic, and I do not know which part of it! Is anyone there? Please. Is anyone there?"
+  "text": "Any station. Any station! This is Hornbill. Single engine, solo, out of Kochi, flying round the world. My tracker is dead. So is the GPS. I left Saint John’s two hours and thirty-nine minutes ago and I have held 420 kilometres an hour. I am over the Atlantic, and I do not know which part of it! Is anyone there? Please. Is anyone there?"
  },
  {
-  "key": "ee72a444",
+  "key": "1a4e5f1d",
   "label": "HORNBILL",
-  "text": "I left Shannon at 10:31 GMT and I have held 430 kilometres an hour, south the whole way. And the sun: it is sitting right on the horizon, half gone. My watch says 18:40 GMT."
+  "text": "I left Shannon at 10:31 GMT and I have held 430 kilometres an hour, south as near as I can judge. And the sun: it is sitting right on the horizon, half gone. My watch says 18:40 GMT."
  },
  {
-  "key": "f2e2a0e6",
+  "key": "41831a96",
   "label": "HORNBILL",
-  "text": "I took off from Khartoum four and a half hours ago. 455 kilometres an hour for the first two hours, then 500 once the wind got behind me. More or less east the whole way."
+  "text": "I took off from Khartoum four and a half hours ago. 455 kilometres an hour for the first two hours, then 500 kilometres an hour once the wind got behind me. More or less east the whole way."
  },
  {
   "key": "938ebeec",
@@ -2255,14 +2295,14 @@
   "text": "At exactly midnight GMT, the sun stood 23.2 degrees above the horizon. I waited, and shot it again at 06:00 GMT. It stood 27.4."
  },
  {
-  "key": "3e3f33a0",
+  "key": "58c85bb7",
   "label": "HIMADRI",
-  "text": "One thing more. Tsering has been pacing the drift against a line of flags. She makes it 65 kilometres from where you put us the first night."
+  "text": "One thing more. Tsering has been reckoning the drift from the wind. She makes it 65 kilometres from where you put us the first night."
  },
  {
-  "key": "70b3991c",
+  "key": "9d816fd7",
   "label": "MARIGOLD",
-  "text": "I can offer one thing. I shot the sun this morning, while it was still climbing. At 07:00 GMT it stood 26.3 degrees above the horizon."
+  "text": "I can offer one thing. I shot the sun this morning, while it was still climbing. At 07:00 GMT it stood 28.2 degrees above the horizon. The winds dropped away after that, and I have hardly moved since."
  },
  {
   "key": "c71ff396",
@@ -2270,9 +2310,9 @@
   "text": "At its highest it stood 27.7 degrees above the horizon, due north of me. My watch read 12:15. It is still on Hyderabad time, five and a half hours ahead of GMT."
  },
  {
-  "key": "5d431c03",
+  "key": "cc9d1477",
   "label": "MAGPIE",
-  "text": "I left Mombasa at 13:40 GMT, and I have not dropped below 260 kilometres an hour since. Catch that in a boat."
+  "text": "I left Mombasa at 13:26 GMT, it is 19:30 now, and I have held 250 kilometres an hour ever since. Catch that in a boat."
  },
  {
   "key": "c875253a",
@@ -2280,19 +2320,19 @@
   "text": "Four. At 12:00 GMT the sun stood 36.8 degrees up. I had nothing better to do than measure it."
  },
  {
-  "key": "821ee938",
+  "key": "18a1aa29",
   "label": "TERN",
-  "text": "The sun has just gone under. 12:35 GMT. And I shot it at midday, to keep my mind off things: at 06:00 GMT it stood 77.7 degrees up. Is that any use to you?"
+  "text": "The sun has just gone under. 12:35 GMT. I took a sun shot at midday. I needed something to do with my hands. At 06:00 GMT it stood 77.7 degrees up. We have not moved since: there is no wind at all. Is that any use to you?"
  },
  {
-  "key": "1427673d",
+  "key": "575bee2a",
   "label": "DOCTOR",
-  "text": "There is a gap in the cloud above us. The pilot says the Pole Star is 8.8 degrees up. He seems pleased with himself."
+  "text": "One thing more. Up here above the cloud the pilot can see the Pole Star. He says it is 8.8 degrees up. He seems pleased with himself."
  },
  {
-  "key": "6ba275ee",
+  "key": "52233663",
   "label": "ANDAMAN RADIO",
-  "text": "Anjali again. The direction-finder is back, after a fashion. The Kaveri is on 264, give or take three degrees."
+  "text": "Anjali again. The direction-finder is back, after a fashion. The Banyan is on 264, give or take three degrees."
  },
  {
   "key": "0f371566",
@@ -2300,19 +2340,19 @@
   "text": "He wrote: sun at its highest, 79.5 degrees above the horizon, due north of the ship, at 12:35 by the ship’s clock. The Pelican kept Indian time, five and a half hours ahead of GMT."
  },
  {
-  "key": "97c4a1b0",
+  "key": "a5b7e426",
   "label": "HORNBILL",
-  "text": "Any station. Any station! This is Hornbill. Single engine, solo, out of Kochi, flying round the world. My tracker is dead. So is the GPS. I left St. John’s three hours ago and I have held 420 kilometres an hour. I am over the Atlantic, and I do not know which part of it! Is anyone there? Please. Is anyone there?"
+  "text": "Any station. Any station! This is Hornbill. Single engine, solo, out of Kochi, flying round the world. My tracker is dead. So is the GPS. I left Saint John’s three hours ago and I have held 420 kilometres an hour. I am over the Atlantic, and I do not know which part of it! Is anyone there? Please. Is anyone there?"
  },
  {
-  "key": "f3c53366",
+  "key": "8c50d931",
   "label": "HORNBILL",
-  "text": "I left Shannon at 11:24 GMT and I have held 430 kilometres an hour, south the whole way. And the sun: it is sitting right on the horizon, half gone. My watch says 18:56 GMT."
+  "text": "I left Shannon at 11:24 GMT and I have held 430 kilometres an hour, south as near as I can judge. And the sun: it is sitting right on the horizon, half gone. My watch says 18:56 GMT."
  },
  {
-  "key": "6da8ce37",
+  "key": "fc17b931",
   "label": "HORNBILL",
-  "text": "I took off from Khartoum four and a half hours ago. 435 kilometres an hour for the first two hours, then 480 once the wind got behind me. More or less east the whole way."
+  "text": "I took off from Khartoum four and a half hours ago. 435 kilometres an hour for the first two hours, then 480 kilometres an hour once the wind got behind me. More or less east the whole way."
  },
  {
   "key": "cd0fbb1b",
@@ -2325,14 +2365,14 @@
   "text": "At exactly midnight GMT, the sun stood 22.8 degrees above the horizon. I waited, and shot it again at 06:00 GMT. It stood 26.9."
  },
  {
-  "key": "701dc73a",
+  "key": "69e01061",
   "label": "HIMADRI",
-  "text": "One thing more. Tsering has been pacing the drift against a line of flags. She makes it 63 kilometres from where you put us the first night."
+  "text": "One thing more. Tsering has been reckoning the drift from the wind. She makes it 63 kilometres from where you put us the first night."
  },
  {
-  "key": "70dfb918",
+  "key": "e2af39fc",
   "label": "MARIGOLD",
-  "text": "I can offer one thing. I shot the sun this morning, while it was still climbing. At 07:00 GMT it stood 26.7 degrees above the horizon."
+  "text": "I can offer one thing. I shot the sun this morning, while it was still climbing. At 07:00 GMT it stood 26.7 degrees above the horizon. The winds dropped away after that, and I have hardly moved since."
  },
  {
   "key": "80237f05",
@@ -2340,9 +2380,9 @@
   "text": "At its highest it stood 29.2 degrees above the horizon, due north of me. My watch read 12:35. It is still on Hyderabad time, five and a half hours ahead of GMT."
  },
  {
-  "key": "ba815bf0",
+  "key": "b40314c7",
   "label": "MAGPIE",
-  "text": "I left Mombasa at 12:59 GMT, and I have not dropped below 260 kilometres an hour since. Catch that in a boat."
+  "text": "I left Mombasa at 12:43 GMT, it is 19:30 now, and I have held 250 kilometres an hour ever since. Catch that in a boat."
  },
  {
   "key": "edf15422",
@@ -2350,19 +2390,19 @@
   "text": "Four. At 12:00 GMT the sun stood 39.3 degrees up. I had nothing better to do than measure it."
  },
  {
-  "key": "2b9f96e5",
+  "key": "1cd591e0",
   "label": "TERN",
-  "text": "The sun has just gone under. 12:36 GMT. And I shot it at midday, to keep my mind off things: at 06:00 GMT it stood 79.3 degrees up. Is that any use to you?"
+  "text": "The sun has just gone under. 12:36 GMT. I took a sun shot at midday. I needed something to do with my hands. At 06:00 GMT it stood 79.3 degrees up. We have not moved since: there is no wind at all. Is that any use to you?"
  },
  {
-  "key": "f713d5bb",
+  "key": "c2f846de",
   "label": "DOCTOR",
-  "text": "There is a gap in the cloud above us. The pilot says the Pole Star is 10.3 degrees up. He seems pleased with himself."
+  "text": "One thing more. Up here above the cloud the pilot can see the Pole Star. He says it is 10.3 degrees up. He seems pleased with himself."
  },
  {
-  "key": "56e1758b",
+  "key": "cd5e834a",
   "label": "ANDAMAN RADIO",
-  "text": "Anjali again. The direction-finder is back, after a fashion. The Kaveri is on 276, give or take three degrees."
+  "text": "Anjali again. The direction-finder is back, after a fashion. The Banyan is on 276, give or take three degrees."
  },
  {
   "key": "184b3d23",
@@ -2440,6 +2480,11 @@
   "text": "We have him today, faintly. Bearing 024."
  },
  {
+  "key": "b8525d2a",
+  "label": "NARRATOR",
+  "text": "Two circles, one clean line and one vague one. It will have to do."
+ },
+ {
   "key": "dc8fcb34",
   "label": "HOBART",
   "text": "We have him, and for once it is a clean signal. Bearing 269."
@@ -2460,9 +2505,14 @@
   "text": "Her bearing from my atoll is 308. I do not lie either. I cannot be bothered."
  },
  {
-  "key": "7eb67ebf",
+  "key": "14d7be54",
   "label": "COAST GUARD",
-  "text": "She left the lagoon at 14:10 GMT and turned onto 124. That seaplane makes 250 kilometres an hour and not one more. I can have the cutter in place by 19:00 GMT. By then she will have been flying four hours and fifty minutes. Tell me where she will be, not where she is now."
+  "text": "She left the lagoon at 14:10 GMT and turned onto a heading of 124. That seaplane makes 250 kilometres an hour and not one more."
+ },
+ {
+  "key": "dae30539",
+  "label": "COAST GUARD",
+  "text": "I can have my ship in place by 19:00 GMT. By then she will have been flying four hours and fifty minutes. Tell me where she will be, not where she is now."
  },
  {
   "key": "23ff774c",
@@ -2475,24 +2525,24 @@
   "text": "Kochi has the seaplane too. Bearing 098."
  },
  {
-  "key": "4c6387c8",
+  "key": "96ddb29b",
   "label": "ANDAMAN RADIO",
-  "text": "Anjali again. We have the Kaveri. Bearing 262."
+  "text": "Anjali again. We have the Banyan. Bearing 262."
  },
  {
-  "key": "4ab1f8b8",
+  "key": "ffc2816c",
   "label": "TERN",
-  "text": "We have diesel for 50 kilometres. After that we are a raft."
+  "text": "There is not a breath of wind, and we have diesel for 50 kilometres. After that we are a raft."
  },
  {
-  "key": "1b4edb06",
-  "label": "KAVERI",
-  "text": "The doctor wants her on a table by five in the morning. That gives us 140 kilometres of steaming."
+  "key": "2074d531",
+  "label": "BANYAN",
+  "text": "The doctor wants Diya on a table within five hours. That gives us 140 kilometres of sailing."
  },
  {
-  "key": "acf12566",
+  "key": "1fb0804d",
   "label": "SHANTA",
-  "text": "Toward 150. So it came from 330."
+  "text": "Towards 150. So it came from 330."
  },
  {
   "key": "f73be278",
@@ -2505,9 +2555,9 @@
   "text": "Nine hours at sixteen. A hundred and forty-four kilometres."
  },
  {
-  "key": "2c3c4b3c",
+  "key": "067868c1",
   "label": "CORAL STAR",
-  "text": "And you still have my current. It runs back from the life ring on 330, as before. If the two agree, you have her."
+  "text": "And you still have my current. It runs back from the lifebuoy on 330, as before. If the two agree, you have her."
  },
  {
   "key": "f32a5545",
@@ -2540,9 +2590,9 @@
   "text": "Her bearing from my atoll is 277. I do not lie either. I cannot be bothered."
  },
  {
-  "key": "5a4f4336",
+  "key": "bfb40851",
   "label": "COAST GUARD",
-  "text": "She left the lagoon at 14:10 GMT and turned onto 093. That seaplane makes 250 kilometres an hour and not one more. I can have the cutter in place by 19:00 GMT. By then she will have been flying four hours and fifty minutes. Tell me where she will be, not where she is now."
+  "text": "She left the lagoon at 14:10 GMT and turned onto a heading of 093. That seaplane makes 250 kilometres an hour and not one more."
  },
  {
   "key": "576fe51c",
@@ -2555,9 +2605,9 @@
   "text": "Kochi has the seaplane too. Bearing 087."
  },
  {
-  "key": "1affe911",
+  "key": "0841b612",
   "label": "ANDAMAN RADIO",
-  "text": "Anjali again. We have the Kaveri. Bearing 274."
+  "text": "Anjali again. We have the Banyan. Bearing 274."
  },
  {
   "key": "b67cd09c",
@@ -2590,9 +2640,9 @@
   "text": "Her bearing from my atoll is 276. I do not lie either. I cannot be bothered."
  },
  {
-  "key": "f756b7a1",
+  "key": "b218bf2e",
   "label": "COAST GUARD",
-  "text": "She left the lagoon at 14:10 GMT and turned onto 092. That seaplane makes 250 kilometres an hour and not one more. I can have the cutter in place by 19:00 GMT. By then she will have been flying four hours and fifty minutes. Tell me where she will be, not where she is now."
+  "text": "She left the lagoon at 14:10 GMT and turned onto a heading of 092. That seaplane makes 250 kilometres an hour and not one more."
  },
  {
   "key": "af61a2e6",
@@ -2605,9 +2655,9 @@
   "text": "Kochi has the seaplane too. Bearing 078."
  },
  {
-  "key": "a2eb66a5",
+  "key": "a25c9282",
   "label": "ANDAMAN RADIO",
-  "text": "Anjali again. We have the Kaveri. Bearing 289."
+  "text": "Anjali again. We have the Banyan. Bearing 289."
  },
  {
   "key": "3ca32e82",
@@ -2650,9 +2700,9 @@
   "text": "Kochi has her too. Bearing 303."
  },
  {
-  "key": "cd2348a9",
+  "key": "c45ffcc5",
   "label": "KOCHI",
-  "text": "Kochi hears her now, very faintly. Bearing 296."
+  "text": "Kochi hears her now, very faintly. Bearing 304."
  },
  {
   "key": "85f7e61c",
@@ -2780,9 +2830,9 @@
   "text": "\"You will get better,\" Shanta tells you afterwards. \"I did. It took eleven years.\" She gives you a bearing. It is someone new."
  },
  {
-  "key": "c5b0f081",
+  "key": "6ac195eb",
   "label": "NARRATOR",
-  "text": "Her name is Ila. Her mother kept the light on Shanta’s atoll until 1994, when the station closed and the lens was sold. It ended up in a museum in Mombasa. Ila thought that was theft, and decided two could play."
+  "text": "Her name is Ila. Her mother was the lighthouse keeper on Shanta’s atoll until 1994, when the station closed and the lens was sold. It ended up in a museum in Mombasa. Ila thought it belonged in its own tower, and went to fetch it."
  },
  {
   "key": "d18292f3",
@@ -2800,29 +2850,29 @@
   "text": "Rohan reaches the atoll a day late and finds the lens already in its tower, lit, and the Magpie asleep underneath it."
  },
  {
-  "key": "be74e0ca",
+  "key": "288750c7",
   "label": "NARRATOR",
-  "text": "Her name is Ila. Her mother kept that light until 1994, when the station closed and the lens was sold. Rohan takes it back to Mombasa in the end. He lets it burn one more night first. \"Do not tell anyone,\" he says on the air, to everyone."
+  "text": "Her name is Ila. Her mother was the keeper of that light until 1994, when the station closed and the lens was sold. Rohan takes it back to Mombasa in the end. He lets it burn one more night first. \"Do not tell anyone,\" he says on the air, to everyone."
  },
  {
-  "key": "9954d880",
+  "key": "9c90199d",
   "label": "NARRATOR",
-  "text": "Diya wakes in the Kaveri’s sick bay short of one appendix, with a cook holding her hand and a doctor asleep in a chair."
+  "text": "Diya wakes in the Banyan’s sick bay short of one appendix, with a cook holding her hand and a doctor asleep in a chair."
  },
  {
-  "key": "9a89208a",
+  "key": "247f0e2d",
   "label": "NARRATOR",
-  "text": "Ishaan sends a photograph from Kolkata: the Tern on a freighter’s deck, the seaplane lashed beside her. On the back someone has drawn three circles meeting at a point, and a small cross where they touch."
+  "text": "Ishaan sends a photograph from Yangon: the Tern on a freighter’s deck, the seaplane lashed beside her. On the back someone has drawn three circles meeting at a point, and a small cross where they touch."
  },
  {
-  "key": "e16a3b8a",
+  "key": "aca2c18d",
   "label": "NARRATOR",
-  "text": "Diya is operated on at eight in the morning, in a freighter’s sick bay, by a doctor who has been awake for thirty hours and is not pleased about any of them."
+  "text": "Diya is operated on after sunrise, in a freighter’s sick bay, by a doctor who has been awake for thirty hours and is not pleased about any of them."
  },
  {
-  "key": "f4e01c32",
+  "key": "3c043789",
   "label": "NARRATOR",
-  "text": "She is fine. Ishaan sends a photograph from Kolkata: the Tern on a freighter’s deck, the seaplane lashed beside her. On the back he has written, \"Next time, one place. Please.\""
+  "text": "She is fine. Ishaan sends a photograph from Yangon: the Tern on a freighter’s deck, the seaplane lashed beside her. On the back he has written, \"Next time, one place. Please.\""
  },
  {
   "key": "8fe43268",

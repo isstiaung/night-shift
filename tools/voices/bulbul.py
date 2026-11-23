@@ -41,7 +41,7 @@ CAST = {
     # Three Lights: Ishaan on the yacht, Doctor Nila in the seaplane, Joseph on the freighter.
     "TERN": dict(speaker="sunny_en_social", pace=1.1, pitch=0.0, temperature=0.8),
     "DOCTOR": dict(speaker="shabana_en_edtech", **CALM),
-    "KAVERI": dict(speaker="girish_en_documentary", **CALM),
+    "BANYAN": dict(speaker="girish_en_documentary", **CALM),
     # The foreign stations are recorded by eleven.py, in voices with the accent of the place.
     "~operator-a": dict(speaker="nachiket_en_ads", **CALM),
     "~operator-b": dict(speaker="neha_en_customer", **CALM),
