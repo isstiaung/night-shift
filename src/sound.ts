@@ -20,6 +20,8 @@ const levels = { voice: 0.8, fx: 0.8 };
 export type Channel = keyof typeof levels;
 let bed: { gain: GainNode } | null = null;
 let enabled = true;
+/** Is sound switched on? */
+export const isOn = () => enabled;
 /** When the next radio line may start, so lines skipped quickly do not pile up. */
 let busyUntil = 0;
 

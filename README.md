@@ -218,7 +218,12 @@ a three-line summary (night, distance off, streak) to paste to a friend.
 
 ### Open water
 
-A live shift of about six minutes, open from the start. The globe runs on its own
+The first time you open it you get a **walkthrough**: one ship, no clock, and a card that tells you
+the next step and waits until you have done it (pick a station, find the voice, lock it, a second
+station, mark the crossing, send a plane, tap the flare). Nothing in it is counted. It can be skipped,
+and run again later from the Walkthrough link at the top.
+
+After that: a live shift of about six minutes, open from the start. The globe runs on its own
 clock: ships work the lanes, storms bloom and drift, the night line sweeps round.
 A ship that sails into a storm goes quiet and starts to drift.
 

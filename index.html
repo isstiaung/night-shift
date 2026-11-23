@@ -395,7 +395,7 @@
     <!-- Open water: the live shift -->
     <section class="live" id="live" hidden aria-label="Open water">
       <div class="lv-top">
-        <button class="back" id="lv-back">← The board</button>
+        <div class="lv-row"><button class="back" id="lv-back">← The board</button><button class="linkish" id="lv-learn" type="button">Walkthrough</button></div>
         <div class="lv-row"><b class="lv-title">Open water</b><span id="lv-clock"></span><span id="lv-score"></span></div>
         <div class="lv-night" id="lv-night"></div>
         <div class="lv-bar"><i id="lv-shift"></i></div>
@@ -418,6 +418,12 @@
         </div>
         <p class="lv-hint" id="lv-hint"></p>
         <div class="lv-send" id="lv-send"></div>
+      </div>
+      <div class="lv-coach" id="lv-coach" role="status" aria-live="polite" hidden>
+        <span class="lv-coach-step" id="lv-coach-step"></span>
+        <b id="lv-coach-title"></b>
+        <p id="lv-coach-text"></p>
+        <button class="linkish" id="lv-coach-skip" type="button">Skip the walkthrough</button>
       </div>
       <div class="lv-end" id="lv-end" hidden>
         <p class="kicker">Open water · end of shift</p>

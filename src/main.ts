@@ -706,6 +706,8 @@ function startOpenWater() {
     leniency: LENIENCY[save.profile.level],
     calls: { apprentice: 5, operator: 7, veteran: 9 }[save.profile.level],
     memory,
+    // The first time, a walkthrough: one ship and a coach.
+    training: !memory.trained && memory.shifts === 0,
     remember: persist,
     exit: showBoard,
   });

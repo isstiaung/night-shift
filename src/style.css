@@ -2737,3 +2737,55 @@ body[data-hurry='yes']:is([data-phase='play'])::before {
     z-index: 1;
   }
 }
+
+/* ---------------------------------------------------------- Open water: the walkthrough card */
+.lv-coach {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(440px, calc(100vw - 24px));
+  padding: 14px 18px 12px;
+  border: 1px solid var(--amber);
+  border-radius: 14px;
+  background: rgba(20, 15, 4, 0.96);
+  box-shadow: 0 20px 50px -10px rgba(0, 0, 0, 0.8);
+  pointer-events: auto;
+  z-index: 2;
+}
+.lv-coach-step {
+  display: block;
+  font: 500 11px var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--amber);
+}
+.lv-coach b {
+  display: block;
+  margin: 4px 0 4px;
+  font: 600 17px var(--sans);
+}
+.lv-coach p {
+  margin: 0 0 8px;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+.lv-coach .linkish,
+#lv-learn {
+  font: 12.5px var(--sans);
+  color: var(--ink-3);
+}
+#lv-learn {
+  margin-left: auto;
+}
+@media (max-width: 899px) {
+  .lv-coach {
+    top: auto;
+    bottom: calc(var(--desk, 220px) + 18px + env(safe-area-inset-bottom));
+    padding: 10px 14px 8px;
+  }
+  .lv-coach p {
+    font-size: 13.5px;
+  }
+}

@@ -215,6 +215,18 @@ for (const [w, h] of [[1024, 700], [1280, 800], [1440, 900], [1920, 1080], [390,
     check(`at ${w} by ${short}, Transmit is on screen without scrolling`, b[0] > 0 && b[1] <= b[2], b.join(' ')); }
   await p.close(); }
 
+// 12. Open water: a walkthrough the first time
+{ const p = await open({ drill: { chapter: 1, results: [R(10, 'fix')] } }, '#/open-water'); await p.waitForTimeout(1500);
+  check('the first visit to Open water is a walkthrough', await p.isVisible('#lv-coach') && /Step 1 of 6/.test((await p.textContent('#lv-coach-step')) ?? ''), await p.textContent('#lv-coach-step'));
+  for (let i = 0; i < 80 && !/Step 2/.test((await p.textContent('#lv-coach-step')) ?? ''); i++) await p.waitForTimeout(500);
+  check('when the ship goes quiet the coach says to pick a station', /Pick a station/.test((await p.textContent('#lv-coach-title')) ?? ''), await p.textContent('#lv-coach-title'));
+  const batt = () => p.evaluate(() => window.__live.ships.find((s) => s.state === 'quiet')?.battery); const b1 = await batt(); await p.waitForTimeout(1500);
+  check('in the walkthrough the battery does not run down', b1 !== undefined && (await batt()) === b1, `${b1} then ${await batt()}`);
+  await p.click('#lv-coach-skip'); await p.waitForTimeout(1200);
+  check('skipping starts a real shift and is remembered', (await p.isHidden('#lv-coach')) && (await p.evaluate(() => JSON.parse(localStorage.getItem('night-shift:v2')).live?.trained)) === true);
+  await p.click('#lv-learn'); await p.waitForTimeout(1200); check('the walkthrough can be run again', await p.isVisible('#lv-coach'));
+  check('no page errors in the walkthrough', !p.errs.length, p.errs[0] ?? ''); await p.close(); }
+
 await browser.close(); stop();
 console.log(fails.length ? `\n${fails.length} failed: ${fails.join('; ')}` : '\nall checks passed');
 process.exit(fails.length ? 1 : 0);

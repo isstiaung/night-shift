@@ -139,6 +139,8 @@ export interface LiveMemory {
   friends: string[];
   /** Ships nobody reached, and where they were. */
   lost: { name: string; at: LngLat }[];
+  /** Has been walked through a first rescue. */
+  trained?: boolean;
 }
 export const freshMemory = (): LiveMemory => ({ best: 0, shifts: 0, fleet: {}, friends: [], lost: [] });
 
@@ -148,6 +150,11 @@ export interface LiveHost {
   leniency: number;
   /** How many callers in a shift: five for an apprentice, seven as standard, nine for a veteran. */
   calls?: number;
+  /**
+   * A walkthrough instead of a shift: one ship, a coach that waits for each step, no battery running
+   * down, no drifting, no clock. Nothing in it is remembered except that it was done.
+   */
+  training?: boolean;
   memory: LiveMemory;
   /** Write the memory to disk: something worth remembering just happened. */
   remember(): void;
@@ -230,7 +237,10 @@ export function startLive(host: LiveHost): void {
   const along = (s: Ship, km: number) => destination(s.from, s.course, km);
   // In development, ?night=flare (or hurricane, convoy, calm) picks the night, for testing.
   const asked = import.meta.env.DEV ? NIGHTS.find((n) => n.id === new URLSearchParams(location.search).get('night')) : undefined;
-  const night = asked ?? NIGHTS[mem.shifts < NIGHTS.length ? mem.shifts : Math.floor(Math.random() * NIGHTS.length)];
+  const training = !!host.training;
+  /** How forgiving the search is: the walkthrough is as gentle as it gets. */
+  const ease = training ? 1.75 : host.leniency;
+  const night = training ? NIGHTS[0] : (asked ?? NIGHTS[mem.shifts < NIGHTS.length ? mem.shifts : Math.floor(Math.random() * NIGHTS.length)]);
   const ship = (lane: number, name: string, at = 0.12 + 0.76 * Math.random(), dir: 1 | -1 = Math.random() < 0.5 ? 1 : -1): Ship => {
     const from = P[LANES[lane][0]];
     const len = distanceKm(from, P[LANES[lane][1]]);
@@ -277,7 +287,7 @@ export function startLive(host: LiveHost): void {
   }
   /** When trouble starts, and whether it is the convoy's turn. */
   const schedule: { at: number; convoy?: boolean }[] =
-    night.id === 'convoy' ? [{ at: 10 }, { at: 62, convoy: true }, { at: 205 }, { at: 265 }] : (host.calls && host.calls > CALLS_AT.length ? [...CALLS_AT, ...MORE_CALLS_AT].sort((a, b) => a - b) : CALLS_AT.slice(0, host.calls ?? CALLS_AT.length)).map((at) => ({ at }));
+    training ? [{ at: STORM_WARNING_S + 4 }] : night.id === 'convoy' ? [{ at: 10 }, { at: 62, convoy: true }, { at: 205 }, { at: 265 }] : (host.calls && host.calls > CALLS_AT.length ? [...CALLS_AT, ...MORE_CALLS_AT].sort((a, b) => a - b) : CALLS_AT.slice(0, host.calls ?? CALLS_AT.length)).map((at) => ({ at }));
   let flare = false;
   const deaf = (s: Place) => flare && s.at[1] > FLARE_LAT;
   const flashes: { p: LngLat; life: number; r: number }[] = [];
@@ -394,7 +404,7 @@ export function startLive(host: LiveHost): void {
     s.lastKnown = s.pos;
     s.pos = adrift(s);
     s.quietAt = t;
-    s.battery = BATTERY_S * host.leniency * (s.convoy ? 1.6 : 1);
+    s.battery = BATTERY_S * ease * (s.convoy ? 1.6 : 1);
     s.full = s.battery;
     s.drift = Math.random() * 360;
     s.color = PLOT_COLORS[calls % PLOT_COLORS.length];
@@ -405,6 +415,8 @@ export function startLive(host: LiveHost): void {
     calls++;
     sound.plot();
     say(`${clock()} GMT · ${s.name} has gone quiet in the storm.`);
+    // In the walkthrough, turn the globe to where it happened: a newcomer should not have to hunt for the ring.
+    if (training) view.map.easeTo({ center: s.lastKnown, zoom: innerWidth < 900 ? 1.3 : 2.3, duration: 1600, padding: { top: 0, bottom: innerWidth < 900 ? 200 : 0, left: 0, right: 0 } });
   }
   function resolve(s: Ship, ok: boolean) {
     s.loop?.stop();
@@ -414,7 +426,7 @@ export function startLive(host: LiveHost): void {
     if (ok) {
       s.state = 'saved';
       saved++;
-      if (!mem.friends.includes(s.name)) mem.friends = [...mem.friends, s.name].slice(-14);
+      if (!training && !mem.friends.includes(s.name)) mem.friends = [...mem.friends, s.name].slice(-14);
       // Found: back on the lane, from about where the plane found them.
       s.km = Math.max(0, Math.min(s.len, distanceKm(s.from, s.pos)));
       s.doomed = undefined;
@@ -435,9 +447,9 @@ export function startLive(host: LiveHost): void {
   function fire(s: Ship, p: Plane) {
     const el = document.createElement('div');
     el.className = 'lv-flare';
-    el.style.setProperty('--burn', `${FLARE_S * host.leniency}s`);
+    el.style.setProperty('--burn', `${FLARE_S * ease}s`);
     el.innerHTML = '<span class="lv-flare-star"></span><span class="m-label">flare · tap it</span>';
-    const f: Flare = { ship: s, plane: p, life: FLARE_S * host.leniency, marker: new maplibregl.Marker({ element: el, anchor: 'center' }).setLngLat(s.pos).addTo(view.map) };
+    const f: Flare = { ship: s, plane: p, life: FLARE_S * ease, marker: new maplibregl.Marker({ element: el, anchor: 'center' }).setLngLat(s.pos).addTo(view.map) };
     el.addEventListener('click', (e) => {
       e.stopPropagation();
       spot(f);
@@ -512,6 +524,8 @@ export function startLive(host: LiveHost): void {
         s.pos = along(s, s.km);
         if (s.doomed && s.state === 'ok' && t >= s.dueAt!) goQuiet(s);
       } else if (s.state === 'quiet') {
+        // In the walkthrough she stays put and her battery holds: there is time to learn.
+        if (training) continue;
         s.pos = destination(s.pos, s.drift!, DRIFT_KMH * hours);
         s.battery! -= dt;
         if (s.battery! <= 0) {
@@ -523,7 +537,8 @@ export function startLive(host: LiveHost): void {
     }
     for (const f of [...flares]) {
       const live = f.ship.state === 'quiet';
-      if (live && (f.life -= dt) > 0) continue;
+      // In the walkthrough a flare burns until it is tapped.
+      if (live && (training || (f.life -= dt) > 0)) continue;
       douse(f);
       if (live) {
         sound.transmit('near');
@@ -537,7 +552,7 @@ export function startLive(host: LiveHost): void {
       if (p.state === 'out') {
         for (const s of quiet()) {
           // Only a plane that is coming their way: an engine heard is a flare promised.
-          if (s.heard || Math.max(distanceKm(s.pos, p.pos), distanceKm(s.pos, p.target)) > EAR_KM * host.leniency) continue;
+          if (s.heard || Math.max(distanceKm(s.pos, p.pos), distanceKm(s.pos, p.target)) > EAR_KM * ease) continue;
           s.heard = true;
           say(`${clock()} GMT · ${s.name}: "I can hear the plane!"`);
           shout(s, NEAR.engine);
@@ -561,7 +576,7 @@ export function startLive(host: LiveHost): void {
         p.flown = 0;
         continue;
       }
-      const found = quiet().filter((s) => distanceKm(s.pos, p.pos) < SEARCH_KM * host.leniency);
+      const found = quiet().filter((s) => distanceKm(s.pos, p.pos) < SEARCH_KM * ease);
       if (found.length) {
         shout(found[0], NEAR.over);
         for (const s of found) {
@@ -575,11 +590,12 @@ export function startLive(host: LiveHost): void {
           .filter((s) => !flares.some((f) => f.ship === s))
           .map((s) => ({ s, km: distanceKm(s.pos, p.pos) }))
           .sort((a, b) => a.km - b.km)[0];
-        if (near && near.km < EAR_KM * host.leniency) {
+        if (near && near.km < EAR_KM * ease) {
           fire(near.s, p);
           continue;
         }
         sound.transmit('near');
+        misses++;
         say(`${clock()} GMT · ${p.home.name} plane: nothing here.${near && near.km < 1500 ? ` Something faint, maybe ${fmtKm(Math.round(near.km / 50) * 50)} off.` : ''}`);
       }
       p.state = 'back';
@@ -619,7 +635,8 @@ export function startLive(host: LiveHost): void {
     crackle?.set(crackling * 0.55);
     hiss?.set(!st ? 0.12 : deaf(st) ? 0.75 : 0.5 - 0.4 * Math.max(strength, traffic * 0.6));
 
-    if (!over && t > SHIFT_S && !quiet().length && !ships.some((s) => s.doomed && s.state === 'ok')) finish();
+    if (!over && training && saved) finish();
+    if (!over && !training && t > SHIFT_S && !quiet().length && !ships.some((s) => s.doomed && s.state === 'ok')) finish();
   }
 
   // ---------------------------------------------------------------- drawing
@@ -681,7 +698,8 @@ export function startLive(host: LiveHost): void {
     });
     for (const f of flares) f.marker.getElement().style.display = distanceKm([centre.lng, centre.lat], f.ship.pos) < 8600 ? '' : 'none';
     $('#lv-score').textContent = `${saved} found · ${lost} lost`;
-    $('#lv-shift').style.width = `${Math.min(100, (100 * t) / SHIFT_S)}%`;
+    $('#lv-shift').style.width = training ? '0%' : `${Math.min(100, (100 * t) / SHIFT_S)}%`;
+    coach();
     const html =
       quiet()
         .map(
@@ -783,8 +801,60 @@ export function startLive(host: LiveHost): void {
     sound.plot();
   }
 
+  /** The walkthrough: say what to do next, and wait for it to be done. */
+  let misses = 0;
+  function coach() {
+    const card = $('#lv-coach');
+    card.hidden = !training || over;
+    // One voice at a time: the card speaks for the walkthrough, the line under the antenna for a real shift.
+    $('#lv-hint').hidden = training;
+    if (card.hidden) return;
+    // On a phone the card sits just above the antenna panel, however tall that has grown.
+    card.style.setProperty('--desk', `${$('.lv-desk').offsetHeight}px`);
+    const s = quiet()[0];
+    const tap = matchMedia('(pointer: coarse)').matches ? 'Tap' : 'Click';
+    // Bearings that were locked on her voice, from different stations.
+    const good = s ? new Set(locks.filter((l) => l.color === s.color).map((l) => l.from.join())).size : 0;
+    const wasted = s ? locks.some((l) => l.color !== s.color) : false;
+    const flying = planes.some((p) => p.state === 'out');
+    const fromHere = !!s && !!station && locks.some((l) => l.color === s.color && l.from === station!.at);
+    const [n, title, text] = !s
+      ? [1, 'The watch', 'Every dot is a ship on its lane, and every one is talking. A storm is building over one of them. Watch for it.']
+      : flares.length
+        ? [6, 'A flare!', `She heard the engine and fired a flare. ${tap} it on the map.`]
+        : flying
+          ? [6, 'Help is on its way', 'If the plane passes close she will hear the engine and fire a flare. Be ready to tap it.']
+          : mark
+            ? [6, 'Send help', 'Launch a plane with one of the buttons below the antenna. The nearest airfield is listed first, with its flying time.']
+            : good >= 2
+              ? [5, 'Mark it', `${misses ? 'The plane found nothing there. ' : ''}She is where the two coloured lines cross. ${tap} the map at that spot.`]
+              : !station || deaf(station) || stormed(station)
+                ? [2, 'Pick a station', `${s.name} has gone quiet. The ring shows where she was last heard. The storm has carried her off since then, so the ring is only where to start listening. ${tap} a listening station near it: the small teal diamonds.${station ? ' Not that one: it has the storm overhead and hears only lightning.' : ''}`]
+                : good === 1 && fromHere
+                  ? [4, 'A second line', `One line says which way she is, not how far. ${tap} another station, well off to one side of this one.`]
+                  : strength > 0.55
+                    ? [good ? 4 : 3, 'Lock it', 'That is her. Lock the bearing with the button, or press Space.']
+                    : [good ? 4 : 3, good ? 'Find her again' : 'Find her voice', `Turn the antenna: drag the dial, or use the left and right arrow keys. When the beam points at her, her voice rises out of the static and the bar fills.${sound.isOn() ? '' : ' Sound is off, so watch the bar, or turn sound on at the top.'}${wasted && !good ? ' Your last lock was on static: it is the grey line. Find the voice first.' : ''}`];
+    $('#lv-coach-step').textContent = `Step ${n} of 6`;
+    $('#lv-coach-title').textContent = title as string;
+    const t$ = $('#lv-coach-text');
+    if (t$.textContent !== text) t$.textContent = text as string;
+  }
+
   function finish() {
     over = true;
+    if (training) {
+      // Nothing about a walkthrough is kept, except that it was done.
+      mem.trained = true;
+      host.remember();
+      $('#lv-coach').hidden = true;
+      $('#lv-end-title').textContent = 'That is a rescue';
+      $('#lv-end-text').textContent = 'A real shift is six minutes of that. Several ships go quiet at once, each on a battery that lasts about two minutes. They keep drifting, so a bearing goes stale. And storms get in the way of stations and planes alike. Everything else is what you just did.';
+      $('#lv-again').textContent = 'Start a real shift';
+      $('#lv-end').hidden = false;
+      return;
+    }
+    $('#lv-again').textContent = 'Another shift';
     for (const f of [...flares]) douse(f);
     for (const p of planes) if (p.state === 'circling') p.state = 'back';
     const before = mem.best;
@@ -845,8 +915,9 @@ export function startLive(host: LiveHost): void {
   send$.innerHTML = calls$.innerHTML = '';
   sound.setBed(false);
   $('#lv-end').hidden = true;
-  $('#lv-night').textContent = night.name;
-  say(night.blurb);
+  $('#lv-night').textContent = training ? 'Walkthrough: one ship, no clock' : night.name;
+  say(training ? 'A quiet night to learn on. Follow the card.' : night.blurb);
+  $('#lv-coach').hidden = !training;
   root.hidden = false;
   view.map.easeTo({ zoom: innerWidth < 900 ? 0.9 : 1.9, duration: 1200, padding: { top: 0, bottom: innerWidth < 900 ? 200 : 0, left: 0, right: 0 } });
 
@@ -927,5 +998,13 @@ export function startLive(host: LiveHost): void {
   };
   $('#lv-back').addEventListener('click', () => { stop(); host.exit(); }, on);
   $('#lv-end-back').addEventListener('click', () => { stop(); host.exit(); }, on);
-  $('#lv-again').addEventListener('click', () => { stop(); startLive(host); }, on);
+  $('#lv-again').addEventListener('click', () => { stop(); startLive({ ...host, training: false }); }, on);
+  $('#lv-learn').addEventListener('click', () => { stop(); startLive({ ...host, training: true }); }, on);
+  $('#lv-coach-skip').addEventListener('click', () => {
+    mem.trained = true;
+    host.remember();
+    stop();
+    startLive({ ...host, training: false });
+  }, on);
+  $('#lv-learn').hidden = training;
 }
