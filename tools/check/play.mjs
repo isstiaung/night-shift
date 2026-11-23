@@ -36,6 +36,7 @@ async function open(stories, hash = '', vp = { width: 1440, height: 900 }, profi
   const page = await (await browser.newContext({ viewport: vp })).newPage(); page.errs = [];
   page.on('pageerror', (e) => page.errs.push(String(e)));
   page.on('console', (m) => m.type() === 'error' && !/Failed to load resource/.test(m.text()) && page.errs.push(m.text().slice(0, 200)));
+  page.warns = []; page.on('console', (m) => m.type() === 'warning' && /^\[state\]/.test(m.text()) && page.warns.push(m.text()));
   page.on('dialog', (d) => d.accept());
   if (stories) await page.addInitScript((s) => { if (!sessionStorage.getItem('seeded')) { localStorage.setItem('night-shift:v2', s); sessionStorage.setItem('seeded', '1'); } }, JSON.stringify(save(stories, profile)));
   await page.goto(URL + hash, { waitUntil: 'commit' }); await page.waitForTimeout(2600);
@@ -156,7 +157,7 @@ for (const [id, slug, n] of CASES) for (let ch = 0; ch < n; ch++) {
 // 8. the clock at zero with nothing marked; the Pole Star line
 { const done = allDone(); done.kestrel = { chapter: 4, results: Array(4).fill(R(40, 'fix')) };
   const p = await (await browser.newContext({ viewport: { width: 1440, height: 900 } })).newPage(); p.errs = []; p.on('pageerror', (e) => p.errs.push(String(e)));
-  await p.addInitScript((sv) => localStorage.setItem('night-shift:v2', sv), JSON.stringify({ ...save(done, { level: 'operator' }), sit: { key: 'kestrel:5:operator:0', hints: 1, secs: 4 } }));
+  await p.addInitScript((sv) => localStorage.setItem('night-shift:v2', sv), JSON.stringify({ ...save(done, { level: 'operator' }), sits: { 'kestrel:5:operator:0': { hints: 1, secs: 4 } } }));
   await p.goto(URL + '#/case/hornbill', { waitUntil: 'commit' }); await p.waitForTimeout(2600); await showAll(p);
   check('time left and hints taken survive leaving the chapter', /0:0[1-4] left/.test((await p.textContent('#clock')) ?? '') && (await p.locator('#script .note.hint').count()) === 1, await p.textContent('#clock'));
   await p.waitForTimeout(6500);
@@ -168,6 +169,18 @@ for (const [id, slug, n] of CASES) for (let ch = 0; ch < n; ch++) {
   const st = await p.evaluate(() => { const m = window.__map; const pts = m.getSource('plots').serialize().data.features[0].geometry.coordinates.flat(); return { dots: m.getSource('cross').serialize().data.features.map((x) => x.geometry.coordinates), lats: [Math.min(...pts.map((c) => c[1])), Math.max(...pts.map((c) => c[1]))], n: pts.length }; });
   check('the Pole Star line is one level line right round the globe', st.n > 300 && Math.abs(st.lats[0] - +star) < 0.01 && Math.abs(st.lats[1] - +star) < 0.01, `${st.n} points, latitude ${st.lats.map((x) => x.toFixed(2)).join(' to ')}`);
   check('and it crosses the bearing at a dot', st.dots.length === 1 && Math.abs(st.dots[0][1] - +star) < 0.05, JSON.stringify(st.dots)); await p.close(); }
+
+// 9. the states are readable from the page
+{ const done = allDone(); done.kestrel = { chapter: 4, results: Array(4).fill(R(40, 'fix')) }; const p = await open(done, '#/case/hornbill', undefined, { level: 'operator' });
+  const body = () => p.evaluate(() => ({ ...document.body.dataset })); const st = () => p.evaluate(() => window.nightShift.state());
+  let b = await body(); check('while the call is being spoken the page says so', b.phase === 'play' && b.call === 'speaking' && b.clock === 'off', JSON.stringify(b));
+  await showAll(p); b = await body(); check('once heard, the call is heard and the clock is running', b.call === 'heard' && b.clock === 'running' && b.level === 'operator' && b.replay === 'no' && b.mode === 'mark', JSON.stringify(b));
+  await p.click('#ruler-btn'); check('measuring is a mode', (await body()).mode === 'measure'); await p.click('#ruler-btn');
+  let s = await st(); check('one read gives the whole state', s.story === 'kestrel' && s.chapter === 5 && s.secondsLeft > 200 && Array.isArray(s.plots) && s.marked === null, JSON.stringify(s).slice(0, 160));
+  await clickAt(p, [71.6, 15]); await p.waitForTimeout(300); await p.click('#send-btn'); await p.waitForTimeout(900); b = await body();
+  check('a result follows play, and the clock is off', b.phase === 'result' && b.clock === 'off', JSON.stringify(b));
+  await p.click('#back-btn'); await p.waitForTimeout(600); b = await body(); check('back on the board nothing is on the air', b.phase === 'board' && b.call === 'silent', JSON.stringify(b));
+  check('no state moved in a way the tables do not allow', !p.warns.length, p.warns[0] ?? ''); await p.close(); }
 
 await browser.close(); stop();
 console.log(fails.length ? `\n${fails.length} failed: ${fails.join('; ')}` : '\nall checks passed');

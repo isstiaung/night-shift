@@ -39,7 +39,10 @@ voices does: see [tools/voices/README.md](tools/voices/README.md)). To put it on
 | **The Coral Star** | Latha, mate of a survey boat out of Kochi | 3 | after Hornbill | Uses a position you fixed in Hornbill's story. |
 | **Himadri Drift** | Dr. Anand (Meera's brother) and Tsering, on Arctic ice | 3 | after Hornbill | The sextant. |
 | **The Numbers** | Shanta, on an atoll in the Lakshadweep Sea | 2 | after the two above | Gives you no numbers. They are in the other three cases. |
-| **Marigold** | Kabir, balloonist | 3 | after The Numbers | Shanta is now one of your stations. The noon sight. |
+| **Marigold** | Kabir, balloonist | 3 | after The Numbers | Shanta is now one of your stations. The noon shot. |
+| **The Pelican’s Bell** | Latha and Shanta | 3 | after The Numbers | A drift run backwards, and a logbook from 1987. No clock. |
+| **The Magpie** | a thief with a stolen lighthouse lens, and Rohan of the coast guard | 3 | after Marigold | The Pole Star. A caller who lies. An intercept: where she will be, not where she is. |
+| **Three Lights** | a yacht, a doctor’s seaplane and a freighter, on one night | 4 | after The Magpie | Three things to find, then the one place all three can reach. |
 | **The Watch** | a stranger every night | endless | after Hornbill | Generated signals that get harder. |
 
 The Coral Star and Himadri Drift are threaded: Himadri chapter 2 needs a time
@@ -49,6 +52,31 @@ so and points you to the right case.
 
 Every chapter after the first opens differently depending on how the previous one
 went.
+
+### Levels and routes
+
+Every case is written three ways, one per level, and along three routes.
+
+| | Apprentice | Operator | Veteran |
+| --- | --- | --- | --- |
+| Clues | The cleanest set, often with a spare line as a check | The standard set | Fewer and rougher: one station where there were two, speeds and times to work out, clocks on local time |
+| Numbers that matter | Lit up; a tap puts one into the right instrument | Plain | Plain |
+| Instruments | Arrive one at a time | Arrive one at a time | All of them from the first night |
+| Hints | Free | 30 km each | None |
+| Clock | None | Full | Seven tenths |
+| Notebook | Keeps lines a later case needs | Keeps them | You pin your own |
+| Allowed error | 1.75× | Standard | Half |
+
+Each level flies its own route, so a case played again at another level is a new puzzle with new
+numbers. A finished chapter played again moves the case on to its next route. A few places are shared
+between cases (the storm, the Coral Star adrift, the ice camp on its last day) and are fixed for the
+whole save, so one case can always lean on another. A new game picks one of three sets of those at
+random. A change of level takes effect from the next chapter.
+
+The Watch follows the level too: an apprentice stays with clean bearings and the sun and has battery
+for one spare question; a veteran starts on distances and static and has fewer spare questions to
+choose from. In Open water a shift has five callers for an apprentice, seven as standard and nine for
+a veteran.
 
 ## How to play
 
@@ -157,8 +185,7 @@ At the top of the board:
   left as radio chatter.
 - **Rank.** Volunteer to Lighthouse. Rises with every good fix, in cases, the
   Watch and shared signals alike.
-- **Level.** Apprentice allows 1.75× the standard error, Operator is standard,
-  Veteran allows half.
+- **Level.** Apprentice, operator or veteran: see *Levels and routes* above.
 - **Your window** and **why the night shift.** Your window is where your desk is,
   chosen by description; the last chapter of The Numbers asks you to find it. Your reason changes the
   opening narration and what one character knows about you.
@@ -251,7 +278,9 @@ src/geography.ts  names of seas, oceans and landmarks, and the lines of latitude
 src/borders.gen.ts  borders around India as India recognises them (generated)
 src/live.ts       Open water: the real-time shift (ships, storms, antenna, planes)
 src/land.gen.ts   a one-degree land/sea table, so a drifting ship is never put ashore
-tools/check/      a browser run-through of the whole game: node tools/check/play.mjs
+src/cases.ts      the built-in cases, each written for three levels and three routes
+tools/check/      play.mjs: a browser run-through of the whole game. clues.ts: proves every chapter can be
+                  solved from what is said in it, at every level and on every route
 src/guide.ts      the Guide: walkthrough, word meanings, unit converter
 src/sound.ts      radio sound: recorded voices, plus hiss and beeps synthesised with Web Audio
 src/voiceparts.ts how run-time lines (The Watch, player cases) break into recorded pieces

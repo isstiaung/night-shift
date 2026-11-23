@@ -27,6 +27,24 @@ Cases live in `buildUniverse()` in `src/story.ts`. Each case is an array of
 9. **Optionally add `recap`**: three one-line openings (`fix`, `near`, `lost`)
    chosen by how the previous chapter in the case went.
 
+## Three levels, three routes
+
+Write the operator's version first. Then:
+
+- **Apprentice:** the same clues, or one more clean line as a check (a second station, a total
+  already added up). Never a clue that needs an instrument the chapter has not taught yet.
+- **Veteran:** fewer or rougher. Take a station away and give a speed and a time instead; split a
+  distance into two legs; put a clock on local time. A veteran has every instrument, so any of them
+  can be needed. If the clues now leave two places, set `pick` to the words in the script that say
+  which, and make sure those words are true on every route.
+- **Routes:** give `own('story')(a, b, c)` three positions a few hundred kilometres apart. Anything
+  said about the place (a compass direction, "south of Madagascar", a distance) must be true for all
+  three, or be worked out from the position.
+- Put a `mark` on every number the player needs. Then run `npx tsx tools/check/clues.ts`: it will
+  tell you if a variant cannot be solved, is unfair at its level, or has a second answer.
+- Every distinct line is recorded. Three positions and three levels of one line is up to nine
+  recordings, so keep the varying part of a line short.
+
 ## A case
 
 Add `{ id, title, tagline, dates, unlockAfter, chapters, ending }` to the list

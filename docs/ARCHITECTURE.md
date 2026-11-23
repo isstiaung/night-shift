@@ -101,8 +101,22 @@ stations out and any spare sun event as alternatives, and shuffles. `openAsks()`
 the answer to the chapter's script, so pins and voices work as for any other line. What
 was asked and the seconds left are saved in `save.watch.ask`, keyed by night and attempt.
 
-## Levels and recaps
+## Levels, routes and recaps
 
+- `buildUniverse(persona, { level, route, turn })` in `src/cases.ts` writes every case for one level
+  on one route. Inside it, `L(apprentice, operator, veteran)` picks a line by level; `world(a, b, c)`
+  picks by `save.route` (places that cases share, so they hold for the whole save); `own(story)(a, b, c)`
+  picks by route + level + how many times the case has been played again (a case's own places).
+- A spoken line can carry `marks`: the numbers in it that belong on the desk, in machine-readable form.
+  They do three jobs. Apprentices see them lit up and can tap them into an instrument (`lit`,
+  `loadMark` in `main.ts`). The second hint is written from them (`working` in `cases.ts`), so it
+  cannot disagree with the script. And `tools/check/clues.ts` uses them to prove that each chapter,
+  at each level and on each route, can be solved from what is said: every true mark agrees with the
+  true position, a lie misses by a long way and does not make a second tidy answer, and nothing
+  else on the globe fits unless the chapter's `pick` says which to take.
+- `startChapter` rebuilds the cases for the current level and remembers it as `playLevel`; a change of
+  level takes effect from the next chapter. A result is saved with its level and with the true
+  position as it was (`Result.at`), because a case played again, or at another level, moves.
 - `gradeFix(chapter, guess, leniency)` scales the error thresholds by the
   player's level.
 - A chapter's optional `recap` holds three opening lines; `playScript()` shows
