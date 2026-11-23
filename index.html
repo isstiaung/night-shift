@@ -55,7 +55,9 @@
       rel="stylesheet"
     />
   </head>
-  <body data-phase="title" class="booting">
+  <body data-phase="title">
+    <!-- Until the game's script has run, the title's buttons are not wired up: say so (see .booting). Without script at all, nothing is dimmed. -->
+    <script>document.body.classList.add('booting')</script>
     <noscript>
       <div style="max-width: 40em; margin: 15vh auto; padding: 0 24px; font: 18px/1.6 Georgia, serif; color: #ece7db">
         <h1>The Night Shift</h1>

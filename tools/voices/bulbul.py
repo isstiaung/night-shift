@@ -93,13 +93,19 @@ def say_big(n: int) -> str:
     return " ".join(parts) + (f" and {say_int(low)}" if low else "")
 
 
+def say_year(m) -> str:
+    century, rest = int(m[1]), int(m[2])
+    if rest == 0: return "two thousand" if century == 20 else "nineteen hundred"
+    return f"{say_int(century)} {'oh ' + DIGITS[rest] if rest < 10 else say_int(rest)}"
+
+
 def spoken(text: str) -> str:
     """Numbers the way a radio operator reads them: bearings and times digit by digit."""
     each = lambda s: " ".join(DIGITS[int(c)] for c in s)
     text = re.sub(r"\b(\d\d):(\d\d)\b", lambda m: each(m[1] + m[2]), text)
     text = re.sub(r"\b(\d{1,2})\.(\d)\b", lambda m: f"{say_int(int(m[1]))} point {DIGITS[int(m[2])]}", text)
     # A year is said as two pairs: "nineteen eighty-seven".
-    text = re.sub(r"\b(19|20)(\d\d)\b(?! (?:kilometres|km)\b)", lambda m: f"{say_int(int(m[1]))} {('oh ' + DIGITS[int(m[2])]) if 0 < int(m[2]) < 10 else ('hundred' if m[2] == '00' else say_int(int(m[2])))}", text)
+    text = re.sub(r"\b(19|20)(\d\d)\b(?![-–]\d| (?:kilometres|km|metres|degrees|hours)\b)", say_year, text)
     # A distance or a speed is said as a number, not spelt out digit by digit: "four hundred and twenty kilometres".
     text = re.sub(r"\b(\d{2,4})(?= (?:kilometres|km)\b)", lambda m: say_big(int(m[1])), text)
     text = re.sub(r"\b\d{3}\b", lambda m: each(m[0]), text)

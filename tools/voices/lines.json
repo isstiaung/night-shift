@@ -1105,9 +1105,9 @@
   "text": "She has just told you how far north she is. She does not seem to know that she has."
  },
  {
-  "key": "d15ecc28",
+  "key": "b06f3125",
   "label": "NARRATOR",
-  "text": "Rohan plots it and whistles. \"Off the Horn of Africa and going north. I can have the ship across her path by tomorrow night.\" On the radio, the Magpie is singing."
+  "text": "Rohan plots it and whistles. \"Off the Horn of Africa and going north. I am a day behind her, but I am coming.\" On the radio, the Magpie is singing."
  },
  {
   "key": "25b06262",
@@ -1125,9 +1125,9 @@
   "text": "By morning the Magpie has landed somewhere to refuel. By evening she is bored, and back on the air."
  },
  {
-  "key": "d957db43",
+  "key": "8f69c655",
   "label": "SHANTA",
-  "text": "I have been listening to her all day. She tells exactly one lie in every call. Never none, never two. I think it is a rule she has made for herself."
+  "text": "I have been listening to her all day. Whenever she says where she is, exactly one thing in it is a lie. Never none, never two. I think it is a rule she has made for herself."
  },
  {
   "key": "848b0efe",
@@ -1135,9 +1135,9 @@
   "text": "Coast guard, I am sitting in a lagoon with my feet in the water and your lamp beside me. Shall I tell you where? I shall tell you three things."
  },
  {
-  "key": "682f040a",
+  "key": "9426883c",
   "label": "MAGPIE",
-  "text": "One. I flew 774 kilometres from where your clever friend had me last night."
+  "text": "One. I have flown 774 kilometres from where I was when I first called you last night."
  },
  {
   "key": "0eab45a8",
@@ -1160,9 +1160,9 @@
   "text": "Plot everything she said. The truth will agree with itself."
  },
  {
-  "key": "eff37ddf",
+  "key": "026a2158",
   "label": "NARRATOR",
-  "text": "The Magpie flew on through the night with the ship’s lights somewhere behind her, and did not sound worried."
+  "text": "The Magpie flew on through the night with the coast guard a long way behind her, and did not sound worried."
  },
  {
   "key": "2059e9c7",
@@ -1245,9 +1245,9 @@
   "text": "A bad night starts quietly. A small voice, a long way out in the Bay of Bengal."
  },
  {
-  "key": "fd4c441b",
+  "key": "5cab1c6d",
   "label": "TERN",
-  "text": "This is the yacht Tern, two aboard, out of the Andamans for Chennai. My name is Ishaan. My sister Diya has a pain low on her right side and a fever, and it is getting worse by the hour. We lost the antenna at the top of the mast last week, and the GPS went with it. We need a doctor, and I cannot tell one where to come."
+  "text": "This is the yacht Tern, two aboard, out of the Andamans for Chennai. My name is Ishaan. My sister Diya has a pain low on her right side and a fever, and it is getting worse by the hour. We lost the top of the mast in a squall last week, and the GPS antenna went with it. We need a doctor, and I cannot tell one where to come."
  },
  {
   "key": "eb55f66a",
@@ -1285,9 +1285,9 @@
   "text": "You have the Tern, roughly. Roughly will not do for long. Now Diya needs a doctor."
  },
  {
-  "key": "7777acd2",
+  "key": "8d05a384",
   "label": "NARRATOR",
-  "text": "That is not where the Tern is. A fishing boat that passed her at dusk says so, and gives Anjali a better position. There is no time to feel bad about it."
+  "text": "That is not where the Tern is. An airliner high overhead hears her too, and its bearing gives Anjali a better position. There is no time to feel bad about it."
  },
  {
   "key": "d97105be",
@@ -1315,9 +1315,9 @@
   "text": "Near enough that the pilot stops arguing with his compass and starts arguing with you."
  },
  {
-  "key": "824ab54b",
+  "key": "45616df0",
   "label": "NARRATOR",
-  "text": "\"That would put us over Sri Lanka,\" the doctor says. \"The pilot may not trust his compass, but he is sure he has not turned that far south.\""
+  "text": "The doctor passes your position forward. There is a pause. \"He says no,\" she reports. \"He does not trust his compass, but he trusts that even less.\""
  },
  {
   "key": "791dac66",
@@ -1385,9 +1385,9 @@
   "text": "Three rings. Find where they meet."
  },
  {
-  "key": "cbc759a6",
+  "key": "787f69e1",
   "label": "NARRATOR",
-  "text": "The seaplane is already down and waiting, lights on, when the Banyan stops her engines in a patch of sea with nothing to recommend it. Twenty minutes later a yacht motors out of the dark. Diya is on the table before the hour is up."
+  "text": "The seaplane is already down and waiting, lights on, when the Banyan stops her engines in a patch of sea with nothing to recommend it. Twenty minutes later a yacht motors out of the dark. Diya is on the table inside the doctor’s five hours, with minutes to spare."
  },
  {
   "key": "cedebc5b",
@@ -1425,14 +1425,14 @@
   "text": "The Pelican was the mail boat for the islands. She struck a reef on the fourth of June, 1987, and went down in the night. All eleven aboard got off. I know, because I took the call. The charts of those reefs were kilometres out in those days, and they searched the wrong one. Nobody ever found the wreck. Her bell is still on it."
  },
  {
-  "key": "3ab4f202",
+  "key": "7ff67fe3",
   "label": "CORAL STAR",
-  "text": "I have marked where we found it. Now, currents are my trade. The storm’s own currents died within the week. What is left is the slow, steady one underneath."
+  "text": "I have marked where we found it. Now, currents are my trade."
  },
  {
-  "key": "f15782e2",
+  "key": "ca407127",
   "label": "CORAL STAR",
-  "text": "That cyclone in June is what tore it loose, forty-one days ago. Since then the current here has run towards 150 degrees, south-east, steadily, at half a kilometre an hour."
+  "text": "That cyclone in June is what tore it loose, forty-one days ago. The storm stirred only the surface. Underneath, the current here has run towards 150 degrees, south-east, at a steady half a kilometre an hour the whole time."
  },
  {
   "key": "ba3547db",
@@ -1540,9 +1540,9 @@
   "text": "Divers from the Coral Star go down on your mark when the tide is still and find her in twenty metres, upright, with coral growing through the wheelhouse. The bell comes up on the second dive."
  },
  {
-  "key": "e66caa72",
+  "key": "4f0f6f0e",
   "label": "NARRATOR",
-  "text": "The divers search around your mark for a week before one of them sees a boiler through the coral. The bell takes two more days."
+  "text": "The divers search around your mark for a week before one of them sees an engine block through the coral. The bell takes two more days."
  },
  {
   "key": "9cd3bc27",
@@ -1720,9 +1720,9 @@
   "text": "Cape Town. We have your seaplane. Bearing 044."
  },
  {
-  "key": "f6aab204",
+  "key": "95075dd2",
   "label": "MAGPIE",
-  "text": "One. I flew 2268 kilometres from where your clever friend had me last night."
+  "text": "One. I have flown 2268 kilometres from where I was when I first called you last night."
  },
  {
   "key": "79dfc67d",
@@ -1885,9 +1885,9 @@
   "text": "I do not even need your satellites. The Pole Star is sitting 5 degrees above the sea, ahead of my left wing, and that is all the navigation a person needs."
  },
  {
-  "key": "0c7e1672",
+  "key": "d622dcbc",
   "label": "MAGPIE",
-  "text": "One. I flew 1964 kilometres from where your clever friend had me last night."
+  "text": "One. I have flown 1964 kilometres from where I was when I first called you last night."
  },
  {
   "key": "b63ba622",
@@ -2255,9 +2255,9 @@
   "text": "The pilot says we have fuel for one more hour at 230 kilometres an hour, and not a minute over."
  },
  {
-  "key": "8272c293",
+  "key": "580962f2",
   "label": "CORAL STAR",
-  "text": "That cyclone in June is what tore it loose, forty-one days ago. Since then the current here has run towards 150 degrees, south-east. For the first twenty-one days at six tenths of a kilometre an hour, and for the twenty since at four tenths."
+  "text": "That cyclone in June is what tore it loose, forty-one days ago. The storm stirred only the surface. Underneath, the current here has run towards 150 degrees, south-east, the whole time. For the first twenty-one days at six tenths of a kilometre an hour, and for the twenty since at four tenths."
  },
  {
   "key": "d14d143d",

@@ -5434,15 +5434,6 @@
    "text": "She has just told you how far north she is. She does not seem to know that she has.",
    "heard": "She has just told you how far north she is. She does not seem to know that she has."
   },
-  "d15ecc28": {
-   "label": "NARRATOR",
-   "voice": "shubh_en_narration_gentle",
-   "model": "bulbul:v4-flash",
-   "score": 1.0,
-   "seconds": 11.59,
-   "text": "Rohan plots it and whistles. \"Off the Horn of Africa and going north. I can have the ship across her path by tomorrow night.\" On the radio, the Magpie is singing.",
-   "heard": "Rohan plots it and whistles off the horn of Africa and going north. I can have the ship across her path by tomorrow night. On the radio, the magpie is singing."
-  },
   "25b06262": {
    "label": "NARRATOR",
    "voice": "shubh_en_narration_gentle",
@@ -5470,15 +5461,6 @@
    "text": "By morning the Magpie has landed somewhere to refuel. By evening she is bored, and back on the air.",
    "heard": "By morning, the makbai has landed somewhere to refuel. By evening, she is bored and back on the air."
   },
-  "d957db43": {
-   "label": "SHANTA",
-   "voice": "zarina_en_conversation",
-   "model": "bulbul:v4-flash",
-   "score": 1.0,
-   "seconds": 8.58,
-   "text": "I have been listening to her all day. She tells exactly one lie in every call. Never none, never two. I think it is a rule she has made for herself.",
-   "heard": "I have been listening to her all day. She tells exactly one lie in every call, never none, never two. I think it is a rule she has made for herself."
-  },
   "848b0efe": {
    "label": "MAGPIE",
    "voice": "ritu_en_reels",
@@ -5487,15 +5469,6 @@
    "seconds": 8.13,
    "text": "Coast guard, I am sitting in a lagoon with my feet in the water and your lamp beside me. Shall I tell you where? I shall tell you three things.",
    "heard": "Coast Guard, I am sitting in a lagoon with my feet in the water and your lamp beside me. Shall I tell you where? I shall tell you three things."
-  },
-  "682f040a": {
-   "label": "MAGPIE",
-   "voice": "ritu_en_reels",
-   "model": "bulbul:v4-flash",
-   "score": 1.0,
-   "seconds": 5.89,
-   "text": "One. I flew 774 kilometres from where your clever friend had me last night.",
-   "heard": "1. I flew 774 km from where your clever friend had me last night."
   },
   "0eab45a8": {
    "label": "MAGPIE",
@@ -5523,15 +5496,6 @@
    "seconds": 4.41,
    "text": "Plot everything she said. The truth will agree with itself.",
    "heard": "plot everything she said. The truths will agree with itself."
-  },
-  "eff37ddf": {
-   "label": "NARRATOR",
-   "voice": "shubh_en_narration_gentle",
-   "model": "bulbul:v4-flash",
-   "score": 1.0,
-   "seconds": 5.96,
-   "text": "The Magpie flew on through the night with the ship’s lights somewhere behind her, and did not sound worried.",
-   "heard": "The magpie flew on through the night with the ship's lights somewhere behind her and did not sound worried."
   },
   "2059e9c7": {
    "label": "NARRATOR",
@@ -5740,15 +5704,6 @@
    "text": "You have the Tern, roughly. Roughly will not do for long. Now Diya needs a doctor.",
    "heard": "You have the turn, roughly. Roughly will not do for long. Now Diya needs a doctor."
   },
-  "7777acd2": {
-   "label": "NARRATOR",
-   "voice": "shubh_en_narration_gentle",
-   "model": "bulbul:v4-flash",
-   "score": 0.992,
-   "seconds": 10.07,
-   "text": "That is not where the Tern is. A fishing boat that passed her at dusk says so, and gives Anjali a better position. There is no time to feel bad about it.",
-   "heard": "That is not where the turn is, a fishing boat that passed her at dusk says so and gives Anjali a better position. There is no time to feel bad about it."
-  },
   "d97105be": {
    "label": "NARRATOR",
    "voice": "shubh_en_narration_gentle",
@@ -5793,15 +5748,6 @@
    "seconds": 5.98,
    "text": "Near enough that the pilot stops arguing with his compass and starts arguing with you.",
    "heard": "near enough that the pilot stops arguing with his compass and starts arguing with you."
-  },
-  "824ab54b": {
-   "label": "NARRATOR",
-   "voice": "shubh_en_narration_gentle",
-   "model": "bulbul:v4-flash",
-   "score": 1.0,
-   "seconds": 10.09,
-   "text": "\"That would put us over Sri Lanka,\" the doctor says. \"The pilot may not trust his compass, but he is sure he has not turned that far south.\"",
-   "heard": "That would put us over Sri Lanka,\" the doctor says. The pilot may not trust his compass, but he is sure he has not turned that far south."
   },
   "791dac66": {
    "label": "NARRATOR",
@@ -5893,15 +5839,6 @@
    "text": "Three rings. Find where they meet.",
    "heard": "Three rings, find where they meet."
   },
-  "cbc759a6": {
-   "label": "NARRATOR",
-   "voice": "shubh_en_narration_gentle",
-   "model": "bulbul:v4-flash",
-   "score": 0.966,
-   "seconds": 15.36,
-   "text": "The seaplane is already down and waiting, lights on, when the Banyan stops her engines in a patch of sea with nothing to recommend it. Twenty minutes later a yacht motors out of the dark. Diya is on the table before the hour is up.",
-   "heard": "The sea plane is already down and waiting. Lights on, when the banyan stops our engines in a patch of sea, with nothing to recommend it. Twenty minutes later, a yacht motors out of the dark, the eye is on the table, before the hour is up."
-  },
   "cedebc5b": {
    "label": "NARRATOR",
    "voice": "shubh_en_narration_gentle",
@@ -5964,24 +5901,6 @@
    "seconds": 26.5,
    "text": "The Pelican was the mail boat for the islands. She struck a reef on the fourth of June, 1987, and went down in the night. All eleven aboard got off. I know, because I took the call. The charts of those reefs were kilometres out in those days, and they searched the wrong one. Nobody ever found the wreck. Her bell is still on it.",
    "heard": "The pelican was the mail boat for the islands. She struck a reef on the 4th of June, 1987, and went down in the night. All 11 aboard got off. I know because I took the call. The charts of those reefs were kilometers out in those days, and they searched the wrong one. Nobody ever found the wreck. Her bell is still on it."
-  },
-  "3ab4f202": {
-   "label": "CORAL STAR",
-   "voice": "sanchita_en_insurance",
-   "model": "bulbul:v4-flash",
-   "score": 1.0,
-   "seconds": 10.78,
-   "text": "I have marked where we found it. Now, currents are my trade. The storm’s own currents died within the week. What is left is the slow, steady one underneath.",
-   "heard": "I have marked where we found it. Now currents are my trade, the storms own currents died within the week. What is left is the slow steady one underneath."
-  },
-  "f15782e2": {
-   "label": "CORAL STAR",
-   "voice": "sanchita_en_insurance",
-   "model": "bulbul:v4-flash",
-   "score": 0.992,
-   "seconds": 11.83,
-   "text": "That cyclone in June is what tore it loose, forty-one days ago. Since then the current here has run towards 150 degrees, south-east, steadily, at half a kilometre an hour.",
-   "heard": "that cyclone in June is what tore it loose 41 days ago. Since then, the current here has run towards 150 degrees southeast steadily at half a kilometer an hour."
   },
   "ba3547db": {
    "label": "YOU~a",
@@ -6172,15 +6091,6 @@
    "text": "Divers from the Coral Star go down on your mark when the tide is still and find her in twenty metres, upright, with coral growing through the wheelhouse. The bell comes up on the second dive.",
    "heard": "Divers from the coral star go down, on your mark, when the tide is still and find her in 20 meters, upright, with coral growing through the wheelhouse. The bell comes up on the second dive."
   },
-  "e66caa72": {
-   "label": "NARRATOR",
-   "voice": "shubh_en_narration_gentle",
-   "model": "bulbul:v4-flash",
-   "score": 0.974,
-   "seconds": 7.63,
-   "text": "The divers search around your mark for a week before one of them sees a boiler through the coral. The bell takes two more days.",
-   "heard": "A diverse search around your mark for a week before one of them sees a boiler through the coral. The bell takes two more days."
-  },
   "9cd3bc27": {
    "label": "NARRATOR",
    "voice": "shubh_en_narration_gentle",
@@ -6333,15 +6243,6 @@
    "seconds": 9.29,
    "text": "I do not even need your satellites. The Pole Star is sitting 8 degrees above the sea, ahead of my left wing, and that is all the navigation a person needs.",
    "heard": "I do not even need your satellites, the pole star is sitting 8 degrees above the sea ahead of my left wing and that is all the navigation a person needs."
-  },
-  "f6aab204": {
-   "label": "MAGPIE",
-   "voice": "ritu_en_reels",
-   "model": "bulbul:v4-flash",
-   "score": 1.0,
-   "seconds": 6.41,
-   "text": "One. I flew 2268 kilometres from where your clever friend had me last night.",
-   "heard": "1. I flew 2,268 km from where your clever friend had me last night."
   },
   "79dfc67d": {
    "label": "MAGPIE",
@@ -6549,15 +6450,6 @@
    "seconds": 9.8,
    "text": "I do not even need your satellites. The Pole Star is sitting 5 degrees above the sea, ahead of my left wing, and that is all the navigation a person needs.",
    "heard": "I do not even need your satellites. The pole star is sitting 5 degrees above the sea, ahead of my left wing. And that is all the navigational person needs."
-  },
-  "0c7e1672": {
-   "label": "MAGPIE",
-   "voice": "ritu_en_reels",
-   "model": "bulbul:v4-flash",
-   "score": 0.966,
-   "seconds": 7.03,
-   "text": "One. I flew 1964 kilometres from where your clever friend had me last night.",
-   "heard": "1. I view 1,964 km from where your clever friend had me last night."
   },
   "b63ba622": {
    "label": "MAGPIE",
@@ -7080,15 +6972,6 @@
    "seconds": 8.08,
    "text": "The pilot says we have fuel for one more hour at 230 kilometres an hour, and not a minute over.",
    "heard": "The pilot says we have fuel for one more hour at 230 km an hour and not a minute over."
-  },
-  "8272c293": {
-   "label": "CORAL STAR",
-   "voice": "sanchita_en_insurance",
-   "model": "bulbul:v4-flash",
-   "score": 0.973,
-   "seconds": 19.12,
-   "text": "That cyclone in June is what tore it loose, forty-one days ago. Since then the current here has run towards 150 degrees, south-east. For the first twenty-one days at six tenths of a kilometre an hour, and for the twenty since at four tenths.",
-   "heard": "That cyclone in June is what tore it loose 41 days ago. Since then, the current here has run towards 150 degrees SE. For the first 21 days at 6 tenths of a kilometre an hour and for the 20th since at 4 tenths"
   },
   "d14d143d": {
    "label": "SHANTA",
@@ -8368,14 +8251,131 @@
    "text": "The doctor wants Diya on a table within five hours. That gives us 140 kilometres of sailing.",
    "heard": "The doctor wants DIA on a table within 5 hours. That gives us 140 kilometers of sailing."
   },
-  "fd4c441b": {
+  "b06f3125": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 0.982,
+   "seconds": 10.19,
+   "text": "Rohan plots it and whistles. \"Off the Horn of Africa and going north. I am a day behind her, but I am coming.\" On the radio, the Magpie is singing.",
+   "heard": "Rohan plots it and whistles, off the horn of a free car and going north. I am a day behind her, but I am coming. On the radio, the magpie is singing."
+  },
+  "8f69c655": {
+   "label": "SHANTA",
+   "voice": "zarina_en_conversation",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 12.58,
+   "text": "I have been listening to her all day. Whenever she says where she is, exactly one thing in it is a lie. Never none, never two. I think it is a rule she has made for herself.",
+   "heard": "I have been listening to her all day, whenever she says where she is, exactly one thing in it is a lie, never none, never two, I think it is a rule she has made for herself."
+  },
+  "9426883c": {
+   "label": "MAGPIE",
+   "voice": "ritu_en_reels",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 6.43,
+   "text": "One. I have flown 774 kilometres from where I was when I first called you last night.",
+   "heard": "1. I have flown 774 km from where I was when I first called you last night."
+  },
+  "026a2158": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 0.982,
+   "seconds": 7.06,
+   "text": "The Magpie flew on through the night with the coast guard a long way behind her, and did not sound worried.",
+   "heard": "The magpie flew on through the night with the coast card a long way behind her and did not sound worried."
+  },
+  "8d05a384": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 0.992,
+   "seconds": 11.38,
+   "text": "That is not where the Tern is. An airliner high overhead hears her too, and its bearing gives Anjali a better position. There is no time to feel bad about it.",
+   "heard": "That is not where the turn is. An airliner high overhead hears her too and its bearing gives Anjali a better position. There is no time to feel bad about it."
+  },
+  "45616df0": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 9.74,
+   "text": "The doctor passes your position forward. There is a pause. \"He says no,\" she reports. \"He does not trust his compass, but he trusts that even less.\"",
+   "heard": "The doctor passes your position forward, there is a pause, he says no, she reports, he does not trust his compass, but he trusts that even less."
+  },
+  "787f69e1": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 0.975,
+   "seconds": 17.29,
+   "text": "The seaplane is already down and waiting, lights on, when the Banyan stops her engines in a patch of sea with nothing to recommend it. Twenty minutes later a yacht motors out of the dark. Diya is on the table inside the doctor’s five hours, with minutes to spare.",
+   "heard": "The seaplane is already down and waiting, lights on, when the banyan stops her engines in a patch of sea with nothing to recommend it. Twenty minutes later, a yacht motors out of the dark, the eye is on the table inside, the doctor's five hours with minutes to spare."
+  },
+  "7ff67fe3": {
+   "label": "CORAL STAR",
+   "voice": "sanchita_en_insurance",
+   "model": "bulbul:v4-flash",
+   "score": 0.967,
+   "seconds": 3.31,
+   "text": "I have marked where we found it. Now, currents are my trade.",
+   "heard": "I have marked where we found it. Now, current saw my trade."
+  },
+  "ca407127": {
+   "label": "CORAL STAR",
+   "voice": "sanchita_en_insurance",
+   "model": "bulbul:v4-flash",
+   "score": 0.979,
+   "seconds": 15.57,
+   "text": "That cyclone in June is what tore it loose, forty-one days ago. The storm stirred only the surface. Underneath, the current here has run towards 150 degrees, south-east, at a steady half a kilometre an hour the whole time.",
+   "heard": "That cyclone in June is what tore it loose 41 days ago. The storm stirred only the surface. Underneath, the current here has run towards 150 degrees SE at a steady half a kilometre an hour the whole time."
+  },
+  "4f0f6f0e": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 0.99,
+   "seconds": 8.61,
+   "text": "The divers search around your mark for a week before one of them sees an engine block through the coral. The bell takes two more days.",
+   "heard": "The divers search around your mark for a week before one of them sees an engine blocked through the coral. The bell takes two more days."
+  },
+  "95075dd2": {
+   "label": "MAGPIE",
+   "voice": "ritu_en_reels",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 6.97,
+   "text": "One. I have flown 2268 kilometres from where I was when I first called you last night.",
+   "heard": "1. I have flown 2,268 km from where I was when I first called you last night."
+  },
+  "d622dcbc": {
+   "label": "MAGPIE",
+   "voice": "ritu_en_reels",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 6.7,
+   "text": "One. I have flown 1964 kilometres from where I was when I first called you last night.",
+   "heard": "1. I have flown 1,964 km from where I was when I first called you last night."
+  },
+  "580962f2": {
+   "label": "CORAL STAR",
+   "voice": "sanchita_en_insurance",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 21.39,
+   "text": "That cyclone in June is what tore it loose, forty-one days ago. The storm stirred only the surface. Underneath, the current here has run towards 150 degrees, south-east, the whole time. For the first twenty-one days at six tenths of a kilometre an hour, and for the twenty since at four tenths.",
+   "heard": "that cyclone in June is what tore it loose 41 days ago. The storm stirred only the surface. Underneath, the current here has run towards 150 degrees South East the whole time. For the first 21 days at 6 tenths of a kilometre an hour and for the 20 since at 4 tenths."
+  },
+  "5cab1c6d": {
    "label": "TERN",
    "voice": "bUTE2M5LdnqaUCd5tJB3",
    "model": "eleven_v4",
-   "score": 0.996,
-   "seconds": 16.54,
-   "text": "This is the yacht Tern, two aboard, out of the Andamans for Chennai. My name is Ishaan. My sister Diya has a pain low on her right side and a fever, and it is getting worse by the hour. We lost the antenna at the top of the mast last week, and the GPS went with it. We need a doctor, and I cannot tell one where to come.",
-   "heard": "This is the yacht turn, two aboard, out of the andamans for Chennai. My name is Ishaan. My sister Diya has a pain low on her right side and a fever and it is getting worse by the hour. We lost the antenna at the top of the mast last week and the GPS went with it. We need a doctor and I cannot tell one where to come."
+   "score": 0.994,
+   "seconds": 16.38,
+   "text": "This is the yacht Tern, two aboard, out of the Andamans for Chennai. My name is Ishaan. My sister Diya has a pain low on her right side and a fever, and it is getting worse by the hour. We lost the top of the mast in a squall last week, and the GPS antenna went with it. We need a doctor, and I cannot tell one where to come.",
+   "heard": "This is the yacht turn, two aboard, out of the andamans for Chennai. My name is Ishaan. My sister Dia has a pain low on her right side and a fever, and it is getting worse by the hour. We lost the top of the mast in a squall last week and the GPS antenna went with it. We need a doctor and I cannot tell one where to come."
   }
  }
 }

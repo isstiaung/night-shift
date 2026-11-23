@@ -60,12 +60,15 @@ const phaseM = machine<Phase>(
     document.querySelector('#log')?.toggleAttribute('inert', !story);
     document.querySelector('#desk')?.toggleAttribute('inert', !story);
     document.querySelector('#compose')?.toggleAttribute('inert', p !== 'compose');
+    // Off the logbook, nothing is on the air and the map is back to marking.
+    if (!story) {
+      call.to('silent');
+      mode.to('mark');
+    }
   },
 );
 const phase = () => phaseM.is;
 const setPhase = (p: Phase) => phaseM.to(p);
-// The page is alive: the buttons on the title work from here on (see .booting in the stylesheet).
-document.body.classList.remove('booting');
 // The title is where it starts, and the panels behind it are out of reach.
 for (const id of ['#log', '#desk', '#compose']) document.querySelector(id)?.toggleAttribute('inert', true);
 /** The call on the air: nothing yet, being spoken a line at a time, or heard to the end. */
@@ -200,6 +203,10 @@ function loadSave(): Save {
     if (s && s.v === 2 && s.stories) {
       const f = freshSave();
       // A save from before there were routes is on the first one, where its chapters still are.
+      // Unfinished-chapter state from before it was kept per chapter.
+      const was = (s as { sit?: { key: string; hints: number; secs?: number } }).sit;
+      if (was?.key) (s.sits ??= {})[was.key] = { hints: was.hints, ...(was.secs !== undefined ? { secs: was.secs } : {}) };
+      delete (s as { sit?: unknown }).sit;
       return migrate({ ...f, ...s, rev: s.rev, route: s.route ?? 0, profile: { ...f.profile, ...s.profile }, watch: { ...f.watch, ...s.watch } });
     }
     // Carry over progress from the single-story version.
@@ -250,6 +257,7 @@ window.addEventListener('storage', (e) => {
   if (phase() === 'title' || phase() === 'board') {
     save = other;
     rebuildUniverse();
+    renderNotebook();
     if (phase() === 'board') showBoard();
     return;
   }
@@ -465,7 +473,7 @@ async function openSaveLink() {
 $('#save-link-btn').addEventListener('click', async () => {
   // The night's unfinished questions and the tab bookkeeping are not worth carrying.
   const { ask: _ask, ...watch } = save.watch;
-  const code = await packSave({ ...save, watch });
+  const code = await packSave({ ...save, watch, sits: undefined });
   copyText(`${location.origin}${location.pathname}#save=${code}`, $('#save-link-btn'), 'Copy my save link', 'Copied. Open it on the other device');
 });
 
@@ -1532,6 +1540,8 @@ sendBtn.addEventListener('click', () => {
     p.turn = (p.turn ?? 0) + 1;
     replayOf = '';
     replay.to('spent');
+    // The case has moved on: what was left unfinished on its old route can never be come back to.
+    for (const k of Object.keys(save.sits ?? {})) if (k.startsWith(`${story.id}:`)) delete save.sits![k];
   }
   p.chapter = Math.max(p.chapter, chapter.n);
   persist();
@@ -1728,7 +1738,7 @@ function renderNotebook() {
     ? save.pins
         .map(
           (p, i) => `<li><span class="nb-src">${esc(p.src)}${p.label ? ` · ${esc(p.label)}` : ''}</span>${esc(p.text)}
-            <button data-unpin="${i}" aria-label="Unpin">×</button></li>`,
+            <button data-unpin="${i}" data-key="${esc(p.key)}" aria-label="Unpin">×</button></li>`,
         )
         .join('')
     : '<li class="nb-empty">Nothing pinned. Use the “pin” button on any radio message.</li>';
@@ -1785,8 +1795,11 @@ nbNotes.addEventListener('input', () => {
   persist();
 });
 $('#nb-pins').addEventListener('click', (e) => {
-  const at = (e.target as HTMLElement).closest<HTMLElement>('[data-unpin]')?.dataset.unpin;
+  const x = (e.target as HTMLElement).closest<HTMLElement>('[data-unpin]');
+  const at = x?.dataset.unpin;
   if (at === undefined) return;
+  // Another tab may have changed the list since this one was drawn.
+  if (save.pins[Number(at)]?.key !== x!.dataset.key) return renderNotebook();
   const [gone] = save.pins.splice(Number(at), 1);
   persist();
   renderNotebook();
@@ -2129,6 +2142,9 @@ renderNotebook();
 // A link straight into a screen waits for the map to be ready; until then the title shows.
 if (/^#\//.test(location.hash)) void view.ready.then(navigate);
 else navigate();
+
+// Everything is wired up: the buttons on the title work from here on (see .booting in the stylesheet).
+document.body.classList.remove('booting');
 
 // ------------------------------------------------------------------ for tests and agents
 /**

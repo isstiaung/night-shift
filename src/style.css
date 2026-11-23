@@ -2566,7 +2566,7 @@ button.term:focus-visible {
 .boot-note {
   /* Kept in the layout either way, so nothing jumps when it goes. */
   visibility: hidden;
-  margin: 14px 0 0;
+  margin: 14px 0 -8px;
   font: 500 12px var(--mono);
   letter-spacing: 0.08em;
   color: var(--ink-3);
@@ -2601,6 +2601,10 @@ button.term:focus-visible {
   }
   body:is([data-phase='board'], [data-phase='ending']) .nb-toggle {
     z-index: 3;
+  }
+  /* Room under the ending's last row, so the shelf does not sit on its buttons. */
+  .ending {
+    padding-bottom: calc(84px + env(safe-area-inset-bottom));
   }
 }
 /* Fingers, not cursors: nothing to press that is smaller than a fingertip. */
