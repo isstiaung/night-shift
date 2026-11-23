@@ -66,7 +66,7 @@ for (const level of LEVELS)
           for (const ch of story.chapters) {
             seen++;
             const id = `${story.id} ${ch.n} [${level}, route ${route}, turn ${turn}${home === HOMES[0].id ? '' : `, ${home}`}]`;
-            const marks = ch.script.flatMap((l) => (l.marks ?? []).map((m) => ({ m, text: l.text })));
+            const marks = ch.script.flatMap((l) => (l.marks ?? []).map((m) => ({ m, text: l.text, who: l.label })));
             for (const { m, text } of marks) if (m.show && !text.includes(m.show)) fail(`${id}: "${m.show}" is not in the line it marks`);
             if (!ch.hints || ch.hints.length !== 2) fail(`${id}: needs two hints`);
             const truths = marks.filter((x) => !x.m.lie).map((x) => x.m);
@@ -128,6 +128,29 @@ for (const level of LEVELS)
                     if (distanceKm(q, ch.truth) > ch.grade[1] && worst(q) < 12) other = q;
                   }
               }
+            // A liar's chapter: believing the lie and doubting one true thing instead must not also make a tidy answer.
+            if (lies.length) {
+              // Only the liar's own statements are in doubt: the stations are honest.
+              const liar = marks.find((x) => x.m.lie)!.who;
+              const all = [...truths, ...lies].map((m) => miss(ch, m, true));
+              let fake: LngLat | null = null;
+              for (let drop = 0; drop < truths.length && !fake; drop++) {
+                if (marks.find((x) => x.m === truths[drop])!.who !== liar) continue;
+                const rest = all.filter((_, i) => i !== drop);
+                const w = (q: LngLat) => Math.max(...rest.map((t) => t(q)));
+                for (let lat = -60; lat <= 70 && !fake; lat += 1.5)
+                  for (let lng = -180; lng < 180 && !fake; lng += 1.5) {
+                    const c: LngLat = [lng, lat];
+                    if (w(c) > 220) continue;
+                    for (let n = -120; n <= 120 && !fake; n += 15)
+                      for (let e = -120; e <= 120 && !fake; e += 15) {
+                        const q = destination(destination(c, 0, n), 90, e);
+                        if (distanceKm(q, ch.truth) > ch.grade[0] && w(q) < 70) fake = q;
+                      }
+                  }
+              }
+              if (fake) fail(`${id}: the lie and all but one of the true clues also agree, near (${fake[0].toFixed(1)}, ${fake[1].toFixed(1)})`);
+            }
             if (other && !ch.pick) fail(`${id}: a second place fits (${other[0].toFixed(1)}, ${other[1].toFixed(1)}) and nothing says which`);
             if (other && ch.pick) notes.add(`${story.id} ${ch.n} [${level}]: two places fit; the chapter says "${ch.pick}"`);
           }

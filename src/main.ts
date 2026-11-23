@@ -63,6 +63,9 @@ interface Result {
   grade: Grade;
   /** The level it was played at. */
   level?: Level;
+  /** Where they really were, and what the fix is called: a case played again or at another level moves its places. */
+  at?: LngLat;
+  name?: string;
 }
 interface Progress {
   /** Index of the next chapter to play; equals chapters.length when the case is closed. */
@@ -83,6 +86,8 @@ interface Save {
   rev?: number;
   /** Which of the three worlds this save is in: fixes the places the cases share. */
   route?: number;
+  /** The chapter last left unfinished: hints taken and seconds left on its clock. */
+  sit?: { key: string; hints: number; secs?: number };
   stories: Record<string, Progress>;
   notes: string;
   pins: Pin[];
@@ -112,6 +117,8 @@ const KEY = 'night-shift:v2';
 const OLD_KEY = 'dead-reckoning:v1';
 /** The built-in cases, written for this player's persona. */
 let base: Story[] = [];
+/** The case a chapter of which is being played again, if any. */
+let replayOf = '';
 /** Built-in cases plus any shared signals. Rebuilt whenever the persona or signal list changes. */
 let universe: Story[] = [];
 const storyById = (id: string) => universe.find((s) => s.id === id)!;
@@ -123,7 +130,8 @@ function signalId(code: string): string {
   return `sig-${h.toString(36)}`;
 }
 function rebuildUniverse() {
-  base = buildUniverse({ home: save.profile.home, why: save.profile.why }, { level: save.profile.level, route: save.route ?? 0, turn: (id) => save.stories[id]?.turn ?? 0 });
+  // A case being played again is one turn on from where it was left. The turn is only saved once the replay is transmitted.
+  base = buildUniverse({ home: save.profile.home, why: save.profile.why }, { level: save.profile.level, route: save.route ?? 0, turn: (id) => (save.stories[id]?.turn ?? 0) + (replayOf === id ? 1 : 0) });
   const extra: Story[] = [];
   for (const code of save.signals) {
     const sig = decodeSignal(code);
@@ -197,8 +205,7 @@ function keepNotes() {
       if (save.profile.level === 'veteran') return;
       c.script.forEach((l, i) => {
         const key = `${s.id}:${c.n}:${i}`;
-        if (!l.keep || save.pins.some((p) => p.key === key && p.text === l.text)) return;
-        save.pins = save.pins.filter((p) => p.key !== key);
+        if (!l.keep || save.pins.some((p) => p.key.startsWith(`${s.id}:${c.n}:`) && p.text === l.text)) return;
         save.pins.push({ key, src: `${s.title} · ch ${c.n}`, label: l.label ?? '', text: l.text });
         added = true;
       });
@@ -354,13 +361,14 @@ function cleanSave(raw: unknown): Save | null {
   const list = (v: unknown, max: number) => (Array.isArray(v) ? v.slice(0, max) : []);
   const codes = (v: unknown) => list(v, 60).filter((x): x is string => typeof x === 'string' && x.length < 6000 && /^[\w-]+$/.test(x));
   const f = freshSave();
+  const okPos = (v: unknown): v is LngLat => Array.isArray(v) && v.length === 2 && v.every((n) => typeof n === 'number' && Number.isFinite(n) && Math.abs(n) <= 180);
   const stories: Save['stories'] = {};
   for (const [id, p] of Object.entries(o.stories as Record<string, { chapter?: unknown; results?: unknown }>).slice(0, 80)) {
     if (!/^[\w-]{1,48}$/.test(id) || !p || typeof p !== 'object') continue;
     const results = list(p.results, 24).map((r) => {
       const x = r as { km?: unknown; grade?: unknown } | null;
       return x && typeof x.km === 'number' && Number.isFinite(x.km) && x.km >= 0 && ['fix', 'near', 'lost'].includes(x.grade as string)
-        ? ({ km: x.km, grade: x.grade, ...(LEVELS.includes((x as { level?: Level }).level as Level) ? { level: (x as { level?: Level }).level } : {}) } as Result)
+        ? ({ km: x.km, grade: x.grade, ...(LEVELS.includes((x as { level?: Level }).level as Level) ? { level: (x as { level?: Level }).level } : {}), ...(okPos((x as Result).at) ? { at: (x as Result).at, name: str((x as Result).name, 80) } : {}) } as Result)
         : (undefined as unknown as Result);
     });
     stories[id] = { chapter: int(p.chapter, 24), results, ...(int((p as { turn?: unknown }).turn, 999) ? { turn: int((p as { turn?: unknown }).turn, 999) } : {}) };
@@ -474,6 +482,10 @@ $('#erase-btn').addEventListener('click', () => {
 // ------------------------------------------------------------------ the board
 function showBoard() {
   replaying = false;
+  if (replayOf) {
+    replayOf = '';
+    rebuildUniverse();
+  }
   stopClock();
   setRoute('/board');
   sound.hush();
@@ -609,6 +621,8 @@ $('#level').addEventListener('change', (e) => {
   // Each level is written differently. A chapter already open keeps the level it was started at.
   rebuildUniverse();
   keepNotes();
+  renderNotebook();
+  if (phase() === 'board') showBoard();
 });
 
 sound.setYourVoice(save.profile.voice ?? 'a');
@@ -675,6 +689,10 @@ function startWatch() {
 
 function openStory(id: string) {
   replaying = false;
+  if (replayOf) {
+    replayOf = '';
+    rebuildUniverse();
+  }
   story = storyById(id);
   setRoute(`/case/${slugOf(story)}`);
   if (isDone(story)) showEnding(false);
@@ -761,6 +779,17 @@ const showClock = () => {
   el.textContent = `${Math.floor(clockLeft / 60)}:${String(clockLeft % 60).padStart(2, '0')} left`;
   el.classList.toggle('low', clockLeft <= 30);
 };
+/** Hints taken and time left in the chapter that is open, so that leaving and coming back refills neither. */
+const sitKey = () => `${story.id}:${chapter.n}:${playLevel}:${(save.stories[story.id]?.turn ?? 0) + (replayOf === story.id ? 1 : 0)}`;
+const sit = () => (story.id !== 'watch' && save.sit?.key === sitKey() ? save.sit : undefined);
+function keepSit() {
+  if (story.id === 'watch') return;
+  save.sit = { key: sitKey(), hints: hintsUsed, ...(clockTick ? { secs: clockLeft } : sit()?.secs !== undefined ? { secs: sit()!.secs } : {}) };
+  persist();
+}
+function clearSit() {
+  delete save.sit;
+}
 /**
  * Urgent calls have a clock. It starts once the call has been heard, so listening is never
  * what costs you. Apprentices have none; veterans get seven tenths of the time.
@@ -769,25 +798,28 @@ function startClock() {
   stopClock();
   const level = playLevel;
   if (!chapter.seconds || level === 'apprentice' || story.id === 'watch') return;
-  clockLeft = Math.round(chapter.seconds * (level === 'veteran' ? 0.7 : 1));
+  clockLeft = sit()?.secs ?? Math.round(chapter.seconds * (level === 'veteran' ? 0.7 : 1));
   const mine = chapter;
   showClock();
   clockTick = window.setInterval(() => {
     if (chapter !== mine || phase() !== 'play') return stopClock();
-    // Not while being shown round the screen.
-    if (tourOpen()) return;
+    // Not while being shown round the screen, and not while the game is out of sight.
+    if (tourOpen() || document.hidden) return;
     clockLeft--;
     showClock();
+    if (clockLeft % 5 === 0) keepSit();
     if (clockLeft <= 10 && clockLeft > 0) sound.tick();
     if (clockLeft > 0) return;
     stopClock();
     // Out of time: whatever is marked goes. With nothing marked, the search starts where the chart was centred.
+    const hadMark = !!pin;
     if (!pin) {
       const c = view.map.getCenter();
       pin = [c.lng, c.lat];
       view.setPin(pin);
     }
-    $('#script').insertAdjacentHTML('beforeend', '<p class="line line-narrator timeup">Out of time. What you had marked is what they get.</p>');
+    renderFix();
+    $('#script').insertAdjacentHTML('beforeend', `<p class="line line-narrator timeup">${hadMark ? 'Out of time. What you had marked is what they get.' : 'Out of time. You had marked nothing, so they start from the middle of your chart.'}</p>`);
     sendBtn.click();
   }, 1000);
 }
@@ -797,16 +829,22 @@ function offerHint() {
   // Veterans get none. Apprentices get them free.
   if (!hints?.length || phase() !== 'play' || playLevel === 'veteran') return;
   const cost = playLevel === 'apprentice' ? 0 : HINT_KM;
+  // Hints taken before leaving the chapter are still taken, and still on the page.
+  for (let n = 0; n < Math.min(hintsUsed, hints.length); n++)
+    $('#script').insertAdjacentHTML('beforeend', `<div class="note hint"><span>Hint ${n + 1} of ${hints.length}</span>${esc(hints[n])}</div>`);
+  if (hintsUsed >= hints.length) return;
   $('#log-foot').innerHTML = `<button class="btn ghost wide" id="hint-btn">${cost ? `Stuck? Take a hint (adds ${cost} km)` : 'Stuck? Take a hint'}</button>`;
   $('#hint-btn').addEventListener('click', () => {
     const box = $('#script');
     box.insertAdjacentHTML('beforeend', `<div class="note hint"><span>Hint ${hintsUsed + 1} of ${hints.length}</span>${esc(hints[hintsUsed])}</div>`);
     box.scrollTo({ top: box.scrollHeight, behavior: 'smooth' });
     hintsUsed++;
+    keepSit();
     const btn = $('#hint-btn');
     if (hintsUsed >= hints.length) btn.remove();
-    else btn.textContent = cost ? `Still stuck? The working (adds another ${cost} km)` : 'Still stuck? Show the working';
+    else btn.textContent = cost ? `Still stuck? Show the working (adds another ${cost} km)` : 'Still stuck? Show the working';
   });
+  if (hintsUsed) $('#hint-btn').textContent = cost ? `Still stuck? Show the working (adds another ${cost} km)` : 'Still stuck? Show the working';
 }
 /**
  * For apprentices: light up the numbers in a line that belong on the desk. Tapping one puts it
@@ -817,16 +855,18 @@ function lit(idx: number, html: string): string {
   (chapter.script[idx].marks ?? []).forEach((m, j) => {
     const show = esc(m.show);
     if (!show) return;
-    // Outside any tag, and only the first time it is said.
-    const at = html.search(new RegExp(`${show.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![^<]*>)`));
-    if (at < 0) return;
-    html = `${html.slice(0, at)}<button class="mark" data-mark="${idx}:${j}" title="Put this on the desk">${show}</button>${html.slice(at + show.length)}`;
+    // Outside any tag, the first time it is said. A glossary word inside it is a button of its own: look through those.
+    const quote = (w: string) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const tags = '(?:<[^>]+>)*';
+    const found = new RegExp(`${show.split(/\s+/).map((w) => tags + quote(w) + tags).join('\\s+')}(?![^<]*>)`).exec(html);
+    if (!found) return;
+    html = `${html.slice(0, found.index)}<button class="mark" data-mark="${idx}:${j}" title="Put this on the desk">${show}</button>${html.slice(found.index + found[0].length)}`;
   });
   return html;
 }
 function loadMark(m: Mark) {
   const flash = (sel: string, note: string) => {
-    setPanel('map');
+    setPanel('desk');
     const tool = $(sel);
     tool.classList.remove('loaded');
     void tool.offsetWidth;
@@ -848,7 +888,7 @@ function loadMark(m: Mark) {
   } else if (m.k === 'r') {
     rFrom.value = m.from;
     rKm.value = String(m.km);
-    flash('#tool-ring', `Speed × time comes to ${fmtKm(m.km)} from ${chapter.places.find((p) => p.id === m.from)?.name ?? 'there'}. Press Plot to draw the ring.`);
+    flash('#tool-ring', `A distance of ${fmtKm(m.km)} from ${chapter.places.find((p) => p.id === m.from)?.name ?? 'there'}. Press Plot to draw the ring.`);
   } else if (m.k === 't') {
     clock(m.minute, true);
     flash('#tool-sun', 'The sun clock is set. They are somewhere on the day / night line.');
@@ -864,7 +904,7 @@ function loadMark(m: Mark) {
     flash('#tool-sextant', 'The sun clock is set to the time of the sight. Press Plot to draw the circle.');
   } else {
     pAlt.value = m.alt.toFixed(1);
-    flash('#tool-star', 'Press Plot to draw the line across the map.');
+    flash('#tool-star', 'The Pole Star’s height is set. Press Plot to draw the line across the map.');
   }
 }
 /** The Pole Star: everyone who sees it at this height is the same distance from the North Pole. */
@@ -913,7 +953,7 @@ function trailTo(i: number): TrailPoint[] {
   story.chapters.forEach((c, j) => {
     if (j > i) return;
     c.via?.forEach(stop);
-    if (j < i) out.push({ at: c.truth, name: `chapter ${c.n}` });
+    if (j < i) out.push({ at: progress(story.id).results[j]?.at ?? c.truth, name: `chapter ${c.n}` });
   });
   return out;
 }
@@ -994,8 +1034,11 @@ function startChapter(i: number) {
   sound.setBed(true);
   sound.setScene(chapter.scene ?? story.scene ?? null);
   stopClock();
-  hintsUsed = 0;
-  void view.setChapter(chapter, trailTo(i)).then(() => view.setIce(!!story.ice));
+  hintsUsed = sit()?.hints ?? 0;
+  void view.setChapter(chapter, trailTo(i)).then(() => {
+    view.setIce(!!story.ice);
+    view.setGrid($<HTMLInputElement>('#grid-on').checked);
+  });
   setRuler(false);
   setupDesk();
   // The very first call waits while a newcomer is shown round the screen.
@@ -1015,6 +1058,11 @@ const youLabel = (l: { who: string; label?: string }) =>
 /** Identifies tonight's watch signal in pin keys; fixed when the night starts. */
 let watchKey = 'watch';
 const pinKey = (i: number) => `${story.id === 'watch' ? watchKey : story.id}:${chapter.n}:${i}`;
+/** The pin for a line of this chapter, wherever in the script it sits: each level words a chapter differently. */
+const pinOf = (text: string) => {
+  const from = `${story.id === 'watch' ? watchKey : story.id}:${chapter.n}:`;
+  return save.pins.find((p) => p.key.startsWith(from) && p.text === text);
+};
 
 /** Reveal the script one line at a time; click or Space shows the rest. */
 function playScript() {
@@ -1101,13 +1149,12 @@ function putLine(idx: number) {
   const l = chapter.script[idx];
   // The text must match too: a pin made before the script changed belongs to another line.
   // A line another case will need is noted down for the player as it is heard.
-  if (l.keep && playLevel !== 'veteran' && story.id !== 'watch' && !save.pins.some((p) => p.key === pinKey(idx) && p.text === l.text)) {
-    save.pins = save.pins.filter((p) => p.key !== pinKey(idx));
+  if (l.keep && playLevel !== 'veteran' && story.id !== 'watch' && !pinOf(l.text)) {
     save.pins.push({ key: pinKey(idx), src: `${story.title} · ch ${chapter.n}`, label: l.label ?? '', text: l.text });
     persist();
     renderNotebook();
   }
-  const pinned = save.pins.some((p) => p.key === pinKey(idx) && p.text === l.text);
+  const pinned = !!pinOf(l.text);
   const pinBtn =
     l.who === 'narrator'
       ? ''
@@ -1236,8 +1283,9 @@ $('#script').addEventListener('click', (e) => {
   if (!btn) return nextLine();
   const idx = Number(btn.dataset.pin);
   const key = pinKey(idx);
-  const had = save.pins.some((p) => p.key === key && p.text === chapter.script[idx].text);
-  if (had) save.pins = save.pins.filter((p) => p.key !== key);
+  const mine = pinOf(chapter.script[idx].text);
+  const had = !!mine;
+  if (mine) save.pins = save.pins.filter((p) => p !== mine);
   else {
     const l = chapter.script[idx];
     save.pins.push({ key, src: `${story.title} · ch ${chapter.n}`, label: l.label ?? '', text: l.text });
@@ -1419,7 +1467,13 @@ sendBtn.addEventListener('click', () => {
   const p = progress(story.id);
   // Playing a chapter again keeps whichever result was better.
   const before = p.results[chapter.n - 1];
-  if (!replaying || !before || km < before.km) p.results[chapter.n - 1] = { km, grade, level: playLevel };
+  // A better grade wins; within a grade, the smaller error.
+  const rank = { fix: 0, near: 1, lost: 2 };
+  const better = !before || rank[grade] < rank[before.grade] || (grade === before.grade && km < before.km);
+  if (!replaying || better) p.results[chapter.n - 1] = { km, grade, level: playLevel, at: chapter.truth, name: chapter.fixName };
+  // The replay is spent: next time the case moves on again.
+  if (replaying) p.turn = (p.turn ?? 0) + 1;
+  clearSit();
   p.chapter = Math.max(p.chapter, chapter.n);
   persist();
   renderNotebook();
@@ -1552,9 +1606,7 @@ $('#end-log').addEventListener('click', (e) => {
   if (i === undefined) return;
   replaying = true;
   // Played again, the case takes its next route: the same story with new places and new numbers.
-  const p = progress(story.id);
-  p.turn = (p.turn ?? 0) + 1;
-  persist();
+  replayOf = story.id;
   startChapter(Number(i));
 });
 // Share a finished case: the phone's own share sheet where there is one, otherwise the text is copied.
@@ -1621,14 +1673,15 @@ function renderNotebook() {
         )
         .join('')
     : '<li class="nb-empty">Nothing pinned. Use the “pin” button on any radio message.</li>';
+  // As it was when you fixed it: a case played again, or at another level, has moved since.
   const fixes = universe.flatMap((s) =>
-    s.chapters.filter((c) => isSolved(s.id, c.n)).map((c) => ({ s, c })),
+    s.chapters.filter((c) => isSolved(s.id, c.n)).map((c) => ({ s, c, r: progress(s.id).results[c.n - 1] })),
   );
   $('#nb-fixes').innerHTML = fixes.length
     ? fixes
         .map(
-          ({ s, c }) =>
-            `<li><span class="nb-src">${esc(s.title)} · ch ${c.n} · ${esc(c.dateLabel)}</span><b>${esc(c.fixName)}</b><code>${fmtPos(c.truth)}</code></li>`,
+          ({ s, c, r }) =>
+            `<li><span class="nb-src">${esc(s.title)} · ch ${c.n} · ${esc(c.dateLabel)}</span><b>${esc(r?.name ?? c.fixName)}</b><code>${fmtPos(r?.at ?? c.truth)}</code></li>`,
         )
         .join('')
     : '<li class="nb-empty">True positions appear here after each transmission.</li>';

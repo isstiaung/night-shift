@@ -486,6 +486,7 @@ export class StoryMap {
     this.setWinds([]);
     this.setIce(false);
     this.setRuler(false);
+    if (this.gridOn) this.setGrid(false);
     cancelAnimationFrame(this.going);
     this.goer?.remove();
     this.goer = null;
@@ -606,6 +607,9 @@ export class StoryMap {
     let near = 14;
     for (const x of this.crossed) {
       const s = this.map.project(x);
+      // Round the back of the globe it still has a place on the screen: make sure that place leads back to it.
+      const back = this.map.unproject(s);
+      if (distanceKm([back.lng, back.lat], x) > 60) continue;
       const d = Math.hypot(s.x - at.x, s.y - at.y);
       if (d < near) [near, best] = [d, x];
     }

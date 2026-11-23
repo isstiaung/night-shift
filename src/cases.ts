@@ -39,11 +39,11 @@ export const HOMES = [
     id: 'kerguelen',
     window: 'Wind that never stops, a French flag, more seals than people, not one tree.',
     at: [70.22, -49.35] as LngLat,
-    reveal: 'A French scrap of rock in the southern Indian Ocean, where the wind has a name and the trees do not exist.',
+    reveal: 'A windswept French island in the southern Indian Ocean, where the wind has a name and the trees do not exist.',
   },
   {
     id: 'pitcairn',
-    window: 'Breadfruit, a longboat, a church bell, and forty-odd neighbours who are all cousins.',
+    window: 'Breadfruit, a longboat, a church bell, and forty-odd neighbours who all know your business.',
     at: [-130.1, -25.07] as LngLat,
     reveal: 'A green rock in the South Pacific with one landing place and forty-odd people.',
   },
@@ -114,7 +114,11 @@ const mx = (day: Date, minute: number, p: LngLat) => {
   return { s, m: { show: s, k: 'x', minute, alt: +s } as Mark };
 };
 const mr = (from: Place, km: number, show: string): Mark => ({ show, k: 'r', from: from.id, km: Math.round(km) });
-const mp = (lat: number) => ({ s: lat.toFixed(1), m: { show: lat.toFixed(1), k: 'p', alt: +lat.toFixed(1) } as Mark });
+/** The Pole Star's height, said without a trailing ".0". */
+const mp = (lat: number) => {
+  const s = String(+lat.toFixed(1));
+  return { s, m: { show: s, k: 'p', alt: +lat.toFixed(1) } as Mark };
+};
 /** The minute the sun stands on a meridian: local noon. */
 function noonAt(day: Date, lng: number): number {
   let noon = 0;
@@ -138,19 +142,20 @@ function working(ch: Chapter): string {
         lie = true;
         continue;
       }
+      const where = (id: string) => name(id).replace(/^(The|Where) /, (w) => w.toLowerCase());
       const text =
-        m.k === 'b' ? `${name(m.from)} ${String(m.deg).padStart(3, '0')}${m.spread ? ` ± ${m.spread}` : ''}`
-        : m.k === 'r' ? `a ring of ${m.km} km round ${name(m.from)}`
-        : m.k === 't' ? `the sun clock at ${hhmm(m.minute)} with the day / night line on`
-        : m.k === 'x' ? `the sun clock at ${hhmm(m.minute)} and the sextant at ${m.alt.toFixed(1)}`
-        : m.k === 'z' ? `the sun clock at ${hhmm(m.minute)} with the day / night line on: they are under the bright dot`
-        : m.k === 'n' ? `the sun clock at ${hhmm(m.minute)} with the day / night line on: they are due north or south of the bright dot`
-        : `the Pole Star at ${m.alt.toFixed(1)}`;
+        m.k === 'b' ? `Draw a bearing of ${String(m.deg).padStart(3, '0')}${m.spread ? ` ± ${m.spread}` : ''} from ${where(m.from)}`
+        : m.k === 'r' ? `Draw a ring of ${m.km} km round ${where(m.from)}`
+        : m.k === 't' ? `Set the sun clock to ${hhmm(m.minute)} and turn on the day / night line`
+        : m.k === 'x' ? `Set the sun clock to ${hhmm(m.minute)}, then plot a sextant reading of ${m.alt.toFixed(1)}`
+        : m.k === 'z' ? `Set the sun clock to ${hhmm(m.minute)} and turn on the day / night line. The answer is under the bright dot`
+        : m.k === 'n' ? `Set the sun clock to ${hhmm(m.minute)} and turn on the day / night line. The answer is ${ch.pick?.startsWith('due ') ? ch.pick : 'due north or south of the bright dot'}`
+        : `Plot the Pole Star at ${m.alt}`;
       if (!said.has(text)) parts.push(text);
       said.add(text);
     }
-  const list = parts.map((p, i) => (i ? p : cap(p))).join('. ').replace(/\. ([a-z])/g, (_, c: string) => `. ${c.toUpperCase()}`);
-  return `${list}.${lie ? ' One thing you were told does not fit the rest: leave it out.' : ''}${ch.pick ? ` Of the places that fit, take the one ${ch.pick}.` : ''}`;
+  const list = parts.join('. ');
+  return `${list}.${lie ? ' One thing you were told does not fit the rest: leave it out.' : ''}${ch.pick && !ch.pick.startsWith('due ') ? ` Of the places that fit, take the one ${ch.pick}.` : ''}`;
 }
 
 export function buildUniverse(persona: Persona = {}, v: Variant = { level: 'operator', route: 0 }): Story[] {
@@ -182,15 +187,17 @@ export function buildUniverse(persona: Persona = {}, v: Variant = { level: 'oper
   const MARG_2_DAY = utc(6, 23);
   const MARG_2_SUNRISE = sunClue(MARG_2_DAY, MARG_2, 'rise');
   const VEGA_3: LngLat = world([73.2, 85.2], [72.6, 85.5], [72.1, 84.9]);
-  const MARG_3: LngLat = [VEGA_3[0], world(12.4, 12.9, 11.9)];
+  const MARG_3: LngLat = [VEGA_3[0], world(12.4, 12.9, 12.6)];
 
-  const ghostLine = (from: Place, them = 'her'): Line => {
+  const ghostLine = (from: Place, them = 'her', heard = true): Line => {
     const b = mb(from, GHOST);
     return {
       who: 'station',
       label: from.name.toUpperCase(),
       keep: true,
-      text: `One more thing, and it is not ${them}. There is a second signal underneath, a voice reading numbers. Its bearing is ${b.s} from us. Probably nothing.`,
+      text: heard
+        ? `One more thing, and it is not ${them}. There is a second signal underneath, a voice reading numbers. Its bearing is ${b.s} from us. Probably nothing.`
+        : `One more thing, and it is not ${them}. There is another signal on that frequency, a voice reading numbers. Its bearing is ${b.s} from us. Probably nothing.`,
     };
   };
 
@@ -221,20 +228,20 @@ export function buildUniverse(persona: Persona = {}, v: Variant = { level: 'oper
       fixName: 'Hornbill, mid-Atlantic',
       seconds: 360,
       onward: [-8.92, 52.7],
-      hints: [L('Two stations each gave a direction. Plot both with the bearing tool.', 'Two stations each gave a direction. Plot both with the bearing tool.', 'One bearing, and a time and a speed out of St. John’s. Time × speed is a distance: draw it as a ring.')],
+      hints: [L('Two stations each gave a direction. Plot both with the bearing tool.', 'Two stations each gave a direction. Plot both with the bearing tool.', 'One bearing, and a time and a speed out of St. John’s. Multiply them for a distance, and draw it as a ring.')],
       pick: V ? 'east of Newfoundland, on the way to Ireland' : undefined,
       view: { center: [-30, 50], zoom: 2.6 },
       grade: [150, 500],
       script: lines(
         narrator(why ? `${why.opening} Mostly, they tell you, it is fishermen.` : 'Night shift. You volunteer on the distress radio because nobody else will take the hours. Mostly, they tell you, it is static and fishermen.'),
         narrator('Nine days ago a pilot called Meera took off from Kochi, heading east, to fly round the world alone. Her plane is small, with one engine, and the passenger seats taken out to make room for extra fuel tanks. She has crossed Asia, the Pacific and Canada. Tonight she left Newfoundland for Ireland.'),
-        narrator('Three hours later, under the noise, a voice.'),
+        narrator(V ? 'Some hours later, under the noise, a voice.' : 'Three hours later, under the noise, a voice.'),
         V
-          ? say('voice', 'HORNBILL', `Any station. Any station! This is Hornbill. Single engine, solo, out of Kochi, flying round the world. My tracker is dead. So is the GPS. I left St. John’s ${spell(out)} ago and I have held 420 kilometres an hour. I am over the Atlantic, and I do not know which part of it! Is anyone there? Please. Is anyone there?`, mr(STJ, (out / 60) * 420, '420 kilometres an hour'))
+          ? say('voice', 'HORNBILL', `Any station. Any station! This is Hornbill. Single engine, solo, out of Kochi, flying round the world. My tracker is dead. So is the GPS. I left Saint John’s ${spell(out)} ago and I have held 420 kilometres an hour. I am over the Atlantic, and I do not know which part of it! Is anyone there? Please. Is anyone there?`, mr(STJ, (out / 60) * 420, '420 kilometres an hour'))
           : say('voice', 'HORNBILL', 'Any station. Any station! This is Hornbill. Single engine, solo, out of Kochi, flying round the world. Three hours out of Newfoundland, for Ireland. My tracker is dead. So is the GPS. I am over the Atlantic, and I do not know which part of it! Is anyone there? Please. Is anyone there?'),
         you('Hornbill, I hear you. Keep transmitting. I will get you a position.'),
         narrator('You phone two listening stations and ask which way their antennas are pointing.'),
-        V ? say('station', 'REYKJAVÍK', 'Nothing here. The northern lights are out tonight and we are deaf.') : say('station', 'REYKJAVÍK', `We have her. Bearing ${bR.s} degrees from us.`, bR.m),
+        V ? say('station', 'REYKJAVÍK', 'Nothing here. There is a magnetic storm tonight and we are deaf.') : say('station', 'REYKJAVÍK', `We have her. Bearing ${bR.s} degrees from us.`, bR.m),
         say('station', 'LISBON', `Weak but readable. Bearing ${bL.s}.`, bL.m),
       ),
       outcome: {
@@ -272,7 +279,7 @@ export function buildUniverse(persona: Persona = {}, v: Variant = { level: 'oper
       seconds: 360,
       scene: 'cockpit',
       onward: [-3.0, 16.77],
-      hints: [L('One bearing gives a line. Her sunset gives a second: set the sun clock to the time on her watch.', 'One bearing gives a line. Her sunset gives a second: set the sun clock to the time on her watch.', 'From when she left Shannon to her sunset is a length of time. Times her speed, it is a ring round Shannon. The sunset is a line.')],
+      hints: [L('One bearing gives a line. Her sunset gives a second: set the sun clock to the time on her watch.', 'One bearing gives a line. Her sunset gives a second: set the sun clock to the time on her watch.', 'From when she left Shannon to her sunset is a length of time. Multiply it by her speed and draw the distance as a ring round Shannon. The sunset is a line.')],
       pick: V ? 'south of Shannon, over the desert' : undefined,
       view: { center: [-5, 28], zoom: 2.8 },
       grade: [150, 500],
@@ -281,7 +288,7 @@ export function buildUniverse(persona: Persona = {}, v: Variant = { level: 'oper
         say('voice', 'HORNBILL', 'It is all sand down there. No roads, no lights. The compass is swinging and I do not trust it.'),
         narrator(V ? 'Dakar cannot hear her. Tonight, neither can Lisbon.' : 'Dakar cannot hear her. Only one station can.'),
         V ? say('station', 'LISBON', 'Nothing from her tonight. We are still listening.') : say('station', 'LISBON', `Bearing ${bL.s}. That is all we have got, one line.`, bL.m),
-        ghostLine(LIS),
+        ghostLine(LIS, 'her', !V),
         you(V ? 'Hornbill, nobody has a bearing on you. Tell me everything you know.' : 'Hornbill, one bearing is not enough. Tell me what you see.'),
         V
           ? say('voice', 'HORNBILL', `I left Shannon at ${hhmm(dep)} GMT and I have held 430 kilometres an hour, south the whole way. And the sun: it is sitting right on the horizon, half gone. My watch says ${tS.s} GMT.`, mr(snn, ((set - dep) / 60) * 430, '430 kilometres an hour'), tS.m)
@@ -289,7 +296,7 @@ export function buildUniverse(persona: Persona = {}, v: Variant = { level: 'oper
         narrator(V ? 'No bearing at all. A distance and a sunset.' : 'That is enough. Sunset is a line too.'),
       ),
       outcome: {
-        fix: '"Hold south, two hours to the river." She finds the lights of Timbuktu exactly where you said they would be.',
+        fix: '"Hold south for the river." She finds the lights of Timbuktu exactly where you said they would be.',
         near: 'Close enough. She wanders a while in the dark, then picks up the Niger river and follows it in.',
         lost: 'She lands on a dry lakebed and spends a night in the cockpit before a salt caravan points her to a road. The record attempt is a day behind.',
       },
@@ -386,7 +393,7 @@ export function buildUniverse(persona: Persona = {}, v: Variant = { level: 'oper
         narrator('You stare at that for a second. Then you realise she has just told you exactly where she is.'),
       ),
       outcome: {
-        fix: '"You are over open water, south-west of Karachi. Steer south-east for Mumbai." She does not ask how you know. She has stopped asking.',
+        fix: '"You are over open water, east of Muscat. Steer south-east for Mumbai." She does not ask how you know. She has stopped asking.',
         near: 'You are a little off, but India is a big target. She finds the coast and follows it down to Mumbai.',
         lost: 'She follows your fix into empty sea and has to climb for a radio beacon. She reaches Mumbai with the fuel light on.',
       },
@@ -418,7 +425,7 @@ export function buildUniverse(persona: Persona = {}, v: Variant = { level: 'oper
       fixName: 'Hornbill, in the storm',
       seconds: 270,
       onward: [73.51, 4.18],
-      hints: [L('Three rough bearings. Give each one its margin in the ± box and look for where the wedges overlap.', 'Three rough bearings. Give each one its margin in the ± box and look for where the wedges overlap.', 'Three rough bearings, and nobody has said how rough. Allow each a few degrees in the ± box and mark the middle of where they overlap.')],
+      hints: [L('Three rough bearings. Give each one its margin in the ± box and look for where the wedges overlap.', 'Three rough bearings. Only Mumbai gave a margin: allow the other two a few degrees as well, and look for where the wedges overlap.', 'Three rough bearings, and nobody has said how rough. Allow each a few degrees in the ± box and mark the middle of where they overlap.')],
       view: { center: [76, 14], zoom: 3.3 },
       grade: [260, 700],
       script: lines(
@@ -427,7 +434,7 @@ export function buildUniverse(persona: Persona = {}, v: Variant = { level: 'oper
         V ? say('station', 'MUMBAI', `Bearing ${bM.s}. I would not swear to it. The static is terrible.`, bM.m) : say('station', 'MUMBAI', `Bearing ${bM.s}, give or take three degrees. The static is terrible.`, bM.m),
         A ? say('station', 'KOCHI', `We make it ${bK.s}, within three degrees either way.`, bK.m) : say('station', 'KOCHI', `We make it ${bK.s}. Do not hold us to it.`, bK.m),
         A ? say('station', 'ANDAMAN RADIO', `${bP.s}, give or take four degrees.`, bP.m) : say('station', 'ANDAMAN RADIO', `${bP.s}, roughly. Very roughly.`, bP.m),
-        say('voice', 'HORNBILL', 'There is a boat down there! Two masts, one of them broken, lights on. I just went over her so low I could read the name. Coral Star. God help them in this!'),
+        say('voice', 'HORNBILL', 'There is a boat down there! Two masts, one of them broken, lights on. I just went over her so low I could read the name. Coral Star. I hope someone is looking out for them!'),
         narrator('Three lines that will not meet at a point. They will make a triangle. She is probably inside it.'),
       ),
       outcome: {
@@ -467,7 +474,7 @@ export function buildUniverse(persona: Persona = {}, v: Variant = { level: 'oper
       fixName: 'Hornbill, in the water',
       seconds: 210,
       rescue: { from: COK.at, craft: 'plane' },
-      hints: [L('Kochi has a clean bearing on her, and she gave the minute of sunset. Her speed and time out of Malé are a third line if you want one.', 'She gave a speed and a time out of Malé, and the minute of sunset. The station is only a rough check.', 'She gave a speed and a time out of Malé, and the minute of sunset. Nothing else is coming.')],
+      hints: [L('Kochi has a clean bearing on her, and she gave the minute of sunset. Her speed and time out of Malé give a ring as well, if you want a check.', 'She gave a speed and a time out of Malé, and the minute of sunset. The station is only a rough check.', 'She gave a speed and a time out of Malé, and the minute of sunset. Nothing else is coming.')],
       pick: 'north-east of Malé, on the way to Kochi',
       view: { center: [76, 8], zoom: 3.6 },
       grade: [120, 400],
@@ -512,9 +519,9 @@ export function buildUniverse(persona: Persona = {}, v: Variant = { level: 'oper
       requires: { story: 'kestrel', chapter: 5, hint: 'She is describing something you have not heard yet. It happens in Hornbill’s story, chapter 5.' },
       script: lines(
         narrator('Go back to the morning after the storm. Hornbill has been on the ground for hours and you have still not slept when the frequency opens again. A different voice. Older, steadier, and very tired.'),
-        say('voice', 'CORAL STAR', 'Survey boat Coral Star out of Kochi, four people aboard, counting whales for the institute. The storm took the top of our mast and everything bolted to it. No GPS, no radar. I am Latha, the mate. I am told someone on this channel is good with a pencil.'),
+        say('voice', 'CORAL STAR', 'Survey boat Coral Star out of Kochi, four people aboard, counting whales for the institute. The storm took the top of our mast and everything bolted to it. No GPS, no radar. I am Latha, the mate. I am told someone on this frequency is good with a pencil.'),
         you('Who told you that?'),
-        say('voice', 'CORAL STAR', 'A lunatic in a single-engine plane. She came over us at dusk last night, so low she nearly took the mast we had left. Hornbill, she called herself. Said to ask for the night shift.'),
+        say('voice', 'CORAL STAR', 'A daredevil in a single-engine plane. She came over us at dusk last night, so low she nearly took what was left of our mast. Hornbill, she called herself. Said to ask for the night shift.'),
         narrator('You know exactly where Hornbill was at dusk last night. You put her there yourself.'),
         L(
           say('voice', 'CORAL STAR', 'Since she passed over: fourteen hours under engine at twenty kilometres an hour, which makes two hundred and eighty kilometres. Heading 220, south-west, the whole time, to get clear of the storm. That much I am sure of.', head, mr(storm, 280, 'two hundred and eighty kilometres')),
@@ -549,7 +556,7 @@ export function buildUniverse(persona: Persona = {}, v: Variant = { level: 'oper
       fixName: 'Coral Star, adrift',
       seconds: 300,
       rescue: { from: destination(MARG_2, 250, 150), craft: 'boat' },
-      hints: [L('Two bearings and a sunrise: three lines that should all meet.', 'One bearing and one sunrise.', 'One rough bearing and one exact sunrise. Trust the sunrise, and mark where the middle of the wedge crosses it.')],
+      hints: [L('Two bearings and a sunrise: three lines that should all meet.', 'One bearing and one sunrise: plot both, and mark where they cross.', 'One rough bearing and one exact sunrise. Trust the sunrise, and mark where the middle of the wedge crosses it.')],
       view: { center: [80, 12], zoom: 3 },
       grade: [150, 450],
       script: lines(
@@ -564,7 +571,7 @@ export function buildUniverse(persona: Persona = {}, v: Variant = { level: 'oper
         narrator('You write the time down twice. You are not sure why. It feels like the kind of number that gets used again.'),
       ),
       outcome: {
-        fix: 'Andaman Radio relays your position to a freighter a hundred and fifty kilometres off. It turns toward them before Latha has finished her tea.',
+        fix: 'Andaman Radio relays your position to a freighter a hundred and fifty kilometres off. It turns towards them before Latha has finished her tea.',
         near: 'The freighter finds an empty patch of sea, widens its circle, and finds them on the second pass.',
         lost: 'The freighter searches all day in the wrong place. The Coral Star drifts on, and Latha rations the batteries.',
       },
@@ -592,7 +599,7 @@ export function buildUniverse(persona: Persona = {}, v: Variant = { level: 'oper
       fixName: 'Coral Star, off Mangaluru',
       seconds: 240,
       rescue: { from: [74.85, 12.87], craft: 'boat' },
-      hints: [L('Anand is due north of her, and you know where Anand is. Then use her sunset.', 'Anand is due north of her, and you know where Anand is. Then use her sunset.', 'Two people whose noon falls at the same instant are on one north–south line. You know where Anand is. Then use her sunset.')],
+      hints: [L('Anand is due north of her, and you know where Anand is. Then use her sunset.', 'Anand is due north of her, and you know where Anand is. Then use her sunset.', 'Two people whose noon falls at the same instant are on one north to south line. You know where Anand is. Then use her sunset.')],
       view: { center: [73, 28], zoom: 1.9 },
       // Her sunset line and Anand's north–south line meet at a shallow angle: a minute's slip slides a long way.
       grade: L([150, 450], [150, 450], [270, 600]),
@@ -602,7 +609,7 @@ export function buildUniverse(persona: Persona = {}, v: Variant = { level: 'oper
         say('voice', 'CORAL STAR', 'Night shift, I have made a friend. A scientist on an ice floe. We have been comparing the sun to pass the time, like two old sailors.'),
         V
           ? say('voice', 'HIMADRI', 'Anand here. The ice split under us this morning and we are waiting on a helicopter, so there is nothing to do but look at the sun. We worked it out between us. Her noon and my noon fall at the same instant. You are the navigator. You tell me what that means.', south('the same instant'))
-          : say('voice', 'HIMADRI', 'Anand here. The ice split under us this morning and we are waiting on a helicopter, so there is nothing to do but look at the sun. We worked it out between us. Her noon and my noon fall at the same instant. That puts us on the same north–south line. From where I am standing, the Coral Star is due south. One-eight-zero, straight down the map.', south('One-eight-zero')),
+          : say('voice', 'HIMADRI', 'Anand here. The ice split under us this morning and we are waiting on a helicopter, so there is nothing to do but look at the sun. We worked it out between us. Her noon and my noon fall at the same instant. That puts us on the same north to south line. From where I am standing, the Coral Star is due south. One-eight-zero, straight down the map.', south('One-eight-zero')),
         you('I know where you are standing, Anand.'),
         A && say('station', 'KOCHI', `Kochi hears her now, very faintly. Bearing ${bK.s}.`, bK.m),
         say('voice', 'CORAL STAR', `Then here is the other half. The sun went under at ${tS.s} GMT. That is my last transmission. Batteries.`, tS.m),
@@ -638,21 +645,21 @@ export function buildUniverse(persona: Persona = {}, v: Variant = { level: 'oper
       truth: VEGA_1,
       fixName: 'Himadri camp, first shot',
       seconds: 480,
-      hints: [L('Set the sun clock to the time of his sight first. Then the sextant gives a circle, and each station a line.', 'Set the sun clock to the time of his sight first. Then the sextant gives a circle, and the station a line.', 'Two sights, six hours apart, make two circles. Set the sun clock before plotting each one.')],
-      pick: L(undefined, 'nearer to Longyearbyen', 'east of north from Longyearbyen'),
+      hints: [L('Set the sun clock to the time of his shot first. Then the sextant gives a circle, and each station a line.', 'Set the sun clock to the time of his shot first. Then the sextant gives a circle, and the station a line.', 'Two shots, six hours apart, make two circles. Set the sun clock before plotting each one.')],
+      pick: L(undefined, 'nearer to Longyearbyen', 'a little east of north from Longyearbyen'),
       view: { center: [50, 82], zoom: 1.5 },
       grade: [150, 450],
       script: lines(
-        narrator('Go back three nights, to the hours after the storm. A new voice, with a way of speaking you have been hearing all week. The signal is thin and clean, the way they are from high latitudes.'),
+        narrator('Go back three nights, to the hours after the storm. A new voice, with a way of speaking you have been hearing all week. The signal is thin and clean, the way signals are from the far north.'),
         say('voice', 'HIMADRI', 'This is ice camp Himadri, two of us on sea ice: myself, Doctor Anand, and my colleague Tsering. Indian Arctic programme. Our beacon went through a crack in the floe yesterday. My sister Meera says you find people.'),
         you('Your sister is asleep in the Maldives, under the wing of a plane held together by optimism.'),
         say('voice', 'HIMADRI', 'That sounds like Meera. Listen: there is no sunrise here to give you. It has not set since March. But I have a sextant and I know how to use it.'),
         V
           ? say('voice', 'HIMADRI', `At exactly midnight GMT, the sun stood ${x0.s} degrees above the horizon. I waited, and shot it again at 06:00 GMT. It stood ${x6.s}.`, { ...x0.m, show: x0.s }, x6.m)
           : say('voice', 'HIMADRI', `At exactly midnight GMT, the sun stood ${x0.s} degrees above the horizon.`, x0.m),
-        V ? say('station', 'LONGYEARBYEN', 'We hear him, but the direction-finder is iced solid. No bearing tonight. He is somewhere east of north from us, if that helps.') : say('station', 'LONGYEARBYEN', `We hear him. Bearing ${bL.s}.`, bL.m),
+        V ? say('station', 'LONGYEARBYEN', 'We hear him, but he is too faint for a bearing tonight. He is a little east of north from us, if that helps.') : say('station', 'LONGYEARBYEN', `We hear him. Bearing ${bL.s}.`, bL.m),
         A && say('station', 'DIKSON', `Dikson has him also. Bearing ${bD.s}.`, bD.m),
-        ghostLine(LYR, 'him'),
+        ghostLine(LYR, 'him', !V),
       ),
       outcome: {
         fix: `"${cap(degWords(VEGA_1[1]))} north," Anand says. "Tsering owes me a jar of pickle. She said eighty-five."`,
@@ -682,8 +689,8 @@ export function buildUniverse(persona: Persona = {}, v: Variant = { level: 'oper
       truth: VEGA_2,
       fixName: 'Himadri camp, second shot',
       seconds: 420,
-      hints: [L('He took the sight at the moment Latha called her sunrise. That time is in your notebook.', 'He took the sight at the moment Latha called her sunrise. That time is in your notebook.', 'He took the sight at the moment Latha called her sunrise: you heard that time in another case. The distance from his first camp is a ring.')],
-      pick: L(undefined, 'nearer to the first camp', 'east of the first camp'),
+      hints: [L('He took the shot at the moment Latha called her sunrise. That time is in your notebook.', 'He took the shot at the moment Latha called her sunrise. That time is in your notebook.', 'He took the shot at the moment Latha called her sunrise: you heard that time in another case. The distance from his first camp is a ring.')],
+      pick: L(undefined, 'nearer to the first camp', 'south-east of the first camp'),
       view: { center: [50, 82], zoom: 1.5 },
       // A small ring and a wide circle meet at a shallow angle.
       grade: L([150, 450], [150, 450], [240, 520]),
@@ -692,15 +699,15 @@ export function buildUniverse(persona: Persona = {}, v: Variant = { level: 'oper
         narrator('The floe is moving. The position you gave him a day ago is already wrong.'),
         say('voice', 'HIMADRI', 'Bad news. My watch has frozen solid. I shot the sun again but I cannot tell you when.'),
         you('A sextant shot without a time is just a number, Anand.'),
-        say('voice', 'HIMADRI', 'I know. But we have had the radio on for company. There is a ship in trouble off the Indian coast, an old sailor on the radio. I heard her call her sunrise, to the minute. I took my shot on that exact word.'),
+        say('voice', 'HIMADRI', 'I know. But we have had the radio on for company. There is a boat in trouble off the Indian coast, and an old sailor calling from it. I heard her call her sunrise, to the minute. I took my shot on that exact word.'),
         say('voice', 'HIMADRI', `The sun was ${x.s} degrees up. Whatever time she said, that is my time.`, x.m),
-        V && say('voice', 'HIMADRI', `One thing more. Tsering has been pacing the drift against a line of flags. She makes it ${paced} kilometres from where you put us the first night.`, mr(v1, paced, `${paced} kilometres`)),
-        V ? say('station', 'LONGYEARBYEN', 'We hear him, but no bearing worth giving today. He is drifting east.') : say('station', 'LONGYEARBYEN', `Bearing ${bL.s} today. He is drifting east.`, bL.m),
+        V && say('voice', 'HIMADRI', `One thing more. Tsering has been reckoning the drift from the wind. She makes it ${paced} kilometres from where you put us the first night.`, mr(v1, paced, `${paced} kilometres`)),
+        V ? say('station', 'LONGYEARBYEN', 'We hear him, but no bearing worth giving today. He is drifting south-east.') : say('station', 'LONGYEARBYEN', `Bearing ${bL.s} today. He is drifting east.`, bL.m),
         A && say('station', 'DIKSON', `Dikson, for what it is worth. Bearing ${bD.s}.`, bD.m),
-        narrator('The same sun, at the same instant, seen from a drifting ship and a melting floe. You only need to remember what she said.'),
+        narrator('The same sun, at the same instant, seen from a drifting boat and a melting floe. You only need to remember what she said.'),
       ),
       outcome: {
-        fix: 'You give him the position and the drift: south and east, sixty kilometres in a day. Sea ice should not move that fast. He plots it and goes quiet. The drift is toward open water.',
+        fix: 'You give him the position and the drift: south and east, some sixty kilometres in a day. Sea ice should not move that fast. He plots it and goes quiet. The drift is towards open water.',
         near: 'Close. He takes your figure, averages it with a guess, and gets the direction of drift right anyway. It is not a good direction.',
         lost: 'Your position makes the floe drift backwards against the wind. "Ice does not do that," Anand says. "Not even for you."',
       },
@@ -712,13 +719,15 @@ export function buildUniverse(persona: Persona = {}, v: Variant = { level: 'oper
     const x2 = mx(day, 720, VEGA_3);
     const bD = mb(DIK, VEGA_3, 5, 10);
     const bL = mb(LYR, VEGA_3);
+    // Which way the ice went overnight depends on the route: say what is true.
+    const went = ['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west'][Math.round(bearing(VEGA_2, VEGA_3) / 45) % 8];
     vega.push({
       n: 3,
       title: 'The lead',
       recap: {
         fix: 'Your last position let Anand plan around the drift. Then the wind swung round, and no plan covered that.',
         near: 'Your last position gave Anand the drift, roughly. Then the wind swung round.',
-        lost: 'After your last position Anand stopped trusting the drift figures. Then the wind swung round, and nobody saw this coming.',
+        lost: 'After your last position Anand stopped trusting the drift figures. Then the wind swung round, and nobody saw that coming.',
       },
       day,
       dateLabel: '24 June · the ice opens',
@@ -729,17 +738,17 @@ export function buildUniverse(persona: Persona = {}, v: Variant = { level: 'oper
       fixName: 'Himadri ice camp, 24 June',
       seconds: 270,
       rescue: { from: destination(VEGA_3, 200, 260), craft: 'plane' },
-      hints: [L('Two sights make two circles. Set the sun clock before plotting each one. Longyearbyen’s bearing says which crossing.', 'Two sights make two circles. Set the sun clock before plotting each one.', 'Two sights make two circles. Set the sun clock before plotting each one. No station can help: think about which way the ice went.')],
-      pick: L('on Longyearbyen’s line', 'that Dikson points at', 'south-west of the second shot'),
+      hints: [L('Two shots make two circles. Set the sun clock before plotting each one. Longyearbyen’s bearing says which crossing.', 'Two shots make two circles. Set the sun clock before plotting each one.', 'Two shots make two circles. Set the sun clock before plotting each one. No station can help, but only one of the two crossings is anywhere near the ice.')],
+      pick: L('on Longyearbyen’s line', 'that Dikson points at', 'in the Arctic'),
       view: { center: [60, 80], zoom: 1.5 },
       grade: [150, 450],
       script: lines(
-        narrator('A lead is a crack in sea ice wide enough to lose a tent in. One opened under Himadri camp at four in the morning. In the night the wind had swung round and taken the ice south-west, half as fast again.'),
+        narrator(`A lead is a crack in sea ice wide enough to lose a tent in. One opened under Himadri camp early this morning. In the night the wind had swung round and taken the ice ${went}, faster than before.`),
         say('voice', 'HIMADRI', 'We are on the small half. Tsering saved the radio and the sextant. I saved the mango pickle. A helicopter can reach us from the icebreaker, once, if it knows where to go.'),
         say('voice', 'HIMADRI', `Tsering has lent me her watch. Two shots. At 06:00 GMT the sun was ${x1.s} degrees up. At 12:00 GMT, ${x2.s}.`, x1.m, x2.m),
         A ? say('station', 'LONGYEARBYEN', `We have him today, faintly. Bearing ${bL.s}.`, bL.m) : say('station', 'LONGYEARBYEN', 'Nothing from us today. We cannot hear him from here.'),
-        V ? say('station', 'DIKSON', 'We have something. It is faint. Too faint for a bearing. I am sorry.') : say('station', 'DIKSON', `We have something. It is faint. Bearing ${bD.s}, but I would not bet on it to better than ten degrees.`, bD.m),
-        narrator(V ? 'Two circles and nothing else. The ice went south-west from yesterday’s position. It will have to do.' : 'Two circles and one vague line. It will have to do.'),
+        V ? say('station', 'DIKSON', 'We have something. It is faint. Too faint for a bearing. I am sorry.') : say('station', 'DIKSON', `We have something. It is faint. Bearing ${bD.s}, but it could be ten degrees out either way.`, bD.m),
+        narrator(V ? 'Two circles and nothing else. They cross in two places, and only one of them has any ice on it. It will have to do.' : 'Two circles and one vague line. It will have to do.'),
       ),
       outcome: {
         fix: 'The helicopter flies straight to them. Anand is on the radio from the icebreaker within the hour, asking if anyone has heard from his sister.',
@@ -841,7 +850,7 @@ export function buildUniverse(persona: Persona = {}, v: Variant = { level: 'oper
   const h = own('halcyon');
   const WINDS = [{ from: [28, -33] as LngLat, to: [112, -41] as LngLat, name: 'high westerly winds' }];
   {
-    const truth: LngLat = h([40, -30], [44, -32], [37, -28.5]);
+    const truth: LngLat = h([40, -30], [44, -32], [42, -29.5]);
     const day = utc(7, 3);
     const bS = mb(ISLAND, truth);
     const bC = mb(CPT, truth);
@@ -858,8 +867,8 @@ export function buildUniverse(persona: Persona = {}, v: Variant = { level: 'oper
       fixName: 'Marigold, first night',
       seconds: 420,
       winds: WINDS,
-      hints: [L('Two stations, two bearings.', 'Two stations, two bearings.', 'One bearing, and one sun sight from this morning. Set the sun clock to the time of the sight before you plot it.')],
-      pick: V ? 'south of Africa’s east coast, on Shanta’s line' : undefined,
+      hints: [L('Two stations, two bearings.', 'Two stations, two bearings.', 'One bearing, and one sun shot from this morning. Set the sun clock to the time of the shot before you plot it.')],
+      pick: V ? 'out over the sea, south of Madagascar' : undefined,
       view: { center: [45, -15], zoom: 2.5 },
       // Two bearings, each rounded to a degree, from five thousand kilometres away.
       grade: [230, 550],
@@ -869,10 +878,10 @@ export function buildUniverse(persona: Persona = {}, v: Variant = { level: 'oper
         say('voice', 'MARIGOLD', 'Good evening. This is Kabir, balloon Marigold, solo, a week out of Hyderabad and going round the world the slow way. The high winds have carried me south-west, out over the sea. Something has killed my navigation computer and I cannot find what. I can see the curve of the Earth. I cannot see where on it I am.'),
         say('ghost', 'SHANTA', `His bearing from my atoll is ${bS.s}.`, bS.m),
         V ? say('station', 'CAPE TOWN', 'Something there, but too faint to swing the antenna on. Is that Shanta? We thought she was a rumour.') : say('station', 'CAPE TOWN', `Bearing ${bC.s}. Is that Shanta? We thought she was a rumour.`, bC.m),
-        V && say('voice', 'MARIGOLD', `I can offer one thing. I shot the sun this morning, while it was still climbing. At 07:00 GMT it stood ${x.s} degrees above the horizon.`, x.m),
+        V && say('voice', 'MARIGOLD', `I can offer one thing. I shot the sun this morning, while it was still climbing. At 07:00 GMT it stood ${x.s} degrees above the horizon. The air has been dead still since, and I have hardly moved.`, x.m),
       ),
       outcome: {
-        fix: '"South of Madagascar," Kabir says, pleased. "I had hoped so. The high winds should carry me east from here. Should."',
+        fix: '"South of Madagascar, more or less," Kabir says, pleased. "I had hoped so. The high winds should carry me east from here. Should."',
         near: 'Near enough for a man who cannot steer. He thanks you gravely and returns to watching the stars.',
         lost: '"I do not think so," Kabir says. "I would be able to see Kilimanjaro, and I cannot." Shanta sighs audibly.',
       },
@@ -914,7 +923,7 @@ export function buildUniverse(persona: Persona = {}, v: Variant = { level: 'oper
         V
           ? say('voice', 'MARIGOLD', `At its highest it stood ${x.s} degrees above the horizon, due north of me. My watch read ${shown}. It is still on Hyderabad time, five and a half hours ahead of GMT.`, x.m, n)
           : say('voice', 'MARIGOLD', `At its highest it stood ${x.s} degrees above the horizon, due north of me. The time was ${shown} GMT.`, x.m, n),
-        narrator('One shot. But a shot at noon is worth two: it tells you his distance from the sun, and that the sun is exactly north.'),
+        narrator('One shot. But a shot at noon is worth two: it tells you how far he is from the spot under the sun, and that the sun is exactly north.'),
       ),
       outcome: {
         fix: 'You give him a latitude and a longitude from a single look at the sun. "Shanta says you have just reinvented how sailors found themselves for three hundred years," Kabir reports. "She says it only took you three weeks."',
@@ -947,7 +956,7 @@ export function buildUniverse(persona: Persona = {}, v: Variant = { level: 'oper
       seconds: 240,
       weather: [{ at: [125.5, -39.2], km: 560, name: 'Cloud' }],
       rescue: { from: destination(truth, 330, 190), craft: 'boat' },
-      hints: [L('A morning sight, a sunset and a clean bearing. Set the sun clock for each of the first two in turn.', 'A morning sight and a sunset. Set the sun clock for each in turn. Hobart’s bearing is only a rough check.', 'A morning sight and a sunset, and no station. Set the sun clock for each in turn.')],
+      hints: [L('A morning shot, a sunset and a clean bearing. Set the sun clock for each of the first two in turn.', 'A morning shot and a sunset. Set the sun clock for each in turn. Hobart’s bearing is only a rough check.', 'A morning shot and a sunset, and no station. Set the sun clock for each in turn.')],
       pick: 'south of Australia',
       view: { center: [128, -30], zoom: 2.7 },
       grade: [130, 420],
@@ -965,7 +974,7 @@ export function buildUniverse(persona: Persona = {}, v: Variant = { level: 'oper
       outcome: {
         fix: 'A fishing boat working far south of the Great Australian Bight has him aboard before the capsule finishes sinking. He asks them to save the sextant first.',
         near: 'The boats work a search line through the night and find him at first light, sitting on the capsule, reading.',
-        lost: 'The boats search the wrong stretch of ocean. A Navy patrol aircraft finds him the next afternoon. He waves.',
+        lost: 'The boats search the wrong stretch of ocean. A patrol aircraft finds him the next afternoon. He waves.',
       },
     });
   }
@@ -984,7 +993,7 @@ export function buildUniverse(persona: Persona = {}, v: Variant = { level: 'oper
     const p = mp(LAMP_1[1]);
     const bC = mb(CPT, LAMP_1);
     const bM = mb(BOM, LAMP_1);
-    const dep = now - Math.round((distanceKm(MBA.at, LAMP_1) / 260) * 60);
+    const dep = now - Math.round((distanceKm(MBA.at, LAMP_1) / 250) * 60);
     lamp.push({
       n: 1,
       title: 'A borrowed lamp',
@@ -997,7 +1006,7 @@ export function buildUniverse(persona: Persona = {}, v: Variant = { level: 'oper
       truth: LAMP_1,
       fixName: 'The Magpie, first night',
       seconds: 360,
-      hints: [L('The Pole Star gives a line across the map. Each station gives a line of its own.', 'The Pole Star gives a line across the map. Cape Town gives a second line.', 'The Pole Star gives a line across the map. From when she left Mombasa to now, times her speed, is a ring round Mombasa.')],
+      hints: [L('The Pole Star gives a line across the map. Each station gives a line of its own.', 'The Pole Star gives a line across the map. Cape Town gives a second line.', 'The Pole Star gives a line across the map. From when she left Mombasa to now is a length of time. Multiply it by her speed and draw the distance as a ring round Mombasa.')],
       pick: V ? 'over the sea, north-east of Mombasa' : undefined,
       view: { center: [48, 2], zoom: 2.6 },
       grade: [200, 550],
@@ -1005,17 +1014,17 @@ export function buildUniverse(persona: Persona = {}, v: Variant = { level: 'oper
         narrator('Shanta calls early. She sounds, for the first time since you have known her, entertained.'),
         say('ghost', 'SHANTA', 'Somebody has taken the lens out of a lighthouse museum in Mombasa. Two metres of cut glass, in a crate. They are flying it north in a red seaplane, and they are talking about it on our frequency.'),
         say('voice', 'MAGPIE', 'Good evening, coast guard! This is the Magpie. Yes, I have your lamp. No, you may not have it back. It is a lovely night up here, and you will never find me.'),
-        say('station', 'COAST GUARD', 'This is Rohan, coast guard cutter Kadamba. Night shift, they tell me you find people who want to be found. This one does not. Can you do it anyway?'),
+        say('station', 'COAST GUARD', 'This is Rohan, coast guard ship Sandpiper. Night shift, they tell me you find people who want to be found. This one does not. Can you do it anyway?'),
         you('Keep her talking.'),
-        say('voice', 'MAGPIE', `I do not even need your satellites. The Pole Star is sitting ${p.s} degrees above the sea, just off my left wingtip, and that is all the navigation a person needs.`, p.m),
-        V && say('voice', 'MAGPIE', `I left Mombasa at ${hhmm(dep)} GMT, and I have not dropped below 260 kilometres an hour since. Catch that in a boat.`, mr(MBA, ((now - dep) / 60) * 260, '260 kilometres an hour')),
+        say('voice', 'MAGPIE', `I do not even need your satellites. The Pole Star is sitting ${p.s} degrees above the sea, ahead of my left wing, and that is all the navigation a person needs.`, p.m),
+        V && say('voice', 'MAGPIE', `I left Mombasa at ${hhmm(dep)} GMT, and I have held 250 kilometres an hour ever since. Catch that in a boat.`, mr(MBA, ((now - dep) / 60) * 250, '250 kilometres an hour')),
         V ? say('station', 'CAPE TOWN', 'Cape Town. She is too far up the coast for us tonight. Sorry.') : say('station', 'CAPE TOWN', `Cape Town. We have your seaplane. Bearing ${bC.s}.`, bC.m),
         A && say('station', 'MUMBAI', `Mumbai has her too. Bearing ${bM.s}.`, bM.m),
         narrator('She has just told you how far north she is. She does not seem to know that she has.'),
       ),
       outcome: {
-        fix: 'Rohan plots it and whistles. "Off the Horn of Africa and going north. I can have the cutter across her path by tomorrow night." On the radio, the Magpie is singing.',
-        near: 'Close enough to know which sea she is over. Rohan turns the cutter north and hopes.',
+        fix: 'Rohan plots it and whistles. "Off the coast of Somalia and going north. I can have the ship across her path by tomorrow night." On the radio, the Magpie is singing.',
+        near: 'Close enough to know which sea she is over. Rohan turns the ship north and hopes.',
         lost: 'Rohan sends a patrol plane to your position. It finds a boat full of dried fish and some very confused sailors.',
       },
     });
@@ -1027,9 +1036,11 @@ export function buildUniverse(persona: Persona = {}, v: Variant = { level: 'oper
     const km = Math.round(distanceKm(LAMP_1, LAGOON));
     // She tells exactly one lie in every call. Which one it is moves with the route.
     const lie = m('sun', 'ring', 'star');
-    const tS = mt(lie === 'sun' ? set + 36 : set);
-    const ring = mr(last, lie === 'ring' ? km + 700 : km, `${lie === 'ring' ? km + 700 : km} kilometres`);
-    const p = mp(lie === 'star' ? LAGOON[1] - 5.5 : LAGOON[1]);
+    // How far out each lie is. Chosen so that believing it never makes a second tidy answer (tools/check/clues.ts proves it).
+    const OFF = { sun: -48, ring: 1800, star: 13 };
+    const tS = mt(lie === 'sun' ? set + OFF.sun : set);
+    const ring = mr(last, lie === 'ring' ? km + OFF.ring : km, `${lie === 'ring' ? km + OFF.ring : km} kilometres`);
+    const p = mp(lie === 'star' ? LAGOON[1] + OFF.star : LAGOON[1]);
     const x = mx(day, 720, LAGOON);
     const bC = mb(CPT, LAGOON);
     const bS = mb(ISLAND, LAGOON);
@@ -1038,7 +1049,7 @@ export function buildUniverse(persona: Persona = {}, v: Variant = { level: 'oper
       n: 2,
       title: 'One lie',
       recap: {
-        fix: 'The Magpie flew on through the night with the cutter’s lights somewhere behind her, and did not sound worried.',
+        fix: 'The Magpie flew on through the night with the ship’s lights somewhere behind her, and did not sound worried.',
         near: 'The Magpie flew on through the night. Rohan thinks he is a day behind her. She thinks it is two.',
         lost: 'The Magpie flew on through the night, laughing. Rohan has stopped passing on what she says about your navigation.',
       },
@@ -1051,7 +1062,7 @@ export function buildUniverse(persona: Persona = {}, v: Variant = { level: 'oper
       truth: LAGOON,
       fixName: 'The Magpie’s lagoon',
       seconds: 360,
-      hints: ['Plot everything, hers and the stations’. The lines that are true cross at one place. One line will miss it by a long way.'],
+      hints: ['Plot every clue, hers and any station bearing. The lines that are true cross at one place. One line will miss it by a long way.'],
       view: { center: [56, 12], zoom: 2.9 },
       grade: [150, 450],
       script: lines(
@@ -1081,7 +1092,7 @@ export function buildUniverse(persona: Persona = {}, v: Variant = { level: 'oper
     const km = Math.round(((meet - dep) / 60) * 250);
     const hdg = brg(LAGOON, GHOST);
     const truth = destination(LAGOON, +hdg, km);
-    const cutter = destination(truth, 200, 140);
+    const cgs = destination(truth, 200, 140);
     const line = (show: string): Mark => ({ show, k: 'b', from: lagoon.id, deg: +hdg });
     const ring = mr(lagoon, km, '250 kilometres an hour');
     lamp.push({
@@ -1095,33 +1106,35 @@ export function buildUniverse(persona: Persona = {}, v: Variant = { level: 'oper
       day,
       dateLabel: '16 July · night',
       tools: STAR,
-      lesson: 'This time the answer is not where she is. It is where she <b>will be</b> when the cutter gets there: speed × time from where she started, along the way she is heading.',
-      places: [lagoon, ISLAND, pl('cutter', 'Cutter Kadamba', cutter), BOM],
+      lesson: 'This time the answer is not where she is. It is where she <b>will be</b> when the ship gets there: speed × time from where she started, along the way she is heading.',
+      places: [lagoon, ISLAND, pl('cg', 'Coast guard ship Sandpiper', cgs), BOM],
       scene: 'cockpit',
       truth,
-      fixName: 'Where the cutter met the Magpie',
+      fixName: 'Where the ship met the Magpie',
       seconds: 240,
-      rescue: { from: cutter, craft: 'boat' },
-      hints: [L('She has been flying for four hours and fifty minutes by then. Times her speed, that is a ring round the lagoon. Her heading is a line from it.', 'From when she left to when the cutter can be there is a length of time. Times her speed, that is a ring round the lagoon. Her heading is a line from it.', 'Nobody saw her heading, but Shanta has told you where she is going. Use Measure to read the bearing from the lagoon to that place. Then time × speed is a ring.')],
+      rescue: { from: cgs, craft: 'boat' },
+      hints: [L('She has been flying for four hours and fifty minutes by then. Multiply that by her speed and draw the distance as a ring round the lagoon. Her heading is a line from it.', 'From when she left to when the ship can be there is a length of time. Multiply it by her speed and draw the distance as a ring round the lagoon. Her heading is a line from it.', 'Nobody saw her heading, but Shanta has told you where she is going. Use Measure to read the bearing from the lagoon to that place. Then multiply time by speed and draw the distance as a ring.')],
       pick: 'between the lagoon and Shanta’s atoll',
       view: { center: [64, 14], zoom: 3 },
       grade: [120, 380],
       script: lines(
-        L(
-          say('station', 'COAST GUARD', `She left the lagoon at ${hhmm(dep)} GMT and turned onto ${hdg}. That seaplane makes 250 kilometres an hour and not one more. I can have the cutter in place by ${hhmm(meet)} GMT. By then she will have been flying four hours and fifty minutes. Tell me where she will be, not where she is now.`, line(hdg), ring),
-          say('station', 'COAST GUARD', `She left the lagoon at ${hhmm(dep)} GMT and turned onto ${hdg}. That seaplane makes 250 kilometres an hour and not one more. I can have the cutter in place by ${hhmm(meet)} GMT. Tell me where she will be then, not where she is now.`, line(hdg), ring),
-          say('station', 'COAST GUARD', `She left the lagoon at ${hhmm(dep)} GMT. Nobody saw which way she turned. That seaplane makes 250 kilometres an hour and not one more. I can have the cutter in place by ${hhmm(meet)} GMT. Tell me where she will be then, not where she is now.`, ring),
+        narrator('Rohan gambled yesterday that she would turn east, and has been sailing that way ever since. For once the coast guard is ahead of her.'),
+        A && say('station', 'COAST GUARD', `She left the lagoon at ${hhmm(dep)} GMT and turned onto a heading of ${hdg}. That seaplane makes 250 kilometres an hour and not one more.`, line(hdg), ring),
+        A && say('station', 'COAST GUARD', `I can have my ship in place by ${hhmm(meet)} GMT. By then she will have been flying four hours and fifty minutes. Tell me where she will be, not where she is now.`),
+        !A && L(undefined,
+          say('station', 'COAST GUARD', `She left the lagoon at ${hhmm(dep)} GMT and turned onto a heading of ${hdg}. That seaplane makes 250 kilometres an hour and not one more. I can have my ship in place by ${hhmm(meet)} GMT. Tell me where she will be then, not where she is now.`, line(hdg), ring),
+          say('station', 'COAST GUARD', `She left the lagoon at ${hhmm(dep)} GMT. Nobody saw which way she turned. That seaplane makes 250 kilometres an hour and not one more. I can have my ship in place by ${hhmm(meet)} GMT. Tell me where she will be then, not where she is now.`, ring),
         ),
         V
-          ? say('ghost', 'SHANTA', 'I know which way she turned. That lens was cut for one lighthouse. Mine. They took it away when the station closed. She is flying it straight back to my atoll.', line('straight back to my atoll'))
-          : say('ghost', 'SHANTA', 'That heading runs straight to my atoll. The lens was cut for my lighthouse. They took it away when the station closed. I did not ask anyone to bring it back.'),
+          ? say('ghost', 'SHANTA', 'I know which way she turned. That lens was cut for one lighthouse: the one on my atoll. They took it away when the station closed. She is flying it straight back to my atoll.', line('straight back to my atoll'))
+          : say('ghost', 'SHANTA', 'That heading runs straight to my atoll. The lens was cut for the lighthouse here. They took it away when the station closed. I did not ask anyone to bring it back.'),
         say('voice', 'MAGPIE', 'You are very quiet tonight, coast guard. I do hope nobody is doing sums.'),
         narrator('A start, a direction, a speed and a time. Mark where the line runs out.'),
       ),
       outcome: {
-        fix: 'The cutter is sitting across her path with every light on when she comes over the horizon. A pause on the radio. "Oh, well done," says the Magpie, and lands beside it.',
-        near: 'The cutter is forty kilometres off her line. She sees its lights, laughs, and then, to everyone’s surprise, turns toward it and lands.',
-        lost: 'The cutter waits in the wrong sea. She flies on to the atoll alone, and Shanta, who has never once asked you for anything, asks Rohan to come slowly.',
+        fix: 'The ship is sitting across her path with every light on when she comes over the horizon. A pause on the radio. "Oh, well done," says the Magpie, and lands beside it.',
+        near: 'The ship is forty kilometres off her line. She sees its lights, laughs, and then, to everyone’s surprise, turns towards it and lands.',
+        lost: 'The ship waits in the wrong sea. She flies on to the atoll alone, and Shanta, who has never once asked you for anything, asks Rohan to come slowly.',
       },
     });
   }
@@ -1132,7 +1145,7 @@ export function buildUniverse(persona: Persona = {}, v: Variant = { level: 'oper
   // One night, one patch of sea. Everything is laid out from the place they will all meet.
   const MEET: LngLat = r([86.5, 11.0], [87.5, 12.5], [86.0, 9.5]);
   const TERN = destination(MEET, 120, 50);
-  const KAVERI = destination(MEET, 330, 140);
+  const BANYAN = destination(MEET, 330, 140);
   const DOCTOR = destination(MEET, 250, 230);
   const MAA = pl('maa', 'Chennai', [80.27, 13.08]);
   const TRR = pl('trr', 'Trincomalee', [81.23, 8.57]);
@@ -1154,30 +1167,31 @@ export function buildUniverse(persona: Persona = {}, v: Variant = { level: 'oper
       truth: TERN,
       fixName: 'Yacht Tern',
       seconds: 360,
-      hints: [L('Two bearings and a sunset: three lines that should all meet.', 'One bearing and one sunset.', 'No station can help. A midday sun sight is a circle, and the sunset is a line. Set the sun clock for each in turn.')],
+      hints: [L('Two bearings and a sunset: three lines that should all meet.', 'One bearing and one sunset: plot both, and mark where they cross.', 'No station can help. A midday sun shot is a circle, and the sunset is a line. Set the sun clock for each in turn.')],
       pick: V ? 'in the Bay of Bengal, west of the Andamans' : undefined,
       view: { center: [86, 11], zoom: 3.6 },
       grade: [120, 380],
       script: lines(
         narrator('A bad night starts quietly. A small voice, a long way out in the Bay of Bengal.'),
-        say('voice', 'TERN', 'Yacht Tern, two aboard, out of Port Blair for Chennai. This is Ishaan. My sister Diya has a pain low on her right side and a fever, and it is getting worse by the hour. We lost the aerial at the top of the mast last week, and the GPS went with it. We need a doctor, and I cannot tell one where to come.'),
+        say('voice', 'TERN', 'Yacht Tern, two aboard, out of the Andamans for Chennai. This is Ishaan. My sister Diya has a pain low on her right side and a fever, and it is getting worse by the hour. We lost the antenna at the top of the mast last week, and the GPS went with it. We need a doctor, and I cannot tell one where to come.'),
         V ? say('station', 'ANDAMAN RADIO', 'Anjali, Andaman Radio. We can hear the Tern, but our direction-finder is down for repair. Of all the nights.') : say('station', 'ANDAMAN RADIO', `Anjali, Andaman Radio. We have the Tern. Bearing ${bP.s}.`, bP.m),
         A && say('station', 'KOCHI', `Kochi hears her, faintly. Bearing ${bK.s}.`, bK.m),
         V
-          ? say('voice', 'TERN', `The sun has just gone under. ${tS.s} GMT. And I shot it at midday, to keep my mind off things: at 06:00 GMT it stood ${x.s} degrees up. Is that any use to you?`, tS.m, x.m)
+          ? say('voice', 'TERN', `The sun has just gone under. ${tS.s} GMT. I took a sun shot at midday. I needed something to do with my hands. At 06:00 GMT it stood ${x.s} degrees up. We have not moved since: there is no wind at all. Is that any use to you?`, tS.m, x.m)
           : say('voice', 'TERN', `The sun has just gone under. ${tS.s} GMT. Is that any use to you?`, tS.m),
         you('It is all the use in the world, Tern.'),
         narrator('First, find the patient.'),
       ),
       outcome: {
-        fix: 'You have the Tern to within a pencil point. Now she needs a doctor, and the doctor is somewhere over the same sea.',
-        near: 'You have the Tern, roughly. Roughly will not do for long. Now she needs a doctor.',
-        lost: 'That is not where the Tern is, and Anjali says so. She gives you a corrected position and no time to feel bad about it.',
+        fix: 'You have the Tern to within a pencil point. Now Diya needs a doctor, and the doctor is somewhere over the same sea.',
+        near: 'You have the Tern, roughly. Roughly will not do for long. Now Diya needs a doctor.',
+        lost: 'That is not where the Tern is. A fishing boat that passed her at dusk says so, and gives Anjali a better position. There is no time to feel bad about it.',
       },
     });
   }
   {
-    const out = Math.round((distanceKm(MAA.at, DOCTOR) / 230) * 60);
+    // To the nearest five minutes: nobody reads a watch closer than that in the back of a seaplane.
+    const out = Math.round((distanceKm(MAA.at, DOCTOR) / 230) * 12) * 5;
     const ring = mr(MAA, (out / 60) * 230, '230 kilometres an hour');
     const bP = mb(PBL, DOCTOR);
     const bK = mb(COK, DOCTOR);
@@ -1199,34 +1213,34 @@ export function buildUniverse(persona: Persona = {}, v: Variant = { level: 'oper
       view: { center: [85, 11.5], zoom: 3.6 },
       grade: [120, 340],
       script: lines(
-        narrator('Anjali has found a doctor. Finding the doctor’s aeroplane is another matter.'),
-        say('voice', 'DOCTOR', `This is Doctor Nila, in the back of a seaplane out of Chennai with a surgical kit on my knees. The pilot says we have been flying for ${spell(out)} at 230 kilometres an hour, above solid cloud. He also says his compass is a liar. Where are we?`, ring),
+        narrator('Anjali has found a doctor. Finding the doctor’s plane is another matter.'),
+        say('voice', 'DOCTOR', `This is Doctor Nila, in the back of a seaplane out of Chennai with a surgical kit on my knees. The pilot says we have been flying for ${spell(out)} at 230 kilometres an hour, above solid cloud. He also says he does not believe his compass. Where are we?`, ring),
         V ? say('station', 'ANDAMAN RADIO', 'Still no direction-finder. I am sorry, Doctor.') : say('station', 'ANDAMAN RADIO', `We have the seaplane. Bearing ${bP.s}.`, bP.m),
         A && say('station', 'KOCHI', `Kochi has the seaplane too. Bearing ${bK.s}.`, bK.m),
-        V && say('voice', 'DOCTOR', `There is a gap in the cloud above us. The pilot says the Pole Star is ${p.s} degrees up. He seems pleased with himself.`, p.m),
+        V && say('voice', 'DOCTOR', `There is a gap in the cloud to the north. The pilot says the Pole Star is ${p.s} degrees up. He seems pleased with himself.`, p.m),
       ),
       outcome: {
         fix: 'The pilot takes your position without a word and corrects his chart. "He has gone very quiet," the doctor says. "I think that means you were right."',
         near: 'Near enough that the pilot stops arguing with his compass and starts arguing with you.',
-        lost: '"That would put us over Sri Lanka," the doctor says. "I can see for myself that we are over a great deal of water."',
+        lost: '"That would put us over Sri Lanka," the doctor says. "We have not been flying nearly long enough for that."',
       },
     });
   }
   {
-    const out = Math.round((distanceKm(TRR.at, KAVERI) / 28) * 60);
+    const out = Math.round((distanceKm(TRR.at, BANYAN) / 28) * 6) * 10;
     const ring = mr(TRR, (out / 60) * 28, '28 kilometres an hour');
-    const p = mp(+KAVERI[1].toFixed(1));
-    const bP = V ? mb(PBL, KAVERI, 1.5, 3) : mb(PBL, KAVERI);
+    const p = mp(+BANYAN[1].toFixed(1));
+    const bP = V ? mb(PBL, BANYAN, 1.5, 3) : mb(PBL, BANYAN);
     meet.push({
       n: 3,
-      title: 'The Kaveri',
+      title: 'The Banyan',
       day: MEET_DAY,
       dateLabel: '21 July · late',
       tools: STAR,
       places: [TRR, PBL, pl('tern', 'Yacht Tern', TERN), pl('doc', 'The doctor’s seaplane', DOCTOR)],
       scene: 'sea',
-      truth: KAVERI,
-      fixName: 'Freighter Kaveri',
+      truth: BANYAN,
+      fixName: 'Freighter Banyan',
       seconds: 360,
       hints: [L('Time × speed is a ring round Trincomalee. The Pole Star and Andaman Radio each give a line.', 'Time × speed is a ring round Trincomalee. The Pole Star gives a line straight across the map.', 'Time × speed is a ring round Trincomalee. There are no stars tonight: the rough bearing is the other line.')],
       pick: 'north-east of Trincomalee, out in the bay',
@@ -1234,27 +1248,27 @@ export function buildUniverse(persona: Persona = {}, v: Variant = { level: 'oper
       grade: [120, 380],
       script: lines(
         narrator('A seaplane cannot land beside a yacht in the dark and operate on a chart table. There has to be a ship. Anjali has found one of those too.'),
-        say('voice', 'KAVERI', `Freighter Kaveri, out of Trincomalee for Kolkata. This is Joseph, the mate. We have a sick bay, a steady deck and a cook who used to be a nurse. We also have a navigation set that died at supper. We are ${spell(out)} out of Trincomalee at 28 kilometres an hour, heading north-east.`, ring),
-        V ? say('voice', 'KAVERI', 'I would give you a star, but the cloud has come down. There is not one to be had.') : say('voice', 'KAVERI', `And the Pole Star is ${p.s} degrees up, by the second mate’s sextant. He is very proud of that sextant.`, p.m),
-        A && say('station', 'ANDAMAN RADIO', `Anjali again. We have the Kaveri. Bearing ${bP.s}.`, bP.m),
-        V && say('station', 'ANDAMAN RADIO', `Anjali again. The direction-finder is back, after a fashion. The Kaveri is on ${bP.s}, give or take three degrees.`, bP.m),
+        say('voice', 'BANYAN', `Freighter Banyan, out of Trincomalee for Yangon. This is Arun, the mate. We have a sick bay, a steady deck and a cook who used to be a nurse. We also have a navigation set that died at supper. We are ${spell(out)} out of Trincomalee at 28 kilometres an hour, heading north-east.`, ring),
+        V ? say('voice', 'BANYAN', 'I would give you a star, but the cloud has come down. There is not one to be had.') : say('voice', 'BANYAN', `And the Pole Star is ${p.s} degrees up, by the second mate’s sextant. He is very proud of that sextant.`, p.m),
+        A && say('station', 'ANDAMAN RADIO', `Anjali again. We have the Banyan. Bearing ${bP.s}.`, bP.m),
+        V && say('station', 'ANDAMAN RADIO', `Anjali again. The direction-finder is back, after a fashion. The Banyan is on ${bP.s}, give or take three degrees.`, bP.m),
       ),
       outcome: {
-        fix: '"That is where I would have put us," Joseph says. "I am glad one of us is sure."',
-        near: 'Close enough for a ship that size. Joseph says he will keep a lookout and a light on.',
-        lost: 'Joseph reads your position back slowly, the way you read back something you are not going to use.',
+        fix: '"That is where I would have put us," Arun says. "I am glad one of us is sure."',
+        near: 'Close enough for a ship that size. Arun says he will keep a lookout and a light on.',
+        lost: 'Arun reads your position back slowly, the way you read back something you are not going to use.',
       },
     });
   }
   {
     const tern = pl('tern', 'Yacht Tern', TERN);
     const doc = pl('doc', 'The doctor’s seaplane', DOCTOR);
-    const kav = pl('kav', 'Freighter Kaveri', KAVERI);
+    const kav = pl('kav', 'Freighter Banyan', BANYAN);
     meet.push({
       n: 4,
       title: 'One patch of sea',
       day: MEET_DAY,
-      dateLabel: '21 July · midnight',
+      dateLabel: '21 July · deep night',
       tools: STAR,
       lesson: 'Draw a <b>distance ring</b> for each of them: how far each can travel. Where all three rings meet is the only place they can all reach.',
       places: [tern, doc, kav, PBL],
@@ -1262,21 +1276,21 @@ export function buildUniverse(persona: Persona = {}, v: Variant = { level: 'oper
       truth: MEET,
       fixName: 'Where the three met',
       seconds: 300,
-      hints: [L('Three distances, three rings: one round each of them.', 'Three rings, one round each of them. Time × speed for the two boats.', 'Three rings, one round each of them. Time × speed for all three, and mind the minutes.')],
+      hints: [L('Three distances, three rings: one round each of them.', 'Three rings, one round each of them. Time × speed for the two boats.', 'Three rings, one round each of them. Time × speed for all three.')],
       view: { center: [86, 11], zoom: 4.4 },
       grade: [60, 200],
       script: lines(
-        narrator('Three positions on the chart: a yacht, a seaplane and a freighter. None of them can reach either of the others. But each of them can move a little.'),
-        A ? say('voice', 'TERN', 'We have diesel for 50 kilometres. After that we are a raft.', mr(tern, 50, '50 kilometres')) : say('voice', 'TERN', 'We have diesel for five hours at 10 kilometres an hour. After that we are a raft.', mr(tern, 50, 'five hours at 10 kilometres an hour')),
-        V ? say('voice', 'DOCTOR', 'The pilot says we have fuel for one more hour at 230 kilometres an hour, and not a minute over.', mr(doc, 230, 'one more hour at 230 kilometres an hour')) : say('voice', 'DOCTOR', 'The pilot says we have fuel for 230 kilometres and not one more.', mr(doc, 230, '230 kilometres')),
-        A ? say('voice', 'KAVERI', 'The doctor wants her on a table by five in the morning. That gives us 140 kilometres of steaming.', mr(kav, 140, '140 kilometres')) : say('voice', 'KAVERI', 'The doctor wants her on a table by five in the morning. That gives us five hours at 28 kilometres an hour.', mr(kav, 140, 'five hours at 28 kilometres an hour')),
+        narrator('Three positions on the chart: a yacht with her sails down, a seaplane sitting on the water to save fuel, and a freighter with her engines stopped. None of them can reach either of the others. But each of them can move a little.'),
+        A ? say('voice', 'TERN', 'There is not a breath of wind, and we have diesel for 50 kilometres. After that we are a raft.', mr(tern, 50, '50 kilometres')) : say('voice', 'TERN', 'There is not a breath of wind, and we have diesel for five hours at 10 kilometres an hour. After that we are a raft.', mr(tern, 50, 'five hours at 10 kilometres an hour')),
+        V ? say('voice', 'DOCTOR', 'The pilot says we have fuel for one more hour at 230 kilometres an hour, and not a minute over.', mr(doc, 230, 'one more hour at 230 kilometres an hour')) : say('voice', 'DOCTOR', 'The pilot says we have fuel for 230 kilometres. He was firm about it.', mr(doc, 230, '230 kilometres')),
+        A ? say('voice', 'BANYAN', 'The doctor wants Diya on a table within five hours. That gives us 140 kilometres of sailing.', mr(kav, 140, '140 kilometres')) : say('voice', 'BANYAN', 'The doctor wants Diya on a table within five hours. That gives us five hours at 28 kilometres an hour.', mr(kav, 140, 'five hours at 28 kilometres an hour')),
         you('Then there is exactly one place you can all be.'),
         narrator('Three rings. Find where they meet.'),
       ),
       outcome: {
-        fix: 'The Kaveri stops her engines in a patch of sea with nothing to recommend it. Twenty minutes later a yacht motors out of the dark on one side, and a seaplane lands on the other. Diya is on the table before the hour is up.',
+        fix: 'The seaplane is already down and waiting, lights on, when the Banyan stops her engines in a patch of sea with nothing to recommend it. Twenty minutes later a yacht motors out of the dark. Diya is on the table before the hour is up.',
         near: 'The seaplane lands with its fuel warning lit and waits for the others to find it. They do. The doctor operates an hour later than she wanted to, and says so.',
-        lost: 'The place you chose is out of reach for one of them. The Kaveri steams through the night to fetch the Tern herself, and the seaplane is towed in at dawn. Diya keeps her appendix until breakfast, which is cutting it fine.',
+        lost: 'The place you chose is out of reach for one of them. The Banyan steams through the night to fetch the Tern herself, and the seaplane is towed in at dawn. Diya keeps her appendix until breakfast, which is cutting it fine.',
       },
     });
   }
@@ -1292,7 +1306,7 @@ export function buildUniverse(persona: Persona = {}, v: Variant = { level: 'oper
   const MNG = pl('mng', 'Mangaluru', [74.85, 12.87]);
   // Her noon position is on the straight run from Mangaluru to the reef, nine hours short of it.
   const NOON = destination(WRECK, bearing(WRECK, MNG.at), 144);
-  const found = pl('ring', 'Where the life ring was found', FOUND);
+  const found = pl('ring', 'Where the lifebuoy was found', FOUND);
   const drift = (show: string): Mark => ({ show, k: 'b', from: found.id, deg: +back });
   {
     bottle.push({
@@ -1305,19 +1319,21 @@ export function buildUniverse(persona: Persona = {}, v: Variant = { level: 'oper
       places: [found, ISLAND, COK, MNG],
       scene: 'sea',
       truth: WRECK,
-      fixName: 'Where the life ring came from',
-      hints: [L('Shanta has turned the direction round for you. Draw that line from where the ring was found. Days × hours × speed is how far back along it.', 'The current carried it one way, so it came from the opposite way: add 180. Draw that line from where the ring was found. Days × hours × speed is how far back along it.', 'It came from the opposite way to the current: add 180. Two stretches of days at two speeds: work out each distance and add them.')],
+      fixName: 'Where the lifebuoy came from',
+      hints: [L('Shanta has turned the direction round for you. Draw that line from where the lifebuoy was found. Forty-one days is 984 hours. Hours × speed is how far back along the line.', 'The current carried it one way, so it came from the opposite way: add 180. Draw that line from where the lifebuoy was found. Forty-one days is 984 hours. Hours × speed is how far back along the line.', 'It came from the opposite way to the current: add 180. Two stretches of days at two speeds: work out each distance and add them.')],
       view: { center: [73.5, 10.5], zoom: 4.2 },
       grade: [150, 450],
       script: lines(
         narrator('August. The monsoon has settled into steady rain, and the frequency has been quiet for a week. Then Latha calls. Latha does not call to chat.'),
-        say('voice', 'CORAL STAR', 'Night shift. The Coral Star is back at sea with a new mast, counting whales. This morning we pulled something else out of the water. A cork life ring, very old. The paint has nearly gone, but you can still read the name. Pelican.'),
+        say('voice', 'CORAL STAR', 'Night shift. The Coral Star is back at sea with a new mast, counting whales. This morning we pulled something else out of the water. A cork lifebuoy, very old. The paint has nearly gone, but you can still read the name. Pelican.'),
         say('ghost', 'SHANTA', 'Say that name again.'),
-        say('ghost', 'SHANTA', 'The Pelican was the mail boat for the islands. She struck a reef on the fourth of June, 1987, and went down in the night. All eleven aboard got off. I know, because I took the call. Nobody ever found the wreck. Her bell is still on it.'),
+        say('voice', 'CORAL STAR', 'Pelican.'),
+        say('ghost', 'SHANTA', 'The Pelican was the mail boat for the islands. She struck a reef on the fourth of June, 1987, and went down in the night. All eleven aboard got off. I know, because I took the call. The charts of those reefs were kilometres out in those days, and they searched the wrong one. Nobody ever found the wreck. Her bell is still on it.'),
+        say('voice', 'CORAL STAR', 'I have marked where we found it. Now, currents are my trade. The storm’s own currents died within the week. What is left is the slow, steady one underneath.'),
         V
-          ? say('voice', 'CORAL STAR', `I have marked where we found the ring. Now, currents are my trade. That cyclone in June is what tore it loose, forty-one days ago. Since then the current here has set toward ${toward}. For the first twenty days at seven tenths of a kilometre an hour, and for the twenty-one since at three tenths.`, drift(toward), mr(found, 492, 'seven tenths of a kilometre an hour'))
-          : say('voice', 'CORAL STAR', `I have marked where we found the ring. Now, currents are my trade. That cyclone in June is what tore it loose, forty-one days ago. Since then the current here has set toward ${toward}, steadily, at half a kilometre an hour.`, ...(A ? [] : [drift(toward)]), mr(found, 492, 'half a kilometre an hour')),
-        A && say('ghost', 'SHANTA', `Toward ${toward}. So it came from ${back}.`, drift(back)),
+          ? say('voice', 'CORAL STAR', `That cyclone in June is what tore it loose, forty-one days ago. Since then the current here has run towards ${toward} degrees, south-east. For the first twenty-one days at six tenths of a kilometre an hour, and for the twenty since at four tenths.`, drift(toward), mr(found, 494, 'six tenths of a kilometre an hour'))
+          : say('voice', 'CORAL STAR', `That cyclone in June is what tore it loose, forty-one days ago. Since then the current here has run towards ${toward} degrees, south-east, steadily, at half a kilometre an hour.`, ...(A ? [] : [drift(toward)]), mr(found, 492, 'half a kilometre an hour')),
+        A && say('ghost', 'SHANTA', `Towards ${toward}. So it came from ${back}.`, drift(back)),
         you('So I run the current backwards.'),
         narrator('For once you are not looking for where something is. You are looking for where it started.'),
       ),
@@ -1351,12 +1367,12 @@ export function buildUniverse(persona: Persona = {}, v: Variant = { level: 'oper
       scene: 'sea',
       truth: NOON,
       fixName: 'The Pelican at noon, 1987',
-      hints: [L('A noon sight: she is on the sextant circle, straight below the bright dot. Shanta’s own bearing is a second line.', 'A noon sight: she is on the sextant circle, straight below the bright dot.', 'The ship’s clock is on Indian time: take five and a half hours off for GMT. Then it is a noon sight: on the sextant circle, straight below the bright dot.')],
+      hints: [L('A noon shot: she is on the sextant circle, straight below the bright dot. Shanta’s own bearing is a second line.', 'A noon shot: she is on the sextant circle, straight below the bright dot.', 'The ship’s clock is on Indian time: take five and a half hours off for GMT. Then it is a noon shot: on the sextant circle, straight below the bright dot.')],
       pick: 'due south of the bright dot',
       view: { center: [73.5, 12], zoom: 4.2 },
       grade: [120, 400],
       script: lines(
-        say('ghost', 'SHANTA', 'I kept every log. Here. The fourth of June, 1987. The Pelican left Mangaluru at first light for the islands, and at noon her mate sent me his sun sight, as he did every day. He was a careful man.'),
+        say('ghost', 'SHANTA', 'I kept every log. Here. The fourth of June, 1987. The Pelican left Mangaluru the evening before for the islands, and at noon her mate sent me his sun shot, as he did every day. He was a careful man.'),
         V
           ? say('ghost', 'SHANTA', `He wrote: sun at its highest, ${x.s} degrees above the horizon, due north of the ship, at ${shown} by the ship’s clock. The Pelican kept Indian time, five and a half hours ahead of GMT.`, x.m, n)
           : say('ghost', 'SHANTA', `He wrote: at ${shown} GMT the sun was at its highest, ${x.s} degrees above the horizon, due north of the ship.`, n, x.m),
@@ -1365,7 +1381,7 @@ export function buildUniverse(persona: Persona = {}, v: Variant = { level: 'oper
         say('ghost', 'SHANTA', 'No. But it is a place to start from.'),
       ),
       outcome: {
-        fix: 'A point on the open sea, a morning’s steaming out of Mangaluru. Thirty-nine years late, the Pelican’s noon position goes onto a chart.',
+        fix: 'A point on the open sea, a night’s sailing out of Mangaluru. Thirty-nine years late, the Pelican’s noon position goes onto a chart.',
         near: 'Near enough to see the course she was on. Shanta reads you the mate’s figures again, slowly, in case it helps.',
         lost: '"He was a careful man," Shanta says. "You are making him look careless."',
       },
@@ -1379,32 +1395,32 @@ export function buildUniverse(persona: Persona = {}, v: Variant = { level: 'oper
       n: 3,
       title: 'The bell',
       recap: {
-        fix: 'One entry left in the log. Shanta reads it without any expression at all, which is how you know.',
-        near: 'One entry left in the log. Shanta reads it without any expression at all, which is how you know.',
+        fix: 'One entry left in the log. Shanta reads it without any expression at all, which is how you know it matters.',
+        near: 'One entry left in the log. Shanta reads it without any expression at all, which is how you know it matters.',
         lost: 'Shanta gives you the noon position herself, from the mate’s own working. One entry left in the log. She reads it without any expression at all.',
       },
-      day: utc(8, 4),
-      dateLabel: '4 August · the last entry',
+      day: utc(8, 2),
+      dateLabel: '2 August · the last entry',
       tools: STAR,
       places: [noon, found, ISLAND, MNG],
       scene: 'sea',
       truth: WRECK,
       fixName: 'The Pelican',
       hints: [L('Nine hours at sixteen is a ring round her noon position. Her heading is a line from it. Latha’s current line should pass through the same place.', 'Hours × speed is a ring round her noon position. Her heading is a line from it.', 'Hours × speed is a ring round her noon position. She held one course all day: the line from Mangaluru through her noon position carries on to where she struck.')],
-      pick: 'west of her noon position, toward the islands',
+      pick: 'west of her noon position, towards the islands',
       view: { center: [73, 11.5], zoom: 4.4 },
       grade: [60, 220],
       script: lines(
         V
-          ? say('ghost', 'SHANTA', 'Nine in the evening. "Pelican to station. We have struck a reef. Nine hours since our noon position, at 16 kilometres an hour, on the one course we have held all day from Mangaluru. Taking to the boats." That was the last of her.', mr(noon, 144, 'Nine hours since our noon position, at 16 kilometres an hour'), { show: 'the one course we have held all day from Mangaluru', k: 'b', from: MNG.id, deg: +brg(MNG.at, WRECK) })
-          : say('ghost', 'SHANTA', `Nine in the evening. "Pelican to station. We have struck a reef. Nine hours since our noon position, holding ${hdg} at 16 kilometres an hour the whole way. Taking to the boats." That was the last of her.`, head, mr(noon, 144, A ? 'Nine hours since our noon position' : '16 kilometres an hour')),
+          ? say('ghost', 'SHANTA', 'Her last call, nine hours after that noon shot. Pelican to station. We have struck a reef. Nine hours since our noon position, at 16 kilometres an hour, on the one course we have held since Mangaluru. Taking to the boats. That was the last of her.', mr(noon, 144, 'Nine hours since our noon position, at 16 kilometres an hour'), { show: 'the one course we have held since Mangaluru', k: 'b', from: MNG.id, deg: +brg(MNG.at, WRECK) })
+          : say('ghost', 'SHANTA', `Her last call, nine hours after that noon shot. Pelican to station. We have struck a reef. Nine hours since our noon position, on a heading of ${hdg} at 16 kilometres an hour the whole way. Taking to the boats. That was the last of her.`, head, mr(noon, 144, A ? 'Nine hours since our noon position' : '16 kilometres an hour')),
         A && say('ghost', 'SHANTA', 'Nine hours at sixteen. A hundred and forty-four kilometres.'),
-        A && say('voice', 'CORAL STAR', `And you still have my current. It runs back from the life ring on ${back}, as before. If the two agree, you have her.`, drift(back)),
+        A && say('voice', 'CORAL STAR', `And you still have my current. It runs back from the lifebuoy on ${back}, as before. If the two agree, you have her.`, drift(back)),
         narrator('A start, a course and a distance. And a piece of cork that has been trying to tell someone for thirty-nine years.'),
       ),
       outcome: {
-        fix: 'Divers from the Coral Star go down on your mark at slack water and find her in twenty metres, upright, with coral growing through the wheelhouse. The bell comes up on the second dive.',
-        near: 'The divers search a week of slack tides around your mark before one of them sees a boiler through the coral. The bell takes two more days.',
+        fix: 'Divers from the Coral Star go down on your mark when the tide is still and find her in twenty metres, upright, with coral growing through the wheelhouse. The bell comes up on the second dive.',
+        near: 'The divers search around your mark for a week before one of them sees a boiler through the coral. The bell takes two more days.',
         lost: 'The divers find nothing but reef. Latha runs her own figures, moves the search, and finds the Pelican without you. She is gracious about it, which is worse.',
       },
     });
@@ -1562,7 +1578,7 @@ export function buildUniverse(persona: Persona = {}, v: Variant = { level: 'oper
     {
       id: 'lamp',
       title: 'The Magpie',
-      tagline: 'Someone has stolen a lighthouse lens and is boasting about it on your frequency. She tells exactly one lie in every call.',
+      tagline: 'Someone has stolen a lighthouse lens and is boasting about it on your frequency. Then she starts telling exactly one lie in every call.',
       dates: '14 – 16 July',
       unlockAfter: ['halcyon'],
       chapters: lamp,
@@ -1574,13 +1590,13 @@ export function buildUniverse(persona: Persona = {}, v: Variant = { level: 'oper
               title: 'Slowly',
               text: [
                 'Rohan reaches the atoll a day late and finds the lens already in its tower, lit, and the Magpie asleep underneath it.',
-                'Her name is Ila. Her mother kept that light until 1994, when the station closed and the lens was sold. Rohan takes it back to Mombasa in the end. He lets it burn one more night first. "Do not tell anyone," he says on the air, to everyone.',
+                'Her name is Ila. Her mother was the keeper of that light until 1994, when the station closed and the lens was sold. Rohan takes it back to Mombasa in the end. He lets it burn one more night first. "Do not tell anyone," he says on the air, to everyone.',
               ],
             }
           : {
               title: 'One night only',
               text: [
-                'Her name is Ila. Her mother kept the light on Shanta’s atoll until 1994, when the station closed and the lens was sold. It ended up in a museum in Mombasa. Ila thought that was theft, and decided two could play.',
+                'Her name is Ila. Her mother was the lighthouse keeper on Shanta’s atoll until 1994, when the station closed and the lens was sold. It ended up in a museum in Mombasa. Ila thought that was theft, and decided two could play.',
                 'Rohan arrests her, politely, and then escorts the seaplane the rest of the way to the atoll himself. The lens is back in Mombasa by the end of the month. But for one night it stands in its own tower with a lamp behind it, and ships sixty kilometres off write it down in their logs.',
                 'Shanta does not say thank you. She reads you a bearing instead. It is someone new.',
               ],
@@ -1600,14 +1616,14 @@ export function buildUniverse(persona: Persona = {}, v: Variant = { level: 'oper
           ? {
               title: 'Breakfast',
               text: [
-                'Diya is operated on at eight in the morning, in a freighter’s sick bay, by a doctor who has been awake for thirty hours and is not pleased about any of them.',
+                'Diya is operated on after sunrise, in a freighter’s sick bay, by a doctor who has been awake for thirty hours and is not pleased about any of them.',
                 'She is fine. Ishaan sends a photograph from Kolkata: the Tern on a freighter’s deck, the seaplane lashed beside her. On the back he has written, "Next time, one place. Please."',
               ],
             }
           : {
               title: 'Where they touch',
               text: [
-                'Diya wakes in the Kaveri’s sick bay short of one appendix, with a cook holding her hand and a doctor asleep in a chair.',
+                'Diya wakes in the Banyan’s sick bay short of one appendix, with a cook holding her hand and a doctor asleep in a chair.',
                 'Ishaan sends a photograph from Kolkata: the Tern on a freighter’s deck, the seaplane lashed beside her. On the back someone has drawn three circles meeting at a point, and a small cross where they touch.',
               ],
             },
@@ -1615,8 +1631,8 @@ export function buildUniverse(persona: Persona = {}, v: Variant = { level: 'oper
     {
       id: 'bottle',
       title: 'The Pelican’s Bell',
-      tagline: 'An old life ring comes up in a whale net. Run the current backwards, open a logbook from 1987, and find a ship nobody has seen since.',
-      dates: '2 – 4 August',
+      tagline: 'A whale-survey boat pulls an old lifebuoy out of the sea. Run the current backwards, open a logbook from 1987, and find a ship nobody has seen since.',
+      dates: '2 August',
       unlockAfter: ['numbers'],
       chapters: bottle,
       craft: 'boat',

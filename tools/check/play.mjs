@@ -125,7 +125,7 @@ for (const [id, slug, n] of CASES) for (let ch = 0; ch < n; ch++) {
   const p = await open(done, '#/case/magpie', undefined, { level: 'apprentice' }); await showAll(p);
   const marks = await p.locator('#script .mark').count(); check('an apprentice sees the clues lit up', marks >= 3, `${marks} lit`);
   check('the Pole Star tool is on the desk', await p.isVisible('#tool-star'));
-  const star = p.locator('#script .mark', { hasText: /^\d+\.\d$/ }).first(); await star.click(); await p.waitForTimeout(300);
+  const star = p.locator('#script .mark', { hasText: /^\d{1,2}(\.\d)?$/ }).first(); await star.click(); await p.waitForTimeout(300);
   check('tapping a lit clue loads the instrument, without plotting', (await p.inputValue('#p-alt')) !== '' && (await p.locator('#plots li').count()) === 0, await p.inputValue('#p-alt'));
   await p.click('#p-add');
   for (const m of await p.locator('#script .mark', { hasText: /^\d{3}$/ }).all()) { await m.click(); await p.waitForTimeout(150); await p.click('#b-add'); await p.waitForTimeout(150); }
@@ -144,9 +144,30 @@ for (const [id, slug, n] of CASES) for (let ch = 0; ch < n; ch++) {
   check('a veteran hears different clues', /Reykjavík|REYKJAVÍK/i.test(text.operator) && /420 kilometres an hour/.test(text.veteran) && !/420 kilometres an hour/.test(text.operator)); }
 { const p = await open(allDone(), '#/case/hornbill'); await p.waitForTimeout(600); const lisbon = async () => ((await p.locator('#script').innerText()).match(/Weak but readable\. Bearing (\d{3})/) ?? [])[1];
   await p.click('#end-log [data-again] >> nth=0'); await p.waitForTimeout(900); await showAll(p); const first = await lisbon();
-  await p.click('#back-btn'); await p.waitForTimeout(500); await p.evaluate(() => { location.hash = '#/case/hornbill'; }); await p.waitForTimeout(900);
+  const turnNow = () => p.evaluate(() => JSON.parse(localStorage.getItem('night-shift:v2')).stories.kestrel.turn ?? 0);
+  await p.click('#back-btn'); await p.waitForTimeout(500); check('backing out of a replay does not move the case on', (await turnNow()) === 0);
+  await p.evaluate(() => { location.hash = '#/case/hornbill'; }); await p.waitForTimeout(900);
+  await p.click('#end-log [data-again] >> nth=0'); await p.waitForTimeout(900); await showAll(p); const same = await lisbon();
+  await clickAt(p, [-36.5, 52]); await p.waitForTimeout(300); await p.click('#send-btn'); await p.waitForTimeout(900); await p.click('#next-btn'); await p.waitForTimeout(700);
   await p.click('#end-log [data-again] >> nth=0'); await p.waitForTimeout(900); await showAll(p); const second = await lisbon();
-  check('played again, a chapter takes a new route', first && second && first !== second, `${first} then ${second}`); await p.close(); }
+  check('played again, a chapter takes a new route', first && second && first === same && first !== second, `${first}, ${same}, then ${second}`);
+  const nb = await p.evaluate(() => [...document.querySelectorAll('#nb-fixes li')].find((l) => /Hornbill · ch 1/.test(l.textContent))?.textContent ?? '');
+  check('the notebook keeps the position that was fixed, not the one being replayed', /36\.5°W|32\.5°W|40\.0°W/.test(nb), nb.slice(0, 90)); await p.close(); }
+// 8. the clock at zero with nothing marked; the Pole Star line
+{ const done = allDone(); done.kestrel = { chapter: 4, results: Array(4).fill(R(40, 'fix')) };
+  const p = await (await browser.newContext({ viewport: { width: 1440, height: 900 } })).newPage(); p.errs = []; p.on('pageerror', (e) => p.errs.push(String(e)));
+  await p.addInitScript((sv) => localStorage.setItem('night-shift:v2', sv), JSON.stringify({ ...save(done, { level: 'operator' }), sit: { key: 'kestrel:5:operator:0', hints: 1, secs: 4 } }));
+  await p.goto(URL + '#/case/hornbill', { waitUntil: 'commit' }); await p.waitForTimeout(2600); await showAll(p);
+  check('time left and hints taken survive leaving the chapter', /0:0[1-4] left/.test((await p.textContent('#clock')) ?? '') && (await p.locator('#script .note.hint').count()) === 1, await p.textContent('#clock'));
+  await p.waitForTimeout(6500);
+  const v = (await p.locator('.verdict').innerText().catch(() => '')).replace(/\n/g, ' ');
+  check('at zero with nothing marked, the chart centre is sent', v.length > 0 && (await p.evaluate(() => document.body.dataset.phase)) === 'result' && !p.errs.length, v || 'no verdict'); await p.close(); }
+{ const done = allDone(); done.lamp = { chapter: 0, results: [] }; const p = await open(done, '#/case/magpie', undefined, { level: 'operator' }); await showAll(p);
+  const t = await p.locator('#script').innerText(); const star = t.match(/sitting ([\d.]+) degrees/)?.[1]; const cpt = t.match(/seaplane\. Bearing (\d{3})/)?.[1];
+  await p.fill('#p-alt', star ?? ''); await p.click('#p-add'); await p.selectOption('#b-from', { label: 'Cape Town' }); await p.fill('#b-deg', cpt ?? ''); await p.click('#b-add'); await p.waitForTimeout(900);
+  const st = await p.evaluate(() => { const m = window.__map; const pts = m.getSource('plots').serialize().data.features[0].geometry.coordinates.flat(); return { dots: m.getSource('cross').serialize().data.features.map((x) => x.geometry.coordinates), lats: [Math.min(...pts.map((c) => c[1])), Math.max(...pts.map((c) => c[1]))], n: pts.length }; });
+  check('the Pole Star line is one level line right round the globe', st.n > 300 && Math.abs(st.lats[0] - +star) < 0.01 && Math.abs(st.lats[1] - +star) < 0.01, `${st.n} points, latitude ${st.lats.map((x) => x.toFixed(2)).join(' to ')}`);
+  check('and it crosses the bearing at a dot', st.dots.length === 1 && Math.abs(st.dots[0][1] - +star) < 0.05, JSON.stringify(st.dots)); await p.close(); }
 
 await browser.close(); stop();
 console.log(fails.length ? `\n${fails.length} failed: ${fails.join('; ')}` : '\nall checks passed');

@@ -105,7 +105,7 @@
               <option value="off">no voice, only radio chatter</option>
             </select>
           </label>
-          <label><span>Score my fixes as</span>
+          <label><span>I play as</span>
             <select id="level">
               <option value="apprentice">an apprentice: clues lit up, free hints, no clock</option>
               <option value="operator">an operator: the standard game</option>
@@ -227,11 +227,11 @@
       <section class="tool" id="tool-star">
         <h3><i class="sw sw-x"></i>Pole Star</h3>
         <div class="row">
-          <span class="x-at">it stands</span>
+          <span class="x-at">Pole Star stands</span>
           <input id="p-alt" type="number" min="0" max="90" step="0.1" placeholder="0.0°" inputmode="decimal" aria-label="Height of the Pole Star in degrees" />
           <button class="btn sm" id="p-add">Plot</button>
         </div>
-        <p class="tip">its height is how far north they are</p>
+        <p class="tip">degrees above the horizon = degrees north</p>
       </section>
 
       <section class="tool" id="tool-chart">
@@ -295,7 +295,11 @@
           <li><b>Hear a line again</b> with the small ▸ beside it.</li>
           <li>Some calls are urgent and have a <b>clock</b>. It starts once the call has been heard. When it runs out, whatever you have marked is sent. Apprentices have no clock; veterans have less time.</li>
           <li>A <b>hint</b> is there if you are stuck. For an operator each one adds 30 km to your error.</li>
-          <li><b>Levels.</b> An <b>apprentice</b> sees the numbers that matter lit up and can tap them into the right instrument; hints are free, the margin is wide and there is no clock. An <b>operator</b> plays the standard game. A <b>veteran</b> is given fewer and rougher clues, has every instrument from the first night, gets no hints and less time, must pin their own notes, and needs twice the accuracy. Each level also flies a different route, so a case played again at another level is a new puzzle. A change of level takes effect from the next chapter.</li>
+          <li><b>Apprentice.</b> The numbers that matter are lit up, and a tap puts one into the right instrument. Hints are free, scoring is gentler and there is no clock.</li>
+          <li><b>Operator.</b> The standard game.</li>
+          <li><b>Veteran.</b> Fewer and rougher clues, every instrument from the first night, no hints, less time, and twice the accuracy. Lines that a later case will need are not saved to the notebook for you: save them yourself with “pin”.</li>
+          <li>Each level has its own route, so a case played again at another level is a new puzzle. A change of level takes effect from the next chapter.</li>
+          <li>The <b>Pole Star</b> sits over the North Pole. Its height above the horizon is how far north you are, so one reading gives a line straight across the map.</li>
           <li>Where two lines cross there is a white dot. Click near it and your mark snaps to it.</li>
           <li><b>Measure</b> gives the distance and bearing between any two points you click. The <b>grid</b> shows latitude and longitude.</li>
           <li>A finished chapter can be <b>played again</b> from the case's ending screen. Your best result is kept.</li>

@@ -31,6 +31,8 @@ export function bearing(a: LngLat, b: LngLat): number {
 /** Point reached travelling `km` along a great circle from p at initial bearing `brg`. */
 export function destination(p: LngLat, brg: number, km: number): LngLat {
   const d = km / R_KM;
+  // From a pole every direction is south (or north), and the usual formula has nothing to turn against.
+  if (Math.abs(p[1]) > 89.999) return p[1] > 0 ? [wrapLng(p[0] + 180 - brg), 90 - deg(d)] : [wrapLng(p[0] + brg), deg(d) - 90];
   const t = rad(brg);
   const [l1, p1] = [rad(p[0]), rad(p[1])];
   const p2 = Math.asin(Math.sin(p1) * Math.cos(d) + Math.cos(p1) * Math.sin(d) * Math.cos(t));
@@ -159,12 +161,13 @@ export function crossings(a: LngLat[], b: LngLat[]): LngLat[] {
   const A = a.map(vec);
   const B = b.map(vec);
   const out: LngLat[] = [];
+  const lenB = B.map((p, j) => (j + 1 < B.length ? Math.acos(Math.min(1, dot(p, B[j + 1]))) : 0));
   for (let i = 0; i + 1 < A.length; i++) {
     const n1 = cross(A[i], A[i + 1]);
     const la = dot(A[i], A[i + 1]);
     for (let j = 0; j + 1 < B.length; j++) {
-      // Far apart: the two steps cannot meet.
-      if (dot(A[i], B[j]) < 0.985) continue;
+      // Further apart than the two steps are long: they cannot meet.
+      if (dot(A[i], B[j]) < Math.cos(Math.min(Math.PI, Math.acos(Math.min(1, la)) + lenB[j] + 0.01))) continue;
       const n2 = cross(B[j], B[j + 1]);
       let x = cross(n1, n2);
       const len = Math.hypot(x[0], x[1], x[2]);

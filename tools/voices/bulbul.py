@@ -35,6 +35,13 @@ CAST = {
     "ANDAMAN RADIO": dict(speaker="ishita_en_customer", **CALM),
     "KOCHI": dict(speaker="roopa_en_conversational", **CALM),
     "MUMBAI": dict(speaker="kalpit_en_edtech", **CALM),
+    # The Magpie: a thief who is enjoying herself. Rohan: the coast guard officer chasing her.
+    "MAGPIE": dict(speaker="ritu_en_reels", pace=1.05, pitch=0.05, temperature=0.9),
+    "COAST GUARD": dict(speaker="ashwin_en_sports", **CALM),
+    # Three Lights: Ishaan on the yacht, Doctor Nila in the seaplane, Joseph on the freighter.
+    "TERN": dict(speaker="sunny_en_social", pace=1.1, pitch=0.0, temperature=0.8),
+    "DOCTOR": dict(speaker="shabana_en_edtech", **CALM),
+    "KAVERI": dict(speaker="girish_en_documentary", **CALM),
     # The foreign stations are recorded by eleven.py, in voices with the accent of the place.
     "~operator-a": dict(speaker="nachiket_en_ads", **CALM),
     "~operator-b": dict(speaker="neha_en_customer", **CALM),
@@ -77,11 +84,22 @@ TENS = "_ _ twenty thirty forty fifty sixty seventy eighty ninety".split()
 say_int = lambda n: DIGITS[n] if n < 10 else TEENS[n - 10] if n < 20 else TENS[n // 10] + ("-" + DIGITS[n % 10] if n % 10 else "")
 
 
+def say_big(n: int) -> str:
+    """Up to 9999 in words."""
+    if n < 100: return say_int(n)
+    th, rest = divmod(n, 1000)
+    h, low = divmod(rest, 100)
+    parts = ([f"{DIGITS[th]} thousand"] if th else []) + ([f"{DIGITS[h]} hundred"] if h else [])
+    return " ".join(parts) + (f" and {say_int(low)}" if low else "")
+
+
 def spoken(text: str) -> str:
     """Numbers the way a radio operator reads them: bearings and times digit by digit."""
     each = lambda s: " ".join(DIGITS[int(c)] for c in s)
     text = re.sub(r"\b(\d\d):(\d\d)\b", lambda m: each(m[1] + m[2]), text)
     text = re.sub(r"\b(\d{1,2})\.(\d)\b", lambda m: f"{say_int(int(m[1]))} point {DIGITS[int(m[2])]}", text)
+    # A distance or a speed is said as a number, not spelt out digit by digit: "four hundred and twenty kilometres".
+    text = re.sub(r"\b(\d{2,4})(?= (?:kilometres|km)\b)", lambda m: say_big(int(m[1])), text)
     text = re.sub(r"\b\d{3}\b", lambda m: each(m[0]), text)
     if re.fullmatch(r"\d", text): text = DIGITS[int(text)].capitalize() + "."
     # A piece is read as a sentence of its own, so it starts with a capital.
@@ -95,8 +113,25 @@ WORD_NUM = {w: str(i) for i, w in enumerate(DIGITS)} | {w: str(i + 10) for i, w 
     w: str(i * 10) for i, w in enumerate(TENS) if w != "_"} | {"oh": "0"}
 
 
+UNIT = "|".join(DIGITS[1:] + TEENS)
+SMALL = rf"(?:(?:{'|'.join(TENS[2:])})(?:[- ](?:{'|'.join(DIGITS[1:])}))?|{UNIT})"
+BIG = re.compile(rf"\b(?=[a-z])(?:({UNIT}) thousand)?(?:,? ?(?:and )?({UNIT}) hundred)?(?:,? ?(?:and )?({SMALL}))?\b")
+
+
+def small(w: str) -> int:
+    a, _, b = w.replace("-", " ").partition(" ")
+    return (TENS.index(a) * 10 if a in TENS else (DIGITS + TEENS).index(a)) + (DIGITS.index(b) if b else 0)
+
+
+def whole(m) -> str:
+    """'four hundred and twenty' -> '420'. Left alone unless it has a hundred or a thousand in it."""
+    if not (m[1] or m[2]): return m[0]
+    return str((small(m[1]) * 1000 if m[1] else 0) + (small(m[2]) * 100 if m[2] else 0) + (small(m[3]) if m[3] else 0))
+
+
 def canon(text: str) -> str:
     text = text.lower().replace("i'm", "i am").replace("g m t", "gmt")
+    text = re.sub(r"\bkms?\b", "kilometers", BIG.sub(whole, text))
     for ours, theirs in (("kilometres", "kilometers"), ("programme", "program"), ("reykjavík", "reykjavik"), ("st. john", "saint john")):
         text = text.replace(ours, theirs)
     out = []
