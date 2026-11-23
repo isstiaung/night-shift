@@ -285,9 +285,9 @@
   "text": "She found Muscat the hard way, an hour into her spare fuel. She has not mentioned it. You both know."
  },
  {
-  "key": "70419b19",
+  "key": "6eba2d44",
   "label": "NARRATOR",
-  "text": "\"You are two hundred kilometres south-west of Karachi. Steer one-two-zero for Mumbai.\" She does not ask how you know. She has stopped asking."
+  "text": "\"You are over open water, south-west of Karachi. Steer south-east for Mumbai.\" She does not ask how you know. She has stopped asking."
  },
  {
   "key": "1ff6ec52",
@@ -495,9 +495,9 @@
   "text": "No engine. No steering. We are a cork. The current has us, and I cannot tell you how fast."
  },
  {
-  "key": "275ae1de",
+  "key": "bd9fbf43",
   "label": "ANDAMAN RADIO",
-  "text": "We hear her, just. Bearing 276. This is Anjali on the Andaman desk. Tell her the islands are with her."
+  "text": "We hear her, just. Bearing 275. This is Anjali on the Andaman desk. Tell her the islands are with her."
  },
  {
   "key": "fc24542c",
@@ -845,14 +845,14 @@
   "text": "The voice, when it finally speaks in sentences, is a woman’s, dry and unhurried."
  },
  {
-  "key": "1f40ab4a",
+  "key": "72de1d83",
   "label": "SHANTA",
-  "text": "Fifty-two north, thirty-six and a half west. Twenty-four north, two and a half west. Those were my numbers. Do you recognise them?"
+  "text": "Fifteen north, seventy-one and a half east. Twelve and a half north, seventy-one and a half east. Those were my numbers. Do you recognise them?"
  },
  {
-  "key": "5c54cb46",
+  "key": "875fa7f2",
   "label": "NARRATOR",
-  "text": "You do. They are Hornbill’s positions. She has been listening to the same stations you have, and doing the same sums."
+  "text": "You do. The first is where Hornbill met the storm. The second is where the Coral Star went adrift. She has been listening to the same stations you have, and doing the same sums."
  },
  {
   "key": "d3f249b2",
@@ -940,9 +940,9 @@
   "text": "Bearing 084. Is that Shanta? We thought she was a rumour."
  },
  {
-  "key": "445adb15",
+  "key": "d8b3406f",
   "label": "NARRATOR",
-  "text": "\"South-west of Madagascar,\" Kabir says, pleased. \"I had hoped so. The high winds should carry me east from here. Should.\""
+  "text": "\"South of Madagascar,\" Kabir says, pleased. \"I had hoped so. The high winds should carry me east from here. Should.\""
  },
  {
   "key": "037f13c5",
@@ -1060,6 +1060,481 @@
   "text": "The boats search the wrong stretch of ocean. A Navy patrol aircraft finds him the next afternoon. He waves."
  },
  {
+  "key": "c8c23b24",
+  "label": "NARRATOR",
+  "text": "Shanta calls early. She sounds, for the first time since you have known her, entertained."
+ },
+ {
+  "key": "cdbffc12",
+  "label": "SHANTA",
+  "text": "Somebody has taken the lens out of a lighthouse museum in Mombasa. Two metres of cut glass, in a crate. They are flying it north in a red seaplane, and they are talking about it on our frequency."
+ },
+ {
+  "key": "5a8ef509",
+  "label": "MAGPIE",
+  "text": "Good evening, coast guard! This is the Magpie. Yes, I have your lamp. No, you may not have it back. It is a lovely night up here, and you will never find me."
+ },
+ {
+  "key": "3d5164ae",
+  "label": "COAST GUARD",
+  "text": "This is Rohan, coast guard cutter Kadamba. Night shift, they tell me you find people who want to be found. This one does not. Can you do it anyway?"
+ },
+ {
+  "key": "af8d68b7",
+  "label": "YOU~a",
+  "text": "Keep her talking."
+ },
+ {
+  "key": "c30b33fa",
+  "label": "YOU~b",
+  "text": "Keep her talking."
+ },
+ {
+  "key": "3fee7940",
+  "label": "MAGPIE",
+  "text": "I do not even need your satellites. The Pole Star is sitting 6.4 degrees above the sea, just off my left wingtip, and that is all the navigation a person needs."
+ },
+ {
+  "key": "3021e356",
+  "label": "CAPE TOWN",
+  "text": "Cape Town. We have your seaplane. Bearing 043."
+ },
+ {
+  "key": "5766eacd",
+  "label": "NARRATOR",
+  "text": "She has just told you how far north she is. She does not seem to know that she has."
+ },
+ {
+  "key": "d06342fb",
+  "label": "NARRATOR",
+  "text": "Rohan plots it and whistles. \"Off the Horn of Africa and going north. I can have the cutter across her path by tomorrow night.\" On the radio, the Magpie is singing."
+ },
+ {
+  "key": "d9bce4c5",
+  "label": "NARRATOR",
+  "text": "Close enough to know which sea she is over. Rohan turns the cutter north and hopes."
+ },
+ {
+  "key": "a4f81b4e",
+  "label": "NARRATOR",
+  "text": "Rohan sends a patrol plane to your position. It finds a boat full of dried fish and some very confused sailors."
+ },
+ {
+  "key": "048455d7",
+  "label": "NARRATOR",
+  "text": "By morning the Magpie has landed somewhere to refuel. By evening she is bored, and back on the air."
+ },
+ {
+  "key": "d957db43",
+  "label": "SHANTA",
+  "text": "I have been listening to her all day. She tells exactly one lie in every call. Never none, never two. I think it is a rule she has made for herself."
+ },
+ {
+  "key": "848b0efe",
+  "label": "MAGPIE",
+  "text": "Coast guard, I am sitting in a lagoon with my feet in the water and your lamp beside me. Shall I tell you where? I shall tell you three things."
+ },
+ {
+  "key": "682f040a",
+  "label": "MAGPIE",
+  "text": "One. I flew 774 kilometres from where your clever friend had me last night."
+ },
+ {
+  "key": "94f1b437",
+  "label": "MAGPIE",
+  "text": "Two. The sun went into the sea at 15:27 GMT. I watched it go."
+ },
+ {
+  "key": "23f95d0f",
+  "label": "MAGPIE",
+  "text": "Three. The Pole Star is up already, 12.6 degrees above the water."
+ },
+ {
+  "key": "afdc74c7",
+  "label": "CAPE TOWN",
+  "text": "Cape Town. Bearing 042. We would not lie to you."
+ },
+ {
+  "key": "a162505a",
+  "label": "NARRATOR",
+  "text": "Plot everything she said. The truth will agree with itself."
+ },
+ {
+  "key": "83560172",
+  "label": "NARRATOR",
+  "text": "The Magpie flew on through the night with the cutter’s lights somewhere behind her, and did not sound worried."
+ },
+ {
+  "key": "2059e9c7",
+  "label": "NARRATOR",
+  "text": "The Magpie flew on through the night. Rohan thinks he is a day behind her. She thinks it is two."
+ },
+ {
+  "key": "3a4f39ab",
+  "label": "NARRATOR",
+  "text": "The Magpie flew on through the night, laughing. Rohan has stopped passing on what she says about your navigation."
+ },
+ {
+  "key": "cc243333",
+  "label": "NARRATOR",
+  "text": "A fisherman on the beach confirms it by radio: a red seaplane, a very large crate, and a pilot who paid for her fuel in chocolate. Rohan is closing."
+ },
+ {
+  "key": "b24bd198",
+  "label": "NARRATOR",
+  "text": "Right stretch of coast, wrong beach. By the time the patrol plane finds the lagoon she has gone, but the fishermen saw her leave."
+ },
+ {
+  "key": "80907d37",
+  "label": "NARRATOR",
+  "text": "You believed the lie. The patrol plane circles an empty sea while the Magpie reads the shipping forecast aloud in a silly voice."
+ },
+ {
+  "key": "69c253db",
+  "label": "COAST GUARD",
+  "text": "She left the lagoon at 14:10 GMT and turned onto 093. That seaplane makes 250 kilometres an hour and not one more. I can have the cutter in place by 19:00 GMT. Tell me where she will be then, not where she is now."
+ },
+ {
+  "key": "ae987677",
+  "label": "SHANTA",
+  "text": "That heading runs straight to my atoll. The lens was cut for my lighthouse. They took it away when the station closed. I did not ask anyone to bring it back."
+ },
+ {
+  "key": "0a2e7af5",
+  "label": "MAGPIE",
+  "text": "You are very quiet tonight, coast guard. I do hope nobody is doing sums."
+ },
+ {
+  "key": "66c90c8b",
+  "label": "NARRATOR",
+  "text": "A start, a direction, a speed and a time. Mark where the line runs out."
+ },
+ {
+  "key": "f27b955a",
+  "label": "NARRATOR",
+  "text": "The fishermen at the lagoon watched her take off. One of them looked at his watch, which is the most useful thing anyone has done all week."
+ },
+ {
+  "key": "db449e05",
+  "label": "NARRATOR",
+  "text": "The patrol plane found the right lagoon in the end, a day late. The fishermen there watched her take off, and one of them looked at his watch."
+ },
+ {
+  "key": "b5f5ccbf",
+  "label": "NARRATOR",
+  "text": "The cutter is sitting across her path with every light on when she comes over the horizon. A pause on the radio. \"Oh, well done,\" says the Magpie, and lands beside it."
+ },
+ {
+  "key": "cfc850cc",
+  "label": "NARRATOR",
+  "text": "The cutter is forty kilometres off her line. She sees its lights, laughs, and then, to everyone’s surprise, turns toward it and lands."
+ },
+ {
+  "key": "a8eafef5",
+  "label": "NARRATOR",
+  "text": "The cutter waits in the wrong sea. She flies on to the atoll alone, and Shanta, who has never once asked you for anything, asks Rohan to come slowly."
+ },
+ {
+  "key": "3371fa7a",
+  "label": "NARRATOR",
+  "text": "A bad night starts quietly. A small voice, a long way out in the Bay of Bengal."
+ },
+ {
+  "key": "186b71c7",
+  "label": "TERN",
+  "text": "Yacht Tern, two aboard, out of Port Blair for Chennai. This is Ishaan. My sister Diya has a pain low on her right side and a fever, and it is getting worse by the hour. We lost the aerial at the top of the mast last week, and the GPS went with it. We need a doctor, and I cannot tell one where to come."
+ },
+ {
+  "key": "eb55f66a",
+  "label": "ANDAMAN RADIO",
+  "text": "Anjali, Andaman Radio. We have the Tern. Bearing 262."
+ },
+ {
+  "key": "4769b2ed",
+  "label": "TERN",
+  "text": "The sun has just gone under. 12:36 GMT. Is that any use to you?"
+ },
+ {
+  "key": "511798be",
+  "label": "YOU~a",
+  "text": "It is all the use in the world, Tern."
+ },
+ {
+  "key": "4352e9bf",
+  "label": "YOU~b",
+  "text": "It is all the use in the world, Tern."
+ },
+ {
+  "key": "055c449f",
+  "label": "NARRATOR",
+  "text": "First, find the patient."
+ },
+ {
+  "key": "88af0616",
+  "label": "NARRATOR",
+  "text": "You have the Tern to within a pencil point. Now she needs a doctor, and the doctor is somewhere over the same sea."
+ },
+ {
+  "key": "78a6ab5b",
+  "label": "NARRATOR",
+  "text": "You have the Tern, roughly. Roughly will not do for long. Now she needs a doctor."
+ },
+ {
+  "key": "5386e096",
+  "label": "NARRATOR",
+  "text": "That is not where the Tern is, and Anjali says so. She gives you a corrected position and no time to feel bad about it."
+ },
+ {
+  "key": "0372941b",
+  "label": "NARRATOR",
+  "text": "Anjali has found a doctor. Finding the doctor’s aeroplane is another matter."
+ },
+ {
+  "key": "70ef7cc0",
+  "label": "DOCTOR",
+  "text": "This is Doctor Nila, in the back of a seaplane out of Chennai with a surgical kit on my knees. The pilot says we have been flying for two hours and twenty-six minutes at 230 kilometres an hour, above solid cloud. He also says his compass is a liar. Where are we?"
+ },
+ {
+  "key": "d36ab867",
+  "label": "ANDAMAN RADIO",
+  "text": "We have the seaplane. Bearing 261."
+ },
+ {
+  "key": "c33a06da",
+  "label": "NARRATOR",
+  "text": "The pilot takes your position without a word and corrects his chart. \"He has gone very quiet,\" the doctor says. \"I think that means you were right.\""
+ },
+ {
+  "key": "357d04e6",
+  "label": "NARRATOR",
+  "text": "Near enough that the pilot stops arguing with his compass and starts arguing with you."
+ },
+ {
+  "key": "de805398",
+  "label": "NARRATOR",
+  "text": "\"That would put us over Sri Lanka,\" the doctor says. \"I can see for myself that we are over a great deal of water.\""
+ },
+ {
+  "key": "449ba18b",
+  "label": "NARRATOR",
+  "text": "A seaplane cannot land beside a yacht in the dark and operate on a chart table. There has to be a ship. Anjali has found one of those too."
+ },
+ {
+  "key": "edd08bc7",
+  "label": "KAVERI",
+  "text": "Freighter Kaveri, out of Trincomalee for Kolkata. This is Joseph, the mate. We have a sick bay, a steady deck and a cook who used to be a nurse. We also have a navigation set that died at supper. We are twenty-two hours and fifty-one minutes out of Trincomalee at 28 kilometres an hour, heading north-east."
+ },
+ {
+  "key": "2d18b4dd",
+  "label": "KAVERI",
+  "text": "And the Pole Star is 12.1 degrees up, by the second mate’s sextant. He is very proud of that sextant."
+ },
+ {
+  "key": "208b7a43",
+  "label": "NARRATOR",
+  "text": "\"That is where I would have put us,\" Joseph says. \"I am glad one of us is sure.\""
+ },
+ {
+  "key": "d1e27202",
+  "label": "NARRATOR",
+  "text": "Close enough for a ship that size. Joseph says he will keep a lookout and a light on."
+ },
+ {
+  "key": "3a4581cf",
+  "label": "NARRATOR",
+  "text": "Joseph reads your position back slowly, the way you read back something you are not going to use."
+ },
+ {
+  "key": "70b2bf97",
+  "label": "NARRATOR",
+  "text": "Three positions on the chart: a yacht, a seaplane and a freighter. None of them can reach either of the others. But each of them can move a little."
+ },
+ {
+  "key": "42b6d559",
+  "label": "TERN",
+  "text": "We have diesel for five hours at 10 kilometres an hour. After that we are a raft."
+ },
+ {
+  "key": "db041ae5",
+  "label": "DOCTOR",
+  "text": "The pilot says we have fuel for 230 kilometres and not one more."
+ },
+ {
+  "key": "38c644f5",
+  "label": "KAVERI",
+  "text": "The doctor wants her on a table by five in the morning. That gives us five hours at 28 kilometres an hour."
+ },
+ {
+  "key": "b7d5b956",
+  "label": "YOU~a",
+  "text": "Then there is exactly one place you can all be."
+ },
+ {
+  "key": "f992d32f",
+  "label": "YOU~b",
+  "text": "Then there is exactly one place you can all be."
+ },
+ {
+  "key": "4098bec2",
+  "label": "NARRATOR",
+  "text": "Three rings. Find where they meet."
+ },
+ {
+  "key": "bd39579c",
+  "label": "NARRATOR",
+  "text": "The Kaveri stops her engines in a patch of sea with nothing to recommend it. Twenty minutes later a yacht motors out of the dark on one side, and a seaplane lands on the other. Diya is on the table before the hour is up."
+ },
+ {
+  "key": "cedebc5b",
+  "label": "NARRATOR",
+  "text": "The seaplane lands with its fuel warning lit and waits for the others to find it. They do. The doctor operates an hour later than she wanted to, and says so."
+ },
+ {
+  "key": "ff9c3573",
+  "label": "NARRATOR",
+  "text": "The place you chose is out of reach for one of them. The Kaveri steams through the night to fetch the Tern herself, and the seaplane is towed in at dawn. Diya keeps her appendix until breakfast, which is cutting it fine."
+ },
+ {
+  "key": "46d7d9e1",
+  "label": "NARRATOR",
+  "text": "August. The monsoon has settled into steady rain, and the frequency has been quiet for a week. Then Latha calls. Latha does not call to chat."
+ },
+ {
+  "key": "08b5e7d4",
+  "label": "CORAL STAR",
+  "text": "Night shift. The Coral Star is back at sea with a new mast, counting whales. This morning we pulled something else out of the water. A cork life ring, very old. The paint has nearly gone, but you can still read the name. Pelican."
+ },
+ {
+  "key": "4fc307b5",
+  "label": "SHANTA",
+  "text": "Say that name again."
+ },
+ {
+  "key": "b3aa8221",
+  "label": "SHANTA",
+  "text": "The Pelican was the mail boat for the islands. She struck a reef on the fourth of June, 1987, and went down in the night. All eleven aboard got off. I know, because I took the call. Nobody ever found the wreck. Her bell is still on it."
+ },
+ {
+  "key": "6a013be5",
+  "label": "CORAL STAR",
+  "text": "I have marked where we found the ring. Now, currents are my trade. That cyclone in June is what tore it loose, forty-one days ago. Since then the current here has set toward 150, steadily, at half a kilometre an hour."
+ },
+ {
+  "key": "ba3547db",
+  "label": "YOU~a",
+  "text": "So I run the current backwards."
+ },
+ {
+  "key": "9d60c826",
+  "label": "YOU~b",
+  "text": "So I run the current backwards."
+ },
+ {
+  "key": "9568baa5",
+  "label": "NARRATOR",
+  "text": "For once you are not looking for where something is. You are looking for where it started."
+ },
+ {
+  "key": "d42f5077",
+  "label": "NARRATOR",
+  "text": "Your mark lands on a line of reefs west of the islands, the kind with no land on them at all. \"That is the right water,\" Shanta says. \"It is also three hundred square kilometres of it.\""
+ },
+ {
+  "key": "3660132c",
+  "label": "NARRATOR",
+  "text": "Somewhere west of the islands. \"Near enough to know which reefs,\" Shanta says. \"Not near enough to dive on.\""
+ },
+ {
+  "key": "c08b712c",
+  "label": "NARRATOR",
+  "text": "\"The Pelican never went there in her life,\" Shanta says. \"Run it again. Backwards means backwards.\""
+ },
+ {
+  "key": "e6db7101",
+  "label": "SHANTA",
+  "text": "I kept every log. Here. The fourth of June, 1987. The Pelican left Mangaluru at first light for the islands, and at noon her mate sent me his sun sight, as he did every day. He was a careful man."
+ },
+ {
+  "key": "d49ed4b5",
+  "label": "SHANTA",
+  "text": "He wrote: at 07:05 GMT the sun was at its highest, 80.2 degrees above the horizon, due north of the ship."
+ },
+ {
+  "key": "49a98810",
+  "label": "YOU~a",
+  "text": "That is where she was at noon. Not where she sank."
+ },
+ {
+  "key": "8a4b030b",
+  "label": "YOU~b",
+  "text": "That is where she was at noon. Not where she sank."
+ },
+ {
+  "key": "37db326c",
+  "label": "SHANTA",
+  "text": "No. But it is a place to start from."
+ },
+ {
+  "key": "17d3bc7c",
+  "label": "NARRATOR",
+  "text": "Shanta is gone from the frequency for an hour. When she comes back there is the sound of paper."
+ },
+ {
+  "key": "88a3f1cb",
+  "label": "NARRATOR",
+  "text": "Shanta is gone from the frequency for an hour. When she comes back there is the sound of paper, and she does not mention your first try."
+ },
+ {
+  "key": "34dffd38",
+  "label": "NARRATOR",
+  "text": "A point on the open sea, a morning’s steaming out of Mangaluru. Thirty-nine years late, the Pelican’s noon position goes onto a chart."
+ },
+ {
+  "key": "4311be32",
+  "label": "NARRATOR",
+  "text": "Near enough to see the course she was on. Shanta reads you the mate’s figures again, slowly, in case it helps."
+ },
+ {
+  "key": "4c396125",
+  "label": "NARRATOR",
+  "text": "\"He was a careful man,\" Shanta says. \"You are making him look careless.\""
+ },
+ {
+  "key": "2a1e06a6",
+  "label": "SHANTA",
+  "text": "Nine in the evening. \"Pelican to station. We have struck a reef. Nine hours since our noon position, holding 259 at 16 kilometres an hour the whole way. Taking to the boats.\" That was the last of her."
+ },
+ {
+  "key": "495d395c",
+  "label": "NARRATOR",
+  "text": "A start, a course and a distance. And a piece of cork that has been trying to tell someone for thirty-nine years."
+ },
+ {
+  "key": "3bb135a5",
+  "label": "NARRATOR",
+  "text": "One entry left in the log. Shanta reads it without any expression at all, which is how you know."
+ },
+ {
+  "key": "3173daf3",
+  "label": "NARRATOR",
+  "text": "Shanta gives you the noon position herself, from the mate’s own working. One entry left in the log. She reads it without any expression at all."
+ },
+ {
+  "key": "19c473a9",
+  "label": "NARRATOR",
+  "text": "Divers from the Coral Star go down on your mark at slack water and find her in twenty metres, upright, with coral growing through the wheelhouse. The bell comes up on the second dive."
+ },
+ {
+  "key": "67233ca1",
+  "label": "NARRATOR",
+  "text": "The divers search a week of slack tides around your mark before one of them sees a boiler through the coral. The bell takes two more days."
+ },
+ {
+  "key": "9cd3bc27",
+  "label": "NARRATOR",
+  "text": "The divers find nothing but reef. Latha runs her own figures, moves the search, and finds the Pelican without you. She is gracious about it, which is worse."
+ },
+ {
   "key": "e5e1971f",
   "label": "NARRATOR",
   "text": "Night shift. You volunteer on the distress radio because you stopped sleeping properly years ago, and static is better company than a ceiling. Mostly, they tell you, it is fishermen."
@@ -1120,9 +1595,1074 @@
   "text": "A green rock in the South Pacific with one landing place and forty-odd people. You put the pin on your own roof. \"There you are,\" Shanta says. \"Same time tomorrow, night shift.\""
  },
  {
-  "key": "3db3b97d",
+  "key": "e050d784",
+  "label": "REYKJAVÍK",
+  "text": "We have her. Bearing 207 degrees from us."
+ },
+ {
+  "key": "ddcb0332",
+  "label": "LISBON",
+  "text": "Weak but readable. Bearing 313."
+ },
+ {
+  "key": "599b2174",
+  "label": "LISBON",
+  "text": "Bearing 165. That is all we have got, one line."
+ },
+ {
+  "key": "b153ff3a",
+  "label": "HORNBILL",
+  "text": "The sun. It is sitting right on the horizon, half gone. My watch says 19:14 GMT."
+ },
+ {
+  "key": "bd6a4bd1",
+  "label": "HORNBILL",
+  "text": "I took off from Khartoum four and a half hours ago. I have held 440 kilometres an hour the whole way, more or less east."
+ },
+ {
+  "key": "508957d6",
+  "label": "HORNBILL",
+  "text": "Then try this. The sun just broke the horizon, a little left of the nose. 02:08 GMT. And I crossed the Red Sea a long while back. It has been sand ever since."
+ },
+ {
+  "key": "923bd3b6",
+  "label": "HORNBILL",
+  "text": "That is the strange thing. It is straight up. The plane is sitting exactly on top of its own shadow. 07:46 GMT."
+ },
+ {
+  "key": "84b06c66",
+  "label": "HORNBILL",
+  "text": "One hour fifteen out of Malé, at 420 kilometres an hour. Heading a little east of north, for home! The sun is going down, right now. 13:16 GMT."
+ },
+ {
+  "key": "e1b73051",
+  "label": "ANDAMAN RADIO",
+  "text": "We have a signal, barely. Bearing 257, could be five degrees either side."
+ },
+ {
+  "key": "d922cd70",
+  "label": "HIMADRI",
+  "text": "At exactly midnight GMT, the sun stood 22.4 degrees above the horizon."
+ },
+ {
+  "key": "959910a3",
+  "label": "LONGYEARBYEN",
+  "text": "We hear him. Bearing 014."
+ },
+ {
+  "key": "fbc18e72",
   "label": "NARRATOR",
-  "text": "They pull her out of the water that night, two hundred kilometres short of the runway she left from. She is on the radio before she is out of the survival blanket."
+  "text": "\"Eighty-seven north,\" Anand says. \"Tsering owes me a jar of pickle. She said eighty-five.\""
+ },
+ {
+  "key": "ce104f19",
+  "label": "HIMADRI",
+  "text": "The sun was 23.3 degrees up. Whatever time she said, that is my time."
+ },
+ {
+  "key": "783dc3bd",
+  "label": "LONGYEARBYEN",
+  "text": "Bearing 016 today. He is drifting east."
+ },
+ {
+  "key": "d8a3a3be",
+  "label": "SHANTA",
+  "text": "His bearing from my atoll is 211."
+ },
+ {
+  "key": "1215d85f",
+  "label": "CAPE TOWN",
+  "text": "Bearing 092. Is that Shanta? We thought she was a rumour."
+ },
+ {
+  "key": "f134767a",
+  "label": "MARIGOLD",
+  "text": "At its highest it stood 31.2 degrees above the horizon, due north of me. The time was 07:25 GMT."
+ },
+ {
+  "key": "a6375f4e",
+  "label": "MARIGOLD",
+  "text": "Earlier today, at 01:00 GMT, I shot the sun at 16.1 degrees. The wind dropped after that and I have hardly moved, but I have not been able to shoot the sun since. I am sinking through cloud."
+ },
+ {
+  "key": "0cd69a27",
+  "label": "MARIGOLD",
+  "text": "Below the cloud now. The sun is setting. 08:28 GMT. It is really very beautiful."
+ },
+ {
+  "key": "85854e4a",
+  "label": "MAGPIE",
+  "text": "I do not even need your satellites. The Pole Star is sitting 8.0 degrees above the sea, just off my left wingtip, and that is all the navigation a person needs."
+ },
+ {
+  "key": "121f7585",
+  "label": "CAPE TOWN",
+  "text": "Cape Town. We have your seaplane. Bearing 044."
+ },
+ {
+  "key": "e3e68b9e",
+  "label": "MAGPIE",
+  "text": "One. I flew 1168 kilometres from where your clever friend had me last night."
+ },
+ {
+  "key": "79dfc67d",
+  "label": "MAGPIE",
+  "text": "Two. The sun went into the sea at 14:57 GMT. I watched it go."
+ },
+ {
+  "key": "44b35dc3",
+  "label": "MAGPIE",
+  "text": "Three. The Pole Star is up already, 12.2 degrees above the water."
+ },
+ {
+  "key": "59638dee",
+  "label": "CAPE TOWN",
+  "text": "Cape Town. Bearing 041. We would not lie to you."
+ },
+ {
+  "key": "4bb322ba",
+  "label": "COAST GUARD",
+  "text": "She left the lagoon at 14:10 GMT and turned onto 092. That seaplane makes 250 kilometres an hour and not one more. I can have the cutter in place by 19:00 GMT. Tell me where she will be then, not where she is now."
+ },
+ {
+  "key": "db43464b",
+  "label": "ANDAMAN RADIO",
+  "text": "Anjali, Andaman Radio. We have the Tern. Bearing 278."
+ },
+ {
+  "key": "dc6c9b67",
+  "label": "TERN",
+  "text": "The sun has just gone under. 12:34 GMT. Is that any use to you?"
+ },
+ {
+  "key": "b53a9059",
+  "label": "DOCTOR",
+  "text": "This is Doctor Nila, in the back of a seaplane out of Chennai with a surgical kit on my knees. The pilot says we have been flying for two hours and thirty-three minutes at 230 kilometres an hour, above solid cloud. He also says his compass is a liar. Where are we?"
+ },
+ {
+  "key": "1ffb1417",
+  "label": "ANDAMAN RADIO",
+  "text": "We have the seaplane. Bearing 272."
+ },
+ {
+  "key": "c64a6c3c",
+  "label": "KAVERI",
+  "text": "Freighter Kaveri, out of Trincomalee for Kolkata. This is Joseph, the mate. We have a sick bay, a steady deck and a cook who used to be a nurse. We also have a navigation set that died at supper. We are twenty-nine hours and thirty-seven minutes out of Trincomalee at 28 kilometres an hour, heading north-east."
+ },
+ {
+  "key": "55f83c23",
+  "label": "KAVERI",
+  "text": "And the Pole Star is 13.6 degrees up, by the second mate’s sextant. He is very proud of that sextant."
+ },
+ {
+  "key": "426b6173",
+  "label": "SHANTA",
+  "text": "He wrote: at 07:06 GMT the sun was at its highest, 79.9 degrees above the horizon, due north of the ship."
+ },
+ {
+  "key": "a122161b",
+  "label": "SHANTA",
+  "text": "Nine in the evening. \"Pelican to station. We have struck a reef. Nine hours since our noon position, holding 252 at 16 kilometres an hour the whole way. Taking to the boats.\" That was the last of her."
+ },
+ {
+  "key": "9886b054",
+  "label": "REYKJAVÍK",
+  "text": "We have her. Bearing 229 degrees from us."
+ },
+ {
+  "key": "fdda401c",
+  "label": "LISBON",
+  "text": "Weak but readable. Bearing 315."
+ },
+ {
+  "key": "678eefcf",
+  "label": "LISBON",
+  "text": "Bearing 151. That is all we have got, one line."
+ },
+ {
+  "key": "fe525dfe",
+  "label": "HORNBILL",
+  "text": "The sun. It is sitting right on the horizon, half gone. My watch says 18:40 GMT."
+ },
+ {
+  "key": "1f4a0ff5",
+  "label": "HORNBILL",
+  "text": "I took off from Khartoum four and a half hours ago. I have held 480 kilometres an hour the whole way, more or less east."
+ },
+ {
+  "key": "683e292b",
+  "label": "HORNBILL",
+  "text": "Then try this. The sun just broke the horizon, a little left of the nose. 01:57 GMT. And I crossed the Red Sea a long while back. It has been sand ever since."
+ },
+ {
+  "key": "d6946a19",
+  "label": "HORNBILL",
+  "text": "That is the strange thing. It is straight up. The plane is sitting exactly on top of its own shadow. 07:52 GMT."
+ },
+ {
+  "key": "2fcc5739",
+  "label": "HORNBILL",
+  "text": "One hour five out of Malé, at 440 kilometres an hour. Heading a little east of north, for home! The sun is going down, right now. 13:16 GMT."
+ },
+ {
+  "key": "ce811b73",
+  "label": "HIMADRI",
+  "text": "At exactly midnight GMT, the sun stood 23.2 degrees above the horizon."
+ },
+ {
+  "key": "4cdb2002",
+  "label": "LONGYEARBYEN",
+  "text": "We hear him. Bearing 020."
+ },
+ {
+  "key": "66c84aa5",
+  "label": "NARRATOR",
+  "text": "\"Eighty-six north,\" Anand says. \"Tsering owes me a jar of pickle. She said eighty-five.\""
+ },
+ {
+  "key": "14573638",
+  "label": "HIMADRI",
+  "text": "The sun was 24.5 degrees up. Whatever time she said, that is my time."
+ },
+ {
+  "key": "b9bb8112",
+  "label": "LONGYEARBYEN",
+  "text": "Bearing 022 today. He is drifting east."
+ },
+ {
+  "key": "b2e03736",
+  "label": "SHANTA",
+  "text": "His bearing from my atoll is 220."
+ },
+ {
+  "key": "942809b1",
+  "label": "CAPE TOWN",
+  "text": "Bearing 076. Is that Shanta? We thought she was a rumour."
+ },
+ {
+  "key": "eb28cc2b",
+  "label": "MARIGOLD",
+  "text": "At its highest it stood 27.7 degrees above the horizon, due north of me. The time was 06:45 GMT."
+ },
+ {
+  "key": "20238373",
+  "label": "MARIGOLD",
+  "text": "Earlier today, at 01:00 GMT, I shot the sun at 18.2 degrees. The wind dropped after that and I have hardly moved, but I have not been able to shoot the sun since. I am sinking through cloud."
+ },
+ {
+  "key": "a17924d3",
+  "label": "HOBART",
+  "text": "We have him. Bearing 272, plus or minus four. It is a poor night for it."
+ },
+ {
+  "key": "b952142b",
+  "label": "MARIGOLD",
+  "text": "Below the cloud now. The sun is setting. 07:50 GMT. It is really very beautiful."
+ },
+ {
+  "key": "4ad150d5",
+  "label": "MAGPIE",
+  "text": "I do not even need your satellites. The Pole Star is sitting 5.0 degrees above the sea, just off my left wingtip, and that is all the navigation a person needs."
+ },
+ {
+  "key": "0c7e1672",
+  "label": "MAGPIE",
+  "text": "One. I flew 1964 kilometres from where your clever friend had me last night."
+ },
+ {
+  "key": "b63ba622",
+  "label": "MAGPIE",
+  "text": "Two. The sun went into the sea at 14:45 GMT. I watched it go."
+ },
+ {
+  "key": "b1027556",
+  "label": "MAGPIE",
+  "text": "Three. The Pole Star is up already, 14.9 degrees above the water."
+ },
+ {
+  "key": "68fcf0b8",
+  "label": "COAST GUARD",
+  "text": "She left the lagoon at 14:10 GMT and turned onto 124. That seaplane makes 250 kilometres an hour and not one more. I can have the cutter in place by 19:00 GMT. Tell me where she will be then, not where she is now."
+ },
+ {
+  "key": "211247a9",
+  "label": "ANDAMAN RADIO",
+  "text": "Anjali, Andaman Radio. We have the Tern. Bearing 250."
+ },
+ {
+  "key": "5f00d59a",
+  "label": "TERN",
+  "text": "The sun has just gone under. 12:35 GMT. Is that any use to you?"
+ },
+ {
+  "key": "a95d76cf",
+  "label": "DOCTOR",
+  "text": "This is Doctor Nila, in the back of a seaplane out of Chennai with a surgical kit on my knees. The pilot says we have been flying for two hours and forty-four minutes at 230 kilometres an hour, above solid cloud. He also says his compass is a liar. Where are we?"
+ },
+ {
+  "key": "7a70a01d",
+  "label": "ANDAMAN RADIO",
+  "text": "We have the seaplane. Bearing 252."
+ },
+ {
+  "key": "84d4015b",
+  "label": "KAVERI",
+  "text": "Freighter Kaveri, out of Trincomalee for Kolkata. This is Joseph, the mate. We have a sick bay, a steady deck and a cook who used to be a nurse. We also have a navigation set that died at supper. We are eighteen hours and three minutes out of Trincomalee at 28 kilometres an hour, heading north-east."
+ },
+ {
+  "key": "6c757b96",
+  "label": "KAVERI",
+  "text": "And the Pole Star is 10.6 degrees up, by the second mate’s sextant. He is very proud of that sextant."
+ },
+ {
+  "key": "3f006c4c",
+  "label": "SHANTA",
+  "text": "He wrote: at 07:05 GMT the sun was at its highest, 79.5 degrees above the horizon, due north of the ship."
+ },
+ {
+  "key": "c09ab17c",
+  "label": "SHANTA",
+  "text": "Nine in the evening. \"Pelican to station. We have struck a reef. Nine hours since our noon position, holding 239 at 16 kilometres an hour the whole way. Taking to the boats.\" That was the last of her."
+ },
+ {
+  "key": "c8551196",
+  "label": "MUMBAI",
+  "text": "Bearing 204, give or take three degrees. The static is terrible."
+ },
+ {
+  "key": "d83876b2",
+  "label": "KOCHI",
+  "text": "We make it 308. Do not hold us to it."
+ },
+ {
+  "key": "e3885178",
+  "label": "ANDAMAN RADIO",
+  "text": "282, roughly. Very roughly."
+ },
+ {
+  "key": "8f3f2b09",
+  "label": "ANDAMAN RADIO",
+  "text": "We hear her, just. Bearing 273. This is Anjali on the Andaman desk. Tell her the islands are with her."
+ },
+ {
+  "key": "7ac69fb4",
+  "label": "CORAL STAR",
+  "text": "One thing I can give you exactly. Sunrise. The top edge of the sun cleared the horizon at 00:59 GMT. I have timed more sunrises than you have had breakfasts."
+ },
+ {
+  "key": "5d99be2b",
+  "label": "CORAL STAR",
+  "text": "Then here is the other half. The sun went under at 13:35 GMT. That is my last transmission. Batteries."
+ },
+ {
+  "key": "fe872673",
+  "label": "HIMADRI",
+  "text": "Tsering has lent me her watch. Two shots. At 06:00 GMT the sun was 27.7 degrees up. At 12:00 GMT, 24.7."
+ },
+ {
+  "key": "56dbd661",
+  "label": "SHANTA",
+  "text": "Fourteen north, seventy-one east. Twelve north, seventy and a half east. Those were my numbers. Do you recognise them?"
+ },
+ {
+  "key": "863abfab",
+  "label": "HIMADRI",
+  "text": "The sun was 24.6 degrees up. Whatever time she said, that is my time."
+ },
+ {
+  "key": "fb161337",
+  "label": "MUMBAI",
+  "text": "Bearing 216, give or take three degrees. The static is terrible."
+ },
+ {
+  "key": "b647b29c",
+  "label": "KOCHI",
+  "text": "We make it 315. Do not hold us to it."
+ },
+ {
+  "key": "5392657c",
+  "label": "ANDAMAN RADIO",
+  "text": "286, roughly. Very roughly."
+ },
+ {
+  "key": "1caed88d",
+  "label": "ANDAMAN RADIO",
+  "text": "We hear her, just. Bearing 277. This is Anjali on the Andaman desk. Tell her the islands are with her."
+ },
+ {
+  "key": "95f082e2",
+  "label": "CORAL STAR",
+  "text": "One thing I can give you exactly. Sunrise. The top edge of the sun cleared the horizon at 00:57 GMT. I have timed more sunrises than you have had breakfasts."
+ },
+ {
+  "key": "34a6bdc6",
+  "label": "CORAL STAR",
+  "text": "Then here is the other half. The sun went under at 13:36 GMT. That is my last transmission. Batteries."
+ },
+ {
+  "key": "cc35bd1f",
+  "label": "HIMADRI",
+  "text": "Tsering has lent me her watch. Two shots. At 06:00 GMT the sun was 28.2 degrees up. At 12:00 GMT, 24.9."
+ },
+ {
+  "key": "d8782e7a",
+  "label": "DIKSON",
+  "text": "We have something. It is faint. Bearing 001, but I would not bet on it to better than ten degrees."
+ },
+ {
+  "key": "abf4c778",
+  "label": "SHANTA",
+  "text": "Sixteen north, seventy and a half east. Thirteen and a half north, seventy and a half east. Those were my numbers. Do you recognise them?"
+ },
+ {
+  "key": "9611eddf",
+  "label": "HORNBILL",
+  "text": "Any station. Any station! This is Hornbill. Single engine, solo, out of Kochi, flying round the world. My tracker is dead. So is the GPS. I left St. John’s three hours and thirty-five minutes ago and I have held 420 kilometres an hour. I am over the Atlantic, and I do not know which part of it! Is anyone there? Please. Is anyone there?"
+ },
+ {
+  "key": "4f9f8466",
+  "label": "REYKJAVÍK",
+  "text": "Nothing here. The northern lights are out tonight and we are deaf."
+ },
+ {
+  "key": "f93ac386",
+  "label": "NARRATOR",
+  "text": "Dakar cannot hear her. Tonight, neither can Lisbon."
+ },
+ {
+  "key": "2798cad2",
+  "label": "LISBON",
+  "text": "Nothing from her tonight. We are still listening."
+ },
+ {
+  "key": "76a6bfa7",
+  "label": "YOU~a",
+  "text": "Hornbill, nobody has a bearing on you. Tell me everything you know."
+ },
+ {
+  "key": "17ccf5ca",
+  "label": "YOU~b",
+  "text": "Hornbill, nobody has a bearing on you. Tell me everything you know."
+ },
+ {
+  "key": "44b04b2a",
+  "label": "HORNBILL",
+  "text": "I left Shannon at 12:26 GMT and I have held 430 kilometres an hour, south the whole way. And the sun: it is sitting right on the horizon, half gone. My watch says 19:14 GMT."
+ },
+ {
+  "key": "5789ee6f",
+  "label": "NARRATOR",
+  "text": "No bearing at all. A distance and a sunset."
+ },
+ {
+  "key": "25869643",
+  "label": "HORNBILL",
+  "text": "I took off from Khartoum four and a half hours ago. 415 kilometres an hour for the first two hours, then 460 once the wind got behind me. More or less east the whole way."
+ },
+ {
+  "key": "b9161665",
+  "label": "HORNBILL",
+  "text": "That is the strange thing. It is straight up. The plane is sitting exactly on top of its own shadow. 11:46 by the clock on my panel. I never moved it off Muscat time, and Muscat keeps four hours ahead of GMT."
+ },
+ {
+  "key": "e32f2ce2",
+  "label": "MUMBAI",
+  "text": "Bearing 199. I would not swear to it. The static is terrible."
+ },
+ {
+  "key": "5d10de4c",
+  "label": "ANDAMAN RADIO",
+  "text": "We have a signal, barely. Nothing we can put a number on. We are sorry."
+ },
+ {
+  "key": "7c07e549",
+  "label": "CORAL STAR",
+  "text": "Since she passed over: heading 220, south-west, the whole time, to get clear of the storm. Ten hours at twenty-two kilometres an hour, then four at fifteen once the fuel filter began to clog. That much I am sure of."
+ },
+ {
+  "key": "3e1e39e6",
+  "label": "ANDAMAN RADIO",
+  "text": "We hear her, just. Bearing 276, and through this static allow three degrees either way. This is Anjali on the Andaman desk. Tell her the islands are with her."
+ },
+ {
+  "key": "475b07ec",
+  "label": "HIMADRI",
+  "text": "Anand here. The ice split under us this morning and we are waiting on a helicopter, so there is nothing to do but look at the sun. We worked it out between us. Her noon and my noon fall at the same instant. You are the navigator. You tell me what that means."
+ },
+ {
+  "key": "a9d48b86",
+  "label": "HIMADRI",
+  "text": "At exactly midnight GMT, the sun stood 22.4 degrees above the horizon. I waited, and shot it again at 06:00 GMT. It stood 26.2."
+ },
+ {
+  "key": "758c07b1",
+  "label": "LONGYEARBYEN",
+  "text": "We hear him, but the direction-finder is iced solid. No bearing tonight. He is somewhere east of north from us, if that helps."
+ },
+ {
+  "key": "a12a0bc4",
+  "label": "HIMADRI",
+  "text": "One thing more. Tsering has been pacing the drift against a line of flags. She makes it 54 kilometres from where you put us the first night."
+ },
+ {
+  "key": "2df85200",
+  "label": "LONGYEARBYEN",
+  "text": "We hear him, but no bearing worth giving today. He is drifting east."
+ },
+ {
+  "key": "39075204",
+  "label": "DIKSON",
+  "text": "We have something. It is faint. Too faint for a bearing. I am sorry."
+ },
+ {
+  "key": "0fdf37af",
+  "label": "NARRATOR",
+  "text": "Two circles and nothing else. The ice went south-west from yesterday’s position. It will have to do."
+ },
+ {
+  "key": "1ee9b0f3",
+  "label": "CAPE TOWN",
+  "text": "Something there, but too faint to swing the antenna on. Is that Shanta? We thought she was a rumour."
+ },
+ {
+  "key": "da63f5d3",
+  "label": "MARIGOLD",
+  "text": "I can offer one thing. I shot the sun this morning, while it was still climbing. At 07:00 GMT it stood 27.1 degrees above the horizon."
+ },
+ {
+  "key": "fb31665a",
+  "label": "MARIGOLD",
+  "text": "At its highest it stood 31.2 degrees above the horizon, due north of me. My watch read 12:55. It is still on Hyderabad time, five and a half hours ahead of GMT."
+ },
+ {
+  "key": "5955e2a2",
+  "label": "HOBART",
+  "text": "We cannot hear him at all. It is a poor night for it."
+ },
+ {
+  "key": "dc8fdce7",
+  "label": "SHANTA",
+  "text": "A morning shot and a sunset. I have found people with less. So have you."
+ },
+ {
+  "key": "e60b08b2",
+  "label": "MAGPIE",
+  "text": "I left Mombasa at 12:08 GMT, and I have not dropped below 260 kilometres an hour since. Catch that in a boat."
+ },
+ {
+  "key": "2243cce3",
+  "label": "CAPE TOWN",
+  "text": "Cape Town. She is too far up the coast for us tonight. Sorry."
+ },
+ {
+  "key": "da0a3858",
+  "label": "MAGPIE",
+  "text": "Coast guard, I am sitting in a lagoon with my feet in the water and your lamp beside me. Shall I tell you where? I shall tell you four things."
+ },
+ {
+  "key": "10ce34af",
+  "label": "MAGPIE",
+  "text": "Four. At 12:00 GMT the sun stood 40.8 degrees up. I had nothing better to do than measure it."
+ },
+ {
+  "key": "2f8a034d",
+  "label": "CAPE TOWN",
+  "text": "Cape Town. Nothing tonight. You are on your own with her."
+ },
+ {
+  "key": "8a65f7aa",
+  "label": "COAST GUARD",
+  "text": "She left the lagoon at 14:10 GMT. Nobody saw which way she turned. That seaplane makes 250 kilometres an hour and not one more. I can have the cutter in place by 19:00 GMT. Tell me where she will be then, not where she is now."
+ },
+ {
+  "key": "7318dabf",
+  "label": "SHANTA",
+  "text": "I know which way she turned. That lens was cut for one lighthouse. Mine. They took it away when the station closed. She is flying it straight back to my atoll."
+ },
+ {
+  "key": "d803fdbb",
+  "label": "ANDAMAN RADIO",
+  "text": "Anjali, Andaman Radio. We can hear the Tern, but our direction-finder is down for repair. Of all the nights."
+ },
+ {
+  "key": "b670b7f6",
+  "label": "TERN",
+  "text": "The sun has just gone under. 12:34 GMT. And I shot it at midday, to keep my mind off things: at 06:00 GMT it stood 81.1 degrees up. Is that any use to you?"
+ },
+ {
+  "key": "19e7b366",
+  "label": "ANDAMAN RADIO",
+  "text": "Still no direction-finder. I am sorry, Doctor."
+ },
+ {
+  "key": "f3febf71",
+  "label": "DOCTOR",
+  "text": "There is a gap in the cloud above us. The pilot says the Pole Star is 11.8 degrees up. He seems pleased with himself."
+ },
+ {
+  "key": "e6bd8267",
+  "label": "KAVERI",
+  "text": "I would give you a star, but the cloud has come down. There is not one to be had."
+ },
+ {
+  "key": "a8c90446",
+  "label": "ANDAMAN RADIO",
+  "text": "Anjali again. The direction-finder is back, after a fashion. The Kaveri is on 291, give or take three degrees."
+ },
+ {
+  "key": "66d9dd38",
+  "label": "DOCTOR",
+  "text": "The pilot says we have fuel for one more hour at 230 kilometres an hour, and not a minute over."
+ },
+ {
+  "key": "0dfb391f",
+  "label": "CORAL STAR",
+  "text": "I have marked where we found the ring. Now, currents are my trade. That cyclone in June is what tore it loose, forty-one days ago. Since then the current here has set toward 150. For the first twenty days at seven tenths of a kilometre an hour, and for the twenty-one since at three tenths."
+ },
+ {
+  "key": "d14d143d",
+  "label": "SHANTA",
+  "text": "He wrote: sun at its highest, 79.9 degrees above the horizon, due north of the ship, at 12:36 by the ship’s clock. The Pelican kept Indian time, five and a half hours ahead of GMT."
+ },
+ {
+  "key": "0eaa2e1b",
+  "label": "SHANTA",
+  "text": "Nine in the evening. \"Pelican to station. We have struck a reef. Nine hours since our noon position, at 16 kilometres an hour, on the one course we have held all day from Mangaluru. Taking to the boats.\" That was the last of her."
+ },
+ {
+  "key": "f353677d",
+  "label": "HORNBILL",
+  "text": "Any station. Any station! This is Hornbill. Single engine, solo, out of Kochi, flying round the world. My tracker is dead. So is the GPS. I left St. John’s two hours and thirty-nine minutes ago and I have held 420 kilometres an hour. I am over the Atlantic, and I do not know which part of it! Is anyone there? Please. Is anyone there?"
+ },
+ {
+  "key": "ee72a444",
+  "label": "HORNBILL",
+  "text": "I left Shannon at 10:31 GMT and I have held 430 kilometres an hour, south the whole way. And the sun: it is sitting right on the horizon, half gone. My watch says 18:40 GMT."
+ },
+ {
+  "key": "f2e2a0e6",
+  "label": "HORNBILL",
+  "text": "I took off from Khartoum four and a half hours ago. 455 kilometres an hour for the first two hours, then 500 once the wind got behind me. More or less east the whole way."
+ },
+ {
+  "key": "938ebeec",
+  "label": "HORNBILL",
+  "text": "That is the strange thing. It is straight up. The plane is sitting exactly on top of its own shadow. 11:52 by the clock on my panel. I never moved it off Muscat time, and Muscat keeps four hours ahead of GMT."
+ },
+ {
+  "key": "35125cc0",
+  "label": "HIMADRI",
+  "text": "At exactly midnight GMT, the sun stood 23.2 degrees above the horizon. I waited, and shot it again at 06:00 GMT. It stood 27.4."
+ },
+ {
+  "key": "3e3f33a0",
+  "label": "HIMADRI",
+  "text": "One thing more. Tsering has been pacing the drift against a line of flags. She makes it 65 kilometres from where you put us the first night."
+ },
+ {
+  "key": "70b3991c",
+  "label": "MARIGOLD",
+  "text": "I can offer one thing. I shot the sun this morning, while it was still climbing. At 07:00 GMT it stood 26.3 degrees above the horizon."
+ },
+ {
+  "key": "c71ff396",
+  "label": "MARIGOLD",
+  "text": "At its highest it stood 27.7 degrees above the horizon, due north of me. My watch read 12:15. It is still on Hyderabad time, five and a half hours ahead of GMT."
+ },
+ {
+  "key": "5d431c03",
+  "label": "MAGPIE",
+  "text": "I left Mombasa at 13:40 GMT, and I have not dropped below 260 kilometres an hour since. Catch that in a boat."
+ },
+ {
+  "key": "c875253a",
+  "label": "MAGPIE",
+  "text": "Four. At 12:00 GMT the sun stood 36.8 degrees up. I had nothing better to do than measure it."
+ },
+ {
+  "key": "821ee938",
+  "label": "TERN",
+  "text": "The sun has just gone under. 12:35 GMT. And I shot it at midday, to keep my mind off things: at 06:00 GMT it stood 77.7 degrees up. Is that any use to you?"
+ },
+ {
+  "key": "1427673d",
+  "label": "DOCTOR",
+  "text": "There is a gap in the cloud above us. The pilot says the Pole Star is 8.8 degrees up. He seems pleased with himself."
+ },
+ {
+  "key": "6ba275ee",
+  "label": "ANDAMAN RADIO",
+  "text": "Anjali again. The direction-finder is back, after a fashion. The Kaveri is on 264, give or take three degrees."
+ },
+ {
+  "key": "0f371566",
+  "label": "SHANTA",
+  "text": "He wrote: sun at its highest, 79.5 degrees above the horizon, due north of the ship, at 12:35 by the ship’s clock. The Pelican kept Indian time, five and a half hours ahead of GMT."
+ },
+ {
+  "key": "97c4a1b0",
+  "label": "HORNBILL",
+  "text": "Any station. Any station! This is Hornbill. Single engine, solo, out of Kochi, flying round the world. My tracker is dead. So is the GPS. I left St. John’s three hours ago and I have held 420 kilometres an hour. I am over the Atlantic, and I do not know which part of it! Is anyone there? Please. Is anyone there?"
+ },
+ {
+  "key": "f3c53366",
+  "label": "HORNBILL",
+  "text": "I left Shannon at 11:24 GMT and I have held 430 kilometres an hour, south the whole way. And the sun: it is sitting right on the horizon, half gone. My watch says 18:56 GMT."
+ },
+ {
+  "key": "6da8ce37",
+  "label": "HORNBILL",
+  "text": "I took off from Khartoum four and a half hours ago. 435 kilometres an hour for the first two hours, then 480 once the wind got behind me. More or less east the whole way."
+ },
+ {
+  "key": "cd0fbb1b",
+  "label": "HORNBILL",
+  "text": "That is the strange thing. It is straight up. The plane is sitting exactly on top of its own shadow. 11:40 by the clock on my panel. I never moved it off Muscat time, and Muscat keeps four hours ahead of GMT."
+ },
+ {
+  "key": "dc290d8d",
+  "label": "HIMADRI",
+  "text": "At exactly midnight GMT, the sun stood 22.8 degrees above the horizon. I waited, and shot it again at 06:00 GMT. It stood 26.9."
+ },
+ {
+  "key": "701dc73a",
+  "label": "HIMADRI",
+  "text": "One thing more. Tsering has been pacing the drift against a line of flags. She makes it 63 kilometres from where you put us the first night."
+ },
+ {
+  "key": "70dfb918",
+  "label": "MARIGOLD",
+  "text": "I can offer one thing. I shot the sun this morning, while it was still climbing. At 07:00 GMT it stood 26.7 degrees above the horizon."
+ },
+ {
+  "key": "80237f05",
+  "label": "MARIGOLD",
+  "text": "At its highest it stood 29.2 degrees above the horizon, due north of me. My watch read 12:35. It is still on Hyderabad time, five and a half hours ahead of GMT."
+ },
+ {
+  "key": "ba815bf0",
+  "label": "MAGPIE",
+  "text": "I left Mombasa at 12:59 GMT, and I have not dropped below 260 kilometres an hour since. Catch that in a boat."
+ },
+ {
+  "key": "edf15422",
+  "label": "MAGPIE",
+  "text": "Four. At 12:00 GMT the sun stood 39.3 degrees up. I had nothing better to do than measure it."
+ },
+ {
+  "key": "2b9f96e5",
+  "label": "TERN",
+  "text": "The sun has just gone under. 12:36 GMT. And I shot it at midday, to keep my mind off things: at 06:00 GMT it stood 79.3 degrees up. Is that any use to you?"
+ },
+ {
+  "key": "f713d5bb",
+  "label": "DOCTOR",
+  "text": "There is a gap in the cloud above us. The pilot says the Pole Star is 10.3 degrees up. He seems pleased with himself."
+ },
+ {
+  "key": "56e1758b",
+  "label": "ANDAMAN RADIO",
+  "text": "Anjali again. The direction-finder is back, after a fashion. The Kaveri is on 276, give or take three degrees."
+ },
+ {
+  "key": "184b3d23",
+  "label": "SHANTA",
+  "text": "He wrote: sun at its highest, 80.2 degrees above the horizon, due north of the ship, at 12:35 by the ship’s clock. The Pelican kept Indian time, five and a half hours ahead of GMT."
+ },
+ {
+  "key": "1cbc58a1",
+  "label": "MUMBAI",
+  "text": "Bearing 204. I would not swear to it. The static is terrible."
+ },
+ {
+  "key": "0f60a930",
+  "label": "ANDAMAN RADIO",
+  "text": "We hear her, just. Bearing 274, and through this static allow three degrees either way. This is Anjali on the Andaman desk. Tell her the islands are with her."
+ },
+ {
+  "key": "d2f91816",
+  "label": "MUMBAI",
+  "text": "Bearing 216. I would not swear to it. The static is terrible."
+ },
+ {
+  "key": "11e342c4",
+  "label": "ANDAMAN RADIO",
+  "text": "We hear her, just. Bearing 278, and through this static allow three degrees either way. This is Anjali on the Andaman desk. Tell her the islands are with her."
+ },
+ {
+  "key": "8a4a5f21",
+  "label": "HORNBILL",
+  "text": "I took off from Khartoum four and a half hours ago. I have held 480 kilometres an hour the whole way, more or less east. I make that 2160 kilometres."
+ },
+ {
+  "key": "54ee9805",
+  "label": "KOCHI",
+  "text": "We make it 317, within three degrees either way."
+ },
+ {
+  "key": "0c21f07d",
+  "label": "ANDAMAN RADIO",
+  "text": "285, give or take four degrees."
+ },
+ {
+  "key": "548270c2",
+  "label": "KOCHI",
+  "text": "Kochi has her. Bearing 206, and it is a clean one. Hurry."
+ },
+ {
+  "key": "f315b129",
+  "label": "CORAL STAR",
+  "text": "Since she passed over: fourteen hours under engine at twenty kilometres an hour, which makes two hundred and eighty kilometres. Heading 220, south-west, the whole time, to get clear of the storm. That much I am sure of."
+ },
+ {
+  "key": "cc5cca7e",
+  "label": "KOCHI",
+  "text": "Kochi has her too. Bearing 301."
+ },
+ {
+  "key": "d5d273a6",
+  "label": "KOCHI",
+  "text": "Kochi hears her now, very faintly. Bearing 310."
+ },
+ {
+  "key": "58db1098",
+  "label": "DIKSON",
+  "text": "Dikson has him also. Bearing 002."
+ },
+ {
+  "key": "ef2b7239",
+  "label": "DIKSON",
+  "text": "Dikson, for what it is worth. Bearing 004."
+ },
+ {
+  "key": "05f29f6e",
+  "label": "LONGYEARBYEN",
+  "text": "We have him today, faintly. Bearing 024."
+ },
+ {
+  "key": "dc8fcb34",
+  "label": "HOBART",
+  "text": "We have him, and for once it is a clean signal. Bearing 269."
+ },
+ {
+  "key": "8367a0e0",
+  "label": "SHANTA",
+  "text": "A morning shot, a bearing and a sunset. I have found people with less. So have you."
+ },
+ {
+  "key": "6dd6a9d9",
+  "label": "MUMBAI",
+  "text": "Mumbai has her too. Bearing 241."
+ },
+ {
+  "key": "894d3106",
+  "label": "SHANTA",
+  "text": "Her bearing from my atoll is 308. I do not lie either. I cannot be bothered."
+ },
+ {
+  "key": "7eb67ebf",
+  "label": "COAST GUARD",
+  "text": "She left the lagoon at 14:10 GMT and turned onto 124. That seaplane makes 250 kilometres an hour and not one more. I can have the cutter in place by 19:00 GMT. By then she will have been flying four hours and fifty minutes. Tell me where she will be, not where she is now."
+ },
+ {
+  "key": "23ff774c",
+  "label": "KOCHI",
+  "text": "Kochi hears her, faintly. Bearing 093."
+ },
+ {
+  "key": "16241338",
+  "label": "KOCHI",
+  "text": "Kochi has the seaplane too. Bearing 098."
+ },
+ {
+  "key": "4c6387c8",
+  "label": "ANDAMAN RADIO",
+  "text": "Anjali again. We have the Kaveri. Bearing 262."
+ },
+ {
+  "key": "4ab1f8b8",
+  "label": "TERN",
+  "text": "We have diesel for 50 kilometres. After that we are a raft."
+ },
+ {
+  "key": "1b4edb06",
+  "label": "KAVERI",
+  "text": "The doctor wants her on a table by five in the morning. That gives us 140 kilometres of steaming."
+ },
+ {
+  "key": "acf12566",
+  "label": "SHANTA",
+  "text": "Toward 150. So it came from 330."
+ },
+ {
+  "key": "f73be278",
+  "label": "SHANTA",
+  "text": "And my own direction-finder had her on 041 at that hour. I wrote that down too."
+ },
+ {
+  "key": "3ba4e2dc",
+  "label": "SHANTA",
+  "text": "Nine hours at sixteen. A hundred and forty-four kilometres."
+ },
+ {
+  "key": "2c3c4b3c",
+  "label": "CORAL STAR",
+  "text": "And you still have my current. It runs back from the life ring on 330, as before. If the two agree, you have her."
+ },
+ {
+  "key": "f32a5545",
+  "label": "HORNBILL",
+  "text": "I took off from Khartoum four and a half hours ago. I have held 460 kilometres an hour the whole way, more or less east. I make that 2070 kilometres."
+ },
+ {
+  "key": "58d6936a",
+  "label": "DIKSON",
+  "text": "Dikson has him also. Bearing 000."
+ },
+ {
+  "key": "6d1f6ca0",
+  "label": "DIKSON",
+  "text": "Dikson, for what it is worth. Bearing 001."
+ },
+ {
+  "key": "d211208b",
+  "label": "HOBART",
+  "text": "We have him, and for once it is a clean signal. Bearing 271."
+ },
+ {
+  "key": "0bcf53ce",
+  "label": "MUMBAI",
+  "text": "Mumbai has her too. Bearing 242."
+ },
+ {
+  "key": "bc0f2c27",
+  "label": "SHANTA",
+  "text": "Her bearing from my atoll is 277. I do not lie either. I cannot be bothered."
+ },
+ {
+  "key": "5a4f4336",
+  "label": "COAST GUARD",
+  "text": "She left the lagoon at 14:10 GMT and turned onto 093. That seaplane makes 250 kilometres an hour and not one more. I can have the cutter in place by 19:00 GMT. By then she will have been flying four hours and fifty minutes. Tell me where she will be, not where she is now."
+ },
+ {
+  "key": "576fe51c",
+  "label": "KOCHI",
+  "text": "Kochi hears her, faintly. Bearing 084."
+ },
+ {
+  "key": "02c75f80",
+  "label": "KOCHI",
+  "text": "Kochi has the seaplane too. Bearing 087."
+ },
+ {
+  "key": "1affe911",
+  "label": "ANDAMAN RADIO",
+  "text": "Anjali again. We have the Kaveri. Bearing 274."
+ },
+ {
+  "key": "b67cd09c",
+  "label": "SHANTA",
+  "text": "And my own direction-finder had her on 027 at that hour. I wrote that down too."
+ },
+ {
+  "key": "7fc5cfc4",
+  "label": "HORNBILL",
+  "text": "I took off from Khartoum four and a half hours ago. I have held 440 kilometres an hour the whole way, more or less east. I make that 1980 kilometres."
+ },
+ {
+  "key": "0be71d2e",
+  "label": "DIKSON",
+  "text": "Dikson has him also. Bearing 358."
+ },
+ {
+  "key": "c2321904",
+  "label": "DIKSON",
+  "text": "Dikson, for what it is worth. Bearing 359."
+ },
+ {
+  "key": "6bc9dac0",
+  "label": "MUMBAI",
+  "text": "Mumbai has her too. Bearing 244."
+ },
+ {
+  "key": "00685028",
+  "label": "SHANTA",
+  "text": "Her bearing from my atoll is 276. I do not lie either. I cannot be bothered."
+ },
+ {
+  "key": "f756b7a1",
+  "label": "COAST GUARD",
+  "text": "She left the lagoon at 14:10 GMT and turned onto 092. That seaplane makes 250 kilometres an hour and not one more. I can have the cutter in place by 19:00 GMT. By then she will have been flying four hours and fifty minutes. Tell me where she will be, not where she is now."
+ },
+ {
+  "key": "af61a2e6",
+  "label": "KOCHI",
+  "text": "Kochi hears her, faintly. Bearing 077."
+ },
+ {
+  "key": "c1ad80a2",
+  "label": "KOCHI",
+  "text": "Kochi has the seaplane too. Bearing 078."
+ },
+ {
+  "key": "a2eb66a5",
+  "label": "ANDAMAN RADIO",
+  "text": "Anjali again. We have the Kaveri. Bearing 289."
+ },
+ {
+  "key": "3ca32e82",
+  "label": "SHANTA",
+  "text": "And my own direction-finder had her on 029 at that hour. I wrote that down too."
+ },
+ {
+  "key": "799e9e2d",
+  "label": "KOCHI",
+  "text": "We make it 308, within three degrees either way."
+ },
+ {
+  "key": "ad27fcc8",
+  "label": "ANDAMAN RADIO",
+  "text": "282, give or take four degrees."
+ },
+ {
+  "key": "b70a20d9",
+  "label": "KOCHI",
+  "text": "Kochi has her too. Bearing 290."
+ },
+ {
+  "key": "e5edefe0",
+  "label": "LONGYEARBYEN",
+  "text": "We have him today, faintly. Bearing 022."
+ },
+ {
+  "key": "7c9dedff",
+  "label": "KOCHI",
+  "text": "We make it 315, within three degrees either way."
+ },
+ {
+  "key": "1b4e7664",
+  "label": "ANDAMAN RADIO",
+  "text": "286, give or take four degrees."
+ },
+ {
+  "key": "4c62112c",
+  "label": "KOCHI",
+  "text": "Kochi has her too. Bearing 303."
+ },
+ {
+  "key": "cd2348a9",
+  "label": "KOCHI",
+  "text": "Kochi hears her now, very faintly. Bearing 296."
+ },
+ {
+  "key": "85f7e61c",
+  "label": "LONGYEARBYEN",
+  "text": "We have him today, faintly. Bearing 026."
+ },
+ {
+  "key": "4619fdc9",
+  "label": "NARRATOR",
+  "text": "They pull her out of the water that night, some two hundred kilometres short of the runway she left from. She is on the radio before she is out of the survival blanket."
  },
  {
   "key": "a0f780ae",
@@ -1140,9 +2680,9 @@
   "text": "You were not always right. But you were always there. She sends a photograph of the raft. On the back: \"I told some people about you. Expect calls.\""
  },
  {
-  "key": "ecc63ca9",
+  "key": "ae747b61",
   "label": "NARRATOR",
-  "text": "A fishing boat finds her two days later, sunburnt and furious and alive, two hundred kilometres short of home."
+  "text": "A fishing boat finds her two days later, sunburnt and furious and alive, some two hundred kilometres short of home."
  },
  {
   "key": "35c487ed",
@@ -1238,6 +2778,71 @@
   "key": "b141753e",
   "label": "NARRATOR",
   "text": "\"You will get better,\" Shanta tells you afterwards. \"I did. It took eleven years.\" She gives you a bearing. It is someone new."
+ },
+ {
+  "key": "c5b0f081",
+  "label": "NARRATOR",
+  "text": "Her name is Ila. Her mother kept the light on Shanta’s atoll until 1994, when the station closed and the lens was sold. It ended up in a museum in Mombasa. Ila thought that was theft, and decided two could play."
+ },
+ {
+  "key": "d18292f3",
+  "label": "NARRATOR",
+  "text": "Rohan arrests her, politely, and then escorts the seaplane the rest of the way to the atoll himself. The lens is back in Mombasa by the end of the month. But for one night it stands in its own tower with a lamp behind it, and ships sixty kilometres off write it down in their logs."
+ },
+ {
+  "key": "0415d27d",
+  "label": "NARRATOR",
+  "text": "Shanta does not say thank you. She reads you a bearing instead. It is someone new."
+ },
+ {
+  "key": "3077502e",
+  "label": "NARRATOR",
+  "text": "Rohan reaches the atoll a day late and finds the lens already in its tower, lit, and the Magpie asleep underneath it."
+ },
+ {
+  "key": "be74e0ca",
+  "label": "NARRATOR",
+  "text": "Her name is Ila. Her mother kept that light until 1994, when the station closed and the lens was sold. Rohan takes it back to Mombasa in the end. He lets it burn one more night first. \"Do not tell anyone,\" he says on the air, to everyone."
+ },
+ {
+  "key": "9954d880",
+  "label": "NARRATOR",
+  "text": "Diya wakes in the Kaveri’s sick bay short of one appendix, with a cook holding her hand and a doctor asleep in a chair."
+ },
+ {
+  "key": "9a89208a",
+  "label": "NARRATOR",
+  "text": "Ishaan sends a photograph from Kolkata: the Tern on a freighter’s deck, the seaplane lashed beside her. On the back someone has drawn three circles meeting at a point, and a small cross where they touch."
+ },
+ {
+  "key": "e16a3b8a",
+  "label": "NARRATOR",
+  "text": "Diya is operated on at eight in the morning, in a freighter’s sick bay, by a doctor who has been awake for thirty hours and is not pleased about any of them."
+ },
+ {
+  "key": "f4e01c32",
+  "label": "NARRATOR",
+  "text": "She is fine. Ishaan sends a photograph from Kolkata: the Tern on a freighter’s deck, the seaplane lashed beside her. On the back he has written, \"Next time, one place. Please.\""
+ },
+ {
+  "key": "8fe43268",
+  "label": "NARRATOR",
+  "text": "The bell hangs in the porch of the school on the island the Pelican was bound for. The children ring it at noon, more or less."
+ },
+ {
+  "key": "a4c25427",
+  "label": "NARRATOR",
+  "text": "Shanta closes the log from 1987 and writes one line under the last entry, thirty-nine years late: \"Found.\" Then she gives you a bearing. It is someone new."
+ },
+ {
+  "key": "63ffd3e0",
+  "label": "NARRATOR",
+  "text": "The bell comes up in the end, on Latha’s mark and not on yours. She has it cleaned and sends it to the islands on the next supply boat."
+ },
+ {
+  "key": "6fad9b6c",
+  "label": "NARRATOR",
+  "text": "Shanta closes the log from 1987 and writes one line under the last entry, thirty-nine years late: \"Found.\" She does not say by whom. Then she gives you a bearing. It is someone new."
  },
  {
   "key": "e6ef4579",

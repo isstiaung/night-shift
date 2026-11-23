@@ -26,7 +26,7 @@ for (let i = 0; i < 60; i++) { try { if ((await fetch(URL)).ok) break; } catch {
 
 const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
 const R = (km, grade) => ({ km, grade });
-const CASES = [['kestrel', 'hornbill', 6], ['marguerite', 'coral-star', 3], ['vega', 'himadri-drift', 3], ['numbers', 'numbers', 2], ['halcyon', 'marigold', 3]];
+const CASES = [['kestrel', 'hornbill', 6], ['marguerite', 'coral-star', 3], ['vega', 'himadri-drift', 3], ['numbers', 'numbers', 2], ['halcyon', 'marigold', 3], ['lamp', 'magpie', 3], ['meet', 'three-lights', 4], ['bottle', 'pelican-s-bell', 3]];
 const save = (stories, profile = {}) => ({ v: 2, rev: 2, notes: '', pins: [], signals: [], mine: [], replies: [], watch: { level: 1, attempt: 0, streak: 0, best: 0, fixes: 0, total: 0 },
   profile: { callsign: '', level: 'apprentice', home: 'nicobar', why: '', sound: false, volVoice: 0.8, volFx: 0.8, toured: true, ...profile }, stories });
 const allDone = () => Object.fromEntries([['drill', { chapter: 1, results: [R(10, 'fix')] }], ...CASES.map(([id, , n]) => [id, { chapter: n, results: Array(n).fill(R(40, 'fix')) }])]);
@@ -44,10 +44,11 @@ async function open(stories, hash = '', vp = { width: 1440, height: 900 }, profi
 const showAll = async (p) => { await p.click('#all-btn').catch(() => {}); await p.waitForTimeout(350); };
 const clickAt = async (p, lngLat, dx = 0, dy = 0) => { const pt = await p.evaluate((t) => { const s = window.__map.project(t); return [s.x, s.y]; }, lngLat); await p.mouse.click(pt[0] + dx, pt[1] + dy); };
 
-// 1. every chapter opens
+// 1. every chapter opens, at each level in turn
+let lv = 0;
 for (const [id, slug, n] of CASES) for (let ch = 0; ch < n; ch++) {
   const done = allDone(); done[id] = { chapter: ch, results: Array(ch).fill(R(40, 'fix')) };
-  const p = await open(done, `#/case/${slug}`); await showAll(p);
+  const p = await open(done, `#/case/${slug}`, undefined, { level: ['operator', 'veteran', 'apprentice'][lv++ % 3] }); await showAll(p);
   const lines = await p.locator('#script .line').count(); const title = (await p.textContent('#chap-no')) ?? '';
   check(`${slug} chapter ${ch + 1} opens`, lines >= 3 && title.includes(`chapter ${ch + 1}`) && !p.errs.length, `${lines} lines${p.errs.length ? ' ' + p.errs[0] : ''}`);
   await p.close();
@@ -118,6 +119,34 @@ for (const [id, slug, n] of CASES) for (let ch = 0; ch < n; ch++) {
   check('and the way out is back to the ending', (await p.textContent('#next-btn')) === 'Back to the ending');
   const kept = await p.evaluate(() => JSON.parse(localStorage.getItem('night-shift:v2')).stories.kestrel.results[0].km); check('the better result is kept', kept < 40, `${kept.toFixed(1)} km`);
   check('no page errors playing again', !p.errs.length, p.errs[0] ?? ''); await p.close(); }
+
+// 7. levels, lit-up clues, the Pole Star, routes
+{ const done = allDone(); done.lamp = { chapter: 0, results: [] };
+  const p = await open(done, '#/case/magpie', undefined, { level: 'apprentice' }); await showAll(p);
+  const marks = await p.locator('#script .mark').count(); check('an apprentice sees the clues lit up', marks >= 3, `${marks} lit`);
+  check('the Pole Star tool is on the desk', await p.isVisible('#tool-star'));
+  const star = p.locator('#script .mark', { hasText: /^\d+\.\d$/ }).first(); await star.click(); await p.waitForTimeout(300);
+  check('tapping a lit clue loads the instrument, without plotting', (await p.inputValue('#p-alt')) !== '' && (await p.locator('#plots li').count()) === 0, await p.inputValue('#p-alt'));
+  await p.click('#p-add');
+  for (const m of await p.locator('#script .mark', { hasText: /^\d{3}$/ }).all()) { await m.click(); await p.waitForTimeout(150); await p.click('#b-add'); await p.waitForTimeout(150); }
+  await p.waitForTimeout(900);
+  const dots = await p.evaluate(() => window.__map.getSource('cross').serialize().data.features.map((x) => x.geometry.coordinates));
+  check('the star line and two bearings meet at one place', dots.length >= 1 && dots.length <= 3, `${dots.length} crossing dots`);
+  if (dots[0]) await clickAt(p, dots[0]); await p.waitForTimeout(300); await p.click('#hint-btn'); await p.waitForTimeout(200); await p.click('#send-btn'); await p.waitForTimeout(1500);
+  const v = (await p.locator('.verdict').innerText().catch(() => '')).replace(/\n/g, ' ');
+  check('the chase, chapter 1, solved from its lit clues; the hint is free', /Good fix/.test(v) && !/plus/.test(v) && !p.errs.length, v + (p.errs[0] ?? ''));
+  check('the level is saved with the result', await p.evaluate(() => JSON.parse(localStorage.getItem('night-shift:v2')).stories.lamp.results[0].level === 'apprentice'));
+  await p.close(); }
+{ const done = allDone(); done.kestrel = { chapter: 0, results: [] }; const text = {};
+  for (const level of ['operator', 'veteran']) { const p = await open(done, '#/case/hornbill', undefined, { level }); await showAll(p); text[level] = await p.locator('#script').innerText();
+    if (level === 'veteran') { check('a veteran is offered no hint', (await p.locator('#hint-btn').count()) === 0); check('a veteran has every instrument', await p.isVisible('#tool-sextant')); check('a veteran sees no lit clues', (await p.locator('#script .mark').count()) === 0); }
+    await p.close(); }
+  check('a veteran hears different clues', /Reykjavík|REYKJAVÍK/i.test(text.operator) && /420 kilometres an hour/.test(text.veteran) && !/420 kilometres an hour/.test(text.operator)); }
+{ const p = await open(allDone(), '#/case/hornbill'); await p.waitForTimeout(600); const lisbon = async () => ((await p.locator('#script').innerText()).match(/Weak but readable\. Bearing (\d{3})/) ?? [])[1];
+  await p.click('#end-log [data-again] >> nth=0'); await p.waitForTimeout(900); await showAll(p); const first = await lisbon();
+  await p.click('#back-btn'); await p.waitForTimeout(500); await p.evaluate(() => { location.hash = '#/case/hornbill'; }); await p.waitForTimeout(900);
+  await p.click('#end-log [data-again] >> nth=0'); await p.waitForTimeout(900); await showAll(p); const second = await lisbon();
+  check('played again, a chapter takes a new route', first && second && first !== second, `${first} then ${second}`); await p.close(); }
 
 await browser.close(); stop();
 console.log(fails.length ? `\n${fails.length} failed: ${fails.join('; ')}` : '\nall checks passed');

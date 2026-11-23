@@ -4,7 +4,7 @@
  * Add --check to report lines with no recording (and --strict to fail on them).
  */
 import { writeFileSync } from 'node:fs';
-import { allAsks, buildUniverse, drill, HOMES, WHYS } from '../../src/story.ts';
+import { allAsks, buildUniverse, drill, HOMES, LEVELS, WHYS } from '../../src/story.ts';
 import { voiceKey } from '../../src/voicekey.ts';
 import { allParts } from '../../src/voiceparts.ts';
 
@@ -17,8 +17,14 @@ const add = (label: string, text: string) => {
   out.set(key, { key, label, text });
 };
 const stories = [drill().story];
+// Every profile choice, at the standard level on the first route.
 for (const home of [undefined, ...HOMES.map((h) => h.id)])
   for (const why of [undefined, ...WHYS.map((w) => w.id)]) stories.push(...buildUniverse({ home, why }));
+// Every level, every route, and every time a case can be played again. Lines that come out the same are recorded once.
+for (const level of LEVELS)
+  for (let route = 0; route < 3; route++)
+    for (let turn = 0; turn < 3; turn++)
+      for (const home of HOMES.map((h) => h.id)) stories.push(...buildUniverse({ home }, { level, route, turn: () => turn }));
 for (const s of stories)
   for (const c of s.chapters)
   {

@@ -36,6 +36,8 @@ const LOCK_FADES_S = 70;
 const STORM_DRAG = 0.6;
 /** When each ship goes quiet, in seconds into the shift. */
 const CALLS_AT = [10, 62, 108, 150, 190, 228, 262];
+/** A veteran's shift has two more callers, in the gaps. */
+const MORE_CALLS_AT = [84, 170];
 /** Stations north of this hear nothing while a solar flare is on. */
 const FLARE_LAT = 35;
 const FLARE_FROM = 70;
@@ -144,6 +146,8 @@ export interface LiveHost {
   view: StoryMap;
   /** 1 is standard; more is more forgiving. */
   leniency: number;
+  /** How many callers in a shift: five for an apprentice, seven as standard, nine for a veteran. */
+  calls?: number;
   memory: LiveMemory;
   /** Write the memory to disk: something worth remembering just happened. */
   remember(): void;
@@ -273,7 +277,7 @@ export function startLive(host: LiveHost): void {
   }
   /** When trouble starts, and whether it is the convoy's turn. */
   const schedule: { at: number; convoy?: boolean }[] =
-    night.id === 'convoy' ? [{ at: 10 }, { at: 62, convoy: true }, { at: 205 }, { at: 265 }] : CALLS_AT.map((at) => ({ at }));
+    night.id === 'convoy' ? [{ at: 10 }, { at: 62, convoy: true }, { at: 205 }, { at: 265 }] : (host.calls && host.calls > CALLS_AT.length ? [...CALLS_AT, ...MORE_CALLS_AT].sort((a, b) => a - b) : CALLS_AT.slice(0, host.calls ?? CALLS_AT.length)).map((at) => ({ at }));
   let flare = false;
   const deaf = (s: Place) => flare && s.at[1] > FLARE_LAT;
   const flashes: { p: LngLat; life: number; r: number }[] = [];
