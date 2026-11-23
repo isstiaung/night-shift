@@ -134,6 +134,17 @@ underline: point at one for its meaning, or click it to open the Guide there.
 - **Play it again.** A finished chapter can be replayed from the case's ending screen. The better
   result is kept.
 
+Things move. A station's marker gives off a ring while it is speaking. A cyclone turns, and lightning
+flickers inside the one Meera flies through. The sun clock sweeps to a new time, and once you have set
+it the dark half of the world is shaded softly, as on an airline's live map (the board and the title
+show the real night, now). The last thirty seconds of a clock pulse at the edge of the screen. All of
+it keeps still if your device asks for less movement.
+
+After you transmit, the lost craft is shown arriving at where it really was, along the last of its
+path: a plane flying in, a boat drifting, an ice camp sliding with the floe. In The Magpie's last
+chapter the coast guard ship heads for your mark while her seaplane flies its true line, and in the
+last chapter of Three Lights all three craft set out for your mark and stop where their fuel runs out.
+
 After you transmit, the map shows what happens next: the rescue goes out to your mark, and on to
 them if you were near enough, or the traveller flies on to the next stop.
 

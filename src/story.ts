@@ -69,6 +69,8 @@ export interface Chapter {
   rescue?: { from: LngLat; craft: Craft };
   /** Where they fly or sail on to afterwards, if they are still under way. */
   onward?: LngLat;
+  /** Several craft that all set out for your mark once you transmit, each only as far as it can go. */
+  converge?: { from: LngLat; craft: Craft; km: number }[];
   /** When the clues leave two places, the words that say which. */
   pick?: string;
   /** A nudge, then the working. Each one used costs 30 km. */

@@ -182,6 +182,23 @@ for (const [id, slug, n] of CASES) for (let ch = 0; ch < n; ch++) {
   await p.click('#back-btn'); await p.waitForTimeout(600); b = await body(); check('back on the board nothing is on the air', b.phase === 'board' && b.call === 'silent', JSON.stringify(b));
   check('no state moved in a way the tables do not allow', !p.warns.length, p.warns[0] ?? ''); await p.close(); }
 
+// 10. things that move
+{ const done = allDone(); done.meet = { chapter: 3, results: Array(3).fill(R(40, 'fix')) }; const p = await open(done, '#/case/three-lights', undefined, { level: 'operator' }); await showAll(p);
+  await clickAt(p, [86.5, 11]); await p.waitForTimeout(300); await p.click('#send-btn'); await p.waitForTimeout(1500);
+  check('in the meeting, all three craft set out for the mark', (await p.locator('.goer').count()) === 3 && !p.errs.length, `${await p.locator('.goer').count()} moving ${p.errs[0] ?? ''}`); await p.close(); }
+{ const done = allDone(); done.lamp = { chapter: 2, results: Array(2).fill(R(40, 'fix')) }; const p = await open(done, '#/case/magpie', undefined, { level: 'operator' }); await showAll(p);
+  await clickAt(p, [60, -5]); await p.waitForTimeout(300); await p.click('#send-btn'); await p.waitForTimeout(1500);
+  check('a chase that misses shows the ship going one way and the seaplane flying on', (await p.locator('.goer').count()) === 2 && !p.errs.length, `${await p.locator('.goer').count()} moving ${p.errs[0] ?? ''}`); await p.close(); }
+{ const done = allDone(); done.kestrel = { chapter: 4, results: Array(4).fill(R(40, 'fix')) }; const p = await open(done, '#/case/hornbill', undefined, { level: 'operator' });
+  await p.waitForTimeout(500); for (let i = 0; i < 3; i++) { await p.click('#script', { position: { x: 200, y: 520 } }); await p.waitForTimeout(300); }
+  check('a station that is speaking gives off a ring on the map', (await p.locator('.place.talking').count()) >= 1);
+  await showAll(p); await p.waitForTimeout(900); const arms = () => p.evaluate(() => JSON.stringify(window.__map.getSource('arms').serialize().data.features.map((f) => f.geometry.coordinates[5])));
+  const a1 = await arms(); await p.waitForTimeout(600); const a2 = await arms(); check('the cyclone has arms, and they turn', JSON.parse(a1).length === 3 && a1 !== a2);
+  const dusk = () => p.evaluate(() => window.__map.getSource('dusk').serialize().data.features.length);
+  const before = await dusk(); await p.evaluate(() => { const s = document.querySelector('#s-time'); s.value = '840'; s.dispatchEvent(new Event('input', { bubbles: true })); }); await p.waitForTimeout(1200);
+  check('the soft night appears once the sun clock is set, not before', before === 0 && (await dusk()) === 3, `${before} then ${await dusk()}`);
+  await p.click('#back-btn'); await p.waitForTimeout(4000); check('the board shows the real night', (await dusk()) === 3); check('no page errors with things moving', !p.errs.length, p.errs[0] ?? ''); await p.close(); }
+
 await browser.close(); stop();
 console.log(fails.length ? `\n${fails.length} failed: ${fails.join('; ')}` : '\nall checks passed');
 process.exit(fails.length ? 1 : 0);

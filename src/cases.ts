@@ -1115,6 +1115,8 @@ export function buildUniverse(persona: Persona = {}, v: Variant = { level: 'oper
       fixName: 'Where the ship met the Magpie',
       seconds: 240,
       rescue: { from: cgs, craft: 'boat' },
+      // If the coast guard is in the wrong sea, she flies on to where she was always going.
+      onward: GHOST,
       hints: [L('By then she will have been flying for four hours and fifty minutes. Multiply that by her speed and draw the distance as a ring round the lagoon. Her heading is a line from it.', 'From when she left to when the ship can be there is a length of time. Multiply it by her speed and draw the distance as a ring round the lagoon. Her heading is a line from it.', 'Nobody saw her heading, but Shanta has told you where she is going. Use Measure to read the bearing from the lagoon to that place. Then multiply time by speed and draw the distance as a ring.')],
       pick: 'between the lagoon and Shanta’s atoll',
       view: { center: [64, 14], zoom: 3 },
@@ -1278,6 +1280,8 @@ export function buildUniverse(persona: Persona = {}, v: Variant = { level: 'oper
       truth: MEET,
       fixName: 'Where the three met',
       seconds: 300,
+      // Each sets out for the mark and stops when its fuel or its time runs out.
+      converge: [{ from: TERN, craft: 'boat', km: 50 }, { from: DOCTOR, craft: 'plane', km: 230 }, { from: BANYAN, craft: 'boat', km: 140 }],
       hints: [L('Three distances, three rings: one round each of them.', 'Three rings, one round each of them. Time × speed for the two boats.', 'Three rings, one round each of them. Time × speed for all three.')],
       view: { center: [86, 11], zoom: 4.4 },
       grade: [60, 200],

@@ -1,5 +1,5 @@
 import './style.css';
-import { fmtKm, hhmm, R_KM, sunPosition, type LngLat } from './geo';
+import { bearing, destination, distanceKm, fmtKm, hhmm, R_KM, sunPosition, type LngLat } from './geo';
 import { PLOT_COLORS, StoryMap, type Plot, type TrailPoint } from './map';
 import { freshMemory, startLive, type LiveMemory } from './live';
 import * as sound from './sound';
@@ -513,6 +513,7 @@ $('#erase-btn').addEventListener('click', () => {
 // ------------------------------------------------------------------ the board
 function showBoard() {
   endReplay();
+  ambientNow(true);
   call.to('silent');
   stopClock();
   setRoute('/board');
@@ -691,6 +692,8 @@ function startDrill() {
 /** The live shift. It runs itself; this only hands it the map and takes back the score. */
 function startOpenWater() {
   endReplay();
+  ambientNow(false);
+  view.setAmbient(null);
   setRoute('/open-water');
   sound.unlock();
   stopDrift?.();
@@ -813,6 +816,7 @@ function stopClock() {
   clearInterval(clockTick);
   clockTick = 0;
   clock.to('off');
+  document.body.dataset.hurry = 'no';
   $('#clock').hidden = true;
 }
 const showClock = () => {
@@ -820,6 +824,8 @@ const showClock = () => {
   el.hidden = false;
   el.textContent = `${Math.floor(clockLeft / 60)}:${String(clockLeft % 60).padStart(2, '0')} left`;
   el.classList.toggle('low', clockLeft <= 30);
+  // The last half minute is felt at the edge of the screen (see body[data-hurry]).
+  document.body.dataset.hurry = clockLeft <= 30 ? 'yes' : 'no';
 };
 /** Hints taken and time left in the chapter that is open, so that leaving and coming back refills neither. */
 const sitKey = () => `${story.id}:${chapter.n}:${playLevel}:${(save.stories[story.id]?.turn ?? 0) + (replayOf === story.id ? 1 : 0)}`;
@@ -924,6 +930,7 @@ function loadMark(m: Mark) {
     $('#mark-note').hidden = false;
   };
   const clock = (minute: number, line: boolean) => {
+    sunSet = true;
     sTime.value = String(minute);
     sOn.checked = line || sOn.checked;
     updateSun();
@@ -1095,6 +1102,7 @@ function startChapter(i: number) {
   sound.setScene(chapter.scene ?? story.scene ?? null);
   stopClock();
   hintsUsed = sit()?.hints ?? 0;
+  ambientNow(false);
   void view.setChapter(chapter, trailTo(i)).then(() => {
     view.setIce(!!story.ice);
     view.setGrid($<HTMLInputElement>('#grid-on').checked);
@@ -1219,6 +1227,9 @@ function putLine(idx: number) {
     l.who === 'narrator'
       ? ''
       : `<button class="pin-btn ${pinned ? 'on' : ''}" data-pin="${idx}" title="Pin to notebook" aria-pressed="${pinned}">${pinned ? 'pinned' : 'pin'}</button>`;
+  // Whoever is speaking shows on the map: a station's marker gives off a ring.
+  const speaker = chapter.places.find((p) => p.name.toUpperCase() === l.label || (l.label === 'SHANTA' && p.id === 'isl'));
+  if (speaker && call.is === 'speaking') view.pulse(speaker.id);
   // Anything that was spoken can be heard again.
   const sayBtn = sound.hasVoice(l.who, l.label ?? '', l.text, l.as) ? `<button class="say-btn" data-say="${idx}" title="Hear this again" aria-label="Hear this again">▸</button>` : '';
   box.insertAdjacentHTML(
@@ -1396,6 +1407,8 @@ function setupDesk() {
   bDeg.value = bSpread.value = rKm.value = xAlt.value = pAlt.value = '';
   $('#mark-note').hidden = true;
   sOn.checked = false;
+  sunSet = false;
+  sunAt = 720;
   sTime.value = '720';
   updateSun();
   renderPlots();
@@ -1481,19 +1494,55 @@ bSpread.addEventListener('keydown', (e) => e.key === 'Enter' && addBearing());
 rKm.addEventListener('keydown', (e) => e.key === 'Enter' && addRing());
 xAlt.addEventListener('keydown', (e) => e.key === 'Enter' && addSextant());
 
+/** Where the sun on the map is now, in minutes of the day: it sweeps to a new time, it does not jump. */
+let sunAt = 720;
+/** Has the player set the sun clock in this chapter? */
+let sunSet = false;
+let sunFrame = 0;
+const STILL = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function sweepSun(to: number) {
+  cancelAnimationFrame(sunFrame);
+  const from = sunAt;
+  const t0 = performance.now();
+  // A longer way takes a little longer, but never long.
+  const ms = STILL ? 0 : Math.min(900, 180 + Math.abs(to - from) * 1.4);
+  const draw = (now: number) => {
+    const t = ms ? Math.max(0, Math.min(1, (now - t0) / ms)) : 1;
+    sunAt = from + (to - from) * (1 - (1 - t) ** 3);
+    const when = new Date(chapter.day.getTime() + sunAt * 60000);
+    // Until the player sets the clock, the map does not pretend to know what time it is out there.
+    view.setAmbient(sunSet ? when : null);
+    view.setSun(sOn.checked ? when : null);
+    if (t < 1) sunFrame = requestAnimationFrame(draw);
+  };
+  draw(t0);
+}
+/** Off the desk, the globe shows the real night, as it is now. */
+let nowTick = 0;
+function ambientNow(on: boolean) {
+  clearInterval(nowTick);
+  cancelAnimationFrame(sunFrame);
+  if (!on) return;
+  const show = () => view.setAmbient(new Date());
+  void view.ready.then(show);
+  nowTick = window.setInterval(show, 60000);
+}
+
 function updateSun() {
   const label = `${hhmm(Number(sTime.value))} GMT`;
   $('#s-out').textContent = sOn.checked ? label : 'off';
   $('#x-time').textContent = label;
-  view.setSun(sOn.checked ? sunTime() : null);
+  sweepSun(Number(sTime.value));
 }
 sTime.addEventListener('input', () => {
+  sunSet = true;
   sOn.checked = true;
   updateSun();
 });
 sOn.addEventListener('change', updateSun);
 const nudge = (d: number) => {
   sTime.value = String((Number(sTime.value) + d + 1440) % 1440);
+  sunSet = true;
   sOn.checked = true;
   updateSun();
 };
@@ -1547,15 +1596,26 @@ sendBtn.addEventListener('click', () => {
   persist();
   renderNotebook();
   const craft = chapter.craft ?? story.craft;
-  view.reveal(chapter.truth, pin, km - penalty, { craft, name: chapter.fixName.split(',')[0] });
+  // Where they were last known to be, if their path is being kept: they are shown arriving from there.
+  const cameFrom = story.track ? trailTo(chapter.n - 1).at(-1)?.at : undefined;
+  view.reveal(chapter.truth, pin, km - penalty, { craft, name: chapter.fixName.split(',')[0], from: cameFrom });
   // Someone goes out to the mark, and on to them if it was near enough. Or they fly on to wherever is next.
   const mark = pin;
   const sent = chapter;
   window.setTimeout(() => {
     if (chapter !== sent || phase() !== 'result') return;
-    if (sent.rescue) view.send(sent.rescue.craft, [sent.rescue.from, mark, ...(grade === 'lost' ? [] : [sent.truth])]);
-    else if (sent.onward && craft) view.send(craft, [sent.truth, sent.onward], 7000);
-  }, 2000);
+    if (sent.converge) {
+      // Everyone makes for the mark. Whoever cannot reach it stops where their fuel or their time runs out.
+      for (const c of sent.converge) {
+        const far = distanceKm(c.from, mark);
+        view.send(c.craft, [c.from, far <= c.km + 8 ? mark : destination(c.from, bearing(c.from, mark), c.km)], 5200, true);
+      }
+    } else if (sent.rescue) {
+      view.send(sent.rescue.craft, [sent.rescue.from, mark, ...(grade === 'lost' ? [] : [sent.truth])]);
+      // A chase that misses: the one being chased carries on to where they were going.
+      if (grade === 'lost' && sent.onward && craft) view.send(craft, [sent.truth, sent.onward], 9000, true);
+    } else if (sent.onward && craft) view.send(craft, [sent.truth, sent.onward], 7000);
+  }, sent.converge || (sent.rescue && sent.onward) ? 400 : 2000);
   setPhase('result');
   setPanel('story');
   sound.transmit(grade);

@@ -103,12 +103,22 @@ const ICE: LngLat[] = ICE_EDGE.flatMap((p, i) => {
   return [0, 1, 2].map((k): LngLat => [p[0] + (d * k) / 3, p[1] + ((q[1] - p[1]) * k) / 3 + (k === 1 ? 0.35 : k === 2 ? -0.25 : 0)]);
 });
 
+/** The player has asked their device for less movement. */
+const STILL = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 export class StoryMap {
   map: MLMap;
   ready: Promise<void>;
   onPin: (p: LngLat) => void = () => {};
   pinEnabled = false;
   private placeMarkers: maplibregl.Marker[] = [];
+  private placeIds: string[] = [];
+  /** Cyclones on the chart, and the loop that turns them. */
+  private cyclones: { at: LngLat; km: number }[] = [];
+  private turning = 0;
+  private lightning = false;
+  /** The craft gliding in to where it really was. */
+  private arriving = 0;
   private pin: maplibregl.Marker;
   private truth: maplibregl.Marker;
   private trail: TrailPoint[] = [];
@@ -126,8 +136,7 @@ export class StoryMap {
   private ruler: LngLat[] = [];
   onRuler: (r: { km: number; deg: number } | null) => void = () => {};
   private gridOn = false;
-  private goer: maplibregl.Marker | null = null;
-  private going = 0;
+  private goers: maplibregl.Marker[] = [];
   private overlay: SVGSVGElement;
 
   constructor(container: HTMLElement) {
@@ -189,9 +198,16 @@ export class StoryMap {
     });
     this.indiaView();
     this.atlas();
-    for (const id of ['grid', 'night', 'terminator', 'subsolar', 'weather', 'winds', 'trail', 'trail-pts', 'plots', 'cross', 'ruler', 'error']) {
+    for (const id of ['grid', 'dusk', 'night', 'terminator', 'subsolar', 'weather', 'arms', 'flash', 'winds', 'trail', 'trail-pts', 'plots', 'cross', 'ruler', 'error']) {
       m.addSource(id, { type: 'geojson', data: empty() });
     }
+    // The dark half of the world, always there and only just: the way an airline's live map shows it.
+    m.addLayer({
+      id: 'dusk',
+      type: 'fill',
+      source: 'dusk',
+      paint: { 'fill-color': '#00000a', 'fill-opacity': 0.085, 'fill-antialias': false },
+    });
     m.addLayer({
       id: 'night',
       type: 'fill',
@@ -215,6 +231,20 @@ export class StoryMap {
       type: 'fill',
       source: 'weather',
       paint: { 'fill-color': '#9fb4d8', 'fill-opacity': ['get', 'opacity'] },
+    });
+    // A cyclone's arms, turning, and the lightning inside it.
+    m.addLayer({
+      id: 'arms',
+      type: 'line',
+      source: 'arms',
+      layout: { 'line-cap': 'round' },
+      paint: { 'line-color': '#c9d6f0', 'line-width': 2.2, 'line-opacity': 0.2, 'line-blur': 2.5 },
+    });
+    m.addLayer({
+      id: 'flash',
+      type: 'fill',
+      source: 'flash',
+      paint: { 'fill-color': '#e6ecff', 'fill-opacity': 0, 'fill-opacity-transition': { duration: 70, delay: 0 } },
     });
     m.addLayer({
       id: 'weather-label',
@@ -486,10 +516,9 @@ export class StoryMap {
     this.setWinds([]);
     this.setIce(false);
     this.setRuler(false);
+    cancelAnimationFrame(this.arriving);
     if (this.gridOn) this.setGrid(false);
-    cancelAnimationFrame(this.going);
-    this.goer?.remove();
-    this.goer = null;
+    this.recall();
     this.pinEnabled = false;
   }
 
@@ -498,7 +527,7 @@ export class StoryMap {
     await this.ready;
     this.clear();
     this.setTrail(trail);
-    this.setWeather(ch.weather ?? []);
+    this.setWeather(ch.weather ?? [], (ch.scene ?? '') === 'storm');
     this.setWinds(ch.winds ?? []);
     this.pinEnabled = true;
     this.showPlaces(ch.places);
@@ -506,7 +535,69 @@ export class StoryMap {
   }
 
   /** Storms a chapter talks about: soft rings that thicken towards the middle, with a name. */
-  setWeather(storms: { at: LngLat; km: number; name: string }[]) {
+  /**
+   * The dark half of the world at a moment, drawn softly in three steps of twilight. Always on,
+   * and never exact: the sun clock's day / night line is the instrument, this is only the weather.
+   */
+  setAmbient(when: Date | null) {
+    this.set('dusk', {
+      type: 'FeatureCollection',
+      features: when ? [0, -6, -12].map((alt) => ({ type: 'Feature' as const, properties: {}, geometry: { type: 'Polygon' as const, coordinates: [darknessPolygon(when, alt)] } })) : [],
+    });
+  }
+
+  /** The marker of whoever is speaking gives off a ring. */
+  pulse(placeId: string) {
+    const el = this.placeMarkers[this.placeIds.indexOf(placeId)]?.getElement();
+    if (!el) return;
+    el.classList.remove('talking');
+    void el.offsetWidth;
+    el.classList.add('talking');
+  }
+
+  /** Turn the cyclones: three trailing arms each, and now and then a flash inside the one overhead. */
+  private spin() {
+    cancelAnimationFrame(this.turning);
+    this.set('arms', empty());
+    this.set('flash', empty());
+    if (!this.cyclones.length) return;
+    const arms = (turn: number) => ({
+      type: 'FeatureCollection' as const,
+      features: this.cyclones.flatMap((c) =>
+        [0, 120, 240].map((k) => ({
+          type: 'Feature' as const,
+          properties: {},
+          // Tighter towards the eye, trailing behind the turn. North of the Equator a cyclone turns anticlockwise.
+          geometry: { type: 'LineString' as const, coordinates: Array.from({ length: 22 }, (_, i) => destination(c.at, k - turn * (c.at[1] >= 0 ? 1 : -1) + i * 11, c.km * (0.14 + i * 0.038))) },
+        })),
+      ),
+    });
+    this.set('arms', arms(0));
+    if (STILL) return;
+    let last = 0;
+    let dark = 0;
+    const step = (now: number) => {
+      this.turning = requestAnimationFrame(step);
+      // Twelve frames a second is plenty for something this slow.
+      if (now - last < 80) return;
+      last = now;
+      this.set('arms', arms(now / 110));
+      if (!this.lightning || now < dark) return;
+      // A flash somewhere inside the storm, then dark for a while.
+      const c = this.cyclones[0];
+      const at = destination(c.at, Math.random() * 360, c.km * (0.15 + Math.random() * 0.5));
+      this.set('flash', { type: 'Feature', properties: {}, geometry: { type: 'Polygon', coordinates: [Array.from({ length: 25 }, (_, i) => destination(at, i * 15, c.km * 0.28))] } });
+      this.map.setPaintProperty('flash', 'fill-opacity', 0.16);
+      window.setTimeout(() => this.map.getLayer('flash') && this.map.setPaintProperty('flash', 'fill-opacity', 0), 110);
+      dark = now + 900 + Math.random() * 2600;
+    };
+    this.turning = requestAnimationFrame(step);
+  }
+
+  setWeather(storms: { at: LngLat; km: number; name: string }[], lightning = false) {
+    this.cyclones = storms.filter((s) => /^cyclone/i.test(s.name));
+    this.lightning = lightning;
+    this.spin();
     const disc = (at: LngLat, km: number): LngLat[] => Array.from({ length: 49 }, (_, i) => destination(at, i * 7.5, km));
     this.set('weather', {
       type: 'FeatureCollection',
@@ -535,6 +626,7 @@ export class StoryMap {
   /** Replace the station / place markers. */
   showPlaces(places: Place[]) {
     this.placeMarkers.forEach((m) => m.remove());
+    this.placeIds = places.map((p) => p.id);
     this.placeMarkers = places.map((p) => {
       const el = document.createElement('div');
       el.className = `place place-${p.kind}`;
@@ -680,24 +772,30 @@ export class StoryMap {
   }
 
   /** Send a craft along a route: the rescue going out to the mark, or someone flying on. */
-  send(craft: Craft, route: LngLat[], ms = 5200) {
-    cancelAnimationFrame(this.going);
-    this.goer?.remove();
+  send(craft: Craft, route: LngLat[], ms = 5200, alongside = false) {
+    // One at a time, unless this one is setting out alongside the others.
+    if (!alongside) this.recall();
     const el = document.createElement('div');
     el.className = 'goer';
     el.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${CRAFT[craft]}</svg>`;
     const marker = new maplibregl.Marker({ element: el, anchor: 'center' }).setLngLat(route[0]).addTo(this.map);
-    this.goer = marker;
+    this.goers.push(marker);
     const path = route.slice(1).flatMap((p, i) => greatCircle(route[i], p, 60));
+    if (STILL || !path.length) return void marker.setLngLat(path.at(-1) ?? route[0]);
     const t0 = performance.now();
     const step = (now: number) => {
-      const t = Math.min(1, (now - t0) / ms);
+      const t = Math.max(0, Math.min(1, (now - t0) / ms));
       // Ease out: quick away, slow to arrive.
       const k = 1 - (1 - t) ** 2;
       marker.setLngLat(path[Math.min(path.length - 1, Math.floor(k * (path.length - 1)))]);
-      if (t < 1 && this.goer === marker) this.going = requestAnimationFrame(step);
+      if (t < 1 && this.goers.includes(marker)) requestAnimationFrame(step);
     };
-    this.going = requestAnimationFrame(step);
+    requestAnimationFrame(step);
+  }
+  /** Take every moving craft off the map. */
+  private recall() {
+    this.goers.forEach((m) => m.remove());
+    this.goers = [];
   }
 
   /** Draw by hand whatever lies too near a pole for the map's own layers. Runs on every frame the map paints. */
@@ -794,7 +892,7 @@ export class StoryMap {
   }
 
   // -------------------------------------------------------------- reveal
-  reveal(truth: LngLat, guess: LngLat, km: number, what?: { craft?: Craft; name: string }) {
+  reveal(truth: LngLat, guess: LngLat, km: number, what?: { craft?: Craft; name: string; /** Where they were last known to be: they are shown coming from there. */ from?: LngLat }) {
     this.pinEnabled = false;
     this.pin.setDraggable(false);
     // Show what was actually out there: a plane, a boat, a camp on the ice.
@@ -803,6 +901,21 @@ export class StoryMap {
     el.classList.toggle('has-craft', !!what?.craft);
     el.querySelector('.m-label')!.textContent = what?.name ?? 'true position';
     this.truth.setLngLat(truth).addTo(this.map);
+    cancelAnimationFrame(this.arriving);
+    const far = what?.from ? distanceKm(what.from, truth) : 0;
+    if (what?.from && far > 40 && !STILL) {
+      // They did not appear there: they got there. Show the last of the way.
+      const way = greatCircle(far > 1500 ? destination(truth, bearing(truth, what.from), 1500) : what.from, truth, 90);
+      const t0 = performance.now();
+      const glide = (now: number) => {
+        // A frame can be stamped a hair before the start: never go backwards.
+        const t = Math.max(0, Math.min(1, (now - t0) / 2200));
+        this.truth.setLngLat(way[Math.round((1 - (1 - t) ** 2) * (way.length - 1))]);
+        if (t < 1) this.arriving = requestAnimationFrame(glide);
+      };
+      this.truth.setLngLat(way[0]);
+      this.arriving = requestAnimationFrame(glide);
+    }
     // The path now reaches where they really were.
     if (this.trail.length) this.setTrail([...this.trail, { at: truth }]);
     const miss = greatCircle(guess, truth, 48);
