@@ -199,6 +199,22 @@ for (const [id, slug, n] of CASES) for (let ch = 0; ch < n; ch++) {
   check('the soft night appears once the sun clock is set, not before', before === 0 && (await dusk()) === 3, `${before} then ${await dusk()}`);
   await p.click('#back-btn'); await p.waitForTimeout(4000); check('the board shows the real night', (await dusk()) === 3); check('no page errors with things moving', !p.errs.length, p.errs[0] ?? ''); await p.close(); }
 
+// 11. nothing on the desk hangs outside its card, at any width
+for (const [w, h] of [[1024, 700], [1280, 800], [1440, 900], [1920, 1080], [390, 844], [768, 1024]]) {
+  const done = allDone(); done.lamp = { chapter: 0, results: [] };
+  const p = await open(done, '#/case/magpie', { width: w, height: h }, { level: 'veteran' }); await showAll(p);
+  if (w < 900) { await p.click('#mtabs [data-m="desk"]'); await p.waitForTimeout(400); }
+  await p.fill('#b-deg', '310');
+  const out = await p.evaluate(() => [...document.querySelectorAll('#desk .tool:not([hidden])')].flatMap((tool) => { const box = tool.getBoundingClientRect();
+    return [...tool.querySelectorAll('*')].filter((e) => { const r = e.getBoundingClientRect(); return r.width > 0 && (r.right > box.right + 0.5 || r.left < box.left - 0.5); }).map((e) => `${tool.id} ${e.tagName.toLowerCase()}${e.id ? '#' + e.id : ''} by ${Math.round(e.getBoundingClientRect().right - box.right)}px`); })
+    .concat((() => { const d = document.querySelector('#desk').getBoundingClientRect(); return [...document.querySelectorAll('#desk .tool:not([hidden]), #desk .btn')].filter((e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.right > d.right + 0.5; }).map((e) => `desk ${e.id || e.className}`); })())
+    .concat((() => { const cut = [...document.querySelectorAll('#desk .tool:not([hidden]) select')].filter((s) => { const c = document.createElement('canvas').getContext('2d'); c.font = getComputedStyle(s).font; const cs = getComputedStyle(s); return c.measureText(s.selectedOptions[0]?.textContent ?? '').width > s.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - 14; }); return cut.map((s) => `the name in #${s.id} is cut off`); })()));
+  check(`at ${w} wide, every control sits inside its card`, out.length === 0, out.slice(0, 3).join('; '));
+  if (w >= 900) for (const short of [620, 720]) { await p.setViewportSize({ width: w, height: short }); await p.waitForTimeout(250);
+    const b = await p.evaluate(() => { const r = document.querySelector('#send-btn').getBoundingClientRect(); return [Math.round(r.top), Math.round(r.bottom), innerHeight]; });
+    check(`at ${w} by ${short}, Transmit is on screen without scrolling`, b[0] > 0 && b[1] <= b[2], b.join(' ')); }
+  await p.close(); }
+
 await browser.close(); stop();
 console.log(fails.length ? `\n${fails.length} failed: ${fails.join('; ')}` : '\nall checks passed');
 process.exit(fails.length ? 1 : 0);

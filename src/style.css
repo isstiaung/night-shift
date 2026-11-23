@@ -2510,18 +2510,36 @@ button.term:focus-visible {
   font-size: 10.5px;
   fill: #9fb0d0;
 }
-#tool-bearing .row select {
-  flex: 1 1 auto;
-  min-width: 96px;
+/* The desk is narrow. In every instrument the thing being named (a station, a place, "sun at 12:00 GMT
+   was") gets a line to itself, and the number and its Plot button share the line below. A name is
+   never cut short and nothing is pushed out of the card. */
+.tool .row:has(> select),
+.tool .row:has(> .x-at) {
+  flex-wrap: wrap;
 }
-#tool-bearing #b-deg {
-  width: 62px;
+.tool .row > select,
+.tool .row > .x-at {
+  flex: 1 1 100%;
+  min-width: 0;
+}
+.tool .row:has(> select) > input,
+.tool .row:has(> .x-at) > input {
+  flex: 1 1 0;
+  width: auto;
+  min-width: 0;
+}
+.tool .row > .btn {
   flex: none;
 }
 #tool-bearing #b-spread {
-  width: 46px;
-  padding-left: 6px;
-  padding-right: 4px;
+  flex: 0 0 62px;
+  width: 62px;
+  padding-left: 8px;
+  padding-right: 6px;
+}
+/* Nothing in a tool may be wider than the tool. */
+.tool .row > * {
+  min-width: 0;
 }
 .say-btn {
   font-size: 13px;
@@ -2700,5 +2718,22 @@ body[data-hurry='yes']:is([data-phase='play'])::before {
   body[data-hurry='yes']:is([data-phase='play'])::before {
     animation: none;
     opacity: 0.6;
+  }
+}
+
+/* ---------------------------------------------------------- Transmit is always in reach
+   With every instrument out, the desk is taller than a laptop screen and scrolls. The mark and the
+   Transmit button stay pinned to its foot, with the instruments scrolling behind them. */
+@media (min-width: 900px) {
+  .desk .fix {
+    position: sticky;
+    bottom: -16px;
+    margin: 12px -16px -16px;
+    padding: 12px 16px 16px;
+    background: linear-gradient(180deg, rgba(10, 13, 22, 0.86), rgba(10, 13, 22, 0.98) 30%);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-radius: 0 0 16px 16px;
+    z-index: 1;
   }
 }
