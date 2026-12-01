@@ -1212,7 +1212,13 @@ function playScript() {
   const aside = (text: string): Line => ({ who: 'narrator', text });
   const recap = chapter.recap && prev ? chapter.recap[prev.grade] : '';
   // The narrator also reads how the last chapter went, and later what came of this one.
-  sound.preload([...lines, ...(recap ? [aside(recap)] : []), ...Object.values(chapter.outcome).map(aside)]);
+  // Everything that may be said in this chapter, fetched now so none of it arrives late: the call, how the last
+  // chapter went, what the caller throws in while you work, what they say at the end, and what came of it.
+  const theirs = chapter.script.find((l) => l.who === 'voice')?.label ?? '';
+  const extra = [...(chapter.onTheLine?.plotted ?? []), chapter.onTheLine?.idle, chapter.onTheLine?.land, chapter.onTheLine?.hurry, ...Object.values(chapter.heard ?? {})]
+    .filter((t): t is string => !!t)
+    .map((text): Line => ({ who: 'voice', label: theirs, text }));
+  sound.preload([...lines, ...extra, ...(recap ? [aside(recap)] : []), ...Object.values(chapter.outcome).map(aside)]);
   let i = 0;
   let skipping = false;
   const showNext = () => {
@@ -1699,8 +1705,14 @@ sendBtn.addEventListener('click', () => {
     if (chapter !== told || phase() !== 'result') return;
     const theirs = told.heard?.[grade];
     // Their own voice first, if they have something to say; then the narrator.
-    const secs = theirs ? sound.line('voice', told.script.find((l) => l.who === 'voice')?.label ?? '', theirs) : 0;
-    window.setTimeout(() => chapter === told && phase() === 'result' && sound.line('narrator', '', told.outcome[grade]), secs * 1000 + (secs ? 350 : 0));
+    if (theirs) sound.line('voice', told.script.find((l) => l.who === 'voice')?.label ?? '', theirs);
+    // The narrator waits until they have actually finished, however long their line took to arrive.
+    const narrate = () => {
+      if (chapter !== told || phase() !== 'result') return;
+      if (sound.talking()) return void window.setTimeout(narrate, 150);
+      sound.line('narrator', '', told.outcome[grade]);
+    };
+    window.setTimeout(narrate, theirs ? 500 : 0);
   }, 1300);
 
   const last = chapter.n === story.chapters.length;
