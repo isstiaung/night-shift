@@ -229,25 +229,38 @@ export function buildUniverse(persona: Persona = {}, v: Variant = { level: 'oper
       truth,
       fixName: 'Hornbill, mid-Atlantic',
       seconds: 360,
+      stake: 'Fuel',
+      onTheLine: {
+        plotted: ['Still here. Still flying. Tell me you have something!', 'Two stations? Then you can find me. Please say you can find me!'],
+        idle: 'Hello? Are you still there? Do not go quiet on me!',
+        land: 'That cannot be right. There is no land under me. Only water!',
+        hurry: 'I am watching the fuel needle. Whatever you have, I will take it!',
+      },
+      heard: {
+        fix: 'Then Ireland is dead ahead. Oh, thank you. Thank you!',
+        near: 'That is not quite what my watch says. But it is a direction, and I will take it!',
+        lost: 'Are you sure? All right. All right. Turning now!',
+      },
+      headline: { fix: 'She made Ireland', near: 'She made Ireland, just', lost: 'She found Ireland the hard way' },
       onward: [-8.92, 52.7],
       hints: [L('Two stations each gave a direction. Plot both with the bearing tool.', 'Two stations each gave a direction. Plot both with the bearing tool.', 'One bearing, and a time and a speed out of Saint John’s. Multiply them for a distance, and draw it as a ring.')],
       pick: V ? 'east of Newfoundland, on the way to Ireland' : undefined,
       view: { center: [-30, 50], zoom: 2.6 },
       grade: [150, 500],
+      // Her voice comes first: a new player meets a frightened pilot before they meet an explanation.
       script: lines(
-        narrator(why ? `${why.opening} Mostly, they tell you, it is fishermen.` : 'Night shift. You volunteer on the distress radio because nobody else will take the hours. Mostly, they tell you, it is static and fishermen.'),
-        narrator('Nine days ago a pilot called Meera took off from Kochi, heading east, to fly round the world alone. Her plane is small, with one engine, and the passenger seats taken out to make room for extra fuel tanks. She has crossed Asia, the Pacific and Canada. Tonight she left Newfoundland for Ireland.'),
-        narrator(V ? 'Some hours later, under the noise, a voice.' : 'Three hours later, under the noise, a voice.'),
         V
           ? say('voice', 'HORNBILL', `Any station. Any station! This is Hornbill. Single engine, solo, out of Kochi, flying round the world. My tracker is dead. So is the GPS. I left Saint John’s ${spell(out)} ago and I have held 420 kilometres an hour. I am over the Atlantic, and I do not know which part of it! Is anyone there? Please. Is anyone there?`, mr(STJ, (out / 60) * 420, '420 kilometres an hour'))
           : say('voice', 'HORNBILL', 'Any station. Any station! This is Hornbill. Single engine, solo, out of Kochi, flying round the world. Three hours out of Newfoundland, for Ireland. My tracker is dead. So is the GPS. I am over the Atlantic, and I do not know which part of it! Is anyone there? Please. Is anyone there?'),
+        narrator(why ? `${why.opening} Mostly, they tell you, it is fishermen.` : 'Night shift. You volunteer on the distress radio because nobody else will take the hours. Mostly, they tell you, it is static and fishermen.'),
+        narrator('Nine days ago a pilot called Meera took off from Kochi, heading east, to fly round the world alone. Her plane is small, with one engine, and the passenger seats taken out to make room for extra fuel tanks. She has crossed Asia, the Pacific and Canada. Tonight she left Newfoundland for Ireland.'),
         you('Hornbill, I hear you. Keep transmitting. I will get you a position.'),
         narrator('You phone two listening stations and ask which way their antennas are pointing.'),
         V ? say('station', 'REYKJAVÍK', 'Nothing here. There is a magnetic storm tonight and we are deaf.') : say('station', 'REYKJAVÍK', `We have her. Bearing ${bR.s} degrees from us.`, bR.m),
         say('station', 'LISBON', `Weak but readable. Bearing ${bL.s}.`, bL.m),
       ),
       outcome: {
-        fix: 'You read her the coordinates. A long silence, then a laugh you can hear the relief in. "That puts Ireland dead ahead. Whoever you are, stay on this frequency."',
+        fix: 'A long breath on the radio, and then a laugh you can hear the relief in. "Whoever you are," she says, "stay on this frequency."',
         near: 'Your position is off, but it gets her pointed at the right coast. She finds Ireland with twenty minutes of fuel to spare and does not mention it.',
         lost: 'She flies your heading for an hour before a fishing boat corrects her. She lands in Ireland on fumes. "Next time," she says, "check your working."',
       },
@@ -278,6 +291,7 @@ export function buildUniverse(persona: Persona = {}, v: Variant = { level: 'oper
       via: [snn],
       truth,
       fixName: 'Hornbill, Sahara',
+      stake: 'Daylight',
       seconds: 360,
       scene: 'cockpit',
       onward: [-3.0, 16.77],
@@ -328,6 +342,7 @@ export function buildUniverse(persona: Persona = {}, v: Variant = { level: 'oper
       via: [pl('tom', 'Timbuktu', [-3.0, 16.77]), krt],
       truth,
       fixName: 'Hornbill, over Arabia',
+      stake: 'Fuel',
       seconds: 420,
       scene: 'cockpit',
       onward: [58.41, 23.59],
@@ -378,6 +393,7 @@ export function buildUniverse(persona: Persona = {}, v: Variant = { level: 'oper
       via: [pl('mct', 'Muscat', [58.41, 23.59])],
       truth,
       fixName: 'Hornbill, under the sun',
+      stake: 'Fuel',
       seconds: 360,
       scene: 'cockpit',
       weather: [{ at: [66.5, 20.2], km: 640, name: 'Monsoon haze' }],
@@ -425,6 +441,7 @@ export function buildUniverse(persona: Persona = {}, v: Variant = { level: 'oper
       scene: 'storm',
       truth,
       fixName: 'Hornbill, in the storm',
+      stake: 'Before the storm closes',
       seconds: 270,
       onward: [73.51, 4.18],
       hints: [L('Three rough bearings. Give each one its margin in the ± box and look for where the wedges overlap.', 'Three rough bearings. Only Mumbai gave a margin: allow the other two a few degrees as well, and look for where the wedges overlap.', 'Three rough bearings, and nobody has said how rough. Allow each a few degrees in the ± box and mark the middle of where they overlap.')],
@@ -474,6 +491,7 @@ export function buildUniverse(persona: Persona = {}, v: Variant = { level: 'oper
       scene: 'glide',
       truth,
       fixName: 'Hornbill, in the water',
+      stake: 'Before she is in the water',
       seconds: 210,
       rescue: { from: COK.at, craft: 'plane' },
       hints: [L('Kochi has a clean bearing on her, and she gave the minute of sunset. Her speed and time out of Malé give a ring as well, if you want a check.', 'She gave a speed and a time out of Malé, and the minute of sunset. The station is only a rough check.', 'She gave a speed and a time out of Malé, and the minute of sunset. Nothing else is coming.')],
@@ -1443,6 +1461,7 @@ export function buildUniverse(persona: Persona = {}, v: Variant = { level: 'oper
       unlockAfter: [],
       chapters: kestrel,
       craft: 'plane',
+      who: { name: 'Meera', from: 'a single-engine plane, alone' },
       track: { from: COK },
       ending: (g) => {
         if (g[g.length - 1] === 'lost') {
@@ -1480,6 +1499,7 @@ export function buildUniverse(persona: Persona = {}, v: Variant = { level: 'oper
       unlockAfter: ['kestrel'],
       chapters: marguerite,
       craft: 'boat',
+      who: { name: 'Latha', from: 'the survey boat Coral Star, four aboard' },
       scene: 'sea',
       track: {},
       ending: (g) =>
@@ -1507,6 +1527,7 @@ export function buildUniverse(persona: Persona = {}, v: Variant = { level: 'oper
       unlockAfter: ['kestrel'],
       chapters: vega,
       craft: 'camp',
+      who: { name: 'Anand and Tsering', from: 'a camp on Arctic sea ice' },
       scene: 'ice',
       ice: true,
       track: {},
@@ -1561,6 +1582,7 @@ export function buildUniverse(persona: Persona = {}, v: Variant = { level: 'oper
       unlockAfter: ['numbers'],
       chapters: halcyon,
       craft: 'balloon',
+      who: { name: 'Kabir', from: 'a balloon at the edge of space' },
       scene: 'balloon',
       track: { from: pl('hyd', 'Hyderabad', [78.47, 17.38]) },
       ending: (g) =>
@@ -1589,6 +1611,7 @@ export function buildUniverse(persona: Persona = {}, v: Variant = { level: 'oper
       unlockAfter: ['halcyon'],
       chapters: lamp,
       craft: 'plane',
+      who: { name: 'The Magpie', from: 'a red seaplane, with something that is not hers' },
       track: { from: MBA },
       ending: (g) =>
         g[g.length - 1] === 'lost'

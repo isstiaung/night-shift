@@ -2789,3 +2789,66 @@ body[data-hurry='yes']:is([data-phase='play'])::before {
     font-size: 13.5px;
   }
 }
+
+/* ---------------------------------------------------------- the person, not the worksheet */
+.chap-who {
+  margin-top: 6px;
+  font: 14.5px var(--sans);
+  color: var(--ink-2);
+}
+.chap-who:empty {
+  display: none;
+}
+/* A line the caller throws in while you work. */
+.line.aside {
+  border-left-style: dashed;
+  opacity: 0.94;
+  animation: fade 0.5s ease-out;
+}
+/* What happened, in big letters. How far out you were, in small ones. */
+.verdict.has-headline {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 10px;
+  align-items: baseline;
+}
+.v-headline {
+  grid-column: 1 / -1;
+  font: 400 30px/1.15 var(--serif);
+  font-style: italic;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+.verdict.has-headline .v-badge {
+  font-size: 11px;
+}
+.verdict.has-headline .v-km {
+  font-size: 12.5px;
+  color: var(--ink-3);
+}
+/* A first visit: one signal, one button. */
+body[data-fresh='true'] .title .kicker::before {
+  content: '';
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 10px;
+  border-radius: 50%;
+  background: var(--red);
+  animation: ping 1.2s ease-in-out infinite;
+}
+
+/* With no blurb between them, the title and its one button need air. */
+body[data-fresh='true'] .title-actions {
+  margin-top: 34px;
+}
+/* On a phone the coach stands above the logbook, clear of its buttons, when the story is showing. */
+@media (max-width: 899px) {
+  body[data-m='story'] .coach {
+    bottom: calc(142px + env(safe-area-inset-bottom));
+  }
+  /* And the logbook leaves room under its last line, so nothing is read through the coach. */
+  body[data-m='story']:has(.coach:not([hidden])) .script {
+    padding-bottom: 120px;
+  }
+}

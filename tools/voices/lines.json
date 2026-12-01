@@ -45,6 +45,11 @@
   "text": "\"No,\" Anjali says, not unkindly. \"Look at where your two lines cross and put the mark there. You can run this check again whenever you like.\" A pause. \"There is a pilot due over the Atlantic tomorrow night. Hornbill. Listen for her.\""
  },
  {
+  "key": "7b6d443c",
+  "label": "HORNBILL",
+  "text": "Any station. Any station! This is Hornbill. Single engine, solo, out of Kochi, flying round the world. Three hours out of Newfoundland, for Ireland. My tracker is dead. So is the GPS. I am over the Atlantic, and I do not know which part of it! Is anyone there? Please. Is anyone there?"
+ },
+ {
   "key": "f51f44c9",
   "label": "NARRATOR",
   "text": "Night shift. You volunteer on the distress radio because nobody else will take the hours. Mostly, they tell you, it is static and fishermen."
@@ -53,16 +58,6 @@
   "key": "b5b0fe3d",
   "label": "NARRATOR",
   "text": "Nine days ago a pilot called Meera took off from Kochi, heading east, to fly round the world alone. Her plane is small, with one engine, and the passenger seats taken out to make room for extra fuel tanks. She has crossed Asia, the Pacific and Canada. Tonight she left Newfoundland for Ireland."
- },
- {
-  "key": "336705c9",
-  "label": "NARRATOR",
-  "text": "Three hours later, under the noise, a voice."
- },
- {
-  "key": "7b6d443c",
-  "label": "HORNBILL",
-  "text": "Any station. Any station! This is Hornbill. Single engine, solo, out of Kochi, flying round the world. Three hours out of Newfoundland, for Ireland. My tracker is dead. So is the GPS. I am over the Atlantic, and I do not know which part of it! Is anyone there? Please. Is anyone there?"
  },
  {
   "key": "1c0936ae",
@@ -90,9 +85,49 @@
   "text": "Weak but readable. Bearing 314."
  },
  {
-  "key": "b74698f7",
+  "key": "d7783d93",
+  "label": "HORNBILL",
+  "text": "Still here. Still flying. Tell me you have something!"
+ },
+ {
+  "key": "0311a0f6",
+  "label": "HORNBILL",
+  "text": "Two stations? Then you can find me. Please say you can find me!"
+ },
+ {
+  "key": "a2c3378a",
+  "label": "HORNBILL",
+  "text": "Hello? Are you still there? Do not go quiet on me!"
+ },
+ {
+  "key": "9a4806c6",
+  "label": "HORNBILL",
+  "text": "That cannot be right. There is no land under me. Only water!"
+ },
+ {
+  "key": "8e153804",
+  "label": "HORNBILL",
+  "text": "I am watching the fuel needle. Whatever you have, I will take it!"
+ },
+ {
+  "key": "59d92ce4",
+  "label": "HORNBILL",
+  "text": "Then Ireland is dead ahead. Oh, thank you. Thank you!"
+ },
+ {
+  "key": "82246a6f",
+  "label": "HORNBILL",
+  "text": "That is not quite what my watch says. But it is a direction, and I will take it!"
+ },
+ {
+  "key": "f629d0b0",
+  "label": "HORNBILL",
+  "text": "Are you sure? All right. All right. Turning now!"
+ },
+ {
+  "key": "47834b4d",
   "label": "NARRATOR",
-  "text": "You read her the coordinates. A long silence, then a laugh you can hear the relief in. \"That puts Ireland dead ahead. Whoever you are, stay on this frequency.\""
+  "text": "A long breath on the radio, and then a laugh you can hear the relief in. \"Whoever you are,\" she says, \"stay on this frequency.\""
  },
  {
   "key": "e453199c",
@@ -2033,11 +2068,6 @@
   "key": "abf4c778",
   "label": "SHANTA",
   "text": "Sixteen north, seventy and a half east. Thirteen and a half north, seventy and a half east. Those were my numbers. Do you recognise them?"
- },
- {
-  "key": "daa9b781",
-  "label": "NARRATOR",
-  "text": "Some hours later, under the noise, a voice."
  },
  {
   "key": "60209c3d",

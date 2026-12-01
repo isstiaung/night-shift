@@ -55,7 +55,7 @@ for (const [id, slug, n] of CASES) for (let ch = 0; ch < n; ch++) {
   await p.close();
 }
 // 2. the radio check, solved from what is said
-{ const p = await open(null); await p.click('#start-btn'); await p.waitForTimeout(1500);
+{ const p = await open(null, '#/radio-check'); await p.waitForTimeout(1500);
   for (let i = 0; i < 6 && (await p.isVisible('#tour-next').catch(() => false)); i++) { await p.click('#tour-next'); await p.waitForTimeout(250); }
   await p.waitForTimeout(600); for (let i = 0; i < 12 && (await p.locator('#script.revealing').count()); i++) { await p.click('#script', { position: { x: 200, y: 520 } }); await p.waitForTimeout(200); }
   const t = await p.locator('#script').innerText(); const b = [...t.matchAll(/(?:bearing of|Bearing) (\d{3})/g)].map((m) => m[1]);
@@ -159,7 +159,7 @@ for (const [id, slug, n] of CASES) for (let ch = 0; ch < n; ch++) {
   const p = await (await browser.newContext({ viewport: { width: 1440, height: 900 } })).newPage(); p.errs = []; p.on('pageerror', (e) => p.errs.push(String(e)));
   await p.addInitScript((sv) => localStorage.setItem('night-shift:v2', sv), JSON.stringify({ ...save(done, { level: 'operator' }), sits: { 'kestrel:5:operator:0': { hints: 1, secs: 4 } } }));
   await p.goto(URL + '#/case/hornbill', { waitUntil: 'commit' }); await p.waitForTimeout(2600); await showAll(p);
-  check('time left and hints taken survive leaving the chapter', /0:0[1-4] left/.test((await p.textContent('#clock')) ?? '') && (await p.locator('#script .note.hint').count()) === 1, await p.textContent('#clock'));
+  check('time left and hints taken survive leaving the chapter', /· 0:0[1-4]$/.test((await p.textContent('#clock')) ?? '') && (await p.locator('#script .note.hint').count()) === 1, await p.textContent('#clock'));
   await p.waitForTimeout(6500);
   const v = (await p.locator('.verdict').innerText().catch(() => '')).replace(/\n/g, ' ');
   check('at zero with nothing marked, the chart centre is sent', v.length > 0 && (await p.evaluate(() => document.body.dataset.phase)) === 'result' && !p.errs.length, v || 'no verdict'); await p.close(); }
@@ -226,6 +226,24 @@ for (const [w, h] of [[1024, 700], [1280, 800], [1440, 900], [1920, 1080], [390,
   check('skipping starts a real shift and is remembered', (await p.isHidden('#lv-coach')) && (await p.evaluate(() => JSON.parse(localStorage.getItem('night-shift:v2')).live?.trained)) === true);
   await p.click('#lv-learn'); await p.waitForTimeout(1200); check('the walkthrough can be run again', await p.isVisible('#lv-coach'));
   check('no page errors in the walkthrough', !p.errs.length, p.errs[0] ?? ''); await p.close(); }
+
+// 13. a first visit starts in the middle of it
+{ const p = await open(null); 
+  check('someone new is shown one signal and one button', /signal is coming in/i.test((await p.textContent('#title-kicker')) ?? '') && (await p.textContent('#start-btn')) === 'Answer the call' && (await p.isHidden('#title-lede')));
+  await p.click('#start-btn'); await p.waitForTimeout(1800);
+  check('answering goes straight to the call, with her voice first', (await p.evaluate(() => document.body.dataset.phase)) === 'play' && /Any station/.test(await p.locator('#script .line').first().innerText()) && (await p.isHidden('#tour')));
+  check('who is calling is on screen', /Meera/.test((await p.textContent('#chap-who')) ?? ''));
+  check('the coach walks a newcomer through it', await p.isVisible('#coach'));
+  await showAll(p); check('the clock is her fuel', /^Fuel · \d:\d\d$/.test(((await p.textContent('#clock')) ?? '').trim()), await p.textContent('#clock'));
+  check('no field note while the coach is talking', (await p.locator('#script .note:not(.hint)').count()) === 0);
+  const t = await p.locator('#script').innerText(); const rey = t.match(/Bearing (\d{3}) degrees/)?.[1], lis = t.match(/readable\. Bearing (\d{3})/)?.[1];
+  await p.selectOption('#b-from', { label: 'Reykjavík' }); await p.fill('#b-deg', rey ?? ''); await p.click('#b-add'); await p.waitForTimeout(400);
+  check('she speaks up when a line is plotted', (await p.locator('#script .line.aside').count()) === 1);
+  await p.selectOption('#b-from', { label: 'Lisbon' }); await p.fill('#b-deg', lis ?? ''); await p.click('#b-add'); await p.waitForTimeout(700);
+  await clickAt(p, [-4, 40]); await p.waitForTimeout(400); check('a mark on dry land gets an answer', /no land under me/.test(await p.locator('#script').innerText()));
+  const dot = await p.evaluate(() => window.__map.getSource('cross').serialize().data.features[0]?.geometry.coordinates); await clickAt(p, dot); await p.waitForTimeout(300); await p.click('#send-btn'); await p.waitForTimeout(1500);
+  const v = (await p.locator('.verdict').innerText()).replace(/\n/g, ' | ');
+  check('the result is what happened, with the distance as small print', /^She made Ireland \| Good fix/.test(v) && /thank you/i.test(await p.locator('#script').innerText()) && !p.errs.length, v + (p.errs[0] ?? '')); await p.close(); }
 
 await browser.close(); stop();
 console.log(fails.length ? `\n${fails.length} failed: ${fails.join('; ')}` : '\nall checks passed');

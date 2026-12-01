@@ -218,6 +218,8 @@ const BED = 0.085;
 function ambience(kind: Scene, from: number, to: number): GainNode | null {
   if (!ctx || !fxBus) return null;
   const c = ctx;
+  // The very first line of a visit can start before the audio clock has run that long.
+  from = Math.max(0, from);
   const out = c.createGain();
   out.gain.setValueAtTime(0, from);
   out.gain.linearRampToValueAtTime(BED, from + 0.3);

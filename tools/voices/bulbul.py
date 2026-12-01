@@ -55,7 +55,9 @@ RELIEF = ("I can hear the plane", "Flare away", "You are right over us")
 # Latha is plain-spoken, and worn down once the boat is adrift: a little slower and lower for those lines.
 # Not much: a slow pace with a low pitch is what made an earlier voice for her sound sultry.
 LATHA_GRIM = ("No engine", "Then here is the other half", "One thing I can give you exactly")
-MEERA_ALARM = ("Any station", "It is black to the south", "There is a boat down there", "Engine is gone", "One hour ten out of")
+MEERA_ALARM = ("Any station", "It is black to the south", "There is a boat down there", "Engine is gone", "One hour ten out of",
+               # What she says while you work, and when your position reaches her.
+               "Still here. Still flying", "Two stations?", "Hello? Are you still there", "That cannot be right", "I am watching the fuel", "Then Ireland is dead ahead", "Are you sure? All right")
 CHATTER = set(re.findall(r"\['(?:caller|operator)-[ab]', '((?:[^'\\]|\\.)*)'\]", (ROOT / "src" / "voiceparts.ts").read_text()))
 SHORT = lambda t: len(t) < 40 and not t.endswith(("!", "?"))  # the set phrases, digits and station names a clue is joined from
 

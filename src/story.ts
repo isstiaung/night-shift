@@ -73,6 +73,17 @@ export interface Chapter {
   converge?: { from: LngLat; craft: Craft; km: number }[];
   /** When the clues leave two places, the words that say which. */
   pick?: string;
+  /** What is running out for them while you work: the clock is shown as this. "Fuel", "Daylight". */
+  stake?: string;
+  /**
+   * What the caller says while you work, so the line never goes dead: after your first and second
+   * plots, if you go quiet for a while, if you mark land when they are over water, and when time is short.
+   */
+  onTheLine?: { plotted?: string[]; idle?: string; land?: string; hurry?: string };
+  /** What the caller says the moment your position reaches them, before the narrator says what came of it. */
+  heard?: Record<Grade, string>;
+  /** What happened, in a few words: the headline of the result. The distance is the small print. */
+  headline?: Record<Grade, string>;
   /** A nudge, then the working. Each one used costs 30 km. */
   hints?: string[];
   /** Storms the chapter talks about, drawn on the map. */
@@ -118,6 +129,8 @@ export interface Story {
   unlockAfter: string[];
   chapters: Chapter[];
   craft?: Craft;
+  /** Who is calling, and from what: shown under the chapter's name. */
+  who?: { name: string; from: string };
   /** Heard behind the caller in every chapter, unless the chapter says otherwise. */
   scene?: Scene;
   /** Draw the Arctic sea ice. */

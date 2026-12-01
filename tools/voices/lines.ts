@@ -36,6 +36,9 @@ for (const s of stories)
       if (l.who === 'narrator' || l.who === 'you' || l.label === 'UNKNOWN' || !l.label) continue;
       add(l.label, l.text);
     }
+    // What the caller says while you work, and the moment your position reaches them.
+    const caller = c.script.find((l) => l.who === 'voice')?.label;
+    if (caller) for (const text of [...(c.onTheLine?.plotted ?? []), c.onTheLine?.idle, c.onTheLine?.land, c.onTheLine?.hurry, ...Object.values(c.heard ?? {})]) if (text) add(caller, text);
     // The narrator also opens a chapter with how the last one went, and closes it with what happened.
     for (const t of [...Object.values(c.recap ?? {}), ...Object.values(c.outcome)]) add(NARRATOR, t);
   }

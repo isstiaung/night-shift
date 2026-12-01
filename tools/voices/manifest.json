@@ -18,7 +18,7 @@
   "YOU~a": "aparna_en_companion",
   "YOU~b": "deven_en_conversation",
   "ANDAMAN RADIO": "ishita_en_customer",
-  "HORNBILL": "shreya_hi_conversational",
+  "HORNBILL": "shreya_hi_news",
   "CORAL STAR": "sanchita_en_insurance",
   "SHANTA": "zarina_en_conversation",
   "MAGPIE": "ritu_en_reels",
@@ -2130,15 +2130,6 @@
    "text": "Nine days ago a pilot called Meera took off from Kochi, heading east, to fly round the world alone. Her plane is small, with one engine, and the passenger seats taken out to make room for extra fuel tanks. She has crossed Asia, the Pacific and Canada. Tonight she left Newfoundland for Ireland.",
    "heard": "Nine days ago, a pilot called Meera took off from Kochi, heading east to fly around the world alone. Her plane is small, with one engine and the passenger seats taken out to make room for extra fuel tanks. She has crossed Asia, the Pacific and Canada. Tonight, she left Newfoundland for Ireland."
   },
-  "336705c9": {
-   "label": "NARRATOR",
-   "voice": "shubh_en_narration_gentle",
-   "model": "bulbul:v4-flash",
-   "score": 1.0,
-   "seconds": 3.06,
-   "text": "Three hours later, under the noise, a voice.",
-   "heard": "Three hours later, under the noise, a voice."
-  },
   "6e6c4747": {
    "label": "NARRATOR",
    "voice": "shubh_en_narration_gentle",
@@ -2147,15 +2138,6 @@
    "seconds": 3.79,
    "text": "You phone two listening stations and ask which way their antennas are pointing.",
    "heard": "You phone two listening stations and ask which way their antennas are pointing."
-  },
-  "b74698f7": {
-   "label": "NARRATOR",
-   "voice": "shubh_en_narration_gentle",
-   "model": "bulbul:v4-flash",
-   "score": 0.988,
-   "seconds": 11.85,
-   "text": "You read her the coordinates. A long silence, then a laugh you can hear the relief in. \"That puts Ireland dead ahead. Whoever you are, stay on this frequency.\"",
-   "heard": "You read her the coordinates, a long silence, then a laugh. You can hear the relief, and that puts Ireland dead ahead. Whoever you are, stay on this frequency."
   },
   "e453199c": {
    "label": "NARRATOR",
@@ -6685,15 +6667,6 @@
    "text": "Sixteen north, seventy and a half east. Thirteen and a half north, seventy and a half east. Those were my numbers. Do you recognise them?",
    "heard": "16 North, 70 and a half East. 13 and a half North, 70 and a half East. Those were my numbers. Do you recognize them?"
   },
-  "daa9b781": {
-   "label": "NARRATOR",
-   "voice": "shubh_en_narration_gentle",
-   "model": "bulbul:v4-flash",
-   "score": 0.954,
-   "seconds": 3.14,
-   "text": "Some hours later, under the noise, a voice.",
-   "heard": "Some hours later, under the noise, a void."
-  },
   "60209c3d": {
    "label": "HORNBILL",
    "voice": "shreya_hi_news",
@@ -8376,6 +8349,87 @@
    "seconds": 16.38,
    "text": "This is the yacht Tern, two aboard, out of the Andamans for Chennai. My name is Ishaan. My sister Diya has a pain low on her right side and a fever, and it is getting worse by the hour. We lost the top of the mast in a squall last week, and the GPS antenna went with it. We need a doctor, and I cannot tell one where to come.",
    "heard": "This is the yacht turn, two aboard, out of the andamans for Chennai. My name is Ishaan. My sister Dia has a pain low on her right side and a fever, and it is getting worse by the hour. We lost the top of the mast in a squall last week and the GPS antenna went with it. We need a doctor and I cannot tell one where to come."
+  },
+  "d7783d93": {
+   "label": "HORNBILL",
+   "voice": "shreya_hi_news",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 3.47,
+   "text": "Still here. Still flying. Tell me you have something!",
+   "heard": "Still here? Still flying? Tell me you have something!"
+  },
+  "0311a0f6": {
+   "label": "HORNBILL",
+   "voice": "shreya_hi_news",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 3.14,
+   "text": "Two stations? Then you can find me. Please say you can find me!",
+   "heard": "Two stations, then you can find me. Please say you can find me."
+  },
+  "a2c3378a": {
+   "label": "HORNBILL",
+   "voice": "shreya_hi_news",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 3.02,
+   "text": "Hello? Are you still there? Do not go quiet on me!",
+   "heard": "Hello, are you still there? Do not go quiet on me."
+  },
+  "9a4806c6": {
+   "label": "HORNBILL",
+   "voice": "shreya_hi_news",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 3.52,
+   "text": "That cannot be right. There is no land under me. Only water!",
+   "heard": "That cannot be right. There is no land under me, only water."
+  },
+  "8e153804": {
+   "label": "HORNBILL",
+   "voice": "shreya_hi_news",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 3.84,
+   "text": "I am watching the fuel needle. Whatever you have, I will take it!",
+   "heard": "I am watching the fuel needle, whatever you have, I will take it."
+  },
+  "59d92ce4": {
+   "label": "HORNBILL",
+   "voice": "shreya_hi_news",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 2.94,
+   "text": "Then Ireland is dead ahead. Oh, thank you. Thank you!",
+   "heard": "then Ireland is dead ahead. Oh, thank you, thank you."
+  },
+  "82246a6f": {
+   "label": "HORNBILL",
+   "voice": "shreya_hi_conversational",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 5.49,
+   "text": "That is not quite what my watch says. But it is a direction, and I will take it!",
+   "heard": "That is not quite what my watch says, but it is a direction, and I will take it."
+  },
+  "f629d0b0": {
+   "label": "HORNBILL",
+   "voice": "shreya_hi_news",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 3.81,
+   "text": "Are you sure? All right. All right. Turning now!",
+   "heard": "Are you sure? All right. All right. Turning now."
+  },
+  "47834b4d": {
+   "label": "NARRATOR",
+   "voice": "shubh_en_narration_gentle",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 9.01,
+   "text": "A long breath on the radio, and then a laugh you can hear the relief in. \"Whoever you are,\" she says, \"stay on this frequency.\"",
+   "heard": "A long breath on the radio and then a laugh, you can hear the relief in. Whoever you are, she says, stay on this frequency."
   }
  }
 }

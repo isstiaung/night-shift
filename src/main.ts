@@ -4,6 +4,7 @@ import { PLOT_COLORS, StoryMap, type Plot, type TrailPoint } from './map';
 import { freshMemory, startLive, type LiveMemory } from './live';
 import * as sound from './sound';
 import { packSave, unpackSave } from './savelink';
+import { isLand } from './land.gen';
 import { machine } from './state';
 import { gloss, guideOpen, initGuide, startTour, toggleGuide, tourOpen } from './guide';
 import {
@@ -485,16 +486,21 @@ function showTitle() {
   $('#ending').hidden = true;
   clearTimeout(revealTimer);
   view.clear();
-  $('#start-btn').textContent = hasProgress() ? 'Back to the board' : 'Take the night shift';
-  $('#erase-btn').hidden = !hasProgress();
-  $('#skip-btn').hidden = hasProgress();
+  // Someone new is not shown a menu. A signal is coming in, and there is one thing to do about it.
+  const fresh = !hasProgress();
+  document.body.dataset.fresh = String(fresh);
+  $('#title-kicker').textContent = fresh ? 'A signal is coming in' : 'Linked radio dramas on a globe';
+  $('#title-lede').hidden = fresh;
+  $('#start-btn').textContent = fresh ? 'Answer the call' : 'Back to the board';
+  $('#erase-btn').hidden = fresh;
+  $('#skip-btn').hidden = true;
   sound.setBed(false);
   idleGlobe(innerWidth * 0.4);
 }
 // First visit goes through the guided radio check; it can be skipped.
 $('#start-btn').addEventListener('click', () => {
   sound.unlock();
-  hasProgress() ? showBoard() : startDrill();
+  hasProgress() ? showBoard() : coldOpen();
 });
 $('#skip-btn').addEventListener('click', () => {
   sound.unlock();
@@ -513,6 +519,7 @@ $('#erase-btn').addEventListener('click', () => {
 // ------------------------------------------------------------------ the board
 function showBoard() {
   endReplay();
+  coaching = false;
   ambientNow(true);
   call.to('silent');
   stopClock();
@@ -680,6 +687,21 @@ for (const key of ['home', 'why'] as const) {
   });
 }
 
+/**
+ * A first visit starts in the middle of it: no menu, no practice round. Meera is already calling,
+ * and the coach walks a newcomer through her two bearings while she waits.
+ */
+let coaching = false;
+function coldOpen() {
+  endReplay();
+  save.profile.toured = true;
+  persist();
+  story = storyById('kestrel');
+  coaching = true;
+  setRoute(`/case/${slugOf(story)}`);
+  startChapter(0);
+}
+
 /** The guided practice signal. Always starts clean. */
 function startDrill() {
   endReplay();
@@ -752,13 +774,19 @@ $('#ask-pill').addEventListener('click', () => setPanel('story'));
  */
 function coach() {
   const el = $('#coach');
-  if (story.id !== 'drill' || !['play', 'result'].includes(phase()) || tourOpen()) {
+  // The radio check, or a newcomer's first real call: two stations, two bearings, read off the chapter's own marks.
+  const firstCall = coaching && story.id === 'kestrel' && chapter.n === 1;
+  const said = firstCall
+    ? chapter.script.flatMap((l) => (l.marks ?? []).flatMap((m) => (m.k === 'b' && !m.spread ? [{ station: m.from, name: chapter.places.find((p) => p.id === m.from)?.name ?? '', deg: m.deg }] : [])))
+    : theDrill.steps;
+  if ((story.id !== 'drill' && !(firstCall && said.length >= 2)) || !['play', 'result'].includes(phase()) || tourOpen()) {
     el.hidden = true;
     return;
   }
+  const them = firstCall ? 'She' : 'The buoy';
   const phone = innerWidth < 900;
   const tap = COARSE ? 'Tap' : 'Click';
-  const [a, b] = theDrill.steps;
+  const [a, b] = said;
   const plotted = (s: { station: string; deg: number }) =>
     plots.find((p) => p.kind === 'bearing' && p.fromId === s.station) as Extract<Plot, { kind: 'bearing' }> | undefined;
   const right = (s: { station: string; deg: number }) => Math.abs((plotted(s)?.deg ?? -999) - s.deg) <= 1;
@@ -766,7 +794,9 @@ function coach() {
   let step = 1;
   let text: string;
   if (call.is === 'speaking') {
-    text = `This is the logbook. Radio traffic arrives here a line at a time. ${tap} it to move on to the next line.`;
+    text = firstCall
+      ? `She is on the radio now. Her words arrive here a line at a time. ${tap} to hear the next line.`
+      : `This is the logbook. Radio traffic arrives here a line at a time. ${tap} it to move on to the next line.`;
   } else if (!right(a) || !right(b)) {
     step = right(a) ? 3 : 2;
     const s = right(a) ? b : a;
@@ -779,13 +809,15 @@ function coach() {
         : `${where}One line is a direction, not a position. Now plot ${s.name}: ${d3(s.deg)}.`;
   } else if (phase() === 'play' && !pin) {
     step = 4;
-    text = `${phone && document.body.dataset.m !== 'map' ? 'Open the Map tab. ' : ''}The buoy is where the two lines cross. ${tap} that spot on the globe.`;
+    text = `${phone && document.body.dataset.m !== 'map' ? 'Open the Map tab. ' : ''}${them} is where the two lines cross. ${tap} that spot on the globe.`;
   } else if (phase() === 'play') {
     step = 5;
     text = 'Drag the cross if it is not quite on the crossing. Then press Transmit position.';
   } else {
     step = 6;
-    text = 'That distance is your error. Under 150 km is a good fix. Every case is this, with stranger clues. Press N any time for your notebook.';
+    text = firstCall
+      ? 'That is the job. Every call is this, with stranger clues. The small print is how far out you were: under 150 km is a good fix.'
+      : 'That distance is your error. Under 150 km is a good fix. Every case is this, with stranger clues. Press N any time for your notebook.';
   }
   $('#coach-step').textContent = `${step} / 6`;
   $('#coach-text').textContent = text;
@@ -824,11 +856,37 @@ function stopClock() {
 const showClock = () => {
   const el = $('#clock');
   el.hidden = false;
-  el.textContent = `${Math.floor(clockLeft / 60)}:${String(clockLeft % 60).padStart(2, '0')} left`;
+  const left = `${Math.floor(clockLeft / 60)}:${String(clockLeft % 60).padStart(2, '0')}`;
+  // The clock is theirs: fuel, daylight, a battery.
+  el.textContent = chapter.stake ? `${chapter.stake} · ${left}` : `${left} left`;
   el.classList.toggle('low', clockLeft <= 30);
   // The last half minute is felt at the edge of the screen (see body[data-hurry]).
   document.body.dataset.hurry = clockLeft <= 30 ? 'yes' : 'no';
 };
+/** What the caller has already said while you worked, so nothing is said twice. */
+let onLine = new Set<string>();
+let idleTimer = 0;
+/** The caller speaks up while you work: the line never goes dead. */
+function lineSays(kind: 'plotted' | 'idle' | 'land' | 'hurry') {
+  const lines = chapter.onTheLine;
+  if (!lines || phase() !== 'play' || call.is !== 'heard') return;
+  const text = kind === 'plotted' ? lines.plotted?.[[...onLine].filter((k) => k.startsWith('plotted')).length] : lines[kind];
+  const key = kind === 'plotted' ? `plotted${onLine.size}:${text}` : kind;
+  if (!text || onLine.has(key) || [...onLine].some((k) => k.endsWith(`:${text}`))) return;
+  onLine.add(key);
+  const label = chapter.script.find((l) => l.who === 'voice')?.label ?? '';
+  const box = $('#script');
+  box.insertAdjacentHTML('beforeend', `<p class="line line-voice aside"><span class="who">${esc(label)}</span>${esc(text)}</p>`);
+  box.scrollTo({ top: box.scrollHeight, behavior: 'smooth' });
+  sound.line('voice', label, text);
+}
+/** If the desk goes quiet for a while, they ask whether anyone is there. */
+function listenForSilence() {
+  clearTimeout(idleTimer);
+  const mine = chapter;
+  idleTimer = window.setTimeout(() => chapter === mine && !plots.length && !pin && lineSays('idle'), 40000);
+}
+
 /** Hints taken and time left in the chapter that is open, so that leaving and coming back refills neither. */
 const sitKey = () => `${story.id}:${chapter.n}:${playLevel}:${(save.stories[story.id]?.turn ?? 0) + (replayOf === story.id ? 1 : 0)}`;
 /** Not The Watch (it keeps its own battery) and not the radio check (it always starts clean). */
@@ -851,7 +909,8 @@ function startClock() {
   stopClock();
   const level = playLevel;
   if (!chapter.seconds || level === 'apprentice' || story.id === 'watch') return;
-  clockLeft = sit()?.secs ?? Math.round(chapter.seconds * (level === 'veteran' ? 0.7 : 1));
+  // Someone being coached through their first call gets half as much time again: the fuel is drama, not a trap.
+  clockLeft = sit()?.secs ?? Math.round(chapter.seconds * (level === 'veteran' ? 0.7 : 1) * (coaching ? 1.5 : 1));
   const mine = chapter;
   clockKey = sitKey();
   clock.to('running');
@@ -864,6 +923,7 @@ function startClock() {
     clockLeft--;
     showClock();
     if (clockLeft <= 10 && clockLeft > 0) sound.tick();
+    if (clockLeft === 60) lineSays('hurry');
     if (clockLeft > 0) return;
     stopClock();
     // Out of time: whatever is marked goes. With nothing marked, the search starts where the chart was centred.
@@ -972,6 +1032,7 @@ function addStar() {
   pAlt.value = '';
   sound.plot();
   renderPlots();
+  lineSays('plotted');
 }
 $('#p-add').addEventListener('click', addStar);
 $<HTMLInputElement>('#p-alt').addEventListener('keydown', (e) => e.key === 'Enter' && addStar());
@@ -1046,7 +1107,10 @@ function startChapter(i: number) {
   $('#chap-no').textContent = `${story.title} · chapter ${chapter.n} of ${story.chapters.length}`;
   $('#chap-title').textContent = chapter.title;
   $('#chap-date').textContent = chapter.dateLabel;
+  $('#chap-who').textContent = story.who ? `${story.who.name} · ${story.who.from}` : '';
   $('#log-foot').innerHTML = '';
+  onLine = new Set();
+  clearTimeout(idleTimer);
 
   if (chapter.needsHome && !save.profile.home) {
     // The chapter asks you to find your own desk. Nobody should be sent looking for a window they never chose.
@@ -1153,13 +1217,15 @@ function playScript() {
   let skipping = false;
   const showNext = () => {
     if (i >= lines.length) {
-      if (chapter.lesson) {
+      // The coach is already saying this, in the middle of the call: no need for a note as well.
+      if (chapter.lesson && !(coaching && story.id === 'kestrel' && chapter.n === 1)) {
         box.insertAdjacentHTML('beforeend', `<div class="note"><span>Field note</span>${chapter.lesson}</div>`);
       }
       call.to('heard');
       $('#all-btn')?.remove();
       offerHint();
       startClock();
+      listenForSilence();
       box.scrollTo({ top: box.scrollHeight, behavior: 'smooth' });
       coach();
       if (chapter.asks) openAsks();
@@ -1461,6 +1527,7 @@ function addBearing() {
   bDeg.value = bSpread.value = '';
   sound.plot();
   renderPlots();
+  lineSays('plotted');
 }
 function addRing() {
   const km = num(rKm);
@@ -1470,6 +1537,7 @@ function addRing() {
   rKm.value = '';
   sound.plot();
   renderPlots();
+  lineSays('plotted');
 }
 const sunTime = () => new Date(chapter.day.getTime() + Number(sTime.value) * 60000);
 /** A sextant shot: everyone who sees the sun at this height stands on one circle around the point beneath it. */
@@ -1487,6 +1555,7 @@ function addSextant() {
   xAlt.value = '';
   sound.plot();
   renderPlots();
+  lineSays('plotted');
 }
 $('#b-add').addEventListener('click', addBearing);
 $('#r-add').addEventListener('click', addRing);
@@ -1565,6 +1634,8 @@ view.onPin = (p) => {
   pin = p;
   renderFix();
   coach();
+  // Marked on dry land, when they are looking at water: they will say so.
+  if (phase() === 'play' && isLand(p[0], p[1]) && !isLand(chapter.truth[0], chapter.truth[1])) lineSays('land');
 };
 
 // ------------------------------------------------------------------ transmit
@@ -1624,13 +1695,21 @@ sendBtn.addEventListener('click', () => {
   sound.setBed(false);
   // Once the tones have finished, the narrator says what came of it.
   const told = chapter;
-  window.setTimeout(() => chapter === told && phase() === 'result' && sound.line('narrator', '', told.outcome[grade]), 1300);
+  window.setTimeout(() => {
+    if (chapter !== told || phase() !== 'result') return;
+    const theirs = told.heard?.[grade];
+    // Their own voice first, if they have something to say; then the narrator.
+    const secs = theirs ? sound.line('voice', told.script.find((l) => l.who === 'voice')?.label ?? '', theirs) : 0;
+    window.setTimeout(() => chapter === told && phase() === 'result' && sound.line('narrator', '', told.outcome[grade]), secs * 1000 + (secs ? 350 : 0));
+  }, 1300);
 
   const last = chapter.n === story.chapters.length;
   const box = $('#script');
   box.insertAdjacentHTML(
     'beforeend',
-    `<div class="verdict v-${grade}">
+    `${chapter.heard ? `<p class="line line-voice aside"><span class="who">${esc(chapter.script.find((l) => l.who === 'voice')?.label ?? '')}</span>${esc(chapter.heard[grade])}</p>` : ''}
+    <div class="verdict v-${grade}${chapter.headline ? ' has-headline' : ''}">
+      ${chapter.headline ? `<span class="v-headline">${esc(chapter.headline[grade])}</span>` : ''}
       <span class="v-badge">${GRADE_LABEL[grade]}</span>
       <span class="v-km">${fmtKm(km - penalty)} from the true position${penalty ? `, plus ${penalty} km for ${hintsUsed === 1 ? 'a hint' : `${hintsUsed} hints`}` : ''}</span>
     </div>
