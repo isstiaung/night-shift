@@ -191,7 +191,7 @@ for (const [id, slug, n] of CASES) for (let ch = 0; ch < n; ch++) {
   check('a chase that misses shows the ship going one way and the seaplane flying on', (await p.locator('.goer').count()) === 2 && !p.errs.length, `${await p.locator('.goer').count()} moving ${p.errs[0] ?? ''}`); await p.close(); }
 { const done = allDone(); done.kestrel = { chapter: 4, results: Array(4).fill(R(40, 'fix')) }; const p = await open(done, '#/case/hornbill', undefined, { level: 'operator' });
   await p.waitForTimeout(500); for (let i = 0; i < 3; i++) { await p.click('#script', { position: { x: 200, y: 520 } }); await p.waitForTimeout(300); }
-  check('a station that is speaking gives off a ring on the map', (await p.locator('.place.talking').count()) >= 1);
+  check('a station that is speaking sends rings out on the map, and the caller’s come in', (await p.locator('.place.air-out, .place.air-in').count()) >= 1);
   await showAll(p); await p.waitForTimeout(900); const arms = () => p.evaluate(() => JSON.stringify(window.__map.getSource('arms').serialize().data.features.map((f) => f.geometry.coordinates[5])));
   const a1 = await arms(); await p.waitForTimeout(600); const a2 = await arms(); check('the cyclone has arms, and they turn', JSON.parse(a1).length === 3 && a1 !== a2);
   const dusk = () => p.evaluate(() => window.__map.getSource('dusk').serialize().data.features.length);

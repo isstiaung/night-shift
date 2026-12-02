@@ -80,6 +80,12 @@ export interface Chapter {
    * plots, if you go quiet for a while, if you mark land when they are over water, and when time is short.
    */
   onTheLine?: { plotted?: string[]; idle?: string; land?: string; hurry?: string };
+  /**
+   * How far they could have got from where they were last known: a ring that starts at `km[0]` and
+   * widens to `km[1]` as the clock runs out. Always well outside the answer, so it is drama, not a
+   * clue. Leave it off wherever a ring from that place is itself one of the clues.
+   */
+  reach?: { from: LngLat; km: [number, number]; label: string };
   /** What the caller says the moment your position reaches them, before the narrator says what came of it. */
   heard?: Record<Grade, string>;
   /** What happened, in a few words: the headline of the result. The distance is the small print. */

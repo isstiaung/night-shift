@@ -242,6 +242,8 @@ export function buildUniverse(persona: Persona = {}, v: Variant = { level: 'oper
         lost: 'Are you sure? All right. All right. Turning now!',
       },
       headline: { fix: 'She made Ireland', near: 'She made Ireland, just', lost: 'She found Ireland the hard way' },
+      // Not for veterans, whose clue is a ring round Saint John's: this one would sit too close to it.
+      reach: V ? undefined : { from: STJ.at, km: [Math.round(distanceKm(STJ.at, truth) * 1.35), Math.round(distanceKm(STJ.at, truth) * 1.35 + 600)], label: 'as far as she could have flown from Saint John’s' },
       onward: [-8.92, 52.7],
       hints: [L('Two stations each gave a direction. Plot both with the bearing tool.', 'Two stations each gave a direction. Plot both with the bearing tool.', 'One bearing, and a time and a speed out of Saint John’s. Multiply them for a distance, and draw it as a ring.')],
       pick: V ? 'east of Newfoundland, on the way to Ireland' : undefined,

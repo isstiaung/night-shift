@@ -862,7 +862,17 @@ const showClock = () => {
   el.classList.toggle('low', clockLeft <= 30);
   // The last half minute is felt at the edge of the screen (see body[data-hurry]).
   document.body.dataset.hurry = clockLeft <= 30 ? 'yes' : 'no';
+  showReach();
 };
+/** The whole of the clock this chapter started with, so the caller's reach knows how much has gone. */
+let clockTotal = 0;
+/** How far the caller could have got by now: it widens as the clock runs (see Chapter.reach). */
+function showReach() {
+  const r = chapter.reach;
+  if (!r || phase() !== 'play') return view.setReach(null);
+  const gone = clockTotal ? Math.min(1, Math.max(0, 1 - clockLeft / clockTotal)) : 0;
+  view.setReach({ from: r.from, km: r.km[0] + (r.km[1] - r.km[0]) * gone, label: r.label });
+}
 /** What the caller has already said while you worked, so nothing is said twice. */
 let onLine = new Set<string>();
 let idleTimer = 0;
@@ -878,7 +888,25 @@ function lineSays(kind: 'plotted' | 'idle' | 'land' | 'hurry') {
   const box = $('#script');
   box.insertAdjacentHTML('beforeend', `<p class="line line-voice aside"><span class="who">${esc(label)}</span>${esc(text)}</p>`);
   box.scrollTo({ top: box.scrollHeight, behavior: 'smooth' });
-  sound.line('voice', label, text);
+  onAir({ who: 'voice', text }, sound.line('voice', label, text));
+}
+/**
+ * Whoever is speaking shows on the map for as long as they speak. A station sends rings out. The
+ * caller cannot be shown, since where they are is the puzzle, so their signal is seen arriving at
+ * the stations that hear it; once the chart shows where they really were, it goes out from there.
+ */
+function onAir(l: Pick<Line, 'who' | 'label' | 'text'>, secs: number) {
+  // Unvoiced, a line lasts about as long as it takes to read.
+  const long = secs > 0 ? secs : Math.min(9, (900 + l.text.length * 22) / 1000);
+  if (l.who === 'station') {
+    const sp = chapter.places.find((p) => p.name.toUpperCase() === l.label || (l.label === 'SHANTA' && p.id === 'isl'));
+    if (sp) view.onAir([sp.id], 'out', long);
+  } else if (l.who === 'voice') {
+    if (phase() === 'result') return view.airAt(chapter.truth, long);
+    const hearing = new Set(chapter.script.flatMap((s) => s.marks ?? []).flatMap((m) => (m.k === 'b' ? [m.from] : [])));
+    const ids = chapter.places.filter((p) => p.kind === 'station' && (!hearing.size || hearing.has(p.id))).map((p) => p.id);
+    view.onAir(ids, 'in', long);
+  }
 }
 /** If the desk goes quiet for a while, they ask whether anyone is there. */
 function listenForSilence() {
@@ -908,9 +936,11 @@ function clearSit() {
 function startClock() {
   stopClock();
   const level = playLevel;
-  if (!chapter.seconds || level === 'apprentice' || story.id === 'watch') return;
+  clockTotal = 0;
+  if (!chapter.seconds || level === 'apprentice' || story.id === 'watch') return showReach();
   // Someone being coached through their first call gets half as much time again: the fuel is drama, not a trap.
-  clockLeft = sit()?.secs ?? Math.round(chapter.seconds * (level === 'veteran' ? 0.7 : 1) * (coaching ? 1.5 : 1));
+  clockTotal = Math.round(chapter.seconds * (level === 'veteran' ? 0.7 : 1) * (coaching ? 1.5 : 1));
+  clockLeft = sit()?.secs ?? clockTotal;
   const mine = chapter;
   clockKey = sitKey();
   clock.to('running');
@@ -1242,6 +1272,7 @@ function playScript() {
     putLine(idx);
     // A recorded line holds the floor until it has been said; anything else is paced for reading.
     const spoken = skipping ? 0 : sound.line(l.who, l.label ?? '', l.text, l.as);
+    if (!skipping) onAir(l, spoken);
     // The length is known in advance, but a recording that loads slowly starts late: wait it out.
     const wait = () => {
       if (!skipping && sound.talking()) revealTimer = window.setTimeout(wait, 120);
@@ -1269,6 +1300,7 @@ function playScript() {
     if (call.is !== 'speaking') return;
     // Cut the speaker off and bring in the next line, which is then spoken as usual.
     sound.hush();
+    view.offAir();
     clearTimeout(revealTimer);
     showNext();
   };
@@ -1277,6 +1309,7 @@ function playScript() {
     // Skipping ahead means reading, so the radio goes quiet.
     skipping = true;
     sound.hush();
+    view.offAir();
     do {
       clearTimeout(revealTimer);
       showNext();
@@ -1301,9 +1334,6 @@ function putLine(idx: number) {
     l.who === 'narrator'
       ? ''
       : `<button class="pin-btn ${pinned ? 'on' : ''}" data-pin="${idx}" title="Pin to notebook" aria-pressed="${pinned}">${pinned ? 'pinned' : 'pin'}</button>`;
-  // Whoever is speaking shows on the map: a station's marker gives off a ring.
-  const speaker = chapter.places.find((p) => p.name.toUpperCase() === l.label || (l.label === 'SHANTA' && p.id === 'isl'));
-  if (speaker && call.is === 'speaking') view.pulse(speaker.id);
   // Anything that was spoken can be heard again.
   const sayBtn = sound.hasVoice(l.who, l.label ?? '', l.text, l.as) ? `<button class="say-btn" data-say="${idx}" title="Hear this again" aria-label="Hear this again">▸</button>` : '';
   box.insertAdjacentHTML(
@@ -1383,7 +1413,7 @@ function openAsks() {
       btn.disabled = true;
       const l = answer(Number(btn.dataset.ask));
       askedCount = state.asked.length;
-      sound.line(l.who, l.label ?? '', l.text, l.as);
+      onAir(l, sound.line(l.who, l.label ?? '', l.text, l.as));
       persist();
       if (left()) show();
       else close('That was the last of their battery. What you have is what you have.');
@@ -1421,7 +1451,7 @@ $('#script').addEventListener('click', (e) => {
     const l = chapter.script[Number(again.dataset.say)];
     sound.unlock();
     // Only once the call has been heard through: before that, the line is still on its way.
-    if (l && call.is !== 'speaking') sound.line(l.who, l.label ?? '', l.text, l.as);
+    if (l && call.is !== 'speaking') onAir(l, sound.line(l.who, l.label ?? '', l.text, l.as));
     return;
   }
   const btn = (e.target as HTMLElement).closest<HTMLElement>('[data-pin]');
@@ -1649,6 +1679,7 @@ sendBtn.addEventListener('click', () => {
   if (!pin || phase() !== 'play') return;
   finishScript();
   stopClock();
+  view.setReach(null);
   $('#hint-btn')?.remove();
   const penalty = playLevel === 'apprentice' ? 0 : hintsUsed * HINT_KM;
   const { km, grade } = gradeFix(chapter, pin, LENIENCY[playLevel], penalty);
@@ -1705,7 +1736,7 @@ sendBtn.addEventListener('click', () => {
     if (chapter !== told || phase() !== 'result') return;
     const theirs = told.heard?.[grade];
     // Their own voice first, if they have something to say; then the narrator.
-    if (theirs) sound.line('voice', told.script.find((l) => l.who === 'voice')?.label ?? '', theirs);
+    if (theirs) onAir({ who: 'voice', text: theirs }, sound.line('voice', told.script.find((l) => l.who === 'voice')?.label ?? '', theirs));
     // The narrator waits until they have actually finished, however long their line took to arrive.
     const narrate = () => {
       if (chapter !== told || phase() !== 'result') return;

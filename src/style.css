@@ -2676,6 +2676,81 @@ button.term:focus-visible {
 .place .place-dot {
   position: relative;
 }
+/* On the air: rings going out from whoever speaks, or coming in to the stations that hear the caller. */
+.place,
+.air-spot {
+  position: relative;
+}
+.air {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+.air i {
+  position: absolute;
+  left: -9px;
+  top: -9px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1.5px solid var(--teal);
+  opacity: 0;
+}
+.air-in .air i,
+.air-spot .air i {
+  border-color: var(--amber, #ffb547);
+}
+.air-out .air i {
+  animation: air-out 2.1s ease-out infinite;
+}
+.air-in .air i {
+  animation: air-in 2.1s ease-in infinite;
+}
+.air-out .air i:nth-child(2),
+.air-in .air i:nth-child(2) {
+  animation-delay: 0.7s;
+}
+.air-out .air i:nth-child(3),
+.air-in .air i:nth-child(3) {
+  animation-delay: 1.4s;
+}
+@keyframes air-out {
+  from {
+    transform: scale(0.5);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(5.5);
+    opacity: 0;
+  }
+}
+@keyframes air-in {
+  from {
+    transform: scale(5.5);
+    opacity: 0;
+  }
+  40% {
+    opacity: 0.7;
+  }
+  to {
+    transform: scale(0.5);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .air-out .air i,
+  .air-in .air i {
+    animation: none;
+  }
+  .air-out .air i:first-child,
+  .air-in .air i:first-child {
+    opacity: 0.7;
+    transform: scale(2.4);
+  }
+}
 @keyframes talking {
   from {
     transform: scale(0.6);

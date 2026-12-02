@@ -19,6 +19,7 @@ import {
 import type { Chapter, Craft, Place } from './story';
 import { BOX, INDIA_VIEW } from './borders.gen';
 import { GEO_LINES, GEO_NAMES } from './geography';
+import { NightLife } from './life';
 
 maplibregl.setWorkerUrl(workerUrl);
 
@@ -138,6 +139,15 @@ export class StoryMap {
   private gridOn = false;
   private goers: maplibregl.Marker[] = [];
   private overlay: SVGSVGElement;
+  private life: NightLife | null = null;
+  /** Ripples on the map while someone is on the air, and when each stops. */
+  private airTimers = new Map<HTMLElement, number>();
+  private airSpots: maplibregl.Marker[] = [];
+  /** On the air before the chart had put its markers out: picked up when it does. */
+  private pendingAir = new Map<string, { dir: 'out' | 'in'; until: number }>();
+  /** The caller's reach: drawn as it is now, and eased towards where the clock says it should be. */
+  private reachNow = 0;
+  private reaching = 0;
 
   constructor(container: HTMLElement) {
     this.map = new maplibregl.Map({
@@ -253,6 +263,69 @@ export class StoryMap {
       filter: ['has', 'name'],
       layout: { 'text-field': ['get', 'name'], 'text-font': ['Noto Sans Regular'], 'text-size': 12.5, 'text-letter-spacing': 0.12, 'text-transform': 'uppercase', 'text-allow-overlap': true },
       paint: { 'text-color': '#dfe8fa', 'text-halo-color': '#05070f', 'text-halo-width': 1.6 },
+    });
+    // The rest of the night: cloud, and the lights of aircraft and ships going about their business (see life.ts).
+    m.addSource('clouds', { type: 'geojson', data: empty() });
+    m.addSource('traffic', { type: 'geojson', data: empty() });
+    m.addSource('contrails', { type: 'geojson', data: empty(), lineMetrics: true });
+    m.addLayer(
+      {
+        id: 'clouds',
+        type: 'circle',
+        source: 'clouds',
+        paint: {
+          'circle-color': '#c9d4ec',
+          // Weather seen from far off: close in, a puff is only a grey smudge, so it fades away.
+          'circle-opacity': ['interpolate', ['linear'], ['zoom'], 3, ['get', 'o'], 4.5, 0],
+          'circle-blur': 1,
+          'circle-pitch-alignment': 'map',
+          'circle-radius': ['interpolate', ['exponential', 2], ['zoom'], 0, ['*', ['get', 'r'], 1], 8, ['*', ['get', 'r'], 256]],
+        },
+      },
+      'terminator-glow',
+    );
+    m.addLayer({
+      id: 'contrails',
+      type: 'line',
+      source: 'contrails',
+      layout: { 'line-cap': 'round' },
+      paint: {
+        'line-width': 1.2,
+        'line-opacity': ['*', ['get', 'o'], 0.9],
+        'line-gradient': ['interpolate', ['linear'], ['line-progress'], 0, 'rgba(255,236,200,0)', 1, 'rgba(255,236,200,0.38)'],
+      },
+    });
+    m.addLayer({
+      id: 'traffic',
+      type: 'circle',
+      source: 'traffic',
+      paint: {
+        'circle-radius': ['case', ['==', ['get', 'ship'], 1], 1.5, 1.8],
+        'circle-color': ['case', ['==', ['get', 'ship'], 1], '#9fd8ff', '#fff1d6'],
+        'circle-opacity': ['get', 'o'],
+        'circle-pitch-alignment': 'map',
+      },
+    });
+    // How far the caller could have got by now: it widens as the clock runs.
+    m.addSource('reach', { type: 'geojson', data: empty() });
+    m.addLayer({
+      id: 'reach-glow',
+      type: 'line',
+      source: 'reach',
+      paint: { 'line-color': '#ffb547', 'line-width': 10, 'line-opacity': 0.08, 'line-blur': 5 },
+    });
+    m.addLayer({
+      id: 'reach',
+      type: 'line',
+      source: 'reach',
+      paint: { 'line-color': '#ffb547', 'line-width': 1.4, 'line-opacity': 0.6, 'line-dasharray': [2, 3] },
+    });
+    m.addLayer({
+      id: 'reach-label',
+      type: 'symbol',
+      source: 'reach',
+      layout: { 'symbol-placement': 'line', 'symbol-spacing': 520, 'text-field': ['get', 'label'], 'text-font': ['Noto Sans Regular'], 'text-size': 11, 'text-letter-spacing': 0.06, 'text-offset': [0, -0.8] },
+      paint: { 'text-color': '#ffd59a', 'text-halo-color': '#05070f', 'text-halo-width': 1.5 },
     });
     m.addLayer({
       id: 'trail',
@@ -386,6 +459,8 @@ export class StoryMap {
       },
       paint: { 'text-color': '#ffd1d2', 'text-halo-color': '#1a0507', 'text-halo-width': 2 },
     });
+    this.life?.stop();
+    this.life = new NightLife(m, STILL);
   }
 
   /**
@@ -501,6 +576,9 @@ export class StoryMap {
 
   /** Remove everything a chapter put on the map. */
   clear() {
+    // A chapter's first line can start before its markers are out: that is still to be shown.
+    this.offAir(true);
+    this.setReach(null);
     this.placeMarkers.forEach((m) => m.remove());
     this.placeMarkers = [];
     this.pin.remove();
@@ -544,6 +622,86 @@ export class StoryMap {
       type: 'FeatureCollection',
       features: when ? [0, -6, -12].map((alt) => ({ type: 'Feature' as const, properties: {}, geometry: { type: 'Polygon' as const, coordinates: [darknessPolygon(when, alt)] } })) : [],
     });
+  }
+
+  /**
+   * Someone is on the air for `secs`: rings go out from a station while it speaks ('out'), or come in
+   * to the stations picking up the caller, whose position is the puzzle and so cannot be shown ('in').
+   */
+  onAir(placeIds: string[], dir: 'out' | 'in', secs: number) {
+    for (const id of placeIds) {
+      const el = this.placeMarkers[this.placeIds.indexOf(id)]?.getElement();
+      if (el) this.air(el, dir, secs);
+      else this.pendingAir.set(id, { dir, until: performance.now() + secs * 1000 });
+    }
+  }
+  /** Rings going out from a point on the map: the caller, once the chart shows where they really were. */
+  airAt(at: LngLat, secs: number) {
+    const el = document.createElement('div');
+    el.className = 'air-spot';
+    el.innerHTML = '<span class="air"><i></i><i></i><i></i></span>';
+    const spot = new maplibregl.Marker({ element: el, anchor: 'center' }).setLngLat(at).addTo(this.map);
+    this.airSpots.push(spot);
+    this.air(el, 'out', secs, () => {
+      spot.remove();
+      this.airSpots = this.airSpots.filter((s) => s !== spot);
+    });
+  }
+  private air(el: HTMLElement, dir: 'out' | 'in', secs: number, done?: () => void) {
+    clearTimeout(this.airTimers.get(el));
+    el.classList.remove('air-out', 'air-in');
+    el.classList.add(`air-${dir}`);
+    this.airTimers.set(
+      el,
+      window.setTimeout(() => {
+        el.classList.remove('air-out', 'air-in');
+        this.airTimers.delete(el);
+        done?.();
+      }, Math.max(1.5, secs) * 1000),
+    );
+  }
+  /** Everyone off the air at once: the line was cut short. */
+  offAir(keepPending = false) {
+    if (!keepPending) this.pendingAir.clear();
+    for (const [el, t] of this.airTimers) {
+      clearTimeout(t);
+      el.classList.remove('air-out', 'air-in');
+    }
+    this.airTimers.clear();
+    this.airSpots.forEach((s) => s.remove());
+    this.airSpots = [];
+  }
+
+  /**
+   * How far the caller could have got from where they were last known: a ring that widens as their
+   * clock runs. It is an outer edge, never the answer, so it says nothing the clues do not.
+   */
+  setReach(r: { from: LngLat; km: number; label: string } | null) {
+    cancelAnimationFrame(this.reaching);
+    if (!r) {
+      this.reachNow = 0;
+      this.set('reach', empty());
+      return;
+    }
+    const draw = (km: number) => {
+      const ring: LngLat[] = [];
+      for (let d = 0; d <= 360; d += 2) ring.push(destination(r.from, d, km));
+      this.set('reach', { type: 'FeatureCollection', features: splitAntimeridian(ring).map((part) => ({ type: 'Feature' as const, properties: { label: r.label }, geometry: { type: 'LineString' as const, coordinates: part } })) });
+    };
+    // First drawn where it is, then eased outwards a little each second as the clock ticks.
+    if (!this.reachNow || STILL) {
+      this.reachNow = r.km;
+      return draw(r.km);
+    }
+    const from = this.reachNow;
+    const start = performance.now();
+    const step = (now: number) => {
+      const t = Math.min(1, (now - start) / 900);
+      this.reachNow = from + (r.km - from) * t;
+      draw(this.reachNow);
+      if (t < 1) this.reaching = requestAnimationFrame(step);
+    };
+    this.reaching = requestAnimationFrame(step);
   }
 
   /** The marker of whoever is speaking gives off a ring. */
@@ -630,10 +788,16 @@ export class StoryMap {
     this.placeMarkers = places.map((p) => {
       const el = document.createElement('div');
       el.className = `place place-${p.kind}`;
-      el.innerHTML = '<span class="place-dot"></span><span class="m-label"></span>';
+      el.innerHTML = '<span class="air"><i></i><i></i><i></i></span><span class="place-dot"></span><span class="m-label"></span>';
       el.querySelector('.m-label')!.textContent = p.name;
       return new maplibregl.Marker({ element: el, anchor: 'center' }).setLngLat(p.at).addTo(this.map);
     });
+    const now = performance.now();
+    for (const [id, a] of this.pendingAir) {
+      const el = this.placeMarkers[this.placeIds.indexOf(id)]?.getElement();
+      if (el && a.until > now) this.air(el, a.dir, (a.until - now) / 1000);
+    }
+    this.pendingAir.clear();
   }
 
   /** Leave room for the logbook (left) and instruments (right / bottom). */
