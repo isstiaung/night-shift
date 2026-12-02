@@ -87,7 +87,7 @@ export interface Chapter {
    */
   reach?: { from: LngLat; km: [number, number]; label: string };
   /** What the caller says the moment your position reaches them, before the narrator says what came of it. */
-  heard?: Record<Grade, string>;
+  heard?: Partial<Record<Grade, string>>;
   /** What happened, in a few words: the headline of the result. The distance is the small print. */
   headline?: Record<Grade, string>;
   /** A nudge, then the working. Each one used costs 30 km. */

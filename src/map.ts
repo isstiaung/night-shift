@@ -273,6 +273,8 @@ export class StoryMap {
         id: 'clouds',
         type: 'circle',
         source: 'clouds',
+        // Faded out by then (see the opacity): not drawn at all after that.
+        maxzoom: 4.5,
         paint: {
           'circle-color': '#c9d4ec',
           // Weather seen from far off: close in, a puff is only a grey smudge, so it fades away.

@@ -26,6 +26,20 @@ Cases live in `buildUniverse()` in `src/story.ts`. Each case is an array of
    The game draws the path through the start, each stop and each earlier true position.
 9. **Optionally add `recap`**: three one-line openings (`fix`, `near`, `lost`)
    chosen by how the previous chapter in the case went.
+10. **Give the person on the other end a voice** in `src/talk.ts`, keyed `case:chapter`:
+    - `stake`: what is running out for them. The clock is shown as this ("Fuel · 4:12").
+    - `onTheLine`: what they say while you work, so the line never goes dead. Two lines after the
+      first and second plots, one if the desk goes quiet for 40 seconds, one if the player marks land
+      while they are over water, and one with a minute left.
+    - `heard`: what they say the moment your position reaches them, before the narrator reads the outcome.
+    - `headline`: the result in a few words. The distance becomes the small print.
+
+    They are spoken by whoever speaks first in the chapter, and recorded like every other line. Leave
+    lines out where silence is the story: a caller whose radio has just died says nothing more.
+    Say nothing the clues have not said.
+11. **Rarely, a `reach` ring**: how far they could have got from where they were last known, widening
+    as the clock runs. It must be an outer edge well beyond the answer, and never where a ring from the
+    same place is a clue. Cases listed in `REACH` in `src/cases.ts` get one from the last fix automatically.
 
 ## Three levels, three routes
 

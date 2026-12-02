@@ -185,6 +185,41 @@
   "text": "That is enough. Sunset is a line too."
  },
  {
+  "key": "66d7f0b2",
+  "label": "HORNBILL",
+  "text": "The light is going fast. Talk to me!"
+ },
+ {
+  "key": "3109cd08",
+  "label": "HORNBILL",
+  "text": "One line and a sunset. Is that really enough?"
+ },
+ {
+  "key": "f8192c33",
+  "label": "HORNBILL",
+  "text": "Hello? Night shift? It is getting dark down there very quickly!"
+ },
+ {
+  "key": "3a35854c",
+  "label": "HORNBILL",
+  "text": "The sun is gone. I am flying into the black now!"
+ },
+ {
+  "key": "7eca74e3",
+  "label": "HORNBILL",
+  "text": "South for the river. Yes. I can do that!"
+ },
+ {
+  "key": "9a314ec4",
+  "label": "HORNBILL",
+  "text": "South. All right. I will look for anything that shines!"
+ },
+ {
+  "key": "840c8746",
+  "label": "HORNBILL",
+  "text": "If you say so. Turning now. I hope you are right!"
+ },
+ {
   "key": "23621843",
   "label": "NARRATOR",
   "text": "She made Ireland with fuel to spare, slept four hours, and took off again before anyone could stop her."
@@ -245,6 +280,41 @@
   "text": "No bearings. Just a distance, a sunrise, and arithmetic."
  },
  {
+  "key": "3f4f7786",
+  "label": "HORNBILL",
+  "text": "Sand, sand, and more sand. Are you getting anywhere?"
+ },
+ {
+  "key": "32688ea1",
+  "label": "HORNBILL",
+  "text": "Whatever you are doing down there, keep doing it!"
+ },
+ {
+  "key": "13dfbf93",
+  "label": "HORNBILL",
+  "text": "Night shift? I can do arithmetic too, you know. Just not while I am flying!"
+ },
+ {
+  "key": "8027e002",
+  "label": "HORNBILL",
+  "text": "The fuel gauge and I are no longer on speaking terms!"
+ },
+ {
+  "key": "8acac7fd",
+  "label": "HORNBILL",
+  "text": "Muscat? Then I have fuel to spare. Turning for it now!"
+ },
+ {
+  "key": "e06145d9",
+  "label": "HORNBILL",
+  "text": "That is roughly where I thought. Roughly will do!"
+ },
+ {
+  "key": "6097290a",
+  "label": "HORNBILL",
+  "text": "That does not feel right. But I have nothing better. Going!"
+ },
+ {
   "key": "25c51c7d",
   "label": "NARRATOR",
   "text": "Since Timbuktu she calls you “night shift”, as if it were your name. You have decided not to correct her."
@@ -303,6 +373,46 @@
   "key": "bc2f20fe",
   "label": "NARRATOR",
   "text": "You stare at that for a second. Then you realise she has just told you exactly where she is."
+ },
+ {
+  "key": "7825e78e",
+  "label": "HORNBILL",
+  "text": "Still nothing but haze. Tell me you are close!"
+ },
+ {
+  "key": "5ae73f8b",
+  "label": "HORNBILL",
+  "text": "I am flying circles over my own shadow. Hurry, please!"
+ },
+ {
+  "key": "5a646466",
+  "label": "HORNBILL",
+  "text": "Night shift? I gave you the sun. Was that not enough?"
+ },
+ {
+  "key": "3c47d325",
+  "label": "HORNBILL",
+  "text": "Land? I wish! There is nothing below me but water!"
+ },
+ {
+  "key": "116f1dc2",
+  "label": "HORNBILL",
+  "text": "The fuel light has come on. It is a very bright light!"
+ },
+ {
+  "key": "8368eeac",
+  "label": "HORNBILL",
+  "text": "South-east for Mumbai. I can practically see it!"
+ },
+ {
+  "key": "7d0c0572",
+  "label": "HORNBILL",
+  "text": "South-east for India. India is hard to miss. Going!"
+ },
+ {
+  "key": "80255290",
+  "label": "HORNBILL",
+  "text": "That is a lot of empty sea you are sending me into. All right!"
  },
  {
   "key": "21c0de82",
@@ -368,6 +478,46 @@
   "key": "a39a6677",
   "label": "NARRATOR",
   "text": "Three lines that will not meet at a point. They will make a triangle. She is probably inside it."
+ },
+ {
+  "key": "4cecd62f",
+  "label": "HORNBILL",
+  "text": "The lightning is getting closer! Have you got me?"
+ },
+ {
+  "key": "4b67e507",
+  "label": "HORNBILL",
+  "text": "Three stations and none of them agree! Which one do I believe?"
+ },
+ {
+  "key": "d3ef94d6",
+  "label": "HORNBILL",
+  "text": "Night shift! Are you still there? I cannot hear you over this!"
+ },
+ {
+  "key": "e73ab999",
+  "label": "HORNBILL",
+  "text": "Land? There is only black water and lightning down there!"
+ },
+ {
+  "key": "a76b6959",
+  "label": "HORNBILL",
+  "text": "The storm is closing in on both sides! I need it now!"
+ },
+ {
+  "key": "fa632893",
+  "label": "HORNBILL",
+  "text": "West. Out over the water. Going!"
+ },
+ {
+  "key": "3f4d4eea",
+  "label": "HORNBILL",
+  "text": "West it is. Hold on, little plane!"
+ },
+ {
+  "key": "a76f6532",
+  "label": "HORNBILL",
+  "text": "Into that? If you are sure. Here I go!"
  },
  {
   "key": "3375e3a3",
@@ -440,6 +590,16 @@
   "text": "Then nothing. A coast guard aircraft is waiting at Kochi with fuel for one search. They are waiting for you to tell them where to look."
  },
  {
+  "key": "fff062b6",
+  "label": "HORNBILL",
+  "text": "I see you! I see you! I am right here, in the water!"
+ },
+ {
+  "key": "6e278fb0",
+  "label": "HORNBILL",
+  "text": "Over here! Over here! I am lighting another flare!"
+ },
+ {
   "key": "f18adcc7",
   "label": "NARRATOR",
   "text": "She came out of the storm clean and reached the Maldives. A day asleep, and a day arguing with a mechanic about the oil pressure."
@@ -505,6 +665,46 @@
   "text": "Since she passed over: fourteen hours under engine at twenty kilometres an hour, heading 220, south-west, the whole time, to get clear of the storm. That much I am sure of."
  },
  {
+  "key": "eaffc80c",
+  "label": "CORAL STAR",
+  "text": "I am doing the same sums here, with a pencil. We shall compare."
+ },
+ {
+  "key": "0bbbbc20",
+  "label": "CORAL STAR",
+  "text": "Take your time. Not too much of it. The battery is not what it was."
+ },
+ {
+  "key": "43285ed9",
+  "label": "CORAL STAR",
+  "text": "Night shift? If you have fallen asleep, I shall be very disappointed."
+ },
+ {
+  "key": "88fca831",
+  "label": "CORAL STAR",
+  "text": "If we were on land, I would have noticed. I would be having breakfast."
+ },
+ {
+  "key": "89208f20",
+  "label": "CORAL STAR",
+  "text": "The battery light is blinking at me. I find it rude."
+ },
+ {
+  "key": "cbfe10f8",
+  "label": "CORAL STAR",
+  "text": "Yes. Yes, that is what I have. Well done."
+ },
+ {
+  "key": "c8c06451",
+  "label": "CORAL STAR",
+  "text": "Hm. Not what I have. Somewhere between us, then."
+ },
+ {
+  "key": "f75e9960",
+  "label": "CORAL STAR",
+  "text": "No. I am looking at the sea. You are looking at something else."
+ },
+ {
   "key": "984c3ba0",
   "label": "NARRATOR",
   "text": "\"That agrees with my own working to within a pencil width,\" Latha says. From her, you gather, this is high praise."
@@ -548,6 +748,46 @@
   "key": "18e633a4",
   "label": "NARRATOR",
   "text": "You write the time down twice. You are not sure why. It feels like the kind of number that gets used again."
+ },
+ {
+  "key": "e05f53fb",
+  "label": "CORAL STAR",
+  "text": "We are still drifting. The sea does not care about your pencil."
+ },
+ {
+  "key": "297d94f5",
+  "label": "CORAL STAR",
+  "text": "Anjali, if you can hear me, thank you. Night shift, keep going."
+ },
+ {
+  "key": "7bdd2974",
+  "label": "CORAL STAR",
+  "text": "Night shift? A cork is a very patient thing. I am less patient."
+ },
+ {
+  "key": "02c93681",
+  "label": "CORAL STAR",
+  "text": "There is no land. There is only a great deal of water, all of it moving."
+ },
+ {
+  "key": "8120dae3",
+  "label": "CORAL STAR",
+  "text": "The battery is going. I would like an answer before it does."
+ },
+ {
+  "key": "311d23b4",
+  "label": "CORAL STAR",
+  "text": "A freighter? Then I shall put the kettle on."
+ },
+ {
+  "key": "a7b71ac0",
+  "label": "CORAL STAR",
+  "text": "They are coming? Good. We will light everything we have."
+ },
+ {
+  "key": "0b7f6ff0",
+  "label": "CORAL STAR",
+  "text": "Very well. We shall wait. We are good at waiting."
  },
  {
   "key": "c888a613",
@@ -685,6 +925,46 @@
   "text": "One more thing, and it is not him. There is a second signal underneath, a voice reading numbers. Its bearing is 121 from us. Probably nothing."
  },
  {
+  "key": "c0822293",
+  "label": "HIMADRI",
+  "text": "Tsering asks if you are nearly done. She is cold. I am also cold, but I am being brave about it."
+ },
+ {
+  "key": "319786fe",
+  "label": "HIMADRI",
+  "text": "Tsering says you draw a very straight line. From her, that is a compliment."
+ },
+ {
+  "key": "3ca9709e",
+  "label": "HIMADRI",
+  "text": "Hello? Night shift? The ice is very quiet. I would prefer it if you were not."
+ },
+ {
+  "key": "70b20509",
+  "label": "HIMADRI",
+  "text": "Land? I wish. This is ice, on top of a great deal of sea."
+ },
+ {
+  "key": "a3307df0",
+  "label": "HIMADRI",
+  "text": "The battery does not like the cold. Neither do I. Quickly, please."
+ },
+ {
+  "key": "079caa8f",
+  "label": "HIMADRI",
+  "text": "Ha! Tsering, did you hear that? I told you!"
+ },
+ {
+  "key": "4cfee8e8",
+  "label": "HIMADRI",
+  "text": "Hm. Not quite what I made it. We shall see tomorrow."
+ },
+ {
+  "key": "8ea3c11b",
+  "label": "HIMADRI",
+  "text": "Are you sure? I am looking at a great deal of ice."
+ },
+ {
   "key": "62df82f2",
   "label": "NARRATOR",
   "text": "\"Eighty-six and a half north,\" Anand says. \"Tsering owes me a jar of pickle. She said eighty-five.\""
@@ -738,6 +1018,46 @@
   "key": "ccc2bac1",
   "label": "NARRATOR",
   "text": "The same sun, at the same instant, seen from a drifting boat and a melting floe. You only need to remember what she said."
+ },
+ {
+  "key": "2a9fcf77",
+  "label": "HIMADRI",
+  "text": "Did she say the time? She said the time. You remember it?"
+ },
+ {
+  "key": "9f8a0c19",
+  "label": "HIMADRI",
+  "text": "Tsering is boiling snow for tea. Take as long as the tea takes."
+ },
+ {
+  "key": "6324337c",
+  "label": "HIMADRI",
+  "text": "Night shift? You have gone very quiet. Is it the frozen watch?"
+ },
+ {
+  "key": "4cfbcc5d",
+  "label": "HIMADRI",
+  "text": "Land would be nice. We have ice. It is moving."
+ },
+ {
+  "key": "6628145a",
+  "label": "HIMADRI",
+  "text": "My radio is getting sleepy in the cold. Hurry, please."
+ },
+ {
+  "key": "df4399b1",
+  "label": "HIMADRI",
+  "text": "South and east? Towards the water? Ah."
+ },
+ {
+  "key": "0d2e07ad",
+  "label": "HIMADRI",
+  "text": "Close enough to worry about. Thank you."
+ },
+ {
+  "key": "d19c9a9e",
+  "label": "HIMADRI",
+  "text": "Backwards against the wind? That does not sound like ice."
  },
  {
   "key": "d68c5617",
@@ -798,6 +1118,46 @@
   "key": "8d781f8f",
   "label": "NARRATOR",
   "text": "Two circles and one vague line. It will have to do."
+ },
+ {
+  "key": "aa23a048",
+  "label": "HIMADRI",
+  "text": "Tsering is watching the crack. It is wider than it was."
+ },
+ {
+  "key": "fb0a0a29",
+  "label": "HIMADRI",
+  "text": "Whatever you have, the helicopter only gets one try!"
+ },
+ {
+  "key": "2d844b57",
+  "label": "HIMADRI",
+  "text": "Night shift? We are on the small half. Please do not forget us."
+ },
+ {
+  "key": "4af555aa",
+  "label": "HIMADRI",
+  "text": "Land? No. A small piece of ice, getting smaller."
+ },
+ {
+  "key": "11c5c45d",
+  "label": "HIMADRI",
+  "text": "There is fog coming in over the ice. If it reaches us, the helicopter cannot fly!"
+ },
+ {
+  "key": "6930c0d0",
+  "label": "HIMADRI",
+  "text": "I can hear it! I can hear the helicopter!"
+ },
+ {
+  "key": "9ef8c57e",
+  "label": "HIMADRI",
+  "text": "Nothing yet. Tsering, the flare! Light the flare!"
+ },
+ {
+  "key": "7c019e32",
+  "label": "HIMADRI",
+  "text": "Nothing. We will wait. We are very good at waiting now."
  },
  {
   "key": "409aecbb",
@@ -975,6 +1335,46 @@
   "text": "Bearing 084. Is that Shanta? We thought she was a rumour."
  },
  {
+  "key": "af65e6b7",
+  "label": "MARIGOLD",
+  "text": "Take your time. I am not going anywhere quickly. Or rather, I am, but not on purpose."
+ },
+ {
+  "key": "0bcb5a05",
+  "label": "MARIGOLD",
+  "text": "I can see the stars very clearly from up here. I find them a comfort. Do carry on."
+ },
+ {
+  "key": "53e08678",
+  "label": "MARIGOLD",
+  "text": "Hello? I am still here. It is rather lonely at this height."
+ },
+ {
+  "key": "26d40afa",
+  "label": "MARIGOLD",
+  "text": "Land? I do not think so. It is very dark and very wet-looking below me."
+ },
+ {
+  "key": "67492d05",
+  "label": "MARIGOLD",
+  "text": "Shanta says my signal is fading. I should not like to drift out of earshot."
+ },
+ {
+  "key": "6fb64e2c",
+  "label": "MARIGOLD",
+  "text": "Splendid. I shall write that down."
+ },
+ {
+  "key": "af208323",
+  "label": "MARIGOLD",
+  "text": "Thank you. I shall take that, gratefully."
+ },
+ {
+  "key": "4ef48c07",
+  "label": "MARIGOLD",
+  "text": "Are you sure? I really cannot see any mountains."
+ },
+ {
   "key": "84a1701c",
   "label": "NARRATOR",
   "text": "\"South of Madagascar, more or less,\" Kabir says, pleased. \"I had hoped so. The high winds should carry me east from here. Should.\""
@@ -1013,6 +1413,46 @@
   "key": "19b7dc1f",
   "label": "NARRATOR",
   "text": "One shot. But a shot at noon is worth two: it tells you how far he is from the spot under the sun, and that the sun is exactly north."
+ },
+ {
+  "key": "affd80b5",
+  "label": "MARIGOLD",
+  "text": "One look at the sun. It is all I have. I do hope it is enough."
+ },
+ {
+  "key": "049bfa89",
+  "label": "MARIGOLD",
+  "text": "Shanta says you are scribbling. I approve of scribbling."
+ },
+ {
+  "key": "79d1cb5c",
+  "label": "MARIGOLD",
+  "text": "Hello? I have measured the sun, and now I am measuring the silence."
+ },
+ {
+  "key": "ca5c222a",
+  "label": "MARIGOLD",
+  "text": "I am over water, I promise you. It is the same colour in every direction."
+ },
+ {
+  "key": "93619fb5",
+  "label": "MARIGOLD",
+  "text": "Shanta is losing me. If you have an answer, now would be lovely."
+ },
+ {
+  "key": "ccd09900",
+  "label": "MARIGOLD",
+  "text": "From a single look at the sun. How very old-fashioned of you!"
+ },
+ {
+  "key": "2329d92f",
+  "label": "MARIGOLD",
+  "text": "Thank you. I shall split the difference with a guess of my own."
+ },
+ {
+  "key": "374201e5",
+  "label": "MARIGOLD",
+  "text": "Hm. I do not think the sun agrees with you."
  },
  {
   "key": "f2da94bb",
@@ -1068,6 +1508,46 @@
   "key": "e72ffc03",
   "label": "SHANTA",
   "text": "A morning shot, a bad bearing and a sunset. I have found people with less. So have you."
+ },
+ {
+  "key": "277390ea",
+  "label": "MARIGOLD",
+  "text": "Still sinking, gently. Do not let me rush you. Actually, do."
+ },
+ {
+  "key": "aac60947",
+  "label": "MARIGOLD",
+  "text": "I can hear the sea now. It sounds larger than I expected."
+ },
+ {
+  "key": "4c62440f",
+  "label": "MARIGOLD",
+  "text": "Hello? I am still here, for now. A little lower than before."
+ },
+ {
+  "key": "ddf6c499",
+  "label": "MARIGOLD",
+  "text": "Land? I would love some. There is only water coming up to meet me."
+ },
+ {
+  "key": "88b4f8f7",
+  "label": "MARIGOLD",
+  "text": "I can see the waves quite clearly now. Any moment."
+ },
+ {
+  "key": "0ce8e8de",
+  "label": "MARIGOLD",
+  "text": "A boat! I can see its lights! How very kind of everyone."
+ },
+ {
+  "key": "9cea50d3",
+  "label": "MARIGOLD",
+  "text": "By morning? Then I have time for a chapter or two."
+ },
+ {
+  "key": "18402727",
+  "label": "MARIGOLD",
+  "text": "Ah well. I have a book and a biscuit. I shall wait."
  },
  {
   "key": "2b657a6c",
@@ -1140,6 +1620,46 @@
   "text": "She has just told you how far north she is. She does not seem to know that she has."
  },
  {
+  "key": "5ea261ca",
+  "label": "MAGPIE",
+  "text": "Are you drawing lines, coast guard? How sweet."
+ },
+ {
+  "key": "51cb7835",
+  "label": "MAGPIE",
+  "text": "Lines and stars? You will never manage it. Will you?"
+ },
+ {
+  "key": "f3a766e9",
+  "label": "MAGPIE",
+  "text": "Coast guard? Have you given up already? I am so disappointed."
+ },
+ {
+  "key": "a013fd77",
+  "label": "MAGPIE",
+  "text": "Land? Oh, you are cold. You are very cold."
+ },
+ {
+  "key": "585a653d",
+  "label": "MAGPIE",
+  "text": "I am nearly out of your range, coast guard. Toodle-oo!"
+ },
+ {
+  "key": "8d087839",
+  "label": "MAGPIE",
+  "text": "Who told you that? Oh, I do not like this at all."
+ },
+ {
+  "key": "986f494b",
+  "label": "MAGPIE",
+  "text": "Close! But not close enough. Do try again."
+ },
+ {
+  "key": "ff64ba3c",
+  "label": "MAGPIE",
+  "text": "Wrong sea, coast guard. Wrong sea entirely!"
+ },
+ {
   "key": "b06f3125",
   "label": "NARRATOR",
   "text": "Rohan plots it and whistles. \"Off the Horn of Africa and going north. I am a day behind her, but I am coming.\" On the radio, the Magpie is singing."
@@ -1195,6 +1715,46 @@
   "text": "Plot everything she said. The truth will agree with itself."
  },
  {
+  "key": "f3e2ca7d",
+  "label": "MAGPIE",
+  "text": "Which of my three things was the fib? I shall never tell."
+ },
+ {
+  "key": "aa2ba881",
+  "label": "MAGPIE",
+  "text": "Thinking very hard, coast guard? I can hear it from here."
+ },
+ {
+  "key": "41e2cae9",
+  "label": "MAGPIE",
+  "text": "Coast guard? It is very dull being chased if nobody chases you."
+ },
+ {
+  "key": "d2213df5",
+  "label": "MAGPIE",
+  "text": "Inland? In a seaplane? Really, coast guard."
+ },
+ {
+  "key": "311c1327",
+  "label": "MAGPIE",
+  "text": "My tanks are nearly full. Last chance, coast guard!"
+ },
+ {
+  "key": "c33b1550",
+  "label": "MAGPIE",
+  "text": "Who told you? Was it the fisherman? It was the fisherman."
+ },
+ {
+  "key": "f3860a5f",
+  "label": "MAGPIE",
+  "text": "Wrong beach! But I really ought to be going."
+ },
+ {
+  "key": "a9b29a65",
+  "label": "MAGPIE",
+  "text": "You believed me? How lovely. Nobody ever believes me."
+ },
+ {
   "key": "026a2158",
   "label": "NARRATOR",
   "text": "The Magpie flew on through the night with the coast guard a long way behind her, and did not sound worried."
@@ -1248,6 +1808,46 @@
   "key": "66c90c8b",
   "label": "NARRATOR",
   "text": "A start, a direction, a speed and a time. Mark where the line runs out."
+ },
+ {
+  "key": "fb410b42",
+  "label": "MAGPIE",
+  "text": "Doing sums, coast guard? I can almost hear the pencil."
+ },
+ {
+  "key": "eb1c4f86",
+  "label": "MAGPIE",
+  "text": "Two hundred and fifty an hour, and not one more. It is a very honest plane."
+ },
+ {
+  "key": "8e42526c",
+  "label": "MAGPIE",
+  "text": "So quiet. I do hope you have not fallen asleep."
+ },
+ {
+  "key": "66915c7d",
+  "label": "MAGPIE",
+  "text": "Land? I land on water, coast guard. It is in the name."
+ },
+ {
+  "key": "1485f4d1",
+  "label": "MAGPIE",
+  "text": "The atoll should be over the horizon soon. Lovely evening for it."
+ },
+ {
+  "key": "5e5508d4",
+  "label": "MAGPIE",
+  "text": "Is that a ship? With every light on? You clever thing."
+ },
+ {
+  "key": "0d9cf14f",
+  "label": "MAGPIE",
+  "text": "I can see your ship, coast guard. You are a little off."
+ },
+ {
+  "key": "4e16189d",
+  "label": "MAGPIE",
+  "text": "Nothing ahead but sea and stars. Goodbye, coast guard!"
  },
  {
   "key": "f27b955a",
@@ -1310,6 +1910,46 @@
   "text": "First, find the patient."
  },
  {
+  "key": "01aba295",
+  "label": "TERN",
+  "text": "Please hurry. She keeps asking how long."
+ },
+ {
+  "key": "2bd86333",
+  "label": "TERN",
+  "text": "Is it working? Can you see where we are?"
+ },
+ {
+  "key": "54272309",
+  "label": "TERN",
+  "text": "Hello? Hello? Are you still there? Please do not go!"
+ },
+ {
+  "key": "6c645b2c",
+  "label": "TERN",
+  "text": "There is no land anywhere. Only sea, all the way round!"
+ },
+ {
+  "key": "2a630b23",
+  "label": "TERN",
+  "text": "Her fever is going up. I can feel it from here. Please!"
+ },
+ {
+  "key": "19f90441",
+  "label": "TERN",
+  "text": "You found us? You really found us? Diya, they found us!"
+ },
+ {
+  "key": "24d75a83",
+  "label": "TERN",
+  "text": "Roughly? All right. Roughly is better than nothing!"
+ },
+ {
+  "key": "fc16f87b",
+  "label": "TERN",
+  "text": "That does not sound right. But please, send someone anyway!"
+ },
+ {
   "key": "e3101a35",
   "label": "NARRATOR",
   "text": "You have the Tern to within a pencil point. Now Diya needs a doctor, and the doctor is somewhere over the same sea."
@@ -1340,6 +1980,46 @@
   "text": "We have the seaplane. Bearing 261."
  },
  {
+  "key": "f4724943",
+  "label": "DOCTOR",
+  "text": "The pilot is tapping the fuel gauge. I am pretending not to notice."
+ },
+ {
+  "key": "6bdc870c",
+  "label": "DOCTOR",
+  "text": "I have a patient waiting. Please be quick, and please be right."
+ },
+ {
+  "key": "46527529",
+  "label": "DOCTOR",
+  "text": "Hello? Are you there? The pilot is starting to look at me."
+ },
+ {
+  "key": "c4e0cd49",
+  "label": "DOCTOR",
+  "text": "Land? All I can see is cloud, and the pilot swears it is sea underneath."
+ },
+ {
+  "key": "69fa9f93",
+  "label": "DOCTOR",
+  "text": "The pilot says we cannot circle much longer. Decide for us."
+ },
+ {
+  "key": "04a5ca2d",
+  "label": "DOCTOR",
+  "text": "He is turning already. Good. I hate circling."
+ },
+ {
+  "key": "24b799a6",
+  "label": "DOCTOR",
+  "text": "He grumbled, but he is turning. Close enough."
+ },
+ {
+  "key": "54dd4ae0",
+  "label": "DOCTOR",
+  "text": "He is shaking his head. I will try to persuade him."
+ },
+ {
   "key": "c33a06da",
   "label": "NARRATOR",
   "text": "The pilot takes your position without a word and corrects his chart. \"He has gone very quiet,\" the doctor says. \"I think that means you were right.\""
@@ -1368,6 +2048,46 @@
   "key": "0a4e118a",
   "label": "BANYAN",
   "text": "And the Pole Star is 12.1 degrees up, by the second mate’s sextant. He is very proud of that sextant."
+ },
+ {
+  "key": "10e8fc8c",
+  "label": "BANYAN",
+  "text": "Take your time. Not much of it, but take it."
+ },
+ {
+  "key": "900d08ef",
+  "label": "BANYAN",
+  "text": "The second mate is shooting the star again, just to be sure."
+ },
+ {
+  "key": "b0ca1ce1",
+  "label": "BANYAN",
+  "text": "Night shift? We are holding our course and holding our breath."
+ },
+ {
+  "key": "03552992",
+  "label": "BANYAN",
+  "text": "Land? We would have heard it on the hull by now."
+ },
+ {
+  "key": "1f8ae271",
+  "label": "BANYAN",
+  "text": "The yacht cannot wait much longer. Neither can we."
+ },
+ {
+  "key": "72971619",
+  "label": "BANYAN",
+  "text": "Good. Then I know where we are, and so does everyone else."
+ },
+ {
+  "key": "dfbc6870",
+  "label": "BANYAN",
+  "text": "Close enough for a ship this size. Thank you."
+ },
+ {
+  "key": "91520267",
+  "label": "BANYAN",
+  "text": "I will write it down. I am not sure I will use it."
  },
  {
   "key": "7964299a",
@@ -1418,6 +2138,46 @@
   "key": "4098bec2",
   "label": "NARRATOR",
   "text": "Three rings. Find where they meet."
+ },
+ {
+  "key": "c69e6787",
+  "label": "TERN",
+  "text": "Is there a place? Is there really a place we can all reach?"
+ },
+ {
+  "key": "bd26f569",
+  "label": "TERN",
+  "text": "The doctor says hold on. I am holding on."
+ },
+ {
+  "key": "1279a308",
+  "label": "TERN",
+  "text": "Hello? Please, everyone is waiting for you!"
+ },
+ {
+  "key": "5fd86b85",
+  "label": "TERN",
+  "text": "Land? No, no, we need to meet at sea!"
+ },
+ {
+  "key": "3e39a43d",
+  "label": "TERN",
+  "text": "The diesel is going. Please choose a place!"
+ },
+ {
+  "key": "8a2b8028",
+  "label": "TERN",
+  "text": "I can see lights! The seaplane! Diya, it is the doctor!"
+ },
+ {
+  "key": "813ec77d",
+  "label": "TERN",
+  "text": "We are going. I hope they are there. Please be there!"
+ },
+ {
+  "key": "648ede1a",
+  "label": "TERN",
+  "text": "We cannot reach it! Somebody, please, come and get us!"
  },
  {
   "key": "787f69e1",

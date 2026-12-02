@@ -95,6 +95,12 @@ interface Puff {
   drift: number;
 }
 
+/** On a phone, a chapter's story or desk panel covers the whole map: nothing out there needs moving. */
+const covered = () => {
+  const b = document.body.dataset;
+  return innerWidth < 900 && (b.phase === 'play' || b.phase === 'result') && b.m !== 'map';
+};
+
 export class NightLife {
   private movers: Mover[] = [];
   private puffs: Puff[] = [];
@@ -144,10 +150,10 @@ export class NightLife {
     if (still) return;
     const step = (now: number) => {
       this.frame = requestAnimationFrame(step);
-      // A dozen frames a second is plenty for something this slow and this faint.
-      if (now - this.last < 80) return;
+      // Eight frames a second is plenty for something this slow and this faint, and cloud needs far fewer.
+      if (now - this.last < 125 || covered()) return;
       this.last = now;
-      this.draw(now, now - this.lastCloud > 160);
+      this.draw(now, now - this.lastCloud > 400);
     };
     this.frame = requestAnimationFrame(step);
   }
@@ -170,7 +176,13 @@ export class NightLife {
       dots.push({ type: 'Feature', properties: { o: edge * (m.ship ? 0.6 : 0.65 + strobe * 0.35), ship: m.ship ? 1 : 0 }, geometry: { type: 'Point', coordinates: at } });
       if (!m.ship && s > 60) {
         const tail: LngLat[] = [];
-        for (let k = 6; k >= 0; k--) tail.push(along(m.p, Math.max(0, s - k * 45)));
+        for (let k = 6; k >= 0; k--) {
+          const q = along(m.p, Math.max(0, s - k * 45));
+          // Keep the tail in one piece across ±180: each point no more than half the world from the last.
+          const last = tail[tail.length - 1];
+          if (last) q[0] = last[0] + ((((q[0] - last[0]) % 360) + 540) % 360) - 180;
+          tail.push(q);
+        }
         trails.push({ type: 'Feature', properties: { o: edge }, geometry: { type: 'LineString', coordinates: tail } });
       }
     }

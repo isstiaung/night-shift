@@ -69,6 +69,9 @@ for (const level of LEVELS)
             const marks = ch.script.flatMap((l) => (l.marks ?? []).map((m) => ({ m, text: l.text, who: l.label })));
             for (const { m, text } of marks) if (m.show && !text.includes(m.show)) fail(`${id}: "${m.show}" is not in the line it marks`);
             if (!ch.hints || ch.hints.length !== 2) fail(`${id}: needs two hints`);
+            // The caller's reach ring is drama, not a clue: a mark dropped on it must not pass for a good fix.
+            if (ch.reach && ch.reach.km[0] - distanceKm(ch.reach.from, ch.truth) < ch.grade[0] * 2)
+              fail(`${id}: the reach ring starts only ${(ch.reach.km[0] - distanceKm(ch.reach.from, ch.truth)).toFixed(0)} km beyond the truth`);
             const truths = marks.filter((x) => !x.m.lie).map((x) => x.m);
             const lies = marks.filter((x) => x.m.lie).map((x) => x.m);
             if (truths.length < 1) fail(`${id}: no marks`);

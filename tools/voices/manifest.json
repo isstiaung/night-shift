@@ -8430,6 +8430,1374 @@
    "seconds": 9.01,
    "text": "A long breath on the radio, and then a laugh you can hear the relief in. \"Whoever you are,\" she says, \"stay on this frequency.\"",
    "heard": "A long breath on the radio and then a laugh, you can hear the relief in. Whoever you are, she says, stay on this frequency."
+  },
+  "66d7f0b2": {
+   "label": "HORNBILL",
+   "voice": "shreya_hi_news",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 1.94,
+   "text": "The light is going fast. Talk to me!",
+   "heard": "The light is going fast, talk to me."
+  },
+  "3109cd08": {
+   "label": "HORNBILL",
+   "voice": "shreya_hi_news",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 3.06,
+   "text": "One line and a sunset. Is that really enough?",
+   "heard": "One line and a sunset. Is that really enough?"
+  },
+  "f8192c33": {
+   "label": "HORNBILL",
+   "voice": "shreya_hi_news",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 3.34,
+   "text": "Hello? Night shift? It is getting dark down there very quickly!",
+   "heard": "Hello, night shift, it is getting dark down there very quickly."
+  },
+  "3a35854c": {
+   "label": "HORNBILL",
+   "voice": "shreya_hi_news",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 2.99,
+   "text": "The sun is gone. I am flying into the black now!",
+   "heard": "The sun is gone, I am flying into the black now."
+  },
+  "7eca74e3": {
+   "label": "HORNBILL",
+   "voice": "shreya_hi_conversational",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 3.21,
+   "text": "South for the river. Yes. I can do that!",
+   "heard": "South for the river, yes, I can do that."
+  },
+  "9a314ec4": {
+   "label": "HORNBILL",
+   "voice": "shreya_hi_conversational",
+   "model": "bulbul:v4-flash",
+   "score": 0.976,
+   "seconds": 5.72,
+   "text": "South. All right. I will look for anything that shines!",
+   "heard": "south alight. I will look for anything that shines."
+  },
+  "840c8746": {
+   "label": "HORNBILL",
+   "voice": "shreya_hi_conversational",
+   "model": "bulbul:v4-flash",
+   "score": 0.986,
+   "seconds": 3.6,
+   "text": "If you say so. Turning now. I hope you are right!",
+   "heard": "If you say so, turn in now. I hope you are right."
+  },
+  "3f4f7786": {
+   "label": "HORNBILL",
+   "voice": "shreya_hi_conversational",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 3.91,
+   "text": "Sand, sand, and more sand. Are you getting anywhere?",
+   "heard": "Sand, sand, and more sand. Are you getting anywhere?"
+  },
+  "32688ea1": {
+   "label": "HORNBILL",
+   "voice": "shreya_hi_conversational",
+   "model": "bulbul:v4-flash",
+   "score": 0.987,
+   "seconds": 2.4,
+   "text": "Whatever you are doing down there, keep doing it!",
+   "heard": "Whatever you're doing down there, keep doing it."
+  },
+  "13dfbf93": {
+   "label": "HORNBILL",
+   "voice": "shreya_hi_conversational",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 4.21,
+   "text": "Night shift? I can do arithmetic too, you know. Just not while I am flying!",
+   "heard": "Night shift, I can do arithmetic too, you know? Just not while I'm flying."
+  },
+  "8027e002": {
+   "label": "HORNBILL",
+   "voice": "shreya_hi_conversational",
+   "model": "bulbul:v4-flash",
+   "score": 0.953,
+   "seconds": 4.45,
+   "text": "The fuel gauge and I are no longer on speaking terms!",
+   "heard": "The fuel gauge and eye are no longer on speaking terms."
+  },
+  "8acac7fd": {
+   "label": "HORNBILL",
+   "voice": "shreya_hi_conversational",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 3.32,
+   "text": "Muscat? Then I have fuel to spare. Turning for it now!",
+   "heard": "Muscat, then I have fuel to spare, turning for it now."
+  },
+  "e06145d9": {
+   "label": "HORNBILL",
+   "voice": "shreya_hi_conversational",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 3.41,
+   "text": "That is roughly where I thought. Roughly will do!",
+   "heard": "That is roughly where I thought, roughly will do."
+  },
+  "6097290a": {
+   "label": "HORNBILL",
+   "voice": "shreya_hi_conversational",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 3.46,
+   "text": "That does not feel right. But I have nothing better. Going!",
+   "heard": "That does not feel right, but I have nothing better going."
+  },
+  "7825e78e": {
+   "label": "HORNBILL",
+   "voice": "shreya_hi_news",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 2.63,
+   "text": "Still nothing but haze. Tell me you are close!",
+   "heard": "Still nothing but haze, tell me you are close"
+  },
+  "5ae73f8b": {
+   "label": "HORNBILL",
+   "voice": "shreya_hi_news",
+   "model": "bulbul:v4-flash",
+   "score": 0.976,
+   "seconds": 3.46,
+   "text": "I am flying circles over my own shadow. Hurry, please!",
+   "heard": "I am flying circles over my own shadow. Horry, please!"
+  },
+  "5a646466": {
+   "label": "HORNBILL",
+   "voice": "shreya_hi_conversational",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 4.04,
+   "text": "Night shift? I gave you the sun. Was that not enough?",
+   "heard": "Night shift, I gave you the sun. Was that not enough?"
+  },
+  "3c47d325": {
+   "label": "HORNBILL",
+   "voice": "shreya_hi_news",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 3.3,
+   "text": "Land? I wish! There is nothing below me but water!",
+   "heard": "Land, I wish. There is nothing below me but water."
+  },
+  "116f1dc2": {
+   "label": "HORNBILL",
+   "voice": "shreya_hi_news",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 2.92,
+   "text": "The fuel light has come on. It is a very bright light!",
+   "heard": "The fuel light has come on, it is a very bright light."
+  },
+  "8368eeac": {
+   "label": "HORNBILL",
+   "voice": "shreya_hi_conversational",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 2.93,
+   "text": "South-east for Mumbai. I can practically see it!",
+   "heard": "Southeast for Mumbai, I can practically see it."
+  },
+  "7d0c0572": {
+   "label": "HORNBILL",
+   "voice": "shreya_hi_conversational",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 4.55,
+   "text": "South-east for India. India is hard to miss. Going!",
+   "heard": "Southeast for India. India is hard to miss. Going"
+  },
+  "80255290": {
+   "label": "HORNBILL",
+   "voice": "shreya_hi_conversational",
+   "model": "bulbul:v4-flash",
+   "score": 0.909,
+   "seconds": 4.47,
+   "text": "That is a lot of empty sea you are sending me into. All right!",
+   "heard": "That is a lot of MTC you are sending me into, alright?"
+  },
+  "4cecd62f": {
+   "label": "HORNBILL",
+   "voice": "shreya_hi_news",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 2.21,
+   "text": "The lightning is getting closer! Have you got me?",
+   "heard": "The lightning is getting closer, have you got me?"
+  },
+  "4b67e507": {
+   "label": "HORNBILL",
+   "voice": "shreya_hi_news",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 3.48,
+   "text": "Three stations and none of them agree! Which one do I believe?",
+   "heard": "Three stations and none of them agree. Which one do I believe?"
+  },
+  "d3ef94d6": {
+   "label": "HORNBILL",
+   "voice": "shreya_hi_news",
+   "model": "bulbul:v4-flash",
+   "score": 0.98,
+   "seconds": 2.81,
+   "text": "Night shift! Are you still there? I cannot hear you over this!",
+   "heard": "Nightshifter, are you still there? I cannot hear you over this."
+  },
+  "e73ab999": {
+   "label": "HORNBILL",
+   "voice": "shreya_hi_news",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 2.96,
+   "text": "Land? There is only black water and lightning down there!",
+   "heard": "Land there is only black water and lightning down there."
+  },
+  "a76b6959": {
+   "label": "HORNBILL",
+   "voice": "shreya_hi_news",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 3.16,
+   "text": "The storm is closing in on both sides! I need it now!",
+   "heard": "The storm is closing in on both sides. I need it now."
+  },
+  "fa632893": {
+   "label": "HORNBILL",
+   "voice": "shreya_hi_news",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 3.04,
+   "text": "West. Out over the water. Going!",
+   "heard": "West out over the water going..."
+  },
+  "3f4d4eea": {
+   "label": "HORNBILL",
+   "voice": "shreya_hi_news",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 1.98,
+   "text": "West it is. Hold on, little plane!",
+   "heard": "West it is, hold on little plane"
+  },
+  "a76f6532": {
+   "label": "HORNBILL",
+   "voice": "shreya_hi_news",
+   "model": "bulbul:v4-flash",
+   "score": 0.981,
+   "seconds": 2.34,
+   "text": "Into that? If you are sure. Here I go!",
+   "heard": "Into that, if you're sure. Here I go."
+  },
+  "fff062b6": {
+   "label": "HORNBILL",
+   "voice": "shreya_hi_news",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 3.7,
+   "text": "I see you! I see you! I am right here, in the water!",
+   "heard": "I see you, I see you, I am right here in the water."
+  },
+  "6e278fb0": {
+   "label": "HORNBILL",
+   "voice": "shreya_hi_news",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 2.6,
+   "text": "Over here! Over here! I am lighting another flare!",
+   "heard": "Over here, over here, I am lighting another flare."
+  },
+  "eaffc80c": {
+   "label": "CORAL STAR",
+   "voice": "sanchita_en_insurance",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 3.61,
+   "text": "I am doing the same sums here, with a pencil. We shall compare.",
+   "heard": "I am doing the same sums here. With a pencil, we shall compare."
+  },
+  "0bbbbc20": {
+   "label": "CORAL STAR",
+   "voice": "sanchita_en_insurance",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 4.33,
+   "text": "Take your time. Not too much of it. The battery is not what it was.",
+   "heard": "Take your time, not too much of it, the battery is not what it was."
+  },
+  "43285ed9": {
+   "label": "CORAL STAR",
+   "voice": "sanchita_en_insurance",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 3.28,
+   "text": "Night shift? If you have fallen asleep, I shall be very disappointed.",
+   "heard": "Night shift, if you have fallen asleep, I shall be very disappointed."
+  },
+  "88fca831": {
+   "label": "CORAL STAR",
+   "voice": "sanchita_en_insurance",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 3.66,
+   "text": "If we were on land, I would have noticed. I would be having breakfast.",
+   "heard": "If we were on land, I would have noticed, I would be having breakfast."
+  },
+  "89208f20": {
+   "label": "CORAL STAR",
+   "voice": "sanchita_en_insurance",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 3.04,
+   "text": "The battery light is blinking at me. I find it rude.",
+   "heard": "The battery light is blinking at me. I find it rude."
+  },
+  "cbfe10f8": {
+   "label": "CORAL STAR",
+   "voice": "sanchita_en_insurance",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 3.19,
+   "text": "Yes. Yes, that is what I have. Well done.",
+   "heard": "Yes, yes, that is what I have. Well done."
+  },
+  "c8c06451": {
+   "label": "CORAL STAR",
+   "voice": "sanchita_en_insurance",
+   "model": "bulbul:v4-flash",
+   "score": 0.971,
+   "seconds": 4.39,
+   "text": "Hm. Not what I have. Somewhere between us, then.",
+   "heard": "not what I have, somewhere between us, then"
+  },
+  "f75e9960": {
+   "label": "CORAL STAR",
+   "voice": "sanchita_en_insurance",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 3.67,
+   "text": "No. I am looking at the sea. You are looking at something else.",
+   "heard": "No, I am looking at the sea. You are looking at something else."
+  },
+  "e05f53fb": {
+   "label": "CORAL STAR",
+   "voice": "sanchita_en_insurance",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 3.24,
+   "text": "We are still drifting. The sea does not care about your pencil.",
+   "heard": "We are still drifting. The sea does not care about your pencil."
+  },
+  "297d94f5": {
+   "label": "CORAL STAR",
+   "voice": "sanchita_en_insurance",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 3.4,
+   "text": "Anjali, if you can hear me, thank you. Night shift, keep going.",
+   "heard": "Anjali, if you can hear me, thank you, night shift, keep going."
+  },
+  "7bdd2974": {
+   "label": "CORAL STAR",
+   "voice": "sanchita_en_insurance",
+   "model": "bulbul:v4-flash",
+   "score": 0.969,
+   "seconds": 4.44,
+   "text": "Night shift? A cork is a very patient thing. I am less patient.",
+   "heard": "Night shift or cork is a very patient thing. I'm less patient."
+  },
+  "02c93681": {
+   "label": "CORAL STAR",
+   "voice": "sanchita_en_insurance",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 4.26,
+   "text": "There is no land. There is only a great deal of water, all of it moving.",
+   "heard": "There is no land, there is only a great deal of water, all of it moving."
+  },
+  "8120dae3": {
+   "label": "CORAL STAR",
+   "voice": "sanchita_en_insurance",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 3.16,
+   "text": "The battery is going. I would like an answer before it does.",
+   "heard": "The battery is going, I would like an answer before it does."
+  },
+  "311d23b4": {
+   "label": "CORAL STAR",
+   "voice": "sanchita_en_insurance",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 2.67,
+   "text": "A freighter? Then I shall put the kettle on.",
+   "heard": "A freighter then I shall put the kettle on."
+  },
+  "a7b71ac0": {
+   "label": "CORAL STAR",
+   "voice": "sanchita_en_insurance",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 2.86,
+   "text": "They are coming? Good. We will light everything we have.",
+   "heard": "They are coming. Good. We will light everything we have."
+  },
+  "0b7f6ff0": {
+   "label": "CORAL STAR",
+   "voice": "sanchita_en_insurance",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 4.06,
+   "text": "Very well. We shall wait. We are good at waiting.",
+   "heard": "Very well. We shall wait. We are good at waiting."
+  },
+  "c0822293": {
+   "label": "HIMADRI",
+   "voice": "dev_en_conversational",
+   "model": "bulbul:v4-flash",
+   "score": 0.986,
+   "seconds": 6.33,
+   "text": "Tsering asks if you are nearly done. She is cold. I am also cold, but I am being brave about it.",
+   "heard": "searing asks if you are nearly done she is cold i am also cold but i am being brave about it"
+  },
+  "319786fe": {
+   "label": "HIMADRI",
+   "voice": "dev_en_conversational",
+   "model": "bulbul:v4-flash",
+   "score": 0.974,
+   "seconds": 5.1,
+   "text": "Tsering says you draw a very straight line. From her, that is a compliment.",
+   "heard": "Siring says you draw a very straight line from her that is a compliment."
+  },
+  "3ca9709e": {
+   "label": "HIMADRI",
+   "voice": "dev_en_conversational",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 5.61,
+   "text": "Hello? Night shift? The ice is very quiet. I would prefer it if you were not.",
+   "heard": "Hello, Night Shift? The ice is very quiet. I would prefer it if you were not"
+  },
+  "70b20509": {
+   "label": "HIMADRI",
+   "voice": "dev_en_conversational",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 4.47,
+   "text": "Land? I wish. This is ice, on top of a great deal of sea.",
+   "heard": "Land, I wish. This is ice on top of a great deal of sea."
+  },
+  "a3307df0": {
+   "label": "HIMADRI",
+   "voice": "dev_en_conversational",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 5.81,
+   "text": "The battery does not like the cold. Neither do I. Quickly, please.",
+   "heard": "The battery does not like the cold, neither do I. Quickly, please!"
+  },
+  "079caa8f": {
+   "label": "HIMADRI",
+   "voice": "dev_en_conversational",
+   "model": "bulbul:v4-flash",
+   "score": 0.921,
+   "seconds": 3.4,
+   "text": "Ha! Tsering, did you hear that? I told you!",
+   "heard": "Huh, searing did you hear that I told you"
+  },
+  "4cfee8e8": {
+   "label": "HIMADRI",
+   "voice": "dev_en_conversational",
+   "model": "bulbul:v4-flash",
+   "score": 0.987,
+   "seconds": 3.55,
+   "text": "Hm. Not quite what I made it. We shall see tomorrow.",
+   "heard": "Hmm? Not quite what I made it. We shall see tomorrow."
+  },
+  "8ea3c11b": {
+   "label": "HIMADRI",
+   "voice": "dev_en_conversational",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 2.92,
+   "text": "Are you sure? I am looking at a great deal of ice.",
+   "heard": "Are you sure? I am looking at a great deal of ice."
+  },
+  "2a9fcf77": {
+   "label": "HIMADRI",
+   "voice": "dev_en_conversational",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 3.46,
+   "text": "Did she say the time? She said the time. You remember it?",
+   "heard": "Did she say the time? She said the time. You remember it."
+  },
+  "9f8a0c19": {
+   "label": "HIMADRI",
+   "voice": "dev_en_conversational",
+   "model": "bulbul:v4-flash",
+   "score": 0.98,
+   "seconds": 4.33,
+   "text": "Tsering is boiling snow for tea. Take as long as the tea takes.",
+   "heard": "searing is boiling, snow for tea, take as long as the tea takes"
+  },
+  "6324337c": {
+   "label": "HIMADRI",
+   "voice": "dev_en_conversational",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 4.4,
+   "text": "Night shift? You have gone very quiet. Is it the frozen watch?",
+   "heard": "Night shift, you have gone very quiet, is it the frozen watch?"
+  },
+  "4cfbcc5d": {
+   "label": "HIMADRI",
+   "voice": "dev_en_conversational",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 3.8,
+   "text": "Land would be nice. We have ice. It is moving.",
+   "heard": "Land would be nice. We have ice. It is moving."
+  },
+  "6628145a": {
+   "label": "HIMADRI",
+   "voice": "dev_en_conversational",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 3.14,
+   "text": "My radio is getting sleepy in the cold. Hurry, please.",
+   "heard": "My radio is getting sleepy in the cold. Hurry, please."
+  },
+  "df4399b1": {
+   "label": "HIMADRI",
+   "voice": "dev_en_conversational",
+   "model": "bulbul:v4-flash",
+   "score": 0.983,
+   "seconds": 3.07,
+   "text": "South and east? Towards the water? Ah.",
+   "heard": "south and east towards the water aha"
+  },
+  "0d2e07ad": {
+   "label": "HIMADRI",
+   "voice": "dev_en_conversational",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 1.98,
+   "text": "Close enough to worry about. Thank you.",
+   "heard": "close enough to worry about. Thank you."
+  },
+  "d19c9a9e": {
+   "label": "HIMADRI",
+   "voice": "dev_en_conversational",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 4.06,
+   "text": "Backwards against the wind? That does not sound like ice.",
+   "heard": "backwards against the wind, that does not sound like ice."
+  },
+  "aa23a048": {
+   "label": "HIMADRI",
+   "voice": "dev_en_conversational",
+   "model": "bulbul:v4-flash",
+   "score": 0.965,
+   "seconds": 3.74,
+   "text": "Tsering is watching the crack. It is wider than it was.",
+   "heard": "Sereng is watching the crack. It is wider than it was."
+  },
+  "fb0a0a29": {
+   "label": "HIMADRI",
+   "voice": "dev_en_conversational",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 4.64,
+   "text": "Whatever you have, the helicopter only gets one try!",
+   "heard": "Whatever you have, the helicopter only gets one try."
+  },
+  "2d844b57": {
+   "label": "HIMADRI",
+   "voice": "dev_en_conversational",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 4.52,
+   "text": "Night shift? We are on the small half. Please do not forget us.",
+   "heard": "Night shift, we are on the small half. Please do not forget us."
+  },
+  "4af555aa": {
+   "label": "HIMADRI",
+   "voice": "dev_en_conversational",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 3.25,
+   "text": "Land? No. A small piece of ice, getting smaller.",
+   "heard": "Land? No? A small piece of ice getting smaller."
+  },
+  "11c5c45d": {
+   "label": "HIMADRI",
+   "voice": "dev_en_conversational",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 4.46,
+   "text": "There is fog coming in over the ice. If it reaches us, the helicopter cannot fly!",
+   "heard": "There is fog coming in over the ice. If it reaches us, the helicopter cannot fly."
+  },
+  "6930c0d0": {
+   "label": "HIMADRI",
+   "voice": "dev_en_conversational",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 2.39,
+   "text": "I can hear it! I can hear the helicopter!",
+   "heard": "I can hear it, I can hear the helicopter."
+  },
+  "9ef8c57e": {
+   "label": "HIMADRI",
+   "voice": "dev_en_conversational",
+   "model": "bulbul:v4-flash",
+   "score": 0.961,
+   "seconds": 3.65,
+   "text": "Nothing yet. Tsering, the flare! Light the flare!",
+   "heard": "Nothing yet, this ring, the flare, light the flare"
+  },
+  "7c019e32": {
+   "label": "HIMADRI",
+   "voice": "dev_en_conversational",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 2.94,
+   "text": "Nothing. We will wait. We are very good at waiting now.",
+   "heard": "Nothing, we will wait. We are very good at waiting now."
+  },
+  "af65e6b7": {
+   "label": "MARIGOLD",
+   "voice": "sarang_en_narration",
+   "model": "bulbul:v4-flash",
+   "score": 0.984,
+   "seconds": 6.53,
+   "text": "Take your time. I am not going anywhere quickly. Or rather, I am, but not on purpose.",
+   "heard": "Take your time, I am not going anywhere quickly, rather, I am, but not on purpose."
+  },
+  "0bcb5a05": {
+   "label": "MARIGOLD",
+   "voice": "sarang_en_narration",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 5.65,
+   "text": "I can see the stars very clearly from up here. I find them a comfort. Do carry on.",
+   "heard": "I can see the stars very clearly from up here, I find them a comfort, do carry on."
+  },
+  "53e08678": {
+   "label": "MARIGOLD",
+   "voice": "sarang_en_narration",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 4.57,
+   "text": "Hello? I am still here. It is rather lonely at this height.",
+   "heard": "Hello? I am still here. It is rather lonely at this height."
+  },
+  "26d40afa": {
+   "label": "MARIGOLD",
+   "voice": "sarang_en_narration",
+   "model": "bulbul:v4-flash",
+   "score": 0.943,
+   "seconds": 6.89,
+   "text": "Land? I do not think so. It is very dark and very wet-looking below me.",
+   "heard": "Land, I do not think so, just very dark and very wet looking below me."
+  },
+  "67492d05": {
+   "label": "MARIGOLD",
+   "voice": "sarang_en_narration",
+   "model": "bulbul:v4-flash",
+   "score": 0.933,
+   "seconds": 5.55,
+   "text": "Shanta says my signal is fading. I should not like to drift out of earshot.",
+   "heard": "Shanta says my signal is feeding I should not like to drift out of your shot"
+  },
+  "6fb64e2c": {
+   "label": "MARIGOLD",
+   "voice": "sarang_en_narration",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 2.76,
+   "text": "Splendid. I shall write that down.",
+   "heard": "Splendid, I shall write that down."
+  },
+  "af208323": {
+   "label": "MARIGOLD",
+   "voice": "sarang_en_narration",
+   "model": "bulbul:v4-flash",
+   "score": 0.938,
+   "seconds": 3.41,
+   "text": "Thank you. I shall take that, gratefully.",
+   "heard": "Thank you. I shall take that. Greetfully."
+  },
+  "4ef48c07": {
+   "label": "MARIGOLD",
+   "voice": "sarang_en_narration",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 3.8,
+   "text": "Are you sure? I really cannot see any mountains.",
+   "heard": "Are you sure? I really cannot see any mountains."
+  },
+  "affd80b5": {
+   "label": "MARIGOLD",
+   "voice": "sarang_en_narration",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 4.93,
+   "text": "One look at the sun. It is all I have. I do hope it is enough.",
+   "heard": "One look at the sun, it is all I have. I do hope it is enough."
+  },
+  "049bfa89": {
+   "label": "MARIGOLD",
+   "voice": "sarang_en_narration",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 4.5,
+   "text": "Shanta says you are scribbling. I approve of scribbling.",
+   "heard": "Shanta says, you are scribbling. I approve of scribbling."
+  },
+  "79d1cb5c": {
+   "label": "MARIGOLD",
+   "voice": "sarang_en_narration",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 4.97,
+   "text": "Hello? I have measured the sun, and now I am measuring the silence.",
+   "heard": "Hello, I have measured the sun, and now I'm measuring the silence."
+  },
+  "ca5c222a": {
+   "label": "MARIGOLD",
+   "voice": "sarang_en_narration",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 5.37,
+   "text": "I am over water, I promise you. It is the same colour in every direction.",
+   "heard": "I am over water, I promise you. It is the same colour in every direction."
+  },
+  "93619fb5": {
+   "label": "MARIGOLD",
+   "voice": "sarang_en_narration",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 5.24,
+   "text": "Shanta is losing me. If you have an answer, now would be lovely.",
+   "heard": "Shanta is losing me. If you have an answer, now would be lovely."
+  },
+  "ccd09900": {
+   "label": "MARIGOLD",
+   "voice": "sarang_en_narration",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 4.84,
+   "text": "From a single look at the sun. How very old-fashioned of you!",
+   "heard": "from a single look at the sun. How very old-fashioned of you."
+  },
+  "2329d92f": {
+   "label": "MARIGOLD",
+   "voice": "sarang_en_narration",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 3.35,
+   "text": "Thank you. I shall split the difference with a guess of my own.",
+   "heard": "Thank you. I shall split the difference with a guess of my own."
+  },
+  "374201e5": {
+   "label": "MARIGOLD",
+   "voice": "sarang_en_narration",
+   "model": "bulbul:v4-flash",
+   "score": 0.954,
+   "seconds": 3.41,
+   "text": "Hm. I do not think the sun agrees with you.",
+   "heard": "Mmm, I do not think the sun agrees with you."
+  },
+  "277390ea": {
+   "label": "MARIGOLD",
+   "voice": "sarang_en_narration",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 5.71,
+   "text": "Still sinking, gently. Do not let me rush you. Actually, do.",
+   "heard": "still sinking. Gently, do not let me rush you. Actually, do."
+  },
+  "aac60947": {
+   "label": "MARIGOLD",
+   "voice": "sarang_en_narration",
+   "model": "bulbul:v4-flash",
+   "score": 0.953,
+   "seconds": 4.26,
+   "text": "I can hear the sea now. It sounds larger than I expected.",
+   "heard": "I can hear the C now, it sounds larger than I expected."
+  },
+  "4c62440f": {
+   "label": "MARIGOLD",
+   "voice": "sarang_en_narration",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 4.51,
+   "text": "Hello? I am still here, for now. A little lower than before.",
+   "heard": "Hello, I am still here, for now, a little lower than before."
+  },
+  "ddf6c499": {
+   "label": "MARIGOLD",
+   "voice": "sarang_en_narration",
+   "model": "bulbul:v4-flash",
+   "score": 0.98,
+   "seconds": 4.83,
+   "text": "Land? I would love some. There is only water coming up to meet me.",
+   "heard": "And I would love some. There's only water coming up to meet me."
+  },
+  "88b4f8f7": {
+   "label": "MARIGOLD",
+   "voice": "sarang_en_narration",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 3.65,
+   "text": "I can see the waves quite clearly now. Any moment.",
+   "heard": "I can see the waves quite clearly now, any moment."
+  },
+  "0ce8e8de": {
+   "label": "MARIGOLD",
+   "voice": "sarang_en_narration",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 5.11,
+   "text": "A boat! I can see its lights! How very kind of everyone.",
+   "heard": "A boat. I can see its lights. How very kind of everyone."
+  },
+  "9cea50d3": {
+   "label": "MARIGOLD",
+   "voice": "sarang_en_narration",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 4.07,
+   "text": "By morning? Then I have time for a chapter or two.",
+   "heard": "By morning, then I have time for a chapter or two."
+  },
+  "18402727": {
+   "label": "MARIGOLD",
+   "voice": "sarang_en_narration",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 3.89,
+   "text": "Ah well. I have a book and a biscuit. I shall wait.",
+   "heard": "Ah well, I have a book and a biscuit. I shall wait."
+  },
+  "5ea261ca": {
+   "label": "MAGPIE",
+   "voice": "ritu_en_reels",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 2.98,
+   "text": "Are you drawing lines, coast guard? How sweet.",
+   "heard": "Are you drawing lines? Coast Guard, how sweet."
+  },
+  "51cb7835": {
+   "label": "MAGPIE",
+   "voice": "ritu_en_reels",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 3.87,
+   "text": "Lines and stars? You will never manage it. Will you?",
+   "heard": "lines and stars, you will never manage it, will you?"
+  },
+  "f3a766e9": {
+   "label": "MAGPIE",
+   "voice": "ritu_en_reels",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 3.98,
+   "text": "Coast guard? Have you given up already? I am so disappointed.",
+   "heard": "Coast Guard, have you given up already? I'm so disappointed."
+  },
+  "a013fd77": {
+   "label": "MAGPIE",
+   "voice": "ritu_en_reels",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 3.66,
+   "text": "Land? Oh, you are cold. You are very cold.",
+   "heard": "Land? Oh, you are cold. You are very cold."
+  },
+  "585a653d": {
+   "label": "MAGPIE",
+   "voice": "ritu_en_reels",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 3.69,
+   "text": "I am nearly out of your range, coast guard. Toodle-oo!",
+   "heard": "I am nearly out of your range, Coast Guard. Toodle-oo!"
+  },
+  "8d087839": {
+   "label": "MAGPIE",
+   "voice": "ritu_en_reels",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 3.44,
+   "text": "Who told you that? Oh, I do not like this at all.",
+   "heard": "Who told you that oh I do not like this at all"
+  },
+  "986f494b": {
+   "label": "MAGPIE",
+   "voice": "ritu_en_reels",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 3.07,
+   "text": "Close! But not close enough. Do try again.",
+   "heard": "Close, but not close enough. Do try again."
+  },
+  "ff64ba3c": {
+   "label": "MAGPIE",
+   "voice": "ritu_en_reels",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 2.96,
+   "text": "Wrong sea, coast guard. Wrong sea entirely!",
+   "heard": "Wrong Sea Coast Guard Wrong Sea Entirely"
+  },
+  "f3e2ca7d": {
+   "label": "MAGPIE",
+   "voice": "ritu_en_reels",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 3.37,
+   "text": "Which of my three things was the fib? I shall never tell.",
+   "heard": "Which of my three things was the fib? I shall never tell."
+  },
+  "aa2ba881": {
+   "label": "MAGPIE",
+   "voice": "ritu_en_reels",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 3.46,
+   "text": "Thinking very hard, coast guard? I can hear it from here.",
+   "heard": "Thinking very hard, Coast Guard, I can hear it from here."
+  },
+  "41e2cae9": {
+   "label": "MAGPIE",
+   "voice": "ritu_en_reels",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 4.24,
+   "text": "Coast guard? It is very dull being chased if nobody chases you.",
+   "heard": "Coast Guard, it is very dull, being chased if nobody chases you."
+  },
+  "d2213df5": {
+   "label": "MAGPIE",
+   "voice": "ritu_en_reels",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 3.48,
+   "text": "Inland? In a seaplane? Really, coast guard.",
+   "heard": "Inland? In a sea-plane? Really! Coast Guard!"
+  },
+  "311c1327": {
+   "label": "MAGPIE",
+   "voice": "ritu_en_reels",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 2.89,
+   "text": "My tanks are nearly full. Last chance, coast guard!",
+   "heard": "My tanks are nearly full. Last chance, Coast Guard."
+  },
+  "c33b1550": {
+   "label": "MAGPIE",
+   "voice": "ritu_en_reels",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 3.22,
+   "text": "Who told you? Was it the fisherman? It was the fisherman.",
+   "heard": "Who told you? Was it the fisherman? It was the fisherman."
+  },
+  "f3860a5f": {
+   "label": "MAGPIE",
+   "voice": "ritu_en_reels",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 2.68,
+   "text": "Wrong beach! But I really ought to be going.",
+   "heard": "Wrong beach, but I really ought to be going."
+  },
+  "a9b29a65": {
+   "label": "MAGPIE",
+   "voice": "ritu_en_reels",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 4.23,
+   "text": "You believed me? How lovely. Nobody ever believes me.",
+   "heard": "You believed me? How lovely! Nobody ever believes me."
+  },
+  "fb410b42": {
+   "label": "MAGPIE",
+   "voice": "ritu_en_reels",
+   "model": "bulbul:v4-flash",
+   "score": 0.952,
+   "seconds": 2.99,
+   "text": "Doing sums, coast guard? I can almost hear the pencil.",
+   "heard": "Doing some Coast Guard, I can almost hear the pencil."
+  },
+  "eb1c4f86": {
+   "label": "MAGPIE",
+   "voice": "ritu_en_reels",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 4.81,
+   "text": "Two hundred and fifty an hour, and not one more. It is a very honest plane.",
+   "heard": "250 an hour and not one more. It is a very honest plane."
+  },
+  "8e42526c": {
+   "label": "MAGPIE",
+   "voice": "ritu_en_reels",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 3.11,
+   "text": "So quiet. I do hope you have not fallen asleep.",
+   "heard": "So quiet. I do hope you have not fallen asleep."
+  },
+  "66915c7d": {
+   "label": "MAGPIE",
+   "voice": "ritu_en_reels",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 4.08,
+   "text": "Land? I land on water, coast guard. It is in the name.",
+   "heard": "Land, I land on water. Coast Guard, it is in the name."
+  },
+  "1485f4d1": {
+   "label": "MAGPIE",
+   "voice": "ritu_en_reels",
+   "model": "bulbul:v4-flash",
+   "score": 0.933,
+   "seconds": 4.08,
+   "text": "The atoll should be over the horizon soon. Lovely evening for it.",
+   "heard": "The auteur should be over the horizon soon. Lovely evening for it!"
+  },
+  "5e5508d4": {
+   "label": "MAGPIE",
+   "voice": "ritu_en_reels",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 4.06,
+   "text": "Is that a ship? With every light on? You clever thing.",
+   "heard": "Is that a ship with every light on you clever thing?"
+  },
+  "0d9cf14f": {
+   "label": "MAGPIE",
+   "voice": "ritu_en_reels",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 3.07,
+   "text": "I can see your ship, coast guard. You are a little off.",
+   "heard": "I can see your ship. Coast Guard, you are a little off."
+  },
+  "4e16189d": {
+   "label": "MAGPIE",
+   "voice": "ritu_en_reels",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 4.01,
+   "text": "Nothing ahead but sea and stars. Goodbye, coast guard!",
+   "heard": "Nothing ahead but sea and stars. Goodbye, Coast Guard."
+  },
+  "f4724943": {
+   "label": "DOCTOR",
+   "voice": "shabana_en_edtech",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 4.26,
+   "text": "The pilot is tapping the fuel gauge. I am pretending not to notice.",
+   "heard": "The pilot is tapping the fuel gauge. I am pretending not to notice."
+  },
+  "6bdc870c": {
+   "label": "DOCTOR",
+   "voice": "shabana_en_edtech",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 4.99,
+   "text": "I have a patient waiting. Please be quick, and please be right.",
+   "heard": "I have a patient waiting, please be quick and please be right."
+  },
+  "46527529": {
+   "label": "DOCTOR",
+   "voice": "shabana_en_edtech",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 4.06,
+   "text": "Hello? Are you there? The pilot is starting to look at me.",
+   "heard": "Hello, are you there? The pilot is starting to look at me."
+  },
+  "c4e0cd49": {
+   "label": "DOCTOR",
+   "voice": "shabana_en_edtech",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 5.62,
+   "text": "Land? All I can see is cloud, and the pilot swears it is sea underneath.",
+   "heard": "Land, all I can see is cloud and the pilot swears it is sea underneath."
+  },
+  "69fa9f93": {
+   "label": "DOCTOR",
+   "voice": "shabana_en_edtech",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 4.35,
+   "text": "The pilot says we cannot circle much longer. Decide for us.",
+   "heard": "The pilot says we cannot circle much longer. Decide for us."
+  },
+  "04a5ca2d": {
+   "label": "DOCTOR",
+   "voice": "shabana_en_edtech",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 4.17,
+   "text": "He is turning already. Good. I hate circling.",
+   "heard": "He is turning already. Good! I hate circling."
+  },
+  "24b799a6": {
+   "label": "DOCTOR",
+   "voice": "shabana_en_edtech",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 3.78,
+   "text": "He grumbled, but he is turning. Close enough.",
+   "heard": "He grumbled, but he is turning close enough."
+  },
+  "54dd4ae0": {
+   "label": "DOCTOR",
+   "voice": "shabana_en_edtech",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 4.95,
+   "text": "He is shaking his head. I will try to persuade him.",
+   "heard": "He is shaking his head. I will try to persuade him."
+  },
+  "10e8fc8c": {
+   "label": "BANYAN",
+   "voice": "rohan_en_recovery",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 2.74,
+   "text": "Take your time. Not much of it, but take it.",
+   "heard": "Take your time, not much of it, but take it."
+  },
+  "900d08ef": {
+   "label": "BANYAN",
+   "voice": "rohan_en_recovery",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 3.22,
+   "text": "The second mate is shooting the star again, just to be sure.",
+   "heard": "The second mate is shooting the star again, just to be sure."
+  },
+  "b0ca1ce1": {
+   "label": "BANYAN",
+   "voice": "rohan_en_recovery",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 2.75,
+   "text": "Night shift? We are holding our course and holding our breath.",
+   "heard": "Night shift, we are holding our course and holding our breath."
+  },
+  "03552992": {
+   "label": "BANYAN",
+   "voice": "rohan_en_recovery",
+   "model": "bulbul:v4-flash",
+   "score": 0.972,
+   "seconds": 3.0,
+   "text": "Land? We would have heard it on the hull by now.",
+   "heard": "land. We would have heard it on the hall by now."
+  },
+  "1f8ae271": {
+   "label": "BANYAN",
+   "voice": "rohan_en_recovery",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 3.19,
+   "text": "The yacht cannot wait much longer. Neither can we.",
+   "heard": "The yacht cannot wait much longer, neither can we."
+  },
+  "72971619": {
+   "label": "BANYAN",
+   "voice": "rohan_en_recovery",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 3.72,
+   "text": "Good. Then I know where we are, and so does everyone else.",
+   "heard": "Good, then I know where we are and so does everyone else."
+  },
+  "dfbc6870": {
+   "label": "BANYAN",
+   "voice": "rohan_en_recovery",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 2.81,
+   "text": "Close enough for a ship this size. Thank you.",
+   "heard": "close enough for a ship this size. Thank you."
+  },
+  "91520267": {
+   "label": "BANYAN",
+   "voice": "rohan_en_recovery",
+   "model": "bulbul:v4-flash",
+   "score": 1.0,
+   "seconds": 2.61,
+   "text": "I will write it down. I am not sure I will use it.",
+   "heard": "I will write it down. I'm not sure I will use it."
+  },
+  "01aba295": {
+   "label": "TERN",
+   "voice": "bUTE2M5LdnqaUCd5tJB3",
+   "model": "eleven_v4",
+   "score": 1.0,
+   "seconds": 2.53,
+   "text": "Please hurry. She keeps asking how long.",
+   "heard": "Please hurry. She keeps asking how long."
+  },
+  "2bd86333": {
+   "label": "TERN",
+   "voice": "bUTE2M5LdnqaUCd5tJB3",
+   "model": "eleven_v4",
+   "score": 1.0,
+   "seconds": 2.37,
+   "text": "Is it working? Can you see where we are?",
+   "heard": "Is it working? Can you see where we are?"
+  },
+  "54272309": {
+   "label": "TERN",
+   "voice": "bUTE2M5LdnqaUCd5tJB3",
+   "model": "eleven_v4",
+   "score": 1.0,
+   "seconds": 3.57,
+   "text": "Hello? Hello? Are you still there? Please do not go!",
+   "heard": "Hello? Hello? Are you still there? Please do not go!"
+  },
+  "6c645b2c": {
+   "label": "TERN",
+   "voice": "bUTE2M5LdnqaUCd5tJB3",
+   "model": "eleven_v4",
+   "score": 1.0,
+   "seconds": 3.8,
+   "text": "There is no land anywhere. Only sea, all the way round!",
+   "heard": "There is no land anywhere, only sea, all the way round."
+  },
+  "2a630b23": {
+   "label": "TERN",
+   "voice": "bUTE2M5LdnqaUCd5tJB3",
+   "model": "eleven_v4",
+   "score": 0.951,
+   "seconds": 3.39,
+   "text": "Her fever is going up. I can feel it from here. Please!",
+   "heard": "Our fever is going up. I can feel it from here. Please!"
+  },
+  "19f90441": {
+   "label": "TERN",
+   "voice": "bUTE2M5LdnqaUCd5tJB3",
+   "model": "eleven_v4",
+   "score": 0.951,
+   "seconds": 3.68,
+   "text": "You found us? You really found us? Diya, they found us!",
+   "heard": "You found us? You really found us? Yeah, they found us!"
+  },
+  "24d75a83": {
+   "label": "TERN",
+   "voice": "bUTE2M5LdnqaUCd5tJB3",
+   "model": "eleven_v4",
+   "score": 0.988,
+   "seconds": 3.34,
+   "text": "Roughly? All right. Roughly is better than nothing!",
+   "heard": "Roughly? Alright. Roughly is better than nothing!"
+  },
+  "fc16f87b": {
+   "label": "TERN",
+   "voice": "bUTE2M5LdnqaUCd5tJB3",
+   "model": "eleven_v4",
+   "score": 1.0,
+   "seconds": 3.52,
+   "text": "That does not sound right. But please, send someone anyway!",
+   "heard": "That does not sound right. But please, send someone anyway."
+  },
+  "c69e6787": {
+   "label": "TERN",
+   "voice": "bUTE2M5LdnqaUCd5tJB3",
+   "model": "eleven_v4",
+   "score": 1.0,
+   "seconds": 3.32,
+   "text": "Is there a place? Is there really a place we can all reach?",
+   "heard": "Is there a place? Is there really a place we can all reach?"
+  },
+  "bd26f569": {
+   "label": "TERN",
+   "voice": "bUTE2M5LdnqaUCd5tJB3",
+   "model": "eleven_v4",
+   "score": 1.0,
+   "seconds": 2.84,
+   "text": "The doctor says hold on. I am holding on.",
+   "heard": "The doctor says, hold on. I am holding on."
+  },
+  "1279a308": {
+   "label": "TERN",
+   "voice": "bUTE2M5LdnqaUCd5tJB3",
+   "model": "eleven_v4",
+   "score": 1.0,
+   "seconds": 2.79,
+   "text": "Hello? Please, everyone is waiting for you!",
+   "heard": "Hello? Please, everyone is waiting for you!"
+  },
+  "5fd86b85": {
+   "label": "TERN",
+   "voice": "bUTE2M5LdnqaUCd5tJB3",
+   "model": "eleven_v4",
+   "score": 1.0,
+   "seconds": 3.02,
+   "text": "Land? No, no, we need to meet at sea!",
+   "heard": "Land? No, no! We need to meet at sea!"
+  },
+  "3e39a43d": {
+   "label": "TERN",
+   "voice": "bUTE2M5LdnqaUCd5tJB3",
+   "model": "eleven_v4",
+   "score": 1.0,
+   "seconds": 2.51,
+   "text": "The diesel is going. Please choose a place!",
+   "heard": "The diesel is going. Please choose a place!"
+  },
+  "8a2b8028": {
+   "label": "TERN",
+   "voice": "bUTE2M5LdnqaUCd5tJB3",
+   "model": "eleven_v4",
+   "score": 1.0,
+   "seconds": 3.66,
+   "text": "I can see lights! The seaplane! Diya, it is the doctor!",
+   "heard": "I can see lights! The seaplane! Diya! It is the doctor!"
+  },
+  "813ec77d": {
+   "label": "TERN",
+   "voice": "bUTE2M5LdnqaUCd5tJB3",
+   "model": "eleven_v4",
+   "score": 1.0,
+   "seconds": 3.28,
+   "text": "We are going. I hope they are there. Please be there!",
+   "heard": "We are going. I hope they are there. Please be there!"
+  },
+  "648ede1a": {
+   "label": "TERN",
+   "voice": "bUTE2M5LdnqaUCd5tJB3",
+   "model": "eleven_v4",
+   "score": 1.0,
+   "seconds": 3.31,
+   "text": "We cannot reach it! Somebody, please, come and get us!",
+   "heard": "We cannot reach it! Somebody, please, come and get us!"
   }
  }
 }

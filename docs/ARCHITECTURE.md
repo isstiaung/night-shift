@@ -143,7 +143,9 @@ single-story version (`dead-reckoning:v1`) are migrated on first load.
 | --- | --- |
 | `geo.ts` | Pure maths, no DOM. Great-circle distance/bearing/destination, antimeridian splitting, sun position and altitude, the day/night polygon, sunrise/sunset search. |
 | `story.ts` | Cases, the signal format, grading. Pure data and functions. |
-| `map.ts` | `StoryMap` wraps MapLibre: globe projection, GeoJSON layers for plots / day-night line / subsolar point / error line / the path someone has travelled, DOM markers. |
+| `map.ts` | `StoryMap` wraps MapLibre: globe projection, GeoJSON layers for plots / day-night line / subsolar point / error line / the path someone has travelled, DOM markers. Also who is on the air (`onAir`, `airAt`: rings out from a station, in to the stations hearing a caller) and the caller's widening reach ring (`setReach`). |
+| `life.ts` | `NightLife`: aircraft and ship lights on real routes and cloud drifting with the winds, eight frames a second, under everything else. Paused on a phone while a panel covers the map. |
+| `cases.ts` / `talk.ts` | The built-in cases. `talk.ts` is what each caller says while you work and when your position reaches them, plus the clock's stake and the result's headline, merged into the chapters by `buildUniverse`. |
 | `guide.ts` | The Guide panel (steps, converter, word meanings), the first-run walkthrough, and `gloss()`, which underlines those words in the logbook. Talks to `main.ts` through four callbacks. |
 | `main.ts` | Wires the DOM to the above. Owns all mutable state. |
 | `sound.ts` | Web Audio. A master gain (mute) feeds two faders: voices, and static/beeps. Plays recordings, falls back to synthetic chatter. Narration is a recording filed under the label `NARRATOR` and played without the radio clicks; a narrator line with no recording is silent. |

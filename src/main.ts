@@ -692,12 +692,14 @@ for (const key of ['home', 'why'] as const) {
  * and the coach walks a newcomer through her two bearings while she waits.
  */
 let coaching = false;
+/** Set by the cold open, and used up by the very next chapter it opens: the coach is for that one call only. */
+let coachNext = false;
 function coldOpen() {
   endReplay();
   save.profile.toured = true;
   persist();
   story = storyById('kestrel');
-  coaching = true;
+  coachNext = true;
   setRoute(`/case/${slugOf(story)}`);
   startChapter(0);
 }
@@ -880,7 +882,10 @@ let idleTimer = 0;
 function lineSays(kind: 'plotted' | 'idle' | 'land' | 'hurry') {
   const lines = chapter.onTheLine;
   if (!lines || phase() !== 'play' || call.is !== 'heard') return;
-  const text = kind === 'plotted' ? lines.plotted?.[[...onLine].filter((k) => k.startsWith('plotted')).length] : lines[kind];
+  const said = [...onLine].filter((k) => k.startsWith('plotted')).length;
+  // The second line is for a second line on the chart: not the same station plotted again, or one taken off.
+  if (kind === 'plotted' && plots.length <= said) return;
+  const text = kind === 'plotted' ? lines.plotted?.[said] : lines[kind];
   const key = kind === 'plotted' ? `plotted${onLine.size}:${text}` : kind;
   if (!text || onLine.has(key) || [...onLine].some((k) => k.endsWith(`:${text}`))) return;
   onLine.add(key);
@@ -912,7 +917,15 @@ function onAir(l: Pick<Line, 'who' | 'label' | 'text'>, secs: number) {
 function listenForSilence() {
   clearTimeout(idleTimer);
   const mine = chapter;
-  idleTimer = window.setTimeout(() => chapter === mine && !plots.length && !pin && lineSays('idle'), 40000);
+  // Forty seconds of the player actually looking at the call: not while the tab is hidden or the guide is open.
+  let quiet = 0;
+  const tick = () => {
+    if (chapter !== mine || plots.length || pin) return;
+    if (!document.hidden && !tourOpen() && !guideOpen()) quiet++;
+    if (quiet >= 40) return lineSays('idle');
+    idleTimer = window.setTimeout(tick, 1000);
+  };
+  idleTimer = window.setTimeout(tick, 1000);
 }
 
 /** Hints taken and time left in the chapter that is open, so that leaving and coming back refills neither. */
@@ -940,7 +953,8 @@ function startClock() {
   if (!chapter.seconds || level === 'apprentice' || story.id === 'watch') return showReach();
   // Someone being coached through their first call gets half as much time again: the fuel is drama, not a trap.
   clockTotal = Math.round(chapter.seconds * (level === 'veteran' ? 0.7 : 1) * (coaching ? 1.5 : 1));
-  clockLeft = sit()?.secs ?? clockTotal;
+  // Never more than this chapter's own time, whatever was saved under another allowance.
+  clockLeft = Math.min(sit()?.secs ?? clockTotal, clockTotal);
   const mine = chapter;
   clockKey = sitKey();
   clock.to('running');
@@ -1131,6 +1145,9 @@ function startChapter(i: number) {
     story = storyById(story.id);
   }
   chapter = story.chapters[i];
+  // Coached only on the first call, the first time: not on the next chapter, a replay, or a reload.
+  coaching = coachNext && story.id === 'kestrel' && i === 0;
+  coachNext = false;
   plots = [];
   pin = null;
   $('#ending').hidden = true;
@@ -1750,7 +1767,7 @@ sendBtn.addEventListener('click', () => {
   const box = $('#script');
   box.insertAdjacentHTML(
     'beforeend',
-    `${chapter.heard ? `<p class="line line-voice aside"><span class="who">${esc(chapter.script.find((l) => l.who === 'voice')?.label ?? '')}</span>${esc(chapter.heard[grade])}</p>` : ''}
+    `${chapter.heard?.[grade] ? `<p class="line line-voice aside"><span class="who">${esc(chapter.script.find((l) => l.who === 'voice')?.label ?? '')}</span>${esc(chapter.heard[grade]!)}</p>` : ''}
     <div class="verdict v-${grade}${chapter.headline ? ' has-headline' : ''}">
       ${chapter.headline ? `<span class="v-headline">${esc(chapter.headline[grade])}</span>` : ''}
       <span class="v-badge">${GRADE_LABEL[grade]}</span>

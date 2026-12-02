@@ -4,6 +4,7 @@
  * disagree, including clues that are spoken in one case and used in another.
  */
 import { bearing, destination, distanceKm, hhmm, sunPosition, type LngLat } from './geo';
+import { TALK } from './talk';
 import {
   at, brg, shot, st, pl, sunClue, utc,
   BOM, COK, DIK, LIS, LYR, PBL, PER, REY, STJ,
@@ -1687,7 +1688,20 @@ export function buildUniverse(persona: Persona = {}, v: Variant = { level: 'oper
     },
   ];
   for (const s of stories)
-    for (const c of s.chapters) {
+    for (const [i, c] of s.chapters.entries()) {
+      // Who is on the other end, and what they say while you work (src/talk.ts). The chapter's own word wins.
+      const talk = TALK[`${s.id}:${c.n}`];
+      if (talk) Object.assign(c, { ...talk, ...Object.fromEntries(Object.entries(c).filter(([k, v]) => k in talk && v !== undefined)) });
+      // How far they could have got since the last fix, where that is an outer edge and not a clue:
+      // a clock is running, the last fix is near, and no ring is among the clues to be mistaken for it.
+      const prev = s.chapters[i - 1];
+      const reach = REACH[s.id];
+      if (reach && prev && c.seconds && !V && !c.reach && !c.script.some((l) => l.marks?.some((m) => m.k === 'r'))) {
+        const d = distanceKm(prev.truth, c.truth);
+        // Well clear of the answer: a mark dropped on the ring must not pass for a good fix.
+        const start = d + Math.max(d * 0.35, c.grade[0] * 2 + 25);
+        if (d >= 80 && d <= 600) c.reach = { from: prev.truth, km: [Math.round(start), Math.round(start + d * 0.3)], label: reach };
+      }
       // Veterans have every instrument from the first night.
       if (V) c.tools = [...new Set([...ALL, ...c.tools])];
       // The second hint is the working, read off the marks.
@@ -1695,3 +1709,5 @@ export function buildUniverse(persona: Persona = {}, v: Variant = { level: 'oper
     }
   return stories;
 }
+/** Cases whose callers move slowly enough that a ring from the last fix means something, and what it says. */
+const REACH: Record<string, string> = { marguerite: 'as far as they could have got since your last fix' };
