@@ -12,7 +12,8 @@
   "devDependencies": {
     "tsx": "^4.23.15",
     "typescript": "~7.0.2",
-    "vite": "^8.3.6"
+    "vite": "^8.3.6",
+    "wrangler": "^4.175.0"
   },
   "dependencies": {
     "maplibre-gl": "^6.18.0"

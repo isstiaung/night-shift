@@ -16,25 +16,31 @@ The result is `dist/`. Asset paths are relative (`base: './'` in
 
 ## How this project is deployed
 
-Cloudflare builds and publishes the **`deploy`** branch of
-`isstiaung/night-shift` to https://nightshift.isstiaung.me.
+The site at https://nightshift.isstiaung.me is a Cloudflare Worker named
+`night-shift` that serves the built `dist/` folder as static files. It is
+published from the maintainer's machine with Wrangler. Pushing to GitHub does not
+publish anything: Cloudflare is not connected to the repository.
 
-- Work lands on `main`. Nothing on `main` is public.
-- To release: `git push origin main:deploy`.
+- Work lands on `main`. A push to `main` changes nothing on the live site.
+- To release, from the repo root:
 
-Cloudflare settings (Workers & Pages → the project → Settings → Build):
+  ```bash
+  npm run build
+  npx wrangler deploy
+  ```
 
-| Setting | Value |
-| --- | --- |
-| Production branch | `deploy` |
-| Build command | `npm run build` |
-| Deploy command | `npx wrangler deploy` |
+  The first time on a machine, run `npx wrangler login` first.
+- To check a release without publishing: `npm run build && npx wrangler deploy --dry-run`.
 
-`wrangler.jsonc` in the repo tells Cloudflare to serve the built `dist/` folder as
-static files. It must stay: without it, Cloudflare tries to set the project up
-automatically and the build fails with "Cannot modify Vite config".
+`wrangler.jsonc` sets the Worker's name and the folder to serve. Keep `name` as
+`night-shift`, or Wrangler creates a new Worker instead of updating this one. The
+custom domain is attached in the Cloudflare dashboard, not in `wrangler.jsonc`, so a
+deploy leaves it alone. The site has no bindings, secrets or variables; anything
+added in the dashboard but missing from `wrangler.jsonc` would be removed by the
+next deploy.
 
-To check a deploy locally without publishing: `npm run build && npx wrangler deploy --dry-run`.
+Do not paste the output of `wrangler whoami` or Cloudflare dashboard links into
+commits or issues: they contain the account ID.
 
 ## Other hosts
 

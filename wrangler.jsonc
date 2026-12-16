@@ -1,6 +1,6 @@
-// Cloudflare deploy config. The game is static files only: this tells Cloudflare
-// to serve the built `dist/` folder. Having this file also stops Cloudflare's
-// automatic project setup, which tries (and fails) to rewrite vite.config.ts.
+// Cloudflare deploy config, used by `npx wrangler deploy` (see docs/DEPLOY.md).
+// The game is static files only: this serves the built `dist/` folder. Keep the
+// name: it must match the existing Worker, or Wrangler creates a new one.
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "night-shift",
