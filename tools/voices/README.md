@@ -33,7 +33,7 @@ the line falls back to synthetic chatter (or silence, for the narrator) until it
 | Tool | Service | Roles |
 | --- | --- | --- |
 | `bulbul.py` | Sarvam **Bulbul v4** (`bulbul:v4-flash`), Indian English | Narrator, every Indian character and station, the callers and ships |
-| `eleven.py` | **ElevenLabs** (`eleven_v4`, voices designed from a description) | The foreign station operators, each with the accent of the place |
+| `eleven.py` | **ElevenLabs** (`eleven_v4`, voices from its Voice Library) | The foreign station operators, each with the accent of the place |
 
 Both send the text of each line to the service. Keys go in `.env` at the repo root, which git ignores:
 `SARVAM_API_KEY` and `ELEVENLABS_API_KEY`. ElevenLabs needs a paid plan to design voices and for a commercial licence.
