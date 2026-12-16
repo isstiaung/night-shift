@@ -5,5 +5,10 @@ export default defineConfig({
   // (GitHub Pages project sites, for example) without reconfiguring.
   base: './',
   plugins: [],
-  build: { chunkSizeWarningLimit: 1500 },
+  build: {
+    chunkSizeWarningLimit: 1500,
+    // The licences of the libraries bundled into the game (MapLibre and its parts), which their
+    // terms ask to ship with the built code. Linked from Credits.
+    license: { fileName: 'licenses.txt' },
+  },
 });

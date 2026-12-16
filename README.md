@@ -342,6 +342,8 @@ Made by [Sainath](https://isstiaung.me), while he was on a flight back to India.
 - **Borders and shaded relief:** [Natural Earth](https://www.naturalearthdata.com).
 - **Typefaces:** Fraunces, Instrument Sans, JetBrains Mono and Noto Sans, under the SIL Open Font License.
 - **Checking the recordings:** Whisper, through faster-whisper.
+- **Source and licences:** the code is MIT (see [Licence](#licence)). The build writes the licences of the
+  bundled libraries to `licenses.txt`, linked from Credits.
 
 Every voice is computer-generated. No actors were recorded.
 
