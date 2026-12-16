@@ -1,0 +1,31 @@
+name: Bug report
+description: Something in the game doesn't work or looks wrong.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what happened instead. A screenshot helps.
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Where in the game
+      description: The case and chapter, or The Watch, Open water, the composer. The address bar shows it.
+      placeholder: "e.g. Hornbill, chapter 2"
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device and browser
+      placeholder: "e.g. iPhone 14, Safari 18 / Windows laptop, Chrome 131"
+    validations:
+      required: true
+  - type: dropdown
+    id: sound
+    attributes:
+      label: Was sound on?
+      options: ["Yes", "No", "Not sure"]

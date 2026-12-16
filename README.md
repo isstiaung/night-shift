@@ -316,6 +316,8 @@ There is no backend. At runtime the browser loads:
   key; data © OpenStreetMap contributors via OpenMapTiles). Fine for demos and
   modest traffic. For a real launch, self-host the tiles or use a paid provider.
 - **Fonts** from Google Fonts.
+- **Voice recordings** from `voice.nightshift.isstiaung.me`, the project's Cloudflare R2 bucket.
+  They are not in this repository (see [Licence](#licence)).
 
 The map's design is a copy kept in this repo (`public/map-style.json`), and country borders are
 drawn from [Natural Earth](https://www.naturalearthdata.com) (public domain) following India's
@@ -371,3 +373,21 @@ Every voice is computer-generated. No actors were recorded.
   writes is not spoken: it plays as synthetic radio chatter.
 - Editing a line's text orphans its recording. `npm run voices:check` lists any line
   without one; the build prints the same warning.
+
+## Contributing
+
+Pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md), and report security problems
+as [SECURITY.md](SECURITY.md) describes.
+
+## Licence
+
+The code and the game's text are under the [MIT licence](LICENSE).
+
+The voice recordings are not. They are made with Sarvam AI and ElevenLabs, are not in this
+repository, and are served from the project's own bucket only for the game to play. Don't
+redistribute them or use them to train models. The map tiles, map data, borders and typefaces
+are under their own licences, listed under [Credits](#credits).
+`public/map-style.json` is adapted from OpenFreeMap's Dark style, a fork of OpenMapTiles' Dark
+Matter, and keeps those projects' licences and credits: see
+[openfreemap-styles](https://github.com/hyperknot/openfreemap-styles) and
+[dark-matter-gl-style](https://github.com/openmaptiles/dark-matter-gl-style).
