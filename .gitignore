@@ -31,6 +31,11 @@ dist-ssr
 .env
 .env.*
 
+# Local copies of the voice recordings. They are served from R2 and must not be
+# committed: see tools/voices/README.md
+tools/voices/out/
+public/voice/
+
 # Voice experiments: models, samples and test takes (large, local only)
 voicelab
 

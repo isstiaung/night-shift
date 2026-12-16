@@ -136,11 +136,19 @@ function squelch(at: number, dur = 0.07, gain = 0.12) {
   src.start(at);
 }
 
+/**
+ * Where the recordings are served from. They are not in the repository: the voice
+ * services' terms do not allow handing the files out on their own, so they live in a
+ * Cloudflare R2 bucket (see tools/voices/README.md). Set VITE_VOICE_BASE to try local
+ * recordings before uploading them.
+ */
+const VOICE_BASE: string = import.meta.env.VITE_VOICE_BASE || 'https://voice.nightshift.isstiaung.me/';
+
 const clips = new Map<string, Promise<AudioBuffer | null>>();
 function clip(key: string): Promise<AudioBuffer | null> {
   let c = clips.get(key);
   if (!c) {
-    c = fetch(`${import.meta.env.BASE_URL}voice/${key}.mp3`)
+    c = fetch(`${VOICE_BASE}${key}.mp3`)
       .then((r) => (r.ok ? r.arrayBuffer() : Promise.reject()))
       .then((b) => ctx!.decodeAudioData(b))
       .catch(() => {

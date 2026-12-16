@@ -8,7 +8,7 @@ transcribing it back. Takes that drop or mangle words are thrown away and retrie
 the new take only if it beats the old one.
 
 Reads  tools/voices/lines.json   (from: npx tsx tools/voices/lines.ts)
-Writes public/voice/<key>.mp3, tools/voices/manifest.json, src/voices.gen.ts
+Writes tools/voices/out/<key>.mp3 (then run node tools/voices/upload.mjs), tools/voices/manifest.json, src/voices.gen.ts
 """
 import difflib, json, os, re, subprocess, sys, tempfile
 from pathlib import Path
@@ -22,7 +22,7 @@ from transformers import AutoTokenizer
 
 ROOT = Path(__file__).resolve().parents[2]
 HERE = ROOT / "tools" / "voices"
-OUT = ROOT / "public" / "voice"
+OUT = ROOT / "tools" / "voices" / "out"  # local copies; upload.mjs puts them online
 DEVICE = next((a for a in sys.argv[1:] if not a.startswith("-")), "cpu")
 FORCE = "--force" in sys.argv
 RETAKE = set(next((a.split("=", 1)[1].split(",") for a in sys.argv if a.startswith("--retake=")), []))

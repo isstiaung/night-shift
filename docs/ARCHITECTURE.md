@@ -201,7 +201,7 @@ are set with that in mind, and `reveal()` takes the stretch back out when it fra
 
 ## Voices
 
-Radio lines are MP3s in `public/voice/`, recorded ahead of time by `tools/voices/` (see its README). `sound.line()` resolves a line in three steps:
+Radio lines are MP3s recorded ahead of time by `tools/voices/` and served from an R2 bucket, not from this repository (see its README; `VOICE_BASE` in `sound.ts`). `sound.line()` resolves a line in three steps:
 
 1. **Whole line.** `voiceKey(label, text)` is in `VOICES`: play that file. This covers the built-in cases and the radio check.
 2. **Joined pieces.** `parts()` in `voiceparts.ts` matches the text against the clue templates and returns a voice plus a list of pieces (set phrases, single digits, station names), which are scheduled back to back. This covers The Watch and the clue lines of player-made cases. The voice is picked by hashing the speaker's label, so a caller keeps one voice.

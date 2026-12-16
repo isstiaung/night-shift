@@ -6,7 +6,7 @@ transcribing it back, the same way generate.py does for the local model.
 
 Needs SARVAM_API_KEY in .env at the repo root. The text of each line is sent to Sarvam.
 Reads  tools/voices/lines.json   (from: npx tsx tools/voices/lines.ts)
-Writes public/voice/<key>.mp3, tools/voices/manifest.json, src/voices.gen.ts
+Writes tools/voices/out/<key>.mp3 (then run node tools/voices/upload.mjs), tools/voices/manifest.json, src/voices.gen.ts
 """
 import base64, difflib, json, re, subprocess, sys, tempfile, time, urllib.request, urllib.error
 from pathlib import Path
@@ -14,7 +14,8 @@ from faster_whisper import WhisperModel
 
 ROOT = Path(__file__).resolve().parents[2]
 HERE = ROOT / "tools" / "voices"
-OUT = ROOT / "public" / "voice"
+OUT = ROOT / "tools" / "voices" / "out"  # local copies; upload.mjs puts them online
+OUT.mkdir(parents=True, exist_ok=True)
 KEY = next(l.split("=", 1)[1].strip().strip("\"'") for l in (ROOT / ".env").read_text().splitlines() if l.startswith("SARVAM_API_KEY"))
 MODEL = "bulbul:v4-flash"
 GOOD = 0.93

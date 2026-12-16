@@ -31,6 +31,9 @@ publish anything: Cloudflare is not connected to the repository.
 
   The first time on a machine, run `npx wrangler login` first.
 - To check a release without publishing: `npm run build && npx wrangler deploy --dry-run`.
+- The voice recordings are not part of a release. They are served from the R2 bucket
+  `night-shift-voice` at `voice.nightshift.isstiaung.me`, and go online with
+  `node tools/voices/upload.mjs` (see `tools/voices/README.md`).
 
 `wrangler.jsonc` sets the Worker's name and the folder to serve. Keep `name` as
 `night-shift`, or Wrangler creates a new Worker instead of updating this one. The

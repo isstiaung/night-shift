@@ -1,7 +1,15 @@
 # Recording the voices
 
-Every spoken line in the game is a recording in `public/voice/`, one MP3 per line or piece.
-They are made on a developer's machine and committed. The browser never calls a voice service.
+Every spoken line in the game is a recording, one MP3 per line or piece, named by its key
+(`<key>.mp3`). They are made on a developer's machine, kept in `tools/voices/out/`, and served from
+a Cloudflare R2 bucket at `https://voice.nightshift.isstiaung.me/<key>.mp3`. The browser never calls a
+voice service.
+
+**The recordings are not in this repository, and must not be committed.** The voice services' terms
+do not allow handing out their audio as standalone files, or using it to train other models, so the MP3s
+are not covered by the code's licence and are only served for the game to play. `tools/voices/out/` is
+in `.gitignore`. A fresh clone plays its voices from the bucket; the bucket allows the live site and
+`localhost` on the ports the project uses (5173, 4173, 5197).
 
 ## What gets a voice
 
@@ -48,7 +56,14 @@ npx tsx tools/voices/lines.ts          # list every recordable line -> lines.jso
 python tools/voices/bulbul.py          # record what is missing or cast differently
 python tools/voices/eleven.py          # the foreign stations
 npm run voices:check                   # confirm nothing is left without a recording
+node tools/voices/upload.mjs           # put new and changed recordings online
 ```
+
+The game hears new recordings only once they are uploaded. To hear them first, serve the folder
+(`npx vite tools/voices/out --port 5199`) and start the game with
+`VITE_VOICE_BASE=http://localhost:5199/ npm run dev`. `upload.mjs` needs `npx wrangler login` once; it
+compares each file with the bucket's copy and uploads only what differs. Files are cached for a day, so a
+re-recorded line reaches players within a day.
 
 Useful flags for `bulbul.py`: name roles to limit the run (`bulbul.py NARRATOR SHANTA`), `--force` to
 record the named roles again, `--weak` to retake anything that read back badly.

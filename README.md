@@ -300,8 +300,7 @@ tools/check/      play.mjs: a browser run-through of the whole game. clues.ts: p
 src/guide.ts      the Guide: walkthrough, word meanings, unit converter
 src/sound.ts      radio sound: recorded voices, plus hiss and beeps synthesised with Web Audio
 src/voiceparts.ts how run-time lines (The Watch, player cases) break into recorded pieces
-public/voice/     the recordings, one MP3 per line or piece
-tools/voices/     how the recordings are made and checked (see its README)
+tools/voices/     how the recordings are made, checked and uploaded (see its README)
 src/style.css     all styling
 docs/             design notes
 ```
