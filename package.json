@@ -10,12 +10,14 @@
     "preview": "vite preview"
   },
   "devDependencies": {
+    "playwright-core": "^1.62.1",
     "tsx": "^4.23.15",
     "typescript": "~7.0.2",
     "vite": "^8.3.6",
     "wrangler": "^4.175.0"
   },
   "dependencies": {
-    "maplibre-gl": "^6.18.0"
+    "maplibre-gl": "^6.18.0",
+    "pmtiles": "^4.5.0"
   }
 }

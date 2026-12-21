@@ -41,3 +41,7 @@ voicelab
 
 # Python bytecode
 __pycache__
+
+# The packed base map: large, rebuilt with tools/map/build.py, served from R2
+tools/map/cache/
+tools/map/out/

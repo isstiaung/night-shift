@@ -101,6 +101,12 @@ stations out and any spare sun event as alternatives, and shuffles. `openAsks()`
 the answer to the chapter's script, so pins and voices work as for any other line. What
 was asked and the seconds left are saved in `save.watch.ask`, keyed by night and attempt.
 
+**The daily signal** is the same generator (`stranger()` in `story.ts`) seeded by the date: `dailyStory(day)`.
+22 December 2026 is signal 1, and `DAILY_TIERS` sets the kind of clue by weekday. It is always at the
+operator level and uses that day's real sun. `daily.ts` keeps the tally in `save.daily`, with the questions
+asked so far, so a reload does not refill the battery. `isStranger()` in `main.ts` is true for both.
+Changing the generator changes today's signal for anyone who has not played it yet.
+
 ## Levels, routes and recaps
 
 - `buildUniverse(persona, { level, route, turn })` in `src/cases.ts` writes every case for one level
@@ -147,7 +153,11 @@ single-story version (`dead-reckoning:v1`) are migrated on first load.
 | `life.ts` | `NightLife`: aircraft and ship lights on real routes and cloud drifting with the winds, eight frames a second, under everything else. Paused on a phone while a panel covers the map. |
 | `cases.ts` / `talk.ts` | The built-in cases. `talk.ts` is what each caller says while you work and when your position reaches them, plus the clock's stake and the result's headline, merged into the chapters by `buildUniverse`. |
 | `guide.ts` | The Guide panel (steps, converter, word meanings), the first-run walkthrough, and `gloss()`, which underlines those words in the logbook. Talks to `main.ts` through four callbacks. |
-| `main.ts` | Wires the DOM to the above. Owns all mutable state. |
+| `save.ts` | The save. `save` is a live binding every module reads; only `replaceSave()` swaps the whole of it. Also cleans a save that came from a link. |
+| `world.ts` | `universe`: the built-in cases as written for this player, plus shared signals. Progress and unlocking. |
+| `compose.ts` | The composer and shared links. Reaches the rest of the game through the four things passed to `initCompose()`. |
+| `daily.ts` / `notebook.ts` / `soundpanel.ts` / `dom.ts` | The daily tally and card; the notebook; the sound button; page helpers. |
+| `main.ts` | Wires the DOM to the above. Owns the state of the open chapter: story, pin, plots, clock. The modules above never import it. |
 | `sound.ts` | Web Audio. A master gain (mute) feeds two faders: voices, and static/beeps. Plays recordings, falls back to synthetic chatter. Narration is a recording filed under the label `NARRATOR` and played without the radio clicks; a narrator line with no recording is silent. |
 | `voicekey.ts` | Hash of speaker label + text: the file name of a recording. |
 | `voiceparts.ts` | The templates that break a run-time line into recorded pieces. Shared by the game and the recording tool. |
@@ -173,8 +183,8 @@ lines are not. So no Line of Control, no Line of Actual Control, and no Chinese,
 claim lines.
 
 The map design is our own copy, `public/map-style.json`, taken from OpenFreeMap's dark style. It is
-kept in the repo so that its layers cannot change underneath the override; the tiles, fonts and icons
-it points to still come from OpenFreeMap. The override finds border layers by what they draw (line
+kept in the repo so that its layers cannot change underneath the override. The tiles, label font and icons
+it points to are our own copy as well (`tools/map/README.md`). The override finds border layers by what they draw (line
 layers on the `boundary` data), not by name, and logs an error if it finds none.
 
 Both files are built by `python3 tools/borders/build.py`, which downloads Natural Earth and rewrites them.
@@ -214,6 +224,8 @@ Because step 1 keys on exact text, and clue text is computed from positions, cha
 ## Map notes
 
 - Basemap: OpenFreeMap "dark" style, globe projection.
+- Tiles are two PMTiles files in an R2 bucket, zooms 0 to 6. The `pmtiles` library reads the part it needs
+  with a range request. MapLibre enlarges zoom 6 beyond that, and the camera stops at zoom 8.
 - A sextant shot is drawn as a range ring centred on the subsolar point, radius
   `(90° − altitude)` of arc.
 - Lines that cross the ±180° meridian are cut with `splitAntimeridian()`.

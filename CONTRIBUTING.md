@@ -17,7 +17,7 @@ project's online copy (see below).
 - **The build passes.** `npm run build` type-checks and builds.
 - **The checks pass.** `npx tsx tools/check/clues.ts` proves every chapter can be solved
   from what is said in it. `node tools/check/play.mjs` plays the game in a headless browser
-  (it needs playwright-core; its header says where it looks).
+  (run `npx playwright-core install chromium` once first). GitHub runs all of these on every pull request.
 - **New or changed chapters follow [docs/WRITING-CASES.md](docs/WRITING-CASES.md).**
 - **Say what you tried it on.** Which device and browser, and whether sound was on.
 - **Comments say why, not what.**

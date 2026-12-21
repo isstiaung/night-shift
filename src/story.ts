@@ -575,15 +575,65 @@ export const watchTier = (level: number, skill: Level = 'operator') => WATCH_TIE
  * every full cycle the acceptable error shrinks. `attempt` reshuffles a failed night.
  */
 export function watchStory(level: number, attempt: number, skill: Level = 'operator'): Story {
-  const rng = mulberry32(level * 7919 + attempt * 104729 + 17 + LEVELS.indexOf(skill) * 15485863);
+  return stranger({
+    id: 'watch',
+    title: 'The Watch',
+    chapter: `Night ${level}`,
+    seed: level * 7919 + attempt * 104729 + 17 + LEVELS.indexOf(skill) * 15485863,
+    tier: tierOf(level, skill),
+    cycle: Math.floor((level - 1) / (WATCH_TIERS.length * 2)),
+    skill,
+    opening: (n) => `Night ${level} on the watch. Somebody new, somewhere dark, on a battery that is nearly flat. There is time for ${n} questions. Ask for lines that will cross.`,
+  });
+}
+
+/** The first day there was a daily signal: number 1. */
+const DAY_ONE = Date.UTC(2026, 11, 22);
+/** Sunday to Saturday. The week starts with two clean bearings on Monday and ends with a sextant. */
+const DAILY_TIERS = [4, 0, 0, 1, 1, 2, 3];
+const midnightOf = (day: string) => new Date(`${day}T00:00:00Z`);
+export const dailyNumber = (day: string) => Math.round((midnightOf(day).getTime() - DAY_ONE) / 864e5) + 1;
+export const dailyTier = (day: string) => WATCH_TIERS[DAILY_TIERS[midnightOf(day).getUTCDay()]];
+/**
+ * The day's signal: the same stranger, under that day's real sun, for everyone who plays on the
+ * date `day` (YYYY-MM-DD, by the player's own calendar). One level for all, so results compare.
+ */
+export function dailyStory(day: string): Story {
+  const n = dailyNumber(day);
+  return stranger({
+    id: 'daily',
+    title: 'Daily signal',
+    chapter: `Signal ${n}`,
+    seed: n * 86028121 + 4057,
+    tier: DAILY_TIERS[midnightOf(day).getUTCDay()],
+    cycle: 0,
+    skill: 'operator',
+    day,
+    opening: (q) => `Signal ${n}. One stranger today, and every operator on the night shift is hearing the same call. There is time for ${q} questions, and one position to send.`,
+  });
+}
+
+interface Stranger {
+  id: string;
+  title: string;
+  chapter: string;
+  seed: number;
+  tier: number;
+  cycle: number;
+  skill: Level;
+  /** The date they are lost on. Left out, it is drawn like everything else. */
+  day?: string;
+  opening: (questions: string) => string;
+}
+/** Somebody lost at sea, with enough clues to find them and battery for only some of the questions. */
+function stranger({ id, title, chapter, seed, tier, cycle, skill, day, opening }: Stranger): Story {
+  const rng = mulberry32(seed);
   const pick = <T,>(xs: T[]) => xs[Math.floor(rng() * xs.length)];
-  const tier = tierOf(level, skill);
-  const cycle = Math.floor((level - 1) / (WATCH_TIERS.length * 2));
 
   for (let tries = 0; tries < 400; tries++) {
     const [w, e, lo, hi] = pick(OPEN_WATER);
     const p: LngLat = [+(w + rng() * (e - w)).toFixed(2), +(lo + rng() * (hi - lo)).toFixed(2)];
-    const d = new Date(Date.UTC(2026, Math.floor(rng() * 12), 1 + Math.floor(rng() * 28)));
+    const d = day ? midnightOf(day) : new Date(Date.UTC(2026, Math.floor(rng() * 12), 1 + Math.floor(rng() * 28)));
     const date = d.toISOString().slice(0, 10);
     // Stations that could plausibly hear them, and that see them from usefully different directions.
     const near = STATIONS.map((s) => ({ s, km: distanceKm(s.at, p) }))
@@ -658,13 +708,13 @@ export function watchStory(level: number, attempt: number, skill: Level = 'opera
     }
 
     const call = pick(WATCH_CALLS);
-    const story = signalStory('watch', {
-      t: 'The Watch',
+    const story = signalStory(id, {
+      t: title,
       f: call,
       by: 'the watch',
       ch: [
         {
-          t: `Night ${level}`,
+          t: chapter,
           i: pick(WATCH_TROUBLE),
           w: `${call} to night shift: position received. We are on our way home.`,
           p,
@@ -679,7 +729,7 @@ export function watchStory(level: number, attempt: number, skill: Level = 'opera
     ch.script = [
       {
         who: 'narrator',
-        text: `Night ${level} on the watch. Somebody new, somewhere dark, on a battery that is nearly flat. There is time for ${['no', 'one', 'two', 'three', 'four'][budget]} questions. Ask for lines that will cross.`,
+        text: opening(['no', 'one', 'two', 'three', 'four'][budget]),
       },
       ch.script[1],
     ];
@@ -707,7 +757,7 @@ export function watchStory(level: number, attempt: number, skill: Level = 'opera
     story.craft = 'boat';
     return story;
   }
-  throw new Error(`Could not generate watch level ${level}`);
+  throw new Error(`Could not generate a signal: ${title}, ${chapter}`);
 }
 
 

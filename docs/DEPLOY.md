@@ -33,7 +33,8 @@ publish anything: Cloudflare is not connected to the repository.
 - To check a release without publishing: `npm run build && npx wrangler deploy --dry-run`.
 - The voice recordings are not part of a release. They are served from the R2 bucket
   `night-shift-voice` at `voice.nightshift.isstiaung.me`, and go online with
-  `node tools/voices/upload.mjs` (see `tools/voices/README.md`).
+  `node tools/voices/upload.mjs` (see `tools/voices/README.md`). The map is the same: bucket
+  `night-shift-map`, put online with `tools/map/publish.sh` (see `tools/map/README.md`).
 
 `wrangler.jsonc` sets the Worker's name and the folder to serve. Keep `name` as
 `night-shift`, or Wrangler creates a new Worker instead of updating this one. The
@@ -53,10 +54,9 @@ relative, so a sub-folder works.
 
 ## Before a public launch
 
-- **Map tiles.** The globe loads tiles from OpenFreeMap's free public service.
-  That is fine for sharing with friends. For real traffic, self-host the tiles or
-  move to a paid provider; the style URL is one constant at the top of
-  `src/map.ts`.
+- **The map** is served from the R2 bucket `night-shift-map` at `map.nightshift.isstiaung.me`,
+  which only answers pages on this site's address and local development. On another address, make
+  your own copy (`tools/map/README.md`) and point `public/map-style.json` at it.
 - **Fonts** load from Google Fonts. Self-host them if you want no third-party
   requests.
 - **HTTPS.** Copying links to the clipboard needs a secure page. Every host above

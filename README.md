@@ -44,6 +44,7 @@ voices does: see [tools/voices/README.md](tools/voices/README.md)). To put it on
 | **The Magpie** | a thief with a stolen lighthouse lens, and Rohan of the coast guard | 3 | after Marigold | The Pole Star. A caller who lies. An intercept: where she will be, not where she is. |
 | **Three Lights** | a yacht, a doctor’s seaplane and a freighter, on one night | 4 | after The Magpie | Three things to find, then the one place all three can reach. |
 | **The Watch** | a stranger every night | endless | after Hornbill | Generated signals that get harder. |
+| **Daily signal** | one stranger a day | one a day | nothing | The same caller for everyone, and one position to send. |
 
 The Coral Star and Himadri Drift are threaded: Himadri chapter 2 needs a time
 spoken in Coral Star chapter 2, and Coral Star chapter 3 needs a position from
@@ -216,6 +217,15 @@ miss resets the streak and gives you a different signal for the same night. Nigh
 N is the same signal for every player, so the result screen has **Copy my result**:
 a three-line summary (night, distance off, streak) to paste to a friend.
 
+### The daily signal
+
+One generated call a day, the same for every player, at [#/daily](https://nightshift.isstiaung.me/#/daily).
+It works like a Watch night: choose two or three questions, then send one position. There is no second try.
+Everyone plays it at the operator level, whatever their own level is, so results can be compared, and it needs
+no other case finished first. Mondays are easier and Sundays hardest. The day changes at midnight on the
+player's own clock. A run counts days in a row with nobody lost, and **Copy my result** gives a short summary
+that does not give the position away.
+
 ### Open water
 
 The first time you open it you get a **walkthrough**: one ship, no clock, and a card that tells you
@@ -286,7 +296,14 @@ Things to know:
 
 ```
 index.html        screens: title, board, composer, logbook, plotting desk, notebook, ending
-src/main.ts       flow, instruments UI, notebook, profile, composer, save/load
+src/main.ts       flow: screens, chapters, clock and hints, the plotting desk, transmitting, endings
+src/save.ts       the save: what is in it, old versions, and checking one that came from a link
+src/world.ts      the cases as this player has them, and what is done or unlocked
+src/compose.ts    making a case, sharing it, opening other people's links
+src/daily.ts      the daily signal's tally, card and shareable result
+src/notebook.ts   the notebook panel
+src/soundpanel.ts the sound button and faders
+src/dom.ts        small page helpers
 src/story.ts      the cases, persona, the Watch generator, the shared-case format, grading
 src/map.ts        the globe: instrument layers, markers, camera
 src/geo.ts        spherical maths: bearings, great circles, sun position
@@ -300,6 +317,7 @@ tools/check/      play.mjs: a browser run-through of the whole game. clues.ts: p
 src/guide.ts      the Guide: walkthrough, word meanings, unit converter
 src/sound.ts      radio sound: recorded voices, plus hiss and beeps synthesised with Web Audio
 src/voiceparts.ts how run-time lines (The Watch, player cases) break into recorded pieces
+tools/map/        how our copy of the base map is made and put online (see its README)
 tools/voices/     how the recordings are made, checked and uploaded (see its README)
 src/style.css     all styling
 docs/             design notes
@@ -312,9 +330,9 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for how the pieces fit, and
 
 There is no backend. At runtime the browser loads:
 
-- **Map tiles** from [OpenFreeMap](https://openfreemap.org) (free, no
-  key; data © OpenStreetMap contributors via OpenMapTiles). Fine for demos and
-  modest traffic. For a real launch, self-host the tiles or use a paid provider.
+- **The map** (tiles, label font, icons) from `map.nightshift.isstiaung.me`, a second R2 bucket. It is
+  our own copy of [OpenFreeMap](https://openfreemap.org)'s tiles (data © OpenStreetMap contributors via
+  OpenMapTiles), so the game does not lean on a free public service. See [tools/map](tools/map/README.md).
 - **Fonts** from Google Fonts.
 - **Voice recordings** from `voice.nightshift.isstiaung.me`, the project's Cloudflare R2 bucket.
   They are not in this repository (see [Licence](#licence)).
@@ -337,7 +355,7 @@ Made by [Sainath](https://isstiaung.me), while he was on a flight back to India.
 - **Built with** [Claude](https://claude.com), by Anthropic: the code, the writing and the puzzles.
 - **The narrator, the cast and the callers:** [Sarvam AI](https://www.sarvam.ai), Bulbul v4.
 - **The station operators abroad:** [ElevenLabs](https://elevenlabs.io), Eleven v4, with voices from its Voice Library.
-- **The globe:** [MapLibre GL JS](https://maplibre.org). Tiles served by [OpenFreeMap](https://openfreemap.org),
+- **The globe:** [MapLibre GL JS](https://maplibre.org). Tiles from [OpenFreeMap](https://openfreemap.org),
   © [OpenMapTiles](https://openmaptiles.org), data © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors.
 - **Borders and shaded relief:** [Natural Earth](https://www.naturalearthdata.com).
 - **Typefaces:** Fraunces, Instrument Sans, JetBrains Mono and Noto Sans, under the SIL Open Font License.
@@ -366,7 +384,7 @@ Every voice is computer-generated. No actors were recorded.
 - The voices, the narrator included, are machine-generated: Sarvam's Bulbul v4 for the Indian cast
   and the narrator, ElevenLabs v4 for the foreign stations. Each take was checked by transcribing it back, which confirms the words but not
   the accent or the acting. The cast was chosen by ear from samples; nobody has listened to every line.
-  The narrator does not read the ending screens, or anything in The Watch, Open water or player-made cases.
+  The narrator does not read anything in The Watch, the daily signal, Open water or player-made cases.
 - The foreign station operators are ElevenLabs library voices cloned from speakers with the accent of
   the place. Reykjavík is a Nordic voice: the library has no Icelandic one.
 - Bulbul cannot make a man sound alarmed, so the man caller in The Watch is tense and controlled.

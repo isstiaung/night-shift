@@ -1,6 +1,7 @@
 import * as maplibregl from 'maplibre-gl';
 import type { GeoJSONSource, Map as MLMap } from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
+import { Protocol } from 'pmtiles';
 // MapLibre v6 resolves its worker relative to its own module, which Vite's dep
 // pre-bundling breaks. Point it at the self-contained worker file explicitly.
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
@@ -22,6 +23,8 @@ import { GEO_LINES, GEO_NAMES } from './geography';
 import { NightLife } from './life';
 
 maplibregl.setWorkerUrl(workerUrl);
+// A whole tile set is one file, read a piece at a time.
+maplibregl.addProtocol('pmtiles', new Protocol({ metadata: true }).tile);
 
 export type Plot =
   | { id: string; kind: 'bearing'; label: string; fromId: string; from: LngLat; deg: number; /** A rough bearing: how many degrees either side. */ spread?: number }
@@ -153,10 +156,12 @@ export class StoryMap {
     this.map = new maplibregl.Map({
       container,
       // Our own copy of OpenFreeMap's dark style, so its layers cannot change underneath the border override below.
-      // The tiles, fonts and icons it points to still come from OpenFreeMap.
+      // The tiles, fonts and icons it points to are our own copy too, in an R2 bucket (see tools/map/README.md).
       style: `${import.meta.env.BASE_URL}map-style.json`,
       center: [-30, 30],
       zoom: 1.5,
+      // The tiles stop at zoom 6 and are enlarged past it; much closer than this there is nothing more to see.
+      maxZoom: 8,
       attributionControl: { compact: true },
       canvasContextAttributes: { antialias: true },
       dragRotate: false,

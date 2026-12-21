@@ -22,7 +22,8 @@ in `.gitignore`. A fresh clone plays its voices from the bucket; the bucket allo
 - **Your own lines:** the player's lines in the built-in cases and the questions they can ask in
   The Watch, once in each voice the player can choose (labels `YOU~a`, `YOU~b`).
 - **Ship chatter:** the lines of ordinary traffic in Open water (`CHATTER` in `src/voiceparts.ts`).
-- **Not recorded:** ending screens, the numbers station (tones) and free text a player writes.
+- **Endings:** every ending of the built-in cases, read by the narrator.
+- **Not recorded:** the narrator's lines in The Watch and the daily signal, the numbers station (tones) and free text a player writes.
 
 A recording is found by a hash of the speaker label and the exact text (`src/voicekey.ts`).
 **Changing a line's text, or a position that changes a bearing or time in it, orphans its recording**:

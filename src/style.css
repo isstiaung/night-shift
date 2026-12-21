@@ -613,7 +613,7 @@ body[data-phase='result'] .desk {
 }
 .maplibregl-ctrl-attrib {
   background: rgba(8, 10, 18, 0.7) !important;
-  color: var(--ink-3);
+  color: var(--ink-3) !important;
 }
 .maplibregl-ctrl-attrib a {
   color: var(--ink-2) !important;
@@ -1127,6 +1127,13 @@ body[data-phase='compose'] .maplibregl-canvas {
   flex: 1;
 }
 
+.daily-card {
+  border-color: color-mix(in srgb, var(--teal) 45%, transparent);
+}
+.daily-card .case-dates,
+.daily-card .daily-do {
+  color: var(--teal);
+}
 .watch-card {
   border-color: rgba(94, 230, 208, 0.35);
 }

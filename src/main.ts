@@ -7,43 +7,31 @@ import { packSave, unpackSave } from './savelink';
 import { isLand } from './land.gen';
 import { machine } from './state';
 import { gloss, guideOpen, initGuide, startTour, toggleGuide, tourOpen } from './guide';
+import { $, COARSE, copyText, copyLink, esc, fmtPos, GRADE_LABEL } from './dom';
+import { cleanSave, freshSave, KEY, LENIENCY, loadSave, persist, replaceSave, save, type Asked } from './save';
+import { base, careerResults, hasProgress, isDone, isSolved, isUnlocked, keepNotes, progress, rebuildUniverse, replayOf, setReplayOf, signalId, storyById, universe } from './world';
+import { dailyBrag, dailyCard, dailyDone, localDay, recordDaily } from './daily';
+import { forgetSignal, initCompose, isTesting, openSharedLink, placeCaller, showCompose } from './compose';
+import { notebook, renderNotebook, toggleNotebook, whenUnpinned } from './notebook';
+import { closeSoundPanel } from './soundpanel';
 import {
-  buildUniverse,
   type Line,
   type Mark,
   type Level,
-  LEVELS,
-  chapterSolvable,
-  clueLines,
   decodeReply,
-  decodeSignal,
   drill as buildDrill,
   encodeReply,
-  encodeSignal,
   HOMES,
-  MAX_SIGNAL_CHAPTERS,
   gradeFix,
-  signalStory,
-  STATIONS,
   WHYS,
+  dailyStory,
   watchStory,
   watchTier,
   type Chapter,
-  type Clue,
-  type Grade,
-  type Signal,
-  type SignalChapter,
   type Story,
   type Tool,
 } from './story';
 
-const $ = <T extends HTMLElement = HTMLElement>(sel: string) => document.querySelector(sel) as T;
-const esc = (s: string) =>
-  s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
-const fmtPos = ([lng, lat]: LngLat) =>
-  `${Math.abs(lat).toFixed(1)}°${lat >= 0 ? 'N' : 'S'}  ${Math.abs(lng).toFixed(1)}°${lng >= 0 ? 'E' : 'W'}`;
-const GRADE_LABEL: Record<Grade, string> = { fix: 'Good fix', near: 'Near miss', lost: 'Wrong water' };
-const COARSE = matchMedia('(pointer: coarse)').matches;
 const MARK_HINT = `${COARSE ? 'Tap' : 'Click'} the map to mark the position`;
 const TOOLS: Tool[] = ['bearing', 'ring', 'sun', 'sextant', 'star'];
 
@@ -83,180 +71,15 @@ const replay = machine<'no' | 'playing' | 'spent'>('replay', 'no', { no: ['playi
 /** What a click on the map does. */
 const mode = machine<'mark' | 'measure'>('mode', 'mark', { mark: ['measure'], measure: ['mark'] });
 
-// ------------------------------------------------------------------ save
-interface Result {
-  km: number;
-  grade: Grade;
-  /** The level it was played at. */
-  level?: Level;
-  /** Where they really were, and what the fix is called: a case played again or at another level moves its places. */
-  at?: LngLat;
-  name?: string;
-}
-interface Progress {
-  /** Index of the next chapter to play; equals chapters.length when the case is closed. */
-  chapter: number;
-  results: Result[];
-  /** How many times a chapter of this finished case has been played again. Each time moves its places on. */
-  turn?: number;
-}
-interface Pin {
-  key: string;
-  src: string;
-  label: string;
-  text: string;
-}
-interface Save {
-  v: 2;
-  /** Which version of the built-in script this progress was made against. */
-  rev?: number;
-  /** Which of the three worlds this save is in: fixes the places the cases share. */
-  route?: number;
-  /** Chapters left unfinished: hints taken and seconds left on the clock, by chapter. */
-  sits?: Record<string, { hints: number; secs?: number }>;
-  stories: Record<string, Progress>;
-  notes: string;
-  pins: Pin[];
-  profile: { callsign: string; level: Level; home: string; why: string; sound: boolean; volVoice: number; volFx: number; /** Has been shown round the screen. */ toured?: boolean; /** Whose voice says the player's lines: 'a', 'b' or 'off'. */ voice?: string };
-  /** The endless mode: which night you are on and how it has gone. */
-  watch: {
-    level: number; attempt: number; streak: number; best: number; fixes: number; total: number;
-    /** Tonight's questions: which were asked and how much battery is left, so leaving does not refill it. */
-    ask?: { key: string; asked: number[]; secs: number };
-  };
-  /** Open water: best shift, and the ships that carry over between shifts. */
-  live?: Partial<LiveMemory>;
-  /** Encoded signals: ones you received and ones you made. */
-  signals: string[];
-  /** Ids of the signals this player composed. */
-  mine: string[];
-  /** Encoded replies: how other people did on your signals. */
-  replies: string[];
-  /** Earlier versions of signals you re-shared, by id, pointing at the current one: their replies still count. */
-  was?: Record<string, string>;
-}
-
-/** How much each level stretches or shrinks the allowed error. */
-const LENIENCY: Record<Level, number> = { apprentice: 1.75, operator: 1, veteran: 0.5 };
-
-const KEY = 'night-shift:v2';
-const OLD_KEY = 'dead-reckoning:v1';
-/** The built-in cases, written for this player's persona. */
-let base: Story[] = [];
-/** The case a chapter of which is being played again, if any. */
-let replayOf = '';
-/** Built-in cases plus any shared signals. Rebuilt whenever the persona or signal list changes. */
-let universe: Story[] = [];
-const storyById = (id: string) => universe.find((s) => s.id === id)!;
-
-/** Stable id for a shared signal, so progress survives reloads. */
-function signalId(code: string): string {
-  let h = 5381;
-  for (let i = 0; i < code.length; i++) h = ((h * 33) ^ code.charCodeAt(i)) >>> 0;
-  return `sig-${h.toString(36)}`;
-}
-function rebuildUniverse() {
-  // A case being played again is one turn on from where it was left. The turn is only saved once the replay is transmitted.
-  base = buildUniverse({ home: save.profile.home, why: save.profile.why }, { level: save.profile.level, route: save.route ?? 0, turn: (id) => (save.stories[id]?.turn ?? 0) + (replayOf === id ? 1 : 0) });
-  const extra: Story[] = [];
-  for (const code of save.signals) {
-    const sig = decodeSignal(code);
-    if (sig) extra.push(signalStory(signalId(code), sig));
-  }
-  universe = [...base, ...extra];
-}
-
-/** Goes up when built-in chapters change so much that half-finished progress no longer fits. */
-const SCRIPT_REV = 2;
-/**
- * Revision 2 rerouted Hornbill from chapter 3 on and moved the Coral Star. Finished
- * cases stay finished. A case left part-way goes back to the last chapter that is unchanged.
- */
-function migrate(s: Save): Save {
-  if ((s.rev ?? 1) >= SCRIPT_REV) return s;
-  const cut = (id: string, total: number, keep: number) => {
-    const p = s.stories[id];
-    if (p && p.chapter < total && p.chapter > keep) s.stories[id] = { chapter: keep, results: p.results.slice(0, keep) };
-  };
-  cut('kestrel', 6, 2);
-  cut('marguerite', 3, 0);
-  s.rev = SCRIPT_REV;
-  return s;
-}
-function freshSave(): Save {
-  return {
-    v: 2,
-    rev: SCRIPT_REV,
-    route: Math.floor(Math.random() * 3),
-    stories: {},
-    notes: '',
-    pins: [],
-    profile: { callsign: '', level: 'operator', home: '', why: '', sound: true, volVoice: 0.8, volFx: 0.8 },
-    signals: [],
-    mine: [],
-    replies: [],
-    watch: { level: 1, attempt: 0, streak: 0, best: 0, fixes: 0, total: 0 },
-  };
-}
-function loadSave(): Save {
-  try {
-    const s = JSON.parse(localStorage.getItem(KEY) ?? 'null') as Save | null;
-    if (s && s.v === 2 && s.stories) {
-      const f = freshSave();
-      // A save from before there were routes is on the first one, where its chapters still are.
-      // Unfinished-chapter state from before it was kept per chapter.
-      const was = (s as { sit?: { key: string; hints: number; secs?: number } }).sit;
-      if (was?.key) (s.sits ??= {})[was.key] = { hints: was.hints, ...(was.secs !== undefined ? { secs: was.secs } : {}) };
-      delete (s as { sit?: unknown }).sit;
-      return migrate({ ...f, ...s, rev: s.rev, route: s.route ?? 0, profile: { ...f.profile, ...s.profile }, watch: { ...f.watch, ...s.watch } });
-    }
-    // Carry over progress from the single-story version.
-    const old = JSON.parse(localStorage.getItem(OLD_KEY) ?? 'null') as Progress | null;
-    if (old && Array.isArray(old.results)) {
-      return migrate({ ...freshSave(), rev: 1, route: 0, stories: { kestrel: { chapter: old.chapter, results: old.results } } });
-    }
-  } catch {
-    /* no storage — play without saving */
-  }
-  return freshSave();
-}
-let save = loadSave();
 rebuildUniverse();
-/**
- * Lines another case will ask for go into the notebook by themselves. This also catches up a
- * player who heard them before that was so: every such line in a chapter they have finished.
- */
-function keepNotes() {
-  let added = false;
-  for (const s of universe)
-    s.chapters.forEach((c) => {
-      if (!save.stories[s.id]?.results[c.n - 1]) return;
-      // Veterans pin their own.
-      if (save.profile.level === 'veteran') return;
-      c.script.forEach((l, i) => {
-        const key = `${s.id}:${c.n}:${i}`;
-        if (!l.keep || save.pins.some((p) => p.key.startsWith(`${s.id}:${c.n}:`) && p.text === l.text)) return;
-        save.pins.push({ key, src: `${s.title} · ch ${c.n}`, label: l.label ?? '', text: l.text });
-        added = true;
-      });
-    });
-  if (added) persist();
-}
 keepNotes();
-function persist() {
-  try {
-    localStorage.setItem(KEY, JSON.stringify(save));
-  } catch {
-    /* ignore */
-  }
-}
 // Another tab saved. Take all of it if this tab is idle; if a chapter is open here, keep
 // this tab's own state and take only what the other one added, so neither erases the other.
 window.addEventListener('storage', (e) => {
   if (e.key !== KEY || !e.newValue) return;
   const other = loadSave();
   if (phase() === 'title' || phase() === 'board') {
-    save = other;
+    replaceSave(other);
     rebuildUniverse();
     renderNotebook();
     if (phase() === 'board') showBoard();
@@ -270,15 +93,9 @@ window.addEventListener('storage', (e) => {
   for (const [id, p] of Object.entries(other.stories)) if (!(id in save.stories)) save.stories[id] = p;
   rebuildUniverse();
 });
-const progress = (id: string): Progress => (save.stories[id] ??= { chapter: 0, results: [] });
-const isDone = (s: Story) => progress(s.id).chapter >= s.chapters.length;
-const isUnlocked = (s: Story) => s.unlockAfter.every((id) => isDone(storyById(id)));
-const isSolved = (storyId: string, n: number) => !!progress(storyId).results[n - 1];
-const hasProgress = () => Object.values(save.stories).some((p) => p.results.length > 0);
 const theDrill = buildDrill();
-/** The watch keeps its own tally, so its scratch progress entry is left out of career totals. */
-const careerResults = () =>
-  Object.entries(save.stories).flatMap(([id, p]) => (id === 'watch' || id === 'drill' ? [] : p.results.filter(Boolean)));
+/** Generated callers: a menu of questions and a battery, not a script and a clock. */
+const isStranger = () => story.id === 'watch' || story.id === 'daily';
 
 // ------------------------------------------------------------------ session state
 /**
@@ -307,6 +124,17 @@ try {
 }
 // For looking at the map from a test or the console while developing.
 if (import.meta.env.DEV) (window as unknown as { __map: unknown }).__map = view.map;
+initCompose({
+  view,
+  enter: () => {
+    setRoute('/compose');
+    setPhase('compose');
+    $('#coach').hidden = true;
+    stopDrift?.();
+  },
+  showBoard: () => showBoard(),
+  openStory: (id) => openStory(id),
+});
 let story: Story = universe[0];
 let chapter: Chapter = story.chapters[0];
 let plots: Plot[] = [];
@@ -338,7 +166,7 @@ function idleGlobe(leftPad: number) {
 /**
  * The address says where you are, so a refresh comes back to the same screen, back and forward
  * work, and a case can be linked to: #/board, #/case/hornbill, #/watch, #/open-water,
- * #/compose, #/radio-check. The title screen has no hash. Shared signals keep their own
+ * #/compose, #/radio-check, #/daily. The title screen has no hash. Shared signals keep their own
  * #signal= and #reply= links.
  */
 const slugOf = (s: Story) =>
@@ -366,6 +194,7 @@ function navigate() {
     if (kind === 'case' && target && isUnlocked(target)) openStory(target.id);
     else if (kind === 'radio-check') startDrill();
     else if (kind === 'watch' && isDone(storyById('kestrel'))) startWatch();
+    else if (kind === 'daily' && !dailyDone()) startDaily();
     else if (kind === 'open-water') phase() === 'live' || startOpenWater();
     else if (kind === 'compose') showCompose();
     else if (kind) showBoard();
@@ -379,75 +208,6 @@ function navigate() {
 window.addEventListener('popstate', navigate);
 
 // ------------------------------------------------------------------ carrying a save in a link
-/**
- * A save from a link is somebody else's text until proved otherwise: take only the fields a save
- * has, each of the type and size it should be, and drop the rest.
- */
-function cleanSave(raw: unknown): Save | null {
-  const o = raw as Record<string, unknown> | null;
-  if (!o || typeof o !== 'object' || o.v !== 2 || !o.stories || typeof o.stories !== 'object') return null;
-  const str = (v: unknown, max: number) => (typeof v === 'string' ? v.slice(0, max) : '');
-  const int = (v: unknown, max = 100000) => (typeof v === 'number' && Number.isFinite(v) ? Math.max(0, Math.min(max, Math.floor(v))) : 0);
-  const unit = (v: unknown, d: number) => (typeof v === 'number' && v >= 0 && v <= 1 ? v : d);
-  const list = (v: unknown, max: number) => (Array.isArray(v) ? v.slice(0, max) : []);
-  const codes = (v: unknown) => list(v, 60).filter((x): x is string => typeof x === 'string' && x.length < 6000 && /^[\w-]+$/.test(x));
-  const f = freshSave();
-  const okPos = (v: unknown): v is LngLat => Array.isArray(v) && v.length === 2 && v.every((n) => typeof n === 'number' && Number.isFinite(n) && Math.abs(n) <= 180);
-  const stories: Save['stories'] = {};
-  for (const [id, p] of Object.entries(o.stories as Record<string, { chapter?: unknown; results?: unknown }>).slice(0, 80)) {
-    if (!/^[\w-]{1,48}$/.test(id) || !p || typeof p !== 'object') continue;
-    const results = list(p.results, 24).map((r) => {
-      const x = r as { km?: unknown; grade?: unknown } | null;
-      return x && typeof x.km === 'number' && Number.isFinite(x.km) && x.km >= 0 && ['fix', 'near', 'lost'].includes(x.grade as string)
-        ? ({ km: x.km, grade: x.grade, ...(LEVELS.includes((x as { level?: Level }).level as Level) ? { level: (x as { level?: Level }).level } : {}), ...(okPos((x as Result).at) ? { at: (x as Result).at, name: str((x as Result).name, 80) } : {}) } as Result)
-        : (undefined as unknown as Result);
-    });
-    stories[id] = { chapter: int(p.chapter, 24), results, ...(int((p as { turn?: unknown }).turn, 999) ? { turn: int((p as { turn?: unknown }).turn, 999) } : {}) };
-  }
-  const pr = (o.profile ?? {}) as Record<string, unknown>;
-  const w = (o.watch ?? {}) as Record<string, unknown>;
-  const lv = o.live as Record<string, unknown> | undefined;
-  const pos = (v: unknown): v is LngLat => Array.isArray(v) && v.length === 2 && v.every((n) => typeof n === 'number' && Number.isFinite(n));
-  return {
-    v: 2,
-    rev: typeof o.rev === 'number' ? o.rev : undefined,
-    route: int(o.route, 2),
-    stories,
-    notes: str(o.notes, 20000),
-    pins: list(o.pins, 300)
-      .map((p) => p as Record<string, unknown>)
-      .filter((p) => p && typeof p === 'object')
-      .map((p) => ({ key: str(p.key, 80), src: str(p.src, 80), label: str(p.label, 40), text: str(p.text, 600) })),
-    profile: {
-      callsign: str(pr.callsign, 24),
-      level: (['apprentice', 'operator', 'veteran'] as const).find((l) => l === pr.level) ?? 'operator',
-      home: str(pr.home, 24),
-      why: str(pr.why, 24),
-      sound: pr.sound !== false,
-      volVoice: unit(pr.volVoice, f.profile.volVoice),
-      volFx: unit(pr.volFx, f.profile.volFx),
-      toured: pr.toured === true,
-      voice: ['a', 'b', 'off'].find((x) => x === pr.voice),
-    },
-    watch: { level: Math.max(1, int(w.level)), attempt: int(w.attempt), streak: int(w.streak), best: int(w.best), fixes: int(w.fixes), total: int(w.total) },
-    live: lv
-      ? {
-          best: int(lv.best),
-          shifts: int(lv.shifts),
-          fleet: Object.fromEntries(Object.entries((lv.fleet ?? {}) as Record<string, unknown>).slice(0, 60).filter(([k, n]) => /^\d{1,3}$/.test(k) && typeof n === 'string').map(([k, n]) => [Number(k), str(n, 40)])),
-          friends: list(lv.friends, 120).filter((x): x is string => typeof x === 'string').map((x) => x.slice(0, 40)),
-          lost: list(lv.lost, 120)
-            .map((x) => x as { name?: unknown; at?: unknown })
-            .filter((x) => x && typeof x === 'object' && pos(x.at))
-            .map((x) => ({ name: str(x.name, 40), at: x.at as LngLat })),
-        }
-      : undefined,
-    signals: codes(o.signals),
-    mine: list(o.mine, 60).filter((x): x is string => typeof x === 'string' && /^[\w-]{1,48}$/.test(x)),
-    replies: codes(o.replies),
-  };
-}
-
 /** Open a #save= link: show what it carries, ask before replacing anything, then start from it. */
 async function openSaveLink() {
   const code = location.hash.slice('#save='.length);
@@ -458,7 +218,7 @@ async function openSaveLink() {
     return navigate();
   }
   const got = Object.values(incoming.stories).flatMap((p) => p.results.filter(Boolean));
-  const fixes = got.filter((r) => r.grade === 'fix').length + incoming.watch.fixes;
+  const fixes = got.filter((r) => r.grade === 'fix').length + incoming.watch.fixes + (incoming.daily?.fixes ?? 0);
   const what = `${fixes} good ${fixes === 1 ? 'fix' : 'fixes'}${incoming.profile.callsign ? `, callsign ${incoming.profile.callsign}` : ''}`;
   if (hasProgress() && !confirm(`This link carries a saved game (${what}).\n\nReplace the progress in this browser with it? What is here now will be lost.`)) return navigate();
   try {
@@ -474,7 +234,7 @@ async function openSaveLink() {
 $('#save-link-btn').addEventListener('click', async () => {
   // The night's unfinished questions and the tab bookkeeping are not worth carrying.
   const { ask: _ask, ...watch } = save.watch;
-  const code = await packSave({ ...save, watch, sits: undefined });
+  const code = await packSave({ ...save, watch, daily: save.daily && { ...save.daily, ask: undefined }, sits: undefined });
   copyText(`${location.origin}${location.pathname}#save=${code}`, $('#save-link-btn'), 'Copy my save link', 'Copied. Open it on the other device');
 });
 
@@ -508,7 +268,7 @@ $('#skip-btn').addEventListener('click', () => {
 });
 $('#erase-btn').addEventListener('click', () => {
   if (!confirm('Erase every case, pinned line and note? This cannot be undone.')) return;
-  save = freshSave();
+  replaceSave(freshSave());
   sound.setYourVoice('a');
   persist();
   rebuildUniverse();
@@ -557,6 +317,7 @@ function showBoard() {
   sound.setBed(false);
   $('#coach').hidden = true;
   $('#cases').innerHTML =
+    dailyCard() +
     `<button class="case drill-card" id="drill-btn">
       <span class="case-dates">Practice</span>
       <span class="case-title">Radio check</span>
@@ -576,6 +337,7 @@ function showBoard() {
       <span class="case-tag">The whole ocean, in real time. Ships sail into storms and go quiet. Swing the antenna to find them and send the planes.</span>
       <span class="case-foot"><span class="case-status">${save.live?.best ? `best shift: ${save.live.best} found` : 'new'}</span><span class="case-status">▶</span></span>
     </button>`;
+  $('#daily-btn').addEventListener('click', () => (dailyDone() ? copyText(dailyBrag(), $('#daily-btn .daily-do'), 'Copy my result', 'Result copied') : startDaily()));
   $('#live-btn').addEventListener('click', startOpenWater);
   $('#watch-btn').addEventListener('click', startWatch);
   $('#drill-btn').addEventListener('click', startDrill);
@@ -601,7 +363,7 @@ function showBoard() {
       <span class="case-foot"><span class="case-status">+ new</span></span>
     </button>`;
   // A draft you went off to play is still there when you come back.
-  $('#compose-btn').addEventListener('click', () => showCompose(testing));
+  $('#compose-btn').addEventListener('click', () => showCompose(isTesting()));
   idleGlobe(innerWidth * 0.5);
 }
 $('#signals').addEventListener('click', (e) => {
@@ -631,8 +393,8 @@ function renderProfile() {
   $<HTMLSelectElement>('#why').value = save.profile.why;
   $<HTMLSelectElement>('#your-voice').value = save.profile.voice ?? 'a';
   const results = careerResults();
-  const fixes = results.filter((r) => r.grade === 'fix').length + save.watch.fixes;
-  const sent = results.length + save.watch.total;
+  const fixes = results.filter((r) => r.grade === 'fix').length + save.watch.fixes + (save.daily?.fixes ?? 0);
+  const sent = results.length + save.watch.total + (save.daily?.total ?? 0);
   const idx = RANKS.findLastIndex(([n]) => fixes >= n);
   const next = RANKS[idx + 1];
   const sorted = results.map((r) => r.km).sort((a, b) => a - b);
@@ -747,8 +509,22 @@ function startWatch() {
   startChapter(0);
 }
 
+/** The day of the signal that is open: someone who starts before midnight is still on that day's. */
+let dailyDay = '';
+/** One signal a day, the same for everyone, and one position to send. */
+function startDaily() {
+  endReplay();
+  setRoute('/daily');
+  dailyDay = localDay();
+  story = dailyStory(dailyDay);
+  watchKey = `daily-${dailyDay}`;
+  save.stories.daily = { chapter: 0, results: [] };
+  startChapter(0);
+}
 function openStory(id: string) {
   endReplay();
+  // Someone who came in by the daily signal has still never been coached through a call.
+  if (id === 'kestrel' && !careerResults().length && !save.stories.drill?.results.length) coachNext = true;
   story = storyById(id);
   setRoute(`/case/${slugOf(story)}`);
   if (isDone(story)) showEnding(false);
@@ -832,7 +608,7 @@ function coach() {
 function endReplay() {
   replay.to('no');
   if (!replayOf) return;
-  replayOf = '';
+  setReplayOf('');
   rebuildUniverse();
 }
 let playLevel: Level = 'operator';
@@ -931,7 +707,7 @@ function listenForSilence() {
 /** Hints taken and time left in the chapter that is open, so that leaving and coming back refills neither. */
 const sitKey = () => `${story.id}:${chapter.n}:${playLevel}:${(save.stories[story.id]?.turn ?? 0) + (replayOf === story.id ? 1 : 0)}`;
 /** Not The Watch (it keeps its own battery) and not the radio check (it always starts clean). */
-const sits = () => story.id !== 'watch' && story.id !== 'drill';
+const sits = () => !isStranger() && story.id !== 'drill';
 const sit = () => (sits() ? save.sits?.[sitKey()] : undefined);
 function keepSit() {
   if (!sits()) return;
@@ -950,7 +726,7 @@ function startClock() {
   stopClock();
   const level = playLevel;
   clockTotal = 0;
-  if (!chapter.seconds || level === 'apprentice' || story.id === 'watch') return showReach();
+  if (!chapter.seconds || level === 'apprentice' || isStranger()) return showReach();
   // Someone being coached through their first call gets half as much time again: the fuel is drama, not a trap.
   clockTotal = Math.round(chapter.seconds * (level === 'veteran' ? 0.7 : 1) * (coaching ? 1.5 : 1));
   // Never more than this chapter's own time, whatever was saved under another allowance.
@@ -1138,7 +914,7 @@ function startChapter(i: number) {
   clearInterval(askTimer);
   $('#ask-pill').hidden = true;
   // The level this chapter is played at. Changing level later does not change a chapter already open.
-  playLevel = save.profile.level;
+  playLevel = story.id === 'daily' ? 'operator' : save.profile.level;
   document.body.dataset.level = playLevel;
   if (base.some((s) => s.id === story.id)) {
     rebuildUniverse();
@@ -1151,7 +927,7 @@ function startChapter(i: number) {
   plots = [];
   pin = null;
   $('#ending').hidden = true;
-  $('#chap-no').textContent = `${story.title} · chapter ${chapter.n} of ${story.chapters.length}`;
+  $('#chap-no').textContent = isStranger() ? story.title : `${story.title} · chapter ${chapter.n} of ${story.chapters.length}`;
   $('#chap-title').textContent = chapter.title;
   $('#chap-date').textContent = chapter.dateLabel;
   $('#chap-who').textContent = story.who ? `${story.who.name} · ${story.who.from}` : '';
@@ -1238,10 +1014,10 @@ const youLabel = (l: { who: string; label?: string }) =>
 
 /** Identifies tonight's watch signal in pin keys; fixed when the night starts. */
 let watchKey = 'watch';
-const pinKey = (i: number) => `${story.id === 'watch' ? watchKey : story.id}:${chapter.n}:${i}`;
+const pinKey = (i: number) => `${isStranger() ? watchKey : story.id}:${chapter.n}:${i}`;
 /** The pin for a line of this chapter, wherever in the script it sits: each level words a chapter differently. */
 const pinOf = (text: string) => {
-  const from = `${story.id === 'watch' ? watchKey : story.id}:${chapter.n}:`;
+  const from = `${isStranger() ? watchKey : story.id}:${chapter.n}:`;
   return save.pins.find((p) => p.key.startsWith(from) && p.text === text);
 };
 
@@ -1341,7 +1117,7 @@ function putLine(idx: number) {
   const l = chapter.script[idx];
   // The text must match too: a pin made before the script changed belongs to another line.
   // A line another case will need is noted down for the player as it is heard.
-  if (l.keep && playLevel !== 'veteran' && story.id !== 'watch' && !pinOf(l.text)) {
+  if (l.keep && playLevel !== 'veteran' && !isStranger() && !pinOf(l.text)) {
     save.pins.push({ key: pinKey(idx), src: `${story.title} · ch ${chapter.n}`, label: l.label ?? '', text: l.text });
     persist();
     renderNotebook();
@@ -1376,13 +1152,14 @@ function openAsks() {
   const mine = chapter;
   const a = chapter.asks!;
   const foot = $('#log-foot');
-  const total = Math.round(a.seconds * LENIENCY[save.profile.level]);
+  const total = Math.round(a.seconds * LENIENCY[playLevel]);
   // Coming back to the same night picks up where it was left: the battery does not refill.
-  const kept = save.watch.ask?.key === watchKey ? save.watch.ask : undefined;
+  const tally: { ask?: Asked } = story.id === 'daily' ? (save.daily ??= { day: '', km: 0, grade: 'lost', questions: 0, streak: 0, best: 0, fixes: 0, total: 0 }) : save.watch;
+  const kept = tally.ask?.key === watchKey ? tally.ask : undefined;
   const gone = kept && askAway?.key === watchKey ? Math.floor((Date.now() - askAway.at) / 1000) : 0;
   askAway = null;
   const state = { key: watchKey, asked: [] as number[], secs: Math.max(0, Math.min(total, kept?.secs ?? total) - gone) };
-  save.watch.ask = state;
+  tally.ask = state;
   const say = (l: Line) => putLine(chapter.script.push(l) - 1);
   const answer = (i: number) => {
     const o = a.options[i];
@@ -1680,8 +1457,7 @@ function renderFix() {
 }
 view.onPin = (p) => {
   if (phase() === 'compose') {
-    draftCh().p = [+p[0].toFixed(3), +p[1].toFixed(3)];
-    renderCompose();
+    placeCaller(p);
     return;
   }
   pin = p;
@@ -1714,7 +1490,7 @@ sendBtn.addEventListener('click', () => {
   clearSit();
   if (replaying) {
     p.turn = (p.turn ?? 0) + 1;
-    replayOf = '';
+    setReplayOf('');
     replay.to('spent');
     // The case has moved on: what was left unfinished on its old route can never be come back to.
     for (const k of Object.keys(save.sits ?? {})) if (k.startsWith(`${story.id}:`)) delete save.sits![k];
@@ -1810,6 +1586,12 @@ sendBtn.addEventListener('click', () => {
     // Everyone gets the same signal on the same night, so a result means something to a friend.
     brag = `The Night Shift · ${night}\n${GRADE_LABEL[grade]} · ${fmtKm(km)} off${chapter.asks ? ` · ${askedCount} ${askedCount === 1 ? 'question' : 'questions'}` : ''}${w.streak > 1 ? ` · streak ${w.streak}` : ''}\n${location.origin}${location.pathname}`;
   }
+  if (story.id === 'daily') {
+    recordDaily(dailyDay, km, grade, askedCount);
+    label = 'Back to the board';
+    go = showBoard;
+    brag = dailyBrag();
+  }
   $('#log-foot').innerHTML =
     `<button class="btn primary wide" id="next-btn">${label}</button>` +
     (brag ? '<button class="btn ghost wide" id="brag-btn">Copy my result</button>' : '');
@@ -1876,7 +1658,7 @@ $('#end-log').addEventListener('click', (e) => {
   if (i === undefined) return;
   replay.to('playing');
   // Played again, the case takes its next route: the same story with new places and new numbers.
-  replayOf = story.id;
+  setReplayOf(story.id);
   startChapter(Number(i));
 });
 // Share a finished case: the phone's own share sheet where there is one, otherwise the text is copied.
@@ -1915,54 +1697,6 @@ $('#forget-btn').addEventListener('click', () => {
   showBoard();
 });
 
-const copyLink = (hash: string, btn: HTMLElement, label: string) =>
-  copyText(`${location.origin}${location.pathname}${hash}`, btn, label, 'Link copied');
-async function copyText(text: string, btn: HTMLElement, label: string, done: string) {
-  try {
-    await navigator.clipboard.writeText(text);
-    btn.textContent = done;
-  } catch {
-    prompt('Copy this:', text);
-  }
-  setTimeout(() => (btn.textContent = label), 1800);
-}
-
-// ------------------------------------------------------------------ notebook
-const notebook = $('#notebook');
-const nbToggle = $('#nb-toggle');
-const nbNotes = $<HTMLTextAreaElement>('#nb-notes');
-
-function renderNotebook() {
-  if (document.activeElement !== nbNotes) nbNotes.value = save.notes;
-  $('#nb-pin-count').textContent = save.pins.length ? `(${save.pins.length})` : '';
-  $('#nb-pins').innerHTML = save.pins.length
-    ? save.pins
-        .map(
-          (p, i) => `<li><span class="nb-src">${esc(p.src)}${p.label ? ` · ${esc(p.label)}` : ''}</span>${esc(p.text)}
-            <button data-unpin="${i}" data-key="${esc(p.key)}" aria-label="Unpin">×</button></li>`,
-        )
-        .join('')
-    : '<li class="nb-empty">Nothing pinned. Use the “pin” button on any radio message.</li>';
-  // As it was when you fixed it: a case played again, or at another level, has moved since.
-  const fixes = universe.flatMap((s) =>
-    s.chapters.filter((c) => isSolved(s.id, c.n)).map((c) => ({ s, c, r: progress(s.id).results[c.n - 1] })),
-  );
-  $('#nb-fixes').innerHTML = fixes.length
-    ? fixes
-        .map(
-          ({ s, c, r }) =>
-            `<li><span class="nb-src">${esc(s.title)} · ch ${c.n} · ${esc(c.dateLabel)}</span><b>${esc(r?.name || c.fixName)}</b><code>${fmtPos(r?.at ?? c.truth)}</code></li>`,
-        )
-        .join('')
-    : '<li class="nb-empty">True positions appear here after each transmission.</li>';
-}
-function toggleNotebook(open = notebook.hidden) {
-  if (open) toggleGuide(false);
-  notebook.hidden = !open;
-  nbToggle.setAttribute('aria-expanded', String(open));
-  if (open) renderNotebook();
-}
-nbToggle.addEventListener('click', () => toggleNotebook());
 // Credits open from the title screen and from the Guide.
 document.addEventListener('click', (e) => {
   if ((e.target as HTMLElement).closest('[data-credits]')) $<HTMLDialogElement>('#credits').showModal();
@@ -1975,7 +1709,7 @@ initGuide({
   setPanel,
   closeOthers: () => {
     if (!notebook.hidden) toggleNotebook(false);
-    if (!sndPanel.hidden) toggleSoundPanel(false);
+    closeSoundPanel();
   },
   useRing: (km) => {
     if (phase() !== 'play') return;
@@ -1990,23 +1724,9 @@ $('#r-calc').addEventListener('click', () => {
   $('#cv-speed').scrollIntoView({ block: 'center' });
   $('#cv-speed').focus();
 });
-$('#nb-close').addEventListener('click', () => toggleNotebook(false));
-nbNotes.addEventListener('input', () => {
-  save.notes = nbNotes.value;
-  persist();
-});
-$('#nb-pins').addEventListener('click', (e) => {
-  const x = (e.target as HTMLElement).closest<HTMLElement>('[data-unpin]');
-  const at = x?.dataset.unpin;
-  if (at === undefined) return;
-  // Another tab may have changed the list since this one was drawn.
-  if (save.pins[Number(at)]?.key !== x!.dataset.key) return renderNotebook();
-  const [gone] = save.pins.splice(Number(at), 1);
-  persist();
-  renderNotebook();
-  if (!gone) return;
+whenUnpinned((gone) => {
   // Keep the pin button in the open transcript in step: find the line by what it says.
-  const here = `${story.id === 'watch' ? watchKey : story.id}:${chapter.n}:`;
+  const here = `${isStranger() ? watchKey : story.id}:${chapter.n}:`;
   const idx = gone.key.startsWith(here) ? chapter.script.findIndex((l) => l.text === gone.text) : -1;
   const btn = idx < 0 ? null : document.querySelector<HTMLElement>(`#script [data-pin="${idx}"]`);
   if (btn) {
@@ -2037,307 +1757,10 @@ window.addEventListener('keydown', (e) => {
   }
 });
 
-// ------------------------------------------------------------------ compose & share
-const today = () => new Date().toISOString().slice(0, 10);
-const blankChapter = (d = today()): SignalChapter => ({ t: '', i: '', w: '', p: [NaN, NaN], d, c: [] });
-let draft: Signal = { t: '', f: '', by: '', ch: [blankChapter()] };
-/** Which chapter of the draft the form is showing. */
-let draftIdx = 0;
-/** Code of this draft as last shared or tested, so an edited re-share replaces it. */
-let draftCode: string | null = null;
-/** You are trying out your own unshared draft: the composer keeps it for your return. */
-let testing = false;
-const draftCh = () => draft.ch[draftIdx];
-const cKind = $<HTMLSelectElement>('#c-kind');
-const cStation = $<HTMLSelectElement>('#c-station');
-const cTime = $<HTMLInputElement>('#c-time');
-const field = (id: string) => $<HTMLInputElement>(`#${id}`);
-cStation.innerHTML = STATIONS.map((s) => `<option value="${s.id}">${esc(s.name)}</option>`).join('');
-
-function showCompose(keep = false) {
-  setRoute('/compose');
-  setPhase('compose');
-  $('#coach').hidden = true;
-  stopDrift?.();
-  view.clear();
-  view.pinEnabled = true;
-  if (!keep) {
-    draft = { t: '', f: '', by: save.profile.callsign, ch: [blankChapter()] };
-    draftIdx = 0;
-    draftCode = null;
-    shared = false;
-  }
-  field('c-title').value = keep ? draft.t : '';
-  field('c-from').value = keep ? draft.f : '';
-  field('c-voice').value = (keep && draft.v) || 'a';
-  view.ready.then(() =>
-    view.map.easeTo({
-      zoom: innerWidth < 900 ? 0.9 : 1.6,
-      duration: 1200,
-      padding: innerWidth < 900 ? { top: 0, bottom: innerHeight * 0.56, left: 0, right: 0 } : { top: 0, bottom: 0, left: 420, right: 0 },
-    }),
-  );
-  fillChapterForm();
-  renderCompose();
-}
-const draftReady = () => draft.ch.every(chapterSolvable);
-
-/** Put the current chapter's saved values into the form (when switching chapters). */
-function fillChapterForm() {
-  const ch = draftCh();
-  field('c-ctitle').value = ch.t;
-  field('c-intro').value = ch.i;
-  field('c-win').value = ch.w;
-  field('c-date').value = ch.d;
-  cKind.value = 'b';
-  syncClueInputs();
-}
-/** Read the form back into the draft. */
-function readDraft() {
-  const ch = draftCh();
-  draft.t = field('c-title').value.trim() || 'Untitled signal';
-  draft.f = field('c-from').value.trim();
-  draft.v = field('c-voice').value === 'b' ? 'b' : 'a';
-  draft.by = save.profile.callsign;
-  ch.t = field('c-ctitle').value.trim();
-  ch.i = field('c-intro').value.trim();
-  ch.w = field('c-win').value.trim();
-  ch.d = /^\d{4}-\d\d-\d\d$/.test(field('c-date').value) ? field('c-date').value : today();
-}
-function syncClueInputs() {
-  // "Course from last position" only makes sense after the first chapter.
-  cKind.querySelector<HTMLOptionElement>('option[value="d"]')!.hidden = draftIdx === 0;
-  if (draftIdx === 0 && cKind.value === 'd') cKind.value = 'b';
-  cStation.hidden = !(cKind.value === 'b' || cKind.value === 'r');
-  cTime.hidden = cKind.value !== 'x';
-}
-function renderCompose() {
-  readDraft();
-  const ch = draftCh();
-  const prev = draft.ch[draftIdx - 1];
-  const hasTruth = Number.isFinite(ch.p[0]);
-  $('#c-tabs').innerHTML =
-    draft.ch
-      .map(
-        (c, i) =>
-          `<button class="tab ${i === draftIdx ? 'on' : ''} ${chapterSolvable(c, i) ? 'ok' : ''}" data-tab="${i}" aria-pressed="${i === draftIdx}">${i + 1}</button>`,
-      )
-      .join('') +
-    (draft.ch.length < MAX_SIGNAL_CHAPTERS ? '<button class="tab add" data-tab="add" title="Add a chapter">+</button>' : '') +
-    (draft.ch.length > 1 ? '<button class="tab del" data-tab="del">remove this chapter</button>' : '');
-  $('#c-ch-label').textContent = draft.ch.length > 1 ? `Chapter ${draftIdx + 1} of ${draft.ch.length}` : 'One chapter. Add more with +';
-
-  const used = ch.c.flatMap((c) => (c.k === 'b' || c.k === 'r' ? [c.s] : []));
-  view.showPlaces([
-    ...STATIONS.filter((s) => used.includes(s.id)),
-    ...(prev && Number.isFinite(prev.p[0]) ? [{ id: 'prev', name: `Chapter ${draftIdx} position`, kind: 'place' as const, at: prev.p }] : []),
-  ]);
-  view.setPin(hasTruth ? ch.p : null);
-  $('#c-truth').textContent = hasTruth ? `They are at ${fmtPos(ch.p)}. ${COARSE ? 'Tap' : 'Click'} or drag to move.` : `${COARSE ? 'Tap' : 'Click'} the globe to choose where they really are`;
-  $('#c-truth').classList.toggle('has', hasTruth);
-  const lines = hasTruth ? clueLines(draft, draftIdx) : [];
-  $('#c-preview').innerHTML = ch.c.length
-    ? ch.c
-        .map((_, i) => {
-          const l = lines[i];
-          return `<p class="line line-${l?.who ?? 'you'}"><span class="who">${esc(l?.label ?? 'CLUE')}<button class="pin-btn on" data-rm-clue="${i}">remove</button></span>${esc(l?.text ?? 'Pick a position to see this clue.')}</p>`;
-        })
-        .join('')
-    : `<p class="c-hint">${draftIdx ? 'Add a heading from the last position, or any two other clues.' : 'Add at least two clues. Two lines that cross make a position; one line never does.'}</p>`;
-  $<HTMLButtonElement>('#c-share').disabled = $<HTMLButtonElement>('#c-test').disabled = !draftReady();
-}
-$('#c-tabs').addEventListener('click', (e) => {
-  const t = (e.target as HTMLElement).closest<HTMLElement>('[data-tab]')?.dataset.tab;
-  if (t === undefined) return;
-  readDraft();
-  if (t === 'add') {
-    draft.ch.push(blankChapter(draftCh().d));
-    draftIdx = draft.ch.length - 1;
-  } else if (t === 'del') {
-    draft.ch.splice(draftIdx, 1);
-    draftIdx = Math.min(draftIdx, draft.ch.length - 1);
-    // The new first chapter has no "last position" to reckon from.
-    draft.ch[0].c = draft.ch[0].c.filter((c) => c.k !== 'd');
-  } else draftIdx = Number(t);
-  fillChapterForm();
-  renderCompose();
-});
-cKind.addEventListener('change', syncClueInputs);
-$('#c-add-btn').addEventListener('click', () => {
-  const ch = draftCh();
-  if (ch.c.length >= 8) return;
-  const k = cKind.value;
-  let clue: Clue;
-  if (k === 'b' || k === 'r') clue = { k, s: cStation.value };
-  else if (k === 'd') clue = { k: 'd' };
-  else if (k === 'x') {
-    const [h, m] = (cTime.value || '12:00').split(':').map(Number);
-    clue = { k: 'x', m: h * 60 + m };
-  } else clue = { k: 's', w: k as 'rise' | 'set' };
-  ch.c.push(clue);
-  renderCompose();
-});
-$('#c-preview').addEventListener('click', (e) => {
-  const i = (e.target as HTMLElement).closest<HTMLElement>('[data-rm-clue]')?.dataset.rmClue;
-  if (i === undefined) return;
-  draftCh().c.splice(Number(i), 1);
-  renderCompose();
-});
-$('#compose').addEventListener('input', renderCompose);
-$('#c-back').addEventListener('click', () => {
-  readDraft();
-  const started = draft.ch.some((ch) => ch.c.length || ch.i || ch.t) || field('c-title').value.trim() || draft.f;
-  if (started && !shared && !confirm('Leave without copying the share link? This draft will be lost.')) return;
-  testing = false;
-  showBoard();
-});
-/** The draft as it stands has had its link copied. */
-let shared = false;
-
-/** Add a signal to this player's board; returns its case id. */
-function keepSignal(code: string, mine = false): string | null {
-  if (!decodeSignal(code)) return null;
-  const id = signalId(code);
-  if (mine) {
-    if (draftCode && draftCode !== code) {
-      // Someone may still answer the link you sent before the edit.
-      const old = signalId(draftCode);
-      const was = (save.was ??= {});
-      for (const k of Object.keys(was)) if (was[k] === old) was[k] = id;
-      was[old] = id;
-      forgetSignal(draftCode);
-    }
-    draftCode = code;
-  }
-  if (!save.signals.includes(code)) save.signals.push(code);
-  if (mine && !save.mine.includes(id)) save.mine.push(id);
-  persist();
-  rebuildUniverse();
-  return id;
-}
-/** Take a signal off this player's board, with its progress. */
-function forgetSignal(code: string) {
-  const id = signalId(code);
-  save.signals = save.signals.filter((c) => c !== code);
-  save.mine = save.mine.filter((m) => m !== id);
-  delete save.stories[id];
-  persist();
-  rebuildUniverse();
-}
-
-$('#c-share').addEventListener('click', () => {
-  readDraft();
-  const code = encodeSignal(draft);
-  keepSignal(code, true);
-  shared = true;
-  testing = false;
-  copyLink(`#signal=${code}`, $('#c-share'), 'Copy share link');
-});
-$('#c-test').addEventListener('click', () => {
-  readDraft();
-  const id = keepSignal(encodeSignal(draft), true);
-  if (!id) return;
-  testing = !shared;
-  save.stories[id] = { chapter: 0, results: [] }; // testing your own signal always starts clean
-  persist();
-  openStory(id);
-});
-
-/** Handle a #signal=… (a case for you) or #reply=… (someone's result on yours) link. */
-function openSharedLink(): boolean {
-  const m = location.hash.match(/^#(signal|reply)=([\w-]+)$/);
-  if (!m) return false;
-  history.replaceState(null, '', location.pathname + location.search);
-  // A link pasted mid-shift: leave Open water properly first, so its clock, sound and map handlers stop.
-  if (phase() === 'live') $('#lv-back').click();
-  if (m[1] === 'signal') {
-    const id = keepSignal(m[2]);
-    if (!id) {
-      alert('That link is damaged or incomplete, so there is no signal to open.');
-      return false;
-    }
-    openStory(id);
-    return true;
-  }
-  if (!decodeReply(m[2])) return false;
-  if (!save.replies.includes(m[2])) save.replies.push(m[2]);
-  persist();
-  showBoard();
-  $('#signals').scrollIntoView({ block: 'center' });
-  return true;
-}
-
 // Development only: lets automated playthroughs find the true position on screen.
 if (import.meta.env.DEV) {
   Object.assign(window, { __nightShift: { view, chapter: () => chapter, story: () => story } });
 }
-
-// ------------------------------------------------------------------ sound
-const sndBtn = $('#snd-toggle');
-const sndPanel = $('#snd-panel');
-const sndMute = $<HTMLInputElement>('#snd-mute');
-const sndFaders: [sound.Channel, 'volVoice' | 'volFx', HTMLInputElement][] = [
-  ['voice', 'volVoice', $<HTMLInputElement>('#snd-voice')],
-  ['fx', 'volFx', $<HTMLInputElement>('#snd-fx')],
-];
-/** Saved levels come from localStorage, so never trust them to be numbers in range. */
-function level(v: unknown): number {
-  return typeof v === 'number' && isFinite(v) ? Math.min(1, Math.max(0, v)) : 0.8;
-}
-function renderSound() {
-  const on = save.profile.sound;
-  sndBtn.textContent = on ? 'Sound' : 'Sound off';
-  sndMute.checked = !on;
-  sound.setEnabled(on);
-  for (const [ch, key, input] of sndFaders) {
-    const v = level(save.profile[key]);
-    input.value = String(Math.round(v * 100));
-    input.disabled = !on;
-    sound.setVolume(ch, v);
-  }
-}
-function toggleSoundPanel(open = sndPanel.hidden) {
-  sndPanel.hidden = !open;
-  sndBtn.setAttribute('aria-expanded', String(open));
-  if (open) sndMute.focus();
-}
-sndBtn.addEventListener('click', () => {
-  sound.unlock();
-  toggleSoundPanel();
-});
-sndMute.addEventListener('change', () => {
-  save.profile.sound = !sndMute.checked;
-  persist();
-  renderSound();
-  sound.unlock();
-});
-for (const [ch, key, input] of sndFaders) {
-  input.addEventListener('input', () => {
-    save.profile[key] = level(Number(input.value) / 100);
-    sound.setVolume(ch, save.profile[key]);
-    persist();
-  });
-  // A sample of what the fader controls, once the thumb is let go.
-  input.addEventListener('change', () => {
-    // A real recording, so the level heard is the level the story will have. Not over someone talking.
-    if (ch === 'voice' && !sound.talking()) sound.line('station', 'RADIO CHECK', 'We hear them. Bearing 219 from us.');
-    else sound.plot();
-  });
-}
-// Click away or press Escape to close.
-document.addEventListener('pointerdown', (e) => {
-  const t = e.target as Node;
-  if (!sndPanel.hidden && !sndPanel.contains(t) && !sndBtn.contains(t)) toggleSoundPanel(false);
-});
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && !sndPanel.hidden) {
-    toggleSoundPanel(false);
-    sndBtn.focus();
-  }
-});
-renderSound();
-// Browsers only start audio from a click or tap; the first one anywhere will do.
-document.addEventListener('pointerdown', () => sound.unlock(), { once: true });
 
 renderNotebook();
 // A link straight into a screen waits for the map to be ready; until then the title shows.
