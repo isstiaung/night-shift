@@ -41,8 +41,8 @@ const check = (name, ok, detail = '') => {
 };
 async function open(stories, hash = '', vp = { width: 1440, height: 900 }, profile = {}) {
   const page = await (await browser.newContext({ viewport: vp })).newPage(); page.errs = [];
-  page.on('pageerror', (e) => page.errs.push(String(e)));
-  page.on('console', (m) => m.type() === 'error' && !/Failed to load resource/.test(m.text()) && page.errs.push(m.text().slice(0, 200)));
+  page.on('pageerror', (e) => page.errs.push((e.stack || String(e)).slice(0, 400)));
+  page.on('console', (m) => m.type() === 'error' && !/Failed to load resource/.test(m.text()) && page.errs.push(`console: ${m.text().slice(0, 300)} at ${m.location().url}:${m.location().lineNumber}`));
   page.warns = []; page.on('console', (m) => m.type() === 'warning' && /^\[state\]/.test(m.text()) && page.warns.push(m.text()));
   page.on('dialog', (d) => d.accept());
   if (stories) await page.addInitScript((s) => { if (!sessionStorage.getItem('seeded')) { localStorage.setItem('night-shift:v2', s); sessionStorage.setItem('seeded', '1'); } }, JSON.stringify(save(stories, profile)));
