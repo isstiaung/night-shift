@@ -207,7 +207,7 @@ At the top of the board:
 Each night is one generated signal, somewhere at sea, from someone whose battery is
 dying. You are not handed the clues: you choose which to ask for (a bearing from a
 station, a sunrise time, a sun sight) and there is only time for two or three
-questions before the battery runs out. Pick lines that will cross. Every night is
+questions before the battery runs out. It starts to drain with your first question. Pick lines that will cross. Every night is
 checked when it is generated: its intended clues meet in one place, close enough to
 count as a fix at any level. Leaving and
 coming back does not refill the battery, and it keeps draining while you are on the board. Clue types cycle through five tiers, two

@@ -97,7 +97,7 @@ comparison with results copied earlier, so do it rarely and release it in one go
 A Watch chapter carries `asks`: the clues are a menu, not part of the script. The
 generator first builds a set that pins the position down (as before), adds the next
 stations out and any spare sun event as alternatives, and shuffles. `openAsks()` in
-`main.ts` shows the menu with a battery bar; each question appends the player's line and
+`main.ts` shows the menu with a battery bar, which holds until the first question; each question appends the player's line and
 the answer to the chapter's script, so pins and voices work as for any other line. What
 was asked and the seconds left are saved in `save.watch.ask`, keyed by night and attempt.
 

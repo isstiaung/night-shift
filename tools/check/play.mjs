@@ -257,6 +257,15 @@ part(async () => { const p = await open(null);
   check('the result is what happened, with the distance as small print', /^She made Ireland \| Good fix/.test(v) && /thank you/i.test(await p.locator('#script').innerText()) && !p.errs.length, v + (p.errs[0] ?? '')); await p.close(); });
 
 // 14. the daily signal: one a day, the same for everyone, open to all, and a result to share
+// The caller's battery holds until the first question, and a call that once ran out with nothing asked can still be played.
+part(async () => { const p = await open({ drill: { chapter: 1, results: [R(10, 'fix')] } }, '#/daily'); const bar = () => p.evaluate(() => parseFloat(document.querySelector('#asks-bar')?.style.width ?? '-1'));
+  await showAll(p); await p.waitForSelector('.ask'); await p.waitForTimeout(4000); const idle = await bar(); check('the battery holds until the first question', idle === 100, `${idle}%`);
+  const day = await p.evaluate(() => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; });
+  await p.addInitScript((key) => { const sv = JSON.parse(localStorage.getItem('night-shift:v2')); if (sv.daily?.ask?.asked.length) return; sv.daily = { day: '', km: 0, grade: 'lost', questions: 0, streak: 0, best: 0, fixes: 0, total: 0, ask: { key, asked: [], secs: 0 } }; localStorage.setItem('night-shift:v2', JSON.stringify(sv)); }, `daily-${day}`);
+  await p.reload(); await p.waitForFunction(() => document.body.dataset.phase === 'play', null, { timeout: 60000 }); await showAll(p); await p.waitForTimeout(500);
+  check('a call that ran out with nothing asked can be played after all', (await p.locator('.ask').count()) >= 3 && (await bar()) === 100, `${await p.locator('.ask').count()} questions, ${await bar()}%`);
+  await p.click('.ask >> nth=0'); let now = 100; for (let i = 0; i < 20 && now === 100; i++) { await p.waitForTimeout(600); now = await bar(); }
+  check('and drains once one is asked', now < 100 && now > 0 && !p.errs.length, `${now}% ${p.errs[0] ?? ''}`); await p.close(); });
 part(async () => { const p = await open(null, '#/daily'); const nums = async () => { await p.waitForTimeout(300); return (await p.locator('#chap-title').textContent()); };
   await p.waitForSelector('#tour-next', { state: 'visible' });
   for (let i = 0; i < 12 && (await p.isVisible('#tour-next').catch(() => false)); i++) { await p.click('#tour-next'); await p.waitForTimeout(250); }

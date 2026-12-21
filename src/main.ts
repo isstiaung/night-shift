@@ -1161,6 +1161,7 @@ let askedCount = 0;
 /**
  * The caller's battery is running down. The player picks which clues to ask for, a few
  * at most, and when the battery or the questions run out that is all there is to plot.
+ * It holds until the first question: nobody should lose the caller before they have found the menu.
  */
 function openAsks() {
   clearInterval(askTimer);
@@ -1170,7 +1171,8 @@ function openAsks() {
   const total = Math.round(a.seconds * LENIENCY[playLevel]);
   // Coming back to the same night picks up where it was left: the battery does not refill.
   const tally: { ask?: Asked } = story.id === 'daily' ? (save.daily ??= { day: '', km: 0, grade: 'lost', questions: 0, streak: 0, best: 0, fixes: 0, total: 0 }) : save.watch;
-  const kept = tally.ask?.key === watchKey ? tally.ask : undefined;
+  // A call that ran out with nothing asked (it once could) starts again, rather than leaving nothing to plot.
+  const kept = tally.ask?.key === watchKey && tally.ask.asked.length ? tally.ask : undefined;
   const gone = kept && askAway?.key === watchKey ? Math.floor((Date.now() - askAway.at) / 1000) : 0;
   askAway = null;
   const state = { key: watchKey, asked: [] as number[], secs: Math.max(0, Math.min(total, kept?.secs ?? total) - gone) };
@@ -1215,7 +1217,7 @@ function openAsks() {
     const bar = $('#asks-bar');
     bar.style.width = `${(100 * state.secs) / total}%`;
     bar.classList.toggle('low', state.secs / total < 0.25);
-    $('#asks-left').textContent = `${left()} ${left() === 1 ? 'question' : 'questions'} left`;
+    $('#asks-left').textContent = state.asked.length ? `${left()} ${left() === 1 ? 'question' : 'questions'} left` : `pick ${left()} to ask`;
     // The same reading for phones, where plotting means leaving the logbook.
     pill.hidden = false;
     const pbar = $('#ask-pill-bar');
@@ -1242,11 +1244,11 @@ function openAsks() {
     if (chapter !== mine || phase() !== 'play') {
       pill.hidden = true;
       // Off to the board to think: the battery does not wait. (Transmitting ends the night, so nothing to drain.)
-      if (phase() !== 'result' && state.secs > 0) askAway = { key: state.key, at: Date.now() };
+      if (phase() !== 'result' && state.secs > 0 && state.asked.length) askAway = { key: state.key, at: Date.now() };
       return clearInterval(askTimer);
     }
     // Nobody is listening while the tab is hidden, so the battery waits, as it does on the board.
-    if (document.hidden) return;
+    if (document.hidden || !state.asked.length) return;
     state.secs--;
     if (state.secs % 5 === 0) persist();
     if (state.secs > 0) show();
