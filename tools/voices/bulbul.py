@@ -9,6 +9,7 @@ Reads  tools/voices/lines.json   (from: npx tsx tools/voices/lines.ts)
 Writes tools/voices/out/<key>.mp3 (then run node tools/voices/upload.mjs), tools/voices/manifest.json, src/voices.gen.ts
 """
 import base64, difflib, json, re, subprocess, sys, tempfile, time, urllib.request, urllib.error
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from faster_whisper import WhisperModel
 
@@ -64,10 +65,26 @@ MEERA_ALARM = ("Any station", "It is black to the south", "There is a boat down 
                "The lightning is getting closer", "Three stations and none", "Night shift! Are you still there", "Land? There is only black water",
                "The storm is closing in", "West. Out over", "West it is", "Into that?", "I see you! I see you", "Over here! Over here")
 CHATTER = set(re.findall(r"\['(?:caller|operator)-[ab]', '((?:[^'\\]|\\.)*)'\]", (ROOT / "src" / "voiceparts.ts").read_text()))
+# The strangers of The Watch and the daily signal (src/callers.ts) say how they feel; lines.json carries it as `mood`.
+# Only Simran (caller-a) has a frightened style. The others are cast for character: an unhurried older woman, a dry
+# older man, a bright younger woman and a cheerful young man.
+STRANGERS = {
+    "~caller-c": "chandrika_en_stories",
+    "~caller-d": "rustom_en_suspense",
+    "~caller-e": "shalini_en_companion",
+    "~caller-f": "sunny_en_social",
+}
 SHORT = lambda t: len(t) < 40 and not t.endswith(("!", "?"))  # the set phrases, digits and station names a clue is joined from
 
 
-def role(label: str, text: str):
+def role(label: str, text: str, mood: str | None = None):
+    if label in STRANGERS:
+        if not mood: return dict(speaker=STRANGERS[label], pace=0.95, pitch=0.0, temperature=0.4)  # the pieces of a clue
+        return dict(speaker=STRANGERS[label], **(JOY | dict(pace=1.05, pitch=0.1) if mood == "joy" else CALM))
+    if mood and label == "~caller-a":
+        return dict(speaker="simran_hi_social_excited", **JOY) if mood == "joy" else dict(speaker="simran_hi_news_breaking", **ALARM)
+    if mood and label == "~caller-b":
+        return dict(speaker="varun_en_ads", pace=1.05, pitch=0.1, temperature=0.9) if mood == "joy" else dict(speaker="varun_en_suspense", **CALM)
     if label == "CORAL STAR" and text.startswith(LATHA_GRIM): return dict(speaker=LATHA, pace=0.9, pitch=-0.08, temperature=0.45)
     if label == "HORNBILL":
         if text.startswith(MEERA_ALARM): return dict(speaker="shreya_hi_news", **ALARM)
@@ -242,19 +259,24 @@ if __name__ == "__main__":
     ears = WhisperModel("small.en", device="cpu", compute_type="int8")
     tmp = Path(tempfile.mkdtemp())
     todo = []
+    limit = next((int(a[8:]) for a in sys.argv if a.startswith("--limit=")), 0)  # stop after this many: to hear a voice first
     for l in lines:
-        r = role(l["label"], l["text"])
+        r = role(l["label"], l["text"], l.get("mood"))
         if not r or (want and l["label"] not in want): continue
         old = manifest["lines"].get(l["key"], {})
         if (OUT / f"{l['key']}.mp3").exists() and old.get("voice") == r["speaker"] and old.get("model") == MODEL and not (weak and old.get("score", 1) < GOOD) and not force: continue
         todo.append((l, r))
+    if limit: todo = todo[:limit]
     print(f"{len(todo)} lines to record, {sum(len(l['text']) for l, _ in todo)} characters", flush=True)
+    # First takes are fetched a few at a time, ahead of the checking; only retakes are waited for one by one.
+    pool = ThreadPoolExecutor(4)
+    first = [pool.submit(synth, l["text"], r["speaker"], r["pace"], r["pitch"], r["temperature"]) for l, r in todo]
     for i, (l, r) in enumerate(todo, 1):
         piece = l["label"].startswith("~")
         best = None
-        for temperature in (r["temperature"], 0.3, 0.6, 0.8, 0.2):  # a different temperature is the only way to get a different take
+        for n, temperature in enumerate((r["temperature"], 0.3, 0.6, 0.8, 0.2)):  # a different temperature is the only way to get a different take
             wav = tmp / "t.wav"
-            wav.write_bytes(synth(l["text"], r["speaker"], r["pace"], r["pitch"], temperature))
+            wav.write_bytes(synth(l["text"], r["speaker"], r["pace"], r["pitch"], temperature) if n else first[i - 1].result())
             segs, _ = ears.transcribe(str(wav), beam_size=5)
             heard = " ".join(x.text.strip() for x in segs)
             s = score(spoken(l["text"]), heard)

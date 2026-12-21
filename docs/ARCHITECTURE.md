@@ -101,6 +101,10 @@ stations out and any spare sun event as alternatives, and shuffles. `openAsks()`
 the answer to the chapter's script, so pins and voices work as for any other line. What
 was asked and the seconds left are saved in `save.watch.ask`, keyed by night and attempt.
 
+Who is calling comes from `callers.ts`, by `strangerAt()`, after the puzzle is settled: adding or editing a caller never
+moves a position. A caller can turn up on any ocean with any clues, so their lines must not say where they are, what
+time it is or what the sky is doing.
+
 **The daily signal** is the same generator (`stranger()` in `story.ts`) seeded by the date: `dailyStory(day)`.
 22 December 2026 is signal 1, and `DAILY_TIERS` sets the kind of clue by weekday. It is always at the
 operator level and uses that day's real sun. `daily.ts` keeps the tally in `save.daily`, with the questions
@@ -154,6 +158,8 @@ single-story version (`dead-reckoning:v1`) are migrated on first load.
 | `cases.ts` / `talk.ts` | The built-in cases. `talk.ts` is what each caller says while you work and when your position reaches them, plus the clock's stake and the result's headline, merged into the chapters by `buildUniverse`. |
 | `guide.ts` | The Guide panel (steps, converter, word meanings), the first-run walkthrough, and `gloss()`, which underlines those words in the logbook. Talks to `main.ts` through four callbacks. |
 | `save.ts` | The save. `save` is a live binding every module reads; only `replaceSave()` swaps the whole of it. Also cleans a save that came from a link. |
+| `callers.ts` | The strangers of The Watch and the daily signal: words, voices and endings, and the narrator's openings. |
+| `working.ts` | After a near miss or worse: reads the `marks` on the lines that were heard, compares them with the player's plots, and names what differed. `StoryMap.showWorking()` draws the true lines. |
 | `world.ts` | `universe`: the built-in cases as written for this player, plus shared signals. Progress and unlocking. |
 | `compose.ts` | The composer and shared links. Reaches the rest of the game through the four things passed to `initCompose()`. |
 | `daily.ts` / `notebook.ts` / `soundpanel.ts` / `dom.ts` | The daily tally and card; the notebook; the sound button; page helpers. |

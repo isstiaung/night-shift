@@ -4217,7 +4217,8 @@
  {
   "key": "3f13aacf",
   "label": "~caller-a",
-  "text": "Lost the mast and the antenna with it. This handheld radio is all I have."
+  "text": "Lost the mast and the antenna with it. This handheld radio is all I have.",
+  "mood": "alarm"
  },
  {
   "key": "6f0bf3eb",
@@ -4267,6 +4268,61 @@
  {
   "key": "8533d864",
   "label": "~caller-a",
+  "text": "You are right over us. We can see you!"
+ },
+ {
+  "key": "085ff79a",
+  "label": "~caller-b",
+  "text": "Lost the mast and the antenna with it. This handheld radio is all I have."
+ },
+ {
+  "key": "88746682",
+  "label": "~caller-b",
+  "text": "The chart screen is a black rectangle. Paper charts went overboard an hour ago."
+ },
+ {
+  "key": "bae18efb",
+  "label": "~caller-b",
+  "text": "Fuel for forty minutes and no idea which way the coast is."
+ },
+ {
+  "key": "471f6f35",
+  "label": "~caller-b",
+  "text": "Lightning took every instrument on the panel. The compass is spinning."
+ },
+ {
+  "key": "eee4c2f3",
+  "label": "~caller-b",
+  "text": "We hit something in the night. Taking water slowly. I need a position for the coastguard."
+ },
+ {
+  "key": "0db15500",
+  "label": "~caller-b",
+  "text": "I am not in trouble yet. I would like to keep it that way. Where am I?"
+ },
+ {
+  "key": "ac5ef397",
+  "label": "~caller-b",
+  "text": "Engine quit. Drifting. The crew think I know where we are. I do not."
+ },
+ {
+  "key": "1c3c0a93",
+  "label": "~caller-b",
+  "text": "Solo, three weeks out, and the last of the electronics died at dawn."
+ },
+ {
+  "key": "79b8d680",
+  "label": "~caller-b",
+  "text": "I can hear the plane. I can hear the plane!"
+ },
+ {
+  "key": "6f1126c4",
+  "label": "~caller-b",
+  "text": "Flare away. Look for our flare!"
+ },
+ {
+  "key": "ae81e8bb",
+  "label": "~caller-b",
   "text": "You are right over us. We can see you!"
  },
  {
@@ -4515,61 +4571,6 @@
   "text": "9"
  },
  {
-  "key": "085ff79a",
-  "label": "~caller-b",
-  "text": "Lost the mast and the antenna with it. This handheld radio is all I have."
- },
- {
-  "key": "88746682",
-  "label": "~caller-b",
-  "text": "The chart screen is a black rectangle. Paper charts went overboard an hour ago."
- },
- {
-  "key": "bae18efb",
-  "label": "~caller-b",
-  "text": "Fuel for forty minutes and no idea which way the coast is."
- },
- {
-  "key": "471f6f35",
-  "label": "~caller-b",
-  "text": "Lightning took every instrument on the panel. The compass is spinning."
- },
- {
-  "key": "eee4c2f3",
-  "label": "~caller-b",
-  "text": "We hit something in the night. Taking water slowly. I need a position for the coastguard."
- },
- {
-  "key": "0db15500",
-  "label": "~caller-b",
-  "text": "I am not in trouble yet. I would like to keep it that way. Where am I?"
- },
- {
-  "key": "ac5ef397",
-  "label": "~caller-b",
-  "text": "Engine quit. Drifting. The crew think I know where we are. I do not."
- },
- {
-  "key": "1c3c0a93",
-  "label": "~caller-b",
-  "text": "Solo, three weeks out, and the last of the electronics died at dawn."
- },
- {
-  "key": "79b8d680",
-  "label": "~caller-b",
-  "text": "I can hear the plane. I can hear the plane!"
- },
- {
-  "key": "6f1126c4",
-  "label": "~caller-b",
-  "text": "Flare away. Look for our flare!"
- },
- {
-  "key": "ae81e8bb",
-  "label": "~caller-b",
-  "text": "You are right over us. We can see you!"
- },
- {
   "key": "de03afba",
   "label": "~caller-b",
   "text": "Sunrise here was at"
@@ -4815,6 +4816,1940 @@
   "text": "9"
  },
  {
+  "key": "e6cbebf9",
+  "label": "~caller-c",
+  "text": "Sunrise here was at"
+ },
+ {
+  "key": "39e1246c",
+  "label": "~caller-c",
+  "text": "Sunset here was at"
+ },
+ {
+  "key": "df6c3f14",
+  "label": "~caller-c",
+  "text": "GMT."
+ },
+ {
+  "key": "b5999293",
+  "label": "~caller-c",
+  "text": "There is no sunrise here today."
+ },
+ {
+  "key": "407260ac",
+  "label": "~caller-c",
+  "text": "There is no sunset here today."
+ },
+ {
+  "key": "fb9f7a4b",
+  "label": "~caller-c",
+  "text": "At"
+ },
+ {
+  "key": "a62d479c",
+  "label": "~caller-c",
+  "text": "GMT the sun stood"
+ },
+ {
+  "key": "9e0d02e0",
+  "label": "~caller-c",
+  "text": "point"
+ },
+ {
+  "key": "60ada844",
+  "label": "~caller-c",
+  "text": "degrees above the horizon."
+ },
+ {
+  "key": "40a3a5fc",
+  "label": "~caller-c",
+  "text": "degrees below the horizon."
+ },
+ {
+  "key": "73c4a36a",
+  "label": "~caller-c",
+  "text": "By my estimate I am"
+ },
+ {
+  "key": "4f93e261",
+  "label": "~caller-c",
+  "text": "Since my last position I have run"
+ },
+ {
+  "key": "dc82e766",
+  "label": "~caller-c",
+  "text": "kilometres on a heading of"
+ },
+ {
+  "key": "cce844ac",
+  "label": "~caller-c",
+  "text": "I have no last position to reckon from."
+ },
+ {
+  "key": "f7f8e203",
+  "label": "~caller-c",
+  "text": "kilometres from Reykjavík."
+ },
+ {
+  "key": "2fa04bb6",
+  "label": "~caller-c",
+  "text": "kilometres from Lisbon."
+ },
+ {
+  "key": "a759580c",
+  "label": "~caller-c",
+  "text": "kilometres from Longyearbyen."
+ },
+ {
+  "key": "6f2ef5eb",
+  "label": "~caller-c",
+  "text": "kilometres from Dikson."
+ },
+ {
+  "key": "927a40ec",
+  "label": "~caller-c",
+  "text": "kilometres from Andaman Radio."
+ },
+ {
+  "key": "beb95f4f",
+  "label": "~caller-c",
+  "text": "kilometres from Singapore."
+ },
+ {
+  "key": "55e48034",
+  "label": "~caller-c",
+  "text": "kilometres from Perth."
+ },
+ {
+  "key": "53545fcd",
+  "label": "~caller-c",
+  "text": "kilometres from Kochi."
+ },
+ {
+  "key": "b3d7efa2",
+  "label": "~caller-c",
+  "text": "kilometres from Colombo."
+ },
+ {
+  "key": "117d98e2",
+  "label": "~caller-c",
+  "text": "kilometres from Mumbai."
+ },
+ {
+  "key": "6b772b35",
+  "label": "~caller-c",
+  "text": "kilometres from St. John's."
+ },
+ {
+  "key": "929e6ad8",
+  "label": "~caller-c",
+  "text": "kilometres from Dakar."
+ },
+ {
+  "key": "dba73f9e",
+  "label": "~caller-c",
+  "text": "kilometres from Cape Town."
+ },
+ {
+  "key": "ab66a713",
+  "label": "~caller-c",
+  "text": "kilometres from Nairobi."
+ },
+ {
+  "key": "d560949e",
+  "label": "~caller-c",
+  "text": "kilometres from Tahiti."
+ },
+ {
+  "key": "624bbaf9",
+  "label": "~caller-c",
+  "text": "kilometres from Honolulu."
+ },
+ {
+  "key": "915c07f5",
+  "label": "~caller-c",
+  "text": "kilometres from Anchorage."
+ },
+ {
+  "key": "00177ab0",
+  "label": "~caller-c",
+  "text": "kilometres from Halifax."
+ },
+ {
+  "key": "2b8f47f8",
+  "label": "~caller-c",
+  "text": "kilometres from Miami."
+ },
+ {
+  "key": "2b264de4",
+  "label": "~caller-c",
+  "text": "kilometres from Lima."
+ },
+ {
+  "key": "5c4db691",
+  "label": "~caller-c",
+  "text": "kilometres from Ushuaia."
+ },
+ {
+  "key": "cf937a8f",
+  "label": "~caller-c",
+  "text": "kilometres from Recife."
+ },
+ {
+  "key": "e6160de7",
+  "label": "~caller-c",
+  "text": "kilometres from Tokyo."
+ },
+ {
+  "key": "1d4bfad0",
+  "label": "~caller-c",
+  "text": "kilometres from Auckland."
+ },
+ {
+  "key": "d5c9e735",
+  "label": "~caller-c",
+  "text": "kilometres from Hobart."
+ },
+ {
+  "key": "31bfa5da",
+  "label": "~caller-c",
+  "text": "0"
+ },
+ {
+  "key": "32bfa76d",
+  "label": "~caller-c",
+  "text": "1"
+ },
+ {
+  "key": "2fbfa2b4",
+  "label": "~caller-c",
+  "text": "2"
+ },
+ {
+  "key": "30bfa447",
+  "label": "~caller-c",
+  "text": "3"
+ },
+ {
+  "key": "2dbf9f8e",
+  "label": "~caller-c",
+  "text": "4"
+ },
+ {
+  "key": "2ebfa121",
+  "label": "~caller-c",
+  "text": "5"
+ },
+ {
+  "key": "2bbf9c68",
+  "label": "~caller-c",
+  "text": "6"
+ },
+ {
+  "key": "2cbf9dfb",
+  "label": "~caller-c",
+  "text": "7"
+ },
+ {
+  "key": "29bf9942",
+  "label": "~caller-c",
+  "text": "8"
+ },
+ {
+  "key": "2abf9ad5",
+  "label": "~caller-c",
+  "text": "9"
+ },
+ {
+  "key": "2af2557c",
+  "label": "~caller-d",
+  "text": "Sunrise here was at"
+ },
+ {
+  "key": "3c663fc3",
+  "label": "~caller-d",
+  "text": "Sunset here was at"
+ },
+ {
+  "key": "fd78aea7",
+  "label": "~caller-d",
+  "text": "GMT."
+ },
+ {
+  "key": "604a83be",
+  "label": "~caller-d",
+  "text": "There is no sunrise here today."
+ },
+ {
+  "key": "911df7b7",
+  "label": "~caller-d",
+  "text": "There is no sunset here today."
+ },
+ {
+  "key": "846d1714",
+  "label": "~caller-d",
+  "text": "At"
+ },
+ {
+  "key": "f233a645",
+  "label": "~caller-d",
+  "text": "GMT the sun stood"
+ },
+ {
+  "key": "c4b7ecd5",
+  "label": "~caller-d",
+  "text": "point"
+ },
+ {
+  "key": "69a93b2b",
+  "label": "~caller-d",
+  "text": "degrees above the horizon."
+ },
+ {
+  "key": "7c0461d7",
+  "label": "~caller-d",
+  "text": "degrees below the horizon."
+ },
+ {
+  "key": "e18f594f",
+  "label": "~caller-d",
+  "text": "By my estimate I am"
+ },
+ {
+  "key": "c639d250",
+  "label": "~caller-d",
+  "text": "Since my last position I have run"
+ },
+ {
+  "key": "d7084f79",
+  "label": "~caller-d",
+  "text": "kilometres on a heading of"
+ },
+ {
+  "key": "8c3d1d71",
+  "label": "~caller-d",
+  "text": "I have no last position to reckon from."
+ },
+ {
+  "key": "71f96688",
+  "label": "~caller-d",
+  "text": "kilometres from Reykjavík."
+ },
+ {
+  "key": "b40caff3",
+  "label": "~caller-d",
+  "text": "kilometres from Lisbon."
+ },
+ {
+  "key": "d65fe6c5",
+  "label": "~caller-d",
+  "text": "kilometres from Longyearbyen."
+ },
+ {
+  "key": "eb6e3fce",
+  "label": "~caller-d",
+  "text": "kilometres from Dikson."
+ },
+ {
+  "key": "e3d7b3df",
+  "label": "~caller-d",
+  "text": "kilometres from Andaman Radio."
+ },
+ {
+  "key": "4fc561c8",
+  "label": "~caller-d",
+  "text": "kilometres from Singapore."
+ },
+ {
+  "key": "aa513b63",
+  "label": "~caller-d",
+  "text": "kilometres from Perth."
+ },
+ {
+  "key": "fae5e2be",
+  "label": "~caller-d",
+  "text": "kilometres from Kochi."
+ },
+ {
+  "key": "c8487a49",
+  "label": "~caller-d",
+  "text": "kilometres from Colombo."
+ },
+ {
+  "key": "ba8701f3",
+  "label": "~caller-d",
+  "text": "kilometres from Mumbai."
+ },
+ {
+  "key": "a837f728",
+  "label": "~caller-d",
+  "text": "kilometres from St. John's."
+ },
+ {
+  "key": "2c6bb48f",
+  "label": "~caller-d",
+  "text": "kilometres from Dakar."
+ },
+ {
+  "key": "3efaee55",
+  "label": "~caller-d",
+  "text": "kilometres from Cape Town."
+ },
+ {
+  "key": "3362255c",
+  "label": "~caller-d",
+  "text": "kilometres from Nairobi."
+ },
+ {
+  "key": "fef59aab",
+  "label": "~caller-d",
+  "text": "kilometres from Tahiti."
+ },
+ {
+  "key": "95aa7448",
+  "label": "~caller-d",
+  "text": "kilometres from Honolulu."
+ },
+ {
+  "key": "500a6eb6",
+  "label": "~caller-d",
+  "text": "kilometres from Anchorage."
+ },
+ {
+  "key": "edd84e97",
+  "label": "~caller-d",
+  "text": "kilometres from Halifax."
+ },
+ {
+  "key": "787e9d57",
+  "label": "~caller-d",
+  "text": "kilometres from Miami."
+ },
+ {
+  "key": "dd37228d",
+  "label": "~caller-d",
+  "text": "kilometres from Lima."
+ },
+ {
+  "key": "079395ca",
+  "label": "~caller-d",
+  "text": "kilometres from Ushuaia."
+ },
+ {
+  "key": "e2eda20a",
+  "label": "~caller-d",
+  "text": "kilometres from Recife."
+ },
+ {
+  "key": "d045507c",
+  "label": "~caller-d",
+  "text": "kilometres from Tokyo."
+ },
+ {
+  "key": "20bfe06d",
+  "label": "~caller-d",
+  "text": "kilometres from Auckland."
+ },
+ {
+  "key": "096ad070",
+  "label": "~caller-d",
+  "text": "kilometres from Hobart."
+ },
+ {
+  "key": "ed5d9aab",
+  "label": "~caller-d",
+  "text": "0"
+ },
+ {
+  "key": "ec5d9918",
+  "label": "~caller-d",
+  "text": "1"
+ },
+ {
+  "key": "ef5d9dd1",
+  "label": "~caller-d",
+  "text": "2"
+ },
+ {
+  "key": "ee5d9c3e",
+  "label": "~caller-d",
+  "text": "3"
+ },
+ {
+  "key": "f15da0f7",
+  "label": "~caller-d",
+  "text": "4"
+ },
+ {
+  "key": "f05d9f64",
+  "label": "~caller-d",
+  "text": "5"
+ },
+ {
+  "key": "f35da41d",
+  "label": "~caller-d",
+  "text": "6"
+ },
+ {
+  "key": "f25da28a",
+  "label": "~caller-d",
+  "text": "7"
+ },
+ {
+  "key": "e55d8e13",
+  "label": "~caller-d",
+  "text": "8"
+ },
+ {
+  "key": "e45d8c80",
+  "label": "~caller-d",
+  "text": "9"
+ },
+ {
+  "key": "4b337853",
+  "label": "~caller-e",
+  "text": "Sunrise here was at"
+ },
+ {
+  "key": "9741d56e",
+  "label": "~caller-e",
+  "text": "Sunset here was at"
+ },
+ {
+  "key": "1af2ab4e",
+  "label": "~caller-e",
+  "text": "GMT."
+ },
+ {
+  "key": "d0ea6ca5",
+  "label": "~caller-e",
+  "text": "There is no sunrise here today."
+ },
+ {
+  "key": "3332f796",
+  "label": "~caller-e",
+  "text": "There is no sunset here today."
+ },
+ {
+  "key": "5d1c3635",
+  "label": "~caller-e",
+  "text": "At"
+ },
+ {
+  "key": "2e22cb1a",
+  "label": "~caller-e",
+  "text": "GMT the sun stood"
+ },
+ {
+  "key": "c1503206",
+  "label": "~caller-e",
+  "text": "point"
+ },
+ {
+  "key": "045de00e",
+  "label": "~caller-e",
+  "text": "degrees above the horizon."
+ },
+ {
+  "key": "70eadcee",
+  "label": "~caller-e",
+  "text": "degrees below the horizon."
+ },
+ {
+  "key": "a6a39b18",
+  "label": "~caller-e",
+  "text": "By my estimate I am"
+ },
+ {
+  "key": "08072fa3",
+  "label": "~caller-e",
+  "text": "Since my last position I have run"
+ },
+ {
+  "key": "baa5f698",
+  "label": "~caller-e",
+  "text": "kilometres on a heading of"
+ },
+ {
+  "key": "24d5a17a",
+  "label": "~caller-e",
+  "text": "I have no last position to reckon from."
+ },
+ {
+  "key": "e4e35091",
+  "label": "~caller-e",
+  "text": "kilometres from Reykjavík."
+ },
+ {
+  "key": "ae0d761c",
+  "label": "~caller-e",
+  "text": "kilometres from Lisbon."
+ },
+ {
+  "key": "eda935f2",
+  "label": "~caller-e",
+  "text": "kilometres from Longyearbyen."
+ },
+ {
+  "key": "63a67dc1",
+  "label": "~caller-e",
+  "text": "kilometres from Dikson."
+ },
+ {
+  "key": "a867d53e",
+  "label": "~caller-e",
+  "text": "kilometres from Andaman Radio."
+ },
+ {
+  "key": "ca613a45",
+  "label": "~caller-e",
+  "text": "kilometres from Singapore."
+ },
+ {
+  "key": "e0b44ffa",
+  "label": "~caller-e",
+  "text": "kilometres from Perth."
+ },
+ {
+  "key": "4dc82b03",
+  "label": "~caller-e",
+  "text": "kilometres from Kochi."
+ },
+ {
+  "key": "f40f5e08",
+  "label": "~caller-e",
+  "text": "kilometres from Colombo."
+ },
+ {
+  "key": "6c4e00fc",
+  "label": "~caller-e",
+  "text": "kilometres from Mumbai."
+ },
+ {
+  "key": "511c1aa7",
+  "label": "~caller-e",
+  "text": "kilometres from St. John's."
+ },
+ {
+  "key": "b5aab272",
+  "label": "~caller-e",
+  "text": "kilometres from Dakar."
+ },
+ {
+  "key": "407dd9d0",
+  "label": "~caller-e",
+  "text": "kilometres from Cape Town."
+ },
+ {
+  "key": "dbb7de4d",
+  "label": "~caller-e",
+  "text": "kilometres from Nairobi."
+ },
+ {
+  "key": "3faa1694",
+  "label": "~caller-e",
+  "text": "kilometres from Tahiti."
+ },
+ {
+  "key": "dde1299b",
+  "label": "~caller-e",
+  "text": "kilometres from Honolulu."
+ },
+ {
+  "key": "f6e63eb3",
+  "label": "~caller-e",
+  "text": "kilometres from Anchorage."
+ },
+ {
+  "key": "a0ba1ae6",
+  "label": "~caller-e",
+  "text": "kilometres from Halifax."
+ },
+ {
+  "key": "94957caa",
+  "label": "~caller-e",
+  "text": "kilometres from Miami."
+ },
+ {
+  "key": "fbb8af92",
+  "label": "~caller-e",
+  "text": "kilometres from Lima."
+ },
+ {
+  "key": "774ba50f",
+  "label": "~caller-e",
+  "text": "kilometres from Ushuaia."
+ },
+ {
+  "key": "a1890f79",
+  "label": "~caller-e",
+  "text": "kilometres from Recife."
+ },
+ {
+  "key": "1826672d",
+  "label": "~caller-e",
+  "text": "kilometres from Tokyo."
+ },
+ {
+  "key": "e12d131a",
+  "label": "~caller-e",
+  "text": "kilometres from Auckland."
+ },
+ {
+  "key": "a13f0c17",
+  "label": "~caller-e",
+  "text": "kilometres from Hobart."
+ },
+ {
+  "key": "6ec63480",
+  "label": "~caller-e",
+  "text": "0"
+ },
+ {
+  "key": "6fc63613",
+  "label": "~caller-e",
+  "text": "1"
+ },
+ {
+  "key": "70c637a6",
+  "label": "~caller-e",
+  "text": "2"
+ },
+ {
+  "key": "71c63939",
+  "label": "~caller-e",
+  "text": "3"
+ },
+ {
+  "key": "72c63acc",
+  "label": "~caller-e",
+  "text": "4"
+ },
+ {
+  "key": "73c63c5f",
+  "label": "~caller-e",
+  "text": "5"
+ },
+ {
+  "key": "74c63df2",
+  "label": "~caller-e",
+  "text": "6"
+ },
+ {
+  "key": "75c63f85",
+  "label": "~caller-e",
+  "text": "7"
+ },
+ {
+  "key": "76c64118",
+  "label": "~caller-e",
+  "text": "8"
+ },
+ {
+  "key": "77c642ab",
+  "label": "~caller-e",
+  "text": "9"
+ },
+ {
+  "key": "44fec7f6",
+  "label": "~caller-f",
+  "text": "Sunrise here was at"
+ },
+ {
+  "key": "4aeaccfd",
+  "label": "~caller-f",
+  "text": "Sunset here was at"
+ },
+ {
+  "key": "9a8176c9",
+  "label": "~caller-f",
+  "text": "GMT."
+ },
+ {
+  "key": "3938b050",
+  "label": "~caller-f",
+  "text": "There is no sunrise here today."
+ },
+ {
+  "key": "8c82fd19",
+  "label": "~caller-f",
+  "text": "There is no sunset here today."
+ },
+ {
+  "key": "db6195ae",
+  "label": "~caller-f",
+  "text": "At"
+ },
+ {
+  "key": "bf8ca803",
+  "label": "~caller-f",
+  "text": "GMT the sun stood"
+ },
+ {
+  "key": "8f8db9a3",
+  "label": "~caller-f",
+  "text": "point"
+ },
+ {
+  "key": "ae37ce55",
+  "label": "~caller-f",
+  "text": "degrees above the horizon."
+ },
+ {
+  "key": "76836481",
+  "label": "~caller-f",
+  "text": "degrees below the horizon."
+ },
+ {
+  "key": "3f17e60d",
+  "label": "~caller-f",
+  "text": "By my estimate I am"
+ },
+ {
+  "key": "85b842b2",
+  "label": "~caller-f",
+  "text": "Since my last position I have run"
+ },
+ {
+  "key": "88d21683",
+  "label": "~caller-f",
+  "text": "kilometres on a heading of"
+ },
+ {
+  "key": "31cf3307",
+  "label": "~caller-f",
+  "text": "I have no last position to reckon from."
+ },
+ {
+  "key": "59c088d6",
+  "label": "~caller-f",
+  "text": "kilometres from Reykjavík."
+ },
+ {
+  "key": "5f457f31",
+  "label": "~caller-f",
+  "text": "kilometres from Lisbon."
+ },
+ {
+  "key": "d175c5eb",
+  "label": "~caller-f",
+  "text": "kilometres from Longyearbyen."
+ },
+ {
+  "key": "75a48f5c",
+  "label": "~caller-f",
+  "text": "kilometres from Dikson."
+ },
+ {
+  "key": "5029c1d9",
+  "label": "~caller-f",
+  "text": "kilometres from Andaman Radio."
+ },
+ {
+  "key": "60c844f6",
+  "label": "~caller-f",
+  "text": "kilometres from Singapore."
+ },
+ {
+  "key": "5f279c79",
+  "label": "~caller-f",
+  "text": "kilometres from Perth."
+ },
+ {
+  "key": "c06e68ec",
+  "label": "~caller-f",
+  "text": "kilometres from Kochi."
+ },
+ {
+  "key": "31a2262f",
+  "label": "~caller-f",
+  "text": "kilometres from Colombo."
+ },
+ {
+  "key": "72150c85",
+  "label": "~caller-f",
+  "text": "kilometres from Mumbai."
+ },
+ {
+  "key": "6fce9192",
+  "label": "~caller-f",
+  "text": "kilometres from St. John's."
+ },
+ {
+  "key": "8c96f1e9",
+  "label": "~caller-f",
+  "text": "kilometres from Dakar."
+ },
+ {
+  "key": "0fac3097",
+  "label": "~caller-f",
+  "text": "kilometres from Cape Town."
+ },
+ {
+  "key": "4f19810e",
+  "label": "~caller-f",
+  "text": "kilometres from Nairobi."
+ },
+ {
+  "key": "25f88519",
+  "label": "~caller-f",
+  "text": "kilometres from Tahiti."
+ },
+ {
+  "key": "8fb85452",
+  "label": "~caller-f",
+  "text": "kilometres from Honolulu."
+ },
+ {
+  "key": "ea7e7eac",
+  "label": "~caller-f",
+  "text": "kilometres from Anchorage."
+ },
+ {
+  "key": "6433028d",
+  "label": "~caller-f",
+  "text": "kilometres from Halifax."
+ },
+ {
+  "key": "e65429b9",
+  "label": "~caller-f",
+  "text": "kilometres from Miami."
+ },
+ {
+  "key": "b649ae03",
+  "label": "~caller-f",
+  "text": "kilometres from Lima."
+ },
+ {
+  "key": "4e600528",
+  "label": "~caller-f",
+  "text": "kilometres from Ushuaia."
+ },
+ {
+  "key": "42e6d2ec",
+  "label": "~caller-f",
+  "text": "kilometres from Recife."
+ },
+ {
+  "key": "23235fca",
+  "label": "~caller-f",
+  "text": "kilometres from Tokyo."
+ },
+ {
+  "key": "2671125f",
+  "label": "~caller-f",
+  "text": "kilometres from Auckland."
+ },
+ {
+  "key": "9f59e5ba",
+  "label": "~caller-f",
+  "text": "kilometres from Hobart."
+ },
+ {
+  "key": "ccdf8e31",
+  "label": "~caller-f",
+  "text": "0"
+ },
+ {
+  "key": "cbdf8c9e",
+  "label": "~caller-f",
+  "text": "1"
+ },
+ {
+  "key": "cadf8b0b",
+  "label": "~caller-f",
+  "text": "2"
+ },
+ {
+  "key": "c9df8978",
+  "label": "~caller-f",
+  "text": "3"
+ },
+ {
+  "key": "d0df947d",
+  "label": "~caller-f",
+  "text": "4"
+ },
+ {
+  "key": "cfdf92ea",
+  "label": "~caller-f",
+  "text": "5"
+ },
+ {
+  "key": "cedf9157",
+  "label": "~caller-f",
+  "text": "6"
+ },
+ {
+  "key": "cddf8fc4",
+  "label": "~caller-f",
+  "text": "7"
+ },
+ {
+  "key": "c4df8199",
+  "label": "~caller-f",
+  "text": "8"
+ },
+ {
+  "key": "c3df8006",
+  "label": "~caller-f",
+  "text": "9"
+ },
+ {
+  "key": "eaf5bafd",
+  "label": "~caller-a",
+  "text": "You can hear me? I have been talking to this thing for an hour!",
+  "mood": "alarm"
+ },
+ {
+  "key": "506605f3",
+  "label": "~caller-a",
+  "text": "A light! There is a light on the water, and it is coming straight at me!",
+  "mood": "joy"
+ },
+ {
+  "key": "623e4a7b",
+  "label": "~caller-a",
+  "text": "I can see a searchlight. It is going the wrong way. Over here! Over here!",
+  "mood": "alarm"
+ },
+ {
+  "key": "be1d8e23",
+  "label": "~caller-d",
+  "text": "I am seventy-one, I am quite comfortable, and I have no idea where I am. My daughter must not hear about this.",
+  "mood": "calm"
+ },
+ {
+  "key": "e87eb733",
+  "label": "~caller-d",
+  "text": "Thank you. You have a kind voice. Please do not tell my daughter.",
+  "mood": "calm"
+ },
+ {
+  "key": "edb4d19b",
+  "label": "~caller-d",
+  "text": "Yes, yes, I see them. Tell them I am only resting.",
+  "mood": "joy"
+ },
+ {
+  "key": "3493089b",
+  "label": "~caller-d",
+  "text": "There is a ship, but it has stopped a long way off. I will wave my hat.",
+  "mood": "calm"
+ },
+ {
+  "key": "dc6b27af",
+  "label": "~caller-e",
+  "text": "All four of us are fine. The boat is fine. The person who was navigating has been asked to stop.",
+  "mood": "calm"
+ },
+ {
+  "key": "a76d9f1d",
+  "label": "~caller-e",
+  "text": "We took a vote. You are the navigator now.",
+  "mood": "calm"
+ },
+ {
+  "key": "ef7cdb73",
+  "label": "~caller-e",
+  "text": "They are here! Nobody say a word about the chart. Nobody.",
+  "mood": "joy"
+ },
+ {
+  "key": "7a6cb404",
+  "label": "~caller-e",
+  "text": "We can see a ship. It cannot see us. Everybody shout on three.",
+  "mood": "calm"
+ },
+ {
+  "key": "a12d21dd",
+  "label": "~caller-b",
+  "text": "Engine room is flooded. The pump is holding. I am not going to say that twice, in case it hears me.",
+  "mood": "calm"
+ },
+ {
+  "key": "3a5b252a",
+  "label": "~caller-b",
+  "text": "Good. Keep talking. It is better than listening to the pump.",
+  "mood": "calm"
+ },
+ {
+  "key": "8d2cfc9e",
+  "label": "~caller-b",
+  "text": "I see her lights. You can stop now, pump. You did well.",
+  "mood": "joy"
+ },
+ {
+  "key": "5b90b2b1",
+  "label": "~caller-b",
+  "text": "There is a ship out there, but she is passing us. Bring her round, please. Quickly.",
+  "mood": "calm"
+ },
+ {
+  "key": "dc593697",
+  "label": "~caller-a",
+  "text": "We hit something and the floor is wet! I need to tell the coastguard where I am, and I do not know!",
+  "mood": "alarm"
+ },
+ {
+  "key": "8378dfcd",
+  "label": "~caller-a",
+  "text": "Please hurry. I am bailing with a saucepan!",
+  "mood": "alarm"
+ },
+ {
+  "key": "d413e3e0",
+  "label": "~caller-a",
+  "text": "They are alongside! They have a real pump! Oh, thank you!",
+  "mood": "joy"
+ },
+ {
+  "key": "48860724",
+  "label": "~caller-a",
+  "text": "I can hear an engine. I cannot see anyone. Keep looking, please keep looking!",
+  "mood": "alarm"
+ },
+ {
+  "key": "9bfd2375",
+  "label": "~caller-c",
+  "text": "I have been rowing for two months. The satellite phone went over the side this morning. I watched it go.",
+  "mood": "calm"
+ },
+ {
+  "key": "534807b5",
+  "label": "~caller-c",
+  "text": "It is strange to be answered. I usually do both voices.",
+  "mood": "calm"
+ },
+ {
+  "key": "2c75e244",
+  "label": "~caller-c",
+  "text": "There is a boat. I have forgotten what one does with one’s face.",
+  "mood": "joy"
+ },
+ {
+  "key": "944878b4",
+  "label": "~caller-c",
+  "text": "I see a boat, a small one, a long way off. I can row to it. Of course I can row to it.",
+  "mood": "calm"
+ },
+ {
+  "key": "fb7429e6",
+  "label": "~caller-f",
+  "text": "Okay, so, I bought this boat on the internet. I am starting to think the reviews were not real.",
+  "mood": "calm"
+ },
+ {
+  "key": "75be3a54",
+  "label": "~caller-f",
+  "text": "Is there a number I should have called? Is this the number?",
+  "mood": "calm"
+ },
+ {
+  "key": "df90af5b",
+  "label": "~caller-f",
+  "text": "That is a very big ship. That is a very big ship, and it is for me!",
+  "mood": "joy"
+ },
+ {
+  "key": "859cd124",
+  "label": "~caller-f",
+  "text": "They are close! I would fire a flare, but I think it is a candle.",
+  "mood": "calm"
+ },
+ {
+  "key": "98f5f7ab",
+  "label": "~caller-d",
+  "text": "Our cook is unwell and our captain is the cook. So I am the captain. I was hired to paint the railings.",
+  "mood": "calm"
+ },
+ {
+  "key": "353d98e6",
+  "label": "~caller-d",
+  "text": "I wrote that down. I am writing everything down. Is that what captains do?",
+  "mood": "calm"
+ },
+ {
+  "key": "2c11d763",
+  "label": "~caller-d",
+  "text": "The doctor is climbing aboard now. I saluted. I hope that was right.",
+  "mood": "joy"
+ },
+ {
+  "key": "fe8ba705",
+  "label": "~caller-d",
+  "text": "They radioed. They are near, but not near enough. The cook is asking for soup. That must be good.",
+  "mood": "calm"
+ },
+ {
+  "key": "b4b6c6eb",
+  "label": "~caller-a",
+  "text": "There is smoke below! The fire is out, I think it is out, but the whole panel is gone!",
+  "mood": "alarm"
+ },
+ {
+  "key": "4387a926",
+  "label": "~caller-a",
+  "text": "It is out. I checked again. It is out. Keep asking me things!",
+  "mood": "alarm"
+ },
+ {
+  "key": "d0800d5b",
+  "label": "~caller-a",
+  "text": "I can see you! I can see all of you! It is out, the fire is out, I am all right!",
+  "mood": "joy"
+ },
+ {
+  "key": "49e664b9",
+  "label": "~caller-a",
+  "text": "There is a plane! It turned away. No, wait. Turn back! Turn back!",
+  "mood": "alarm"
+ },
+ {
+  "key": "6eb584db",
+  "label": "~caller-e",
+  "text": "I am on my honeymoon. My husband is below, and he thinks we are nearly there. Please help me be nearly there.",
+  "mood": "calm"
+ },
+ {
+  "key": "d2873d4d",
+  "label": "~caller-e",
+  "text": "Whisper, if you can. He is making breakfast.",
+  "mood": "calm"
+ },
+ {
+  "key": "e8889f8e",
+  "label": "~caller-e",
+  "text": "We are here! I mean, of course we are here. I said we would be, darling.",
+  "mood": "joy"
+ },
+ {
+  "key": "50594557",
+  "label": "~caller-e",
+  "text": "He has seen the ship, and he is asking why it is looking for us. I have to go.",
+  "mood": "calm"
+ },
+ {
+  "key": "63f1df47",
+  "label": "~caller-b",
+  "text": "Fishing boat. Five men. Engine quit, and we have been drifting since. The others think I know where we are.",
+  "mood": "calm"
+ },
+ {
+  "key": "616e9bcf",
+  "label": "~caller-b",
+  "text": "I told them you are my cousin. Stay on the line, cousin.",
+  "mood": "calm"
+ },
+ {
+  "key": "8228ab23",
+  "label": "~caller-b",
+  "text": "A boat from our own harbour! They are throwing us a rope, and a great many insults.",
+  "mood": "joy"
+ },
+ {
+  "key": "99da56c9",
+  "label": "~caller-b",
+  "text": "We hear a horn. Far off. The boys are banging pots.",
+  "mood": "calm"
+ },
+ {
+  "key": "19175b90",
+  "label": "~caller-c",
+  "text": "I teach navigation. I would be grateful if this conversation went no further.",
+  "mood": "calm"
+ },
+ {
+  "key": "8655d0fb",
+  "label": "~caller-c",
+  "text": "That is the question I would have asked. Go on.",
+  "mood": "calm"
+ },
+ {
+  "key": "9cf12f34",
+  "label": "~caller-c",
+  "text": "Within sight of my mast. Full marks. I mean that.",
+  "mood": "joy"
+ },
+ {
+  "key": "0cb218ce",
+  "label": "~caller-c",
+  "text": "You are close. Show your working, and we shall say no more about it.",
+  "mood": "calm"
+ },
+ {
+  "key": "81aa00d1",
+  "label": "~caller-f",
+  "text": "So the good news is, the raft works. It really floats! The bad news is, it goes wherever it likes.",
+  "mood": "calm"
+ },
+ {
+  "key": "e0da2488",
+  "label": "~caller-f",
+  "text": "Wait, let me hold the aerial. It is a coat hanger. It was a coat hanger.",
+  "mood": "calm"
+ },
+ {
+  "key": "994e8bfb",
+  "label": "~caller-f",
+  "text": "They came! They want to know who built it. I said a company.",
+  "mood": "joy"
+ },
+ {
+  "key": "445bfc86",
+  "label": "~caller-f",
+  "text": "I can see a mast! They are looking everywhere except down here.",
+  "mood": "calm"
+ },
+ {
+  "key": "b4a73be7",
+  "label": "~caller-a",
+  "text": "My father has fallen, he is awake, his leg is broken! He was the one who knew where we were!",
+  "mood": "alarm"
+ },
+ {
+  "key": "d63b2bb3",
+  "label": "~caller-a",
+  "text": "He says thank you. He says do not talk so fast. That was to me!",
+  "mood": "alarm"
+ },
+ {
+  "key": "8e504a35",
+  "label": "~caller-a",
+  "text": "The doctor is here! He is telling her how to do her job. He is all right!",
+  "mood": "joy"
+ },
+ {
+  "key": "d03393a4",
+  "label": "~caller-a",
+  "text": "They are lowering a boat, but they are so far off! He says to be patient. I am not patient!",
+  "mood": "alarm"
+ },
+ {
+  "key": "87379b2a",
+  "label": "~caller-d",
+  "text": "Tug, with a tow. I mean, tug. The tow has gone. It is a very large crane, and I would like it back.",
+  "mood": "calm"
+ },
+ {
+  "key": "1a9c7479",
+  "label": "~caller-d",
+  "text": "If you see a crane going past your window, that one is mine.",
+  "mood": "calm"
+ },
+ {
+  "key": "6ced87b2",
+  "label": "~caller-d",
+  "text": "Both of us found! The crane had only gone round the back.",
+  "mood": "joy"
+ },
+ {
+  "key": "e9d12b61",
+  "label": "~caller-d",
+  "text": "They found the crane. Very good. Now, if somebody could find me.",
+  "mood": "calm"
+ },
+ {
+  "key": "8a84db32",
+  "label": "~caller-e",
+  "text": "I came out to record whales. I followed them. I stopped looking at the map, and I would do it again.",
+  "mood": "calm"
+ },
+ {
+  "key": "9a2930b5",
+  "label": "~caller-e",
+  "text": "Shh. Sorry, not you. There is one right under the boat.",
+  "mood": "calm"
+ },
+ {
+  "key": "29f85ded",
+  "label": "~caller-e",
+  "text": "There is a ship. The whales have gone very quiet. I think they are looking at it too.",
+  "mood": "joy"
+ },
+ {
+  "key": "dcd4537d",
+  "label": "~caller-e",
+  "text": "I can hear a propeller in the headphones. It is close, but it is not coming closer.",
+  "mood": "calm"
+ },
+ {
+  "key": "71aabccc",
+  "label": "~caller-b",
+  "text": "I am in a race. I may be winning it. I may also be in the wrong ocean.",
+  "mood": "calm"
+ },
+ {
+  "key": "ad14a0f8",
+  "label": "~caller-b",
+  "text": "Do the others sound worried? They should sound worried.",
+  "mood": "calm"
+ },
+ {
+  "key": "9c565e1e",
+  "label": "~caller-b",
+  "text": "Position received. Second place! Second! Do you know how many started?",
+  "mood": "joy"
+ },
+ {
+  "key": "16897874",
+  "label": "~caller-b",
+  "text": "That is not quite right, but it is better than mine. Turning now.",
+  "mood": "calm"
+ },
+ {
+  "key": "2558a64c",
+  "label": "~caller-a",
+  "text": "The wheel just came off in my hand! I am holding it! It is not attached to anything!",
+  "mood": "alarm"
+ },
+ {
+  "key": "044177bf",
+  "label": "~caller-a",
+  "text": "I put it back on. It fell off again. Ask me something else!",
+  "mood": "alarm"
+ },
+ {
+  "key": "3809ab01",
+  "label": "~caller-a",
+  "text": "They have thrown me a line! I am still holding the wheel! I cannot seem to put it down!",
+  "mood": "joy"
+ },
+ {
+  "key": "7efb4d71",
+  "label": "~caller-a",
+  "text": "They are going past! I am steering at them, but I am not steering anything!",
+  "mood": "alarm"
+ },
+ {
+  "key": "5a0caae7",
+  "label": "~caller-c",
+  "text": "We are eleven nurses on a hired boat. The skipper has a fever. He is in very good hands, but nobody is driving.",
+  "mood": "calm"
+ },
+ {
+  "key": "0961c9cb",
+  "label": "~caller-c",
+  "text": "His temperature is coming down. Ours is going up.",
+  "mood": "calm"
+ },
+ {
+  "key": "3e0d1d4b",
+  "label": "~caller-c",
+  "text": "They have a doctor aboard! We have told him where to stand.",
+  "mood": "joy"
+ },
+ {
+  "key": "0c9faca5",
+  "label": "~caller-c",
+  "text": "Something is out there. Eleven torches, girls. All together.",
+  "mood": "calm"
+ },
+ {
+  "key": "79a8f14d",
+  "label": "~caller-f",
+  "text": "I am delivering this boat to a man who thinks it arrives tomorrow. It does not arrive tomorrow.",
+  "mood": "calm"
+ },
+ {
+  "key": "415f1b25",
+  "label": "~caller-f",
+  "text": "Between you and me, how angry do people get about boats?",
+  "mood": "calm"
+ },
+ {
+  "key": "02c682b6",
+  "label": "~caller-f",
+  "text": "Oh, that is land! That is the actual land! He is standing on it. He is looking at his watch.",
+  "mood": "joy"
+ },
+ {
+  "key": "f59970f8",
+  "label": "~caller-f",
+  "text": "I think I see the harbour. I have thought that twice today.",
+  "mood": "calm"
+ },
+ {
+  "key": "0c7a9f5d",
+  "label": "~caller-a",
+  "text": "The keel is gone! We are upright, I do not know how we are upright. Nobody is allowed to sneeze!",
+  "mood": "alarm"
+ },
+ {
+  "key": "5014c160",
+  "label": "~caller-a",
+  "text": "Nobody move! Sorry. Not you. You carry on!",
+  "mood": "alarm"
+ },
+ {
+  "key": "819f59c1",
+  "label": "~caller-a",
+  "text": "They are taking us off, one at a time! Slowly! Slowly! We are off!",
+  "mood": "joy"
+ },
+ {
+  "key": "30485c3f",
+  "label": "~caller-a",
+  "text": "They cannot see us, and I do not dare to wave! Tell them left. Our left!",
+  "mood": "alarm"
+ },
+ {
+  "key": "e16ba65d",
+  "label": "~caller-d",
+  "text": "I retired yesterday. This was to be my first quiet week. Do you know, it is extremely quiet.",
+  "mood": "calm"
+ },
+ {
+  "key": "77c2fda9",
+  "label": "~caller-d",
+  "text": "You are at work, I suppose? I miss it already.",
+  "mood": "calm"
+ },
+ {
+  "key": "111207da",
+  "label": "~caller-d",
+  "text": "A ship, and they are short of an engineer. I said I would have a look.",
+  "mood": "joy"
+ },
+ {
+  "key": "55f5951f",
+  "label": "~caller-d",
+  "text": "They have stopped near by. I can hear that engine from here. It wants a new belt.",
+  "mood": "calm"
+ },
+ {
+  "key": "9dd79154",
+  "label": "~caller-e",
+  "text": "I am in the life raft. The boat is still here. I think I got into the raft too early.",
+  "mood": "calm"
+ },
+ {
+  "key": "8107af36",
+  "label": "~caller-e",
+  "text": "It is right there. It is looking at me.",
+  "mood": "calm"
+ },
+ {
+  "key": "594b38e4",
+  "label": "~caller-e",
+  "text": "They asked which one to rescue. I said both, please. I am very embarrassed.",
+  "mood": "joy"
+ },
+ {
+  "key": "438b4507",
+  "label": "~caller-e",
+  "text": "They have found my boat! I am not on my boat! I am the small orange thing!",
+  "mood": "calm"
+ },
+ {
+  "key": "6eb0183a",
+  "label": "~caller-c",
+  "text": "I came out here to scatter my husband’s ashes. He would laugh at this. He always did the maps.",
+  "mood": "calm"
+ },
+ {
+  "key": "585ebabf",
+  "label": "~caller-c",
+  "text": "He would have liked you. He liked anyone who asked questions.",
+  "mood": "calm"
+ },
+ {
+  "key": "c500ba44",
+  "label": "~caller-c",
+  "text": "I can see them coming. You can stop laughing now, Vijay.",
+  "mood": "joy"
+ },
+ {
+  "key": "db070141",
+  "label": "~caller-c",
+  "text": "They are not quite here. That is all right. We were never on time for anything.",
+  "mood": "calm"
+ },
+ {
+  "key": "ab9c5f00",
+  "label": "~caller-b",
+  "text": "Weather ship, relief crew. The first crew left in the only boat with a working radio. We have theirs. It is a toy.",
+  "mood": "calm"
+ },
+ {
+  "key": "a39c2eef",
+  "label": "~caller-b",
+  "text": "It has a button that makes duck noises. I will try not to press it.",
+  "mood": "calm"
+ },
+ {
+  "key": "711eeeda",
+  "label": "~caller-b",
+  "text": "Supply ship in sight. Request permission to throw this radio into the sea.",
+  "mood": "joy"
+ },
+ {
+  "key": "328117ed",
+  "label": "~caller-b",
+  "text": "We hear their horn. We have answered with the duck.",
+  "mood": "calm"
+ },
+ {
+  "key": "19120687",
+  "label": "~caller-a",
+  "text": "My brother is in the other boat, and I cannot see his light any more! We were side by side!",
+  "mood": "alarm"
+ },
+ {
+  "key": "7890338c",
+  "label": "~caller-a",
+  "text": "Do you have him too? Is he calling you? Please ask!",
+  "mood": "alarm"
+ },
+ {
+  "key": "c6606d98",
+  "label": "~caller-a",
+  "text": "They have him! They have both of us! He was asleep! He was asleep!",
+  "mood": "joy"
+ },
+ {
+  "key": "3a7290ee",
+  "label": "~caller-a",
+  "text": "There is one ship and two of us! Go to him first! No, wait, you do not know where he is!",
+  "mood": "alarm"
+ },
+ {
+  "key": "b52711f3",
+  "label": "~caller-f",
+  "text": "My captain fell asleep and I did not want to wake him. That was, I think, three days ago. He sleeps a lot.",
+  "mood": "calm"
+ },
+ {
+  "key": "f17bd886",
+  "label": "~caller-f",
+  "text": "Should I wake him? What if he asks where we are?",
+  "mood": "calm"
+ },
+ {
+  "key": "e2ba29bf",
+  "label": "~caller-f",
+  "text": "We are found! He is awake. I told him everything went to plan.",
+  "mood": "joy"
+ },
+ {
+  "key": "0ba565c6",
+  "label": "~caller-f",
+  "text": "He is up. He is looking at the chart. He is looking at me.",
+  "mood": "calm"
+ },
+ {
+  "key": "8c8bfae5",
+  "label": "~caller-d",
+  "text": "I am carrying four thousand chickens, and the refrigeration on the compass has failed. The compass, not the chickens. I am tired.",
+  "mood": "calm"
+ },
+ {
+  "key": "00de4c5f",
+  "label": "~caller-d",
+  "text": "Can you hear them? I can always hear them.",
+  "mood": "calm"
+ },
+ {
+  "key": "8aca43de",
+  "label": "~caller-d",
+  "text": "Help has arrived. They have asked what the smell is. Everybody asks.",
+  "mood": "joy"
+ },
+ {
+  "key": "219a5a2d",
+  "label": "~caller-d",
+  "text": "They are upwind of us. They will find us soon enough.",
+  "mood": "calm"
+ },
+ {
+  "key": "62010daa",
+  "label": "~caller-e",
+  "text": "School trip. Nineteen children. One of them has been pressing buttons. I know which one.",
+  "mood": "calm"
+ },
+ {
+  "key": "1ebc3635",
+  "label": "~caller-e",
+  "text": "They would all like to say hello. No. No, sit down. Sit down.",
+  "mood": "calm"
+ },
+ {
+  "key": "0b6d4300",
+  "label": "~caller-e",
+  "text": "Everyone, wave to the nice ship! Not with that. Put that down.",
+  "mood": "joy"
+ },
+ {
+  "key": "58ce1fd4",
+  "label": "~caller-e",
+  "text": "We can see them, and they cannot see us. Children, this is when you may shout.",
+  "mood": "calm"
+ },
+ {
+  "key": "d77f8a17",
+  "label": "~caller-b",
+  "text": "I dive for a living. I came up, and the boat was not there. I am in the dinghy. I will be having a word with them.",
+  "mood": "calm"
+ },
+ {
+  "key": "8355c388",
+  "label": "~caller-b",
+  "text": "No, I am not cold. I am annoyed. It keeps you warm.",
+  "mood": "calm"
+ },
+ {
+  "key": "7efb14ce",
+  "label": "~caller-b",
+  "text": "Here they come. All smiles. Give me one minute with them, please.",
+  "mood": "joy"
+ },
+ {
+  "key": "bb563b49",
+  "label": "~caller-b",
+  "text": "I see the boat. They are looking on the wrong side of it. They always do.",
+  "mood": "calm"
+ },
+ {
+  "key": "8aa9e532",
+  "label": "~caller-a",
+  "text": "I am taking on water, and the batteries are under it! If I stop talking, that is why!",
+  "mood": "alarm"
+ },
+ {
+  "key": "7d7d5a3e",
+  "label": "~caller-a",
+  "text": "Still here! Still talking! Ask me the next one, quickly!",
+  "mood": "alarm"
+ },
+ {
+  "key": "d81d260a",
+  "label": "~caller-a",
+  "text": "You did it! They are here, and the radio is still working! It is still working!",
+  "mood": "joy"
+ },
+ {
+  "key": "93152302",
+  "label": "~caller-a",
+  "text": "I can see their lights! They have stopped! Why have they stopped?",
+  "mood": "alarm"
+ },
+ {
+  "key": "39d7489c",
+  "label": "~caller-c",
+  "text": "This is the slowest boat in the race, and I am its captain. The race ended last month. Nobody has told me where.",
+  "mood": "calm"
+ },
+ {
+  "key": "11db6ba8",
+  "label": "~caller-c",
+  "text": "No hurry, dear. That is rather our policy.",
+  "mood": "calm"
+ },
+ {
+  "key": "8d204225",
+  "label": "~caller-c",
+  "text": "They have put the finish line back up! For me! Oh, you silly, lovely people.",
+  "mood": "joy"
+ },
+ {
+  "key": "029f6252",
+  "label": "~caller-c",
+  "text": "I see flags, a long way over there. I shall be with them by teatime. Some teatime.",
+  "mood": "calm"
+ },
+ {
+  "key": "4a7c5eb6",
+  "label": "~caller-f",
+  "text": "I was kite-surfing. There was a gust. I would rather not say how big a gust.",
+  "mood": "calm"
+ },
+ {
+  "key": "c3ed99d5",
+  "label": "~caller-f",
+  "text": "Yes, I am still attached to it. That is sort of the problem.",
+  "mood": "calm"
+ },
+ {
+  "key": "a91d9130",
+  "label": "~caller-f",
+  "text": "Helicopter! It is a helicopter! Please tell them to mind the kite!",
+  "mood": "joy"
+ },
+ {
+  "key": "e8267fba",
+  "label": "~caller-f",
+  "text": "They flew right under me. Under me!",
+  "mood": "calm"
+ },
+ {
+  "key": "e1f7e77a",
+  "label": "~caller-e",
+  "text": "I run the tea stall on this ferry. Everyone else got off to look at a sandbank, and the ferry left. With me.",
+  "mood": "calm"
+ },
+ {
+  "key": "13bf6b75",
+  "label": "~caller-e",
+  "text": "I have put the kettle on. It seemed like the thing to do.",
+  "mood": "calm"
+ },
+ {
+  "key": "68aad717",
+  "label": "~caller-e",
+  "text": "They are aboard! I am charging the crew double.",
+  "mood": "joy"
+ },
+ {
+  "key": "00c8b2c5",
+  "label": "~caller-e",
+  "text": "They are going by! They cannot see me, but I am sure they can smell the tea.",
+  "mood": "calm"
+ },
+ {
+  "key": "f1c68b24",
+  "label": "~caller-d",
+  "text": "Small boat. Large fish. I hooked him yesterday. He is in charge now.",
+  "mood": "calm"
+ },
+ {
+  "key": "8ab69468",
+  "label": "~caller-d",
+  "text": "He has slowed down to listen, I think. Go on.",
+  "mood": "calm"
+ },
+ {
+  "key": "3e753c71",
+  "label": "~caller-d",
+  "text": "I see you. I have cut the line. He looked back, I swear he looked back.",
+  "mood": "joy"
+ },
+ {
+  "key": "f86cc540",
+  "label": "~caller-d",
+  "text": "A boat, over there. We are going the other way. It is not up to me.",
+  "mood": "calm"
+ },
+ {
+  "key": "fae88ca6",
+  "label": "~caller-a",
+  "text": "The rudder has jammed and we are going in circles! Very big circles! I only just worked it out!",
+  "mood": "alarm"
+ },
+ {
+  "key": "c5b2263d",
+  "label": "~caller-a",
+  "text": "We are coming round again! I have seen this wave before!",
+  "mood": "alarm"
+ },
+ {
+  "key": "cf61409f",
+  "label": "~caller-a",
+  "text": "They are waiting for us at the edge of the circle! That is so clever! That was you!",
+  "mood": "joy"
+ },
+ {
+  "key": "1e484336",
+  "label": "~caller-a",
+  "text": "They keep arriving where we just were! Tell them to stay still!",
+  "mood": "alarm"
+ },
+ {
+  "key": "d9b21525",
+  "label": "~caller-b",
+  "text": "I fly mail. I came down on the water, very gently, thank you. The letters are dry. I am not.",
+  "mood": "calm"
+ },
+ {
+  "key": "d9b5b6c5",
+  "label": "~caller-b",
+  "text": "There is a birthday card in here for tomorrow. I would like it to get there.",
+  "mood": "calm"
+ },
+ {
+  "key": "07f3db21",
+  "label": "~caller-b",
+  "text": "Boat alongside. Letters first. Then me.",
+  "mood": "joy"
+ },
+ {
+  "key": "68302a83",
+  "label": "~caller-b",
+  "text": "I see a boat, going away. The card says she is turning six. Try again, please.",
+  "mood": "calm"
+ },
+ {
+  "key": "08597c83",
+  "label": "~caller-c",
+  "text": "I have written eleven novels about the sea. This is my first time on it. It is not how I described it.",
+  "mood": "calm"
+ },
+ {
+  "key": "5ac97906",
+  "label": "~caller-c",
+  "text": "Oh, that is good. May I use that?",
+  "mood": "calm"
+ },
+ {
+  "key": "045693d0",
+  "label": "~caller-c",
+  "text": "A ship came out of the dark. I would never have dared to write that.",
+  "mood": "joy"
+ },
+ {
+  "key": "cf37c887",
+  "label": "~caller-c",
+  "text": "So near, and yet. No. I shall find a better way of putting it.",
+  "mood": "calm"
+ },
+ {
+  "key": "7addf857",
+  "label": "~caller-f",
+  "text": "I am the ship’s cat’s person. The ship is fine, I am in the small boat. The cat jumped, so I jumped.",
+  "mood": "calm"
+ },
+ {
+  "key": "4812e0d6",
+  "label": "~caller-f",
+  "text": "She is asleep on the chart. I cannot move her. You know how it is.",
+  "mood": "calm"
+ },
+ {
+  "key": "0ae79080",
+  "label": "~caller-f",
+  "text": "They have us both! She walked aboard as though she had called them herself.",
+  "mood": "joy"
+ },
+ {
+  "key": "2baa4df5",
+  "label": "~caller-f",
+  "text": "I see the ship! I would stand up, but she has only just got comfortable.",
+  "mood": "calm"
+ },
+ {
+  "key": "88e6aaa4",
+  "label": "~caller-d",
+  "text": "I was a harbour pilot for forty years. I have brought in thousands of ships. Kindly bring in one.",
+  "mood": "calm"
+ },
+ {
+  "key": "fdc46079",
+  "label": "~caller-d",
+  "text": "Slowly and clearly. Very good. You have done this before.",
+  "mood": "calm"
+ },
+ {
+  "key": "41acde33",
+  "label": "~caller-d",
+  "text": "There is the pilot boat. I trained that boy. Look at him, he is far too close.",
+  "mood": "joy"
+ },
+ {
+  "key": "41439080",
+  "label": "~caller-d",
+  "text": "He has missed me. I shall have to speak to whoever trained him. Ah.",
+  "mood": "calm"
+ },
+ {
   "key": "002ace19",
   "label": "~operator-a",
   "text": "We hear them. Bearing"
@@ -5053,5 +6988,680 @@
   "key": "5d1aca6e",
   "label": "~caller-b",
   "text": "Nothing out here but us and the dark. All well."
+ },
+ {
+  "key": "80a98b96",
+  "label": "NARRATOR",
+  "text": "Somebody new, somewhere dark, on a battery that is nearly flat. There is time for two questions. Ask for lines that will cross."
+ },
+ {
+  "key": "41ecb8de",
+  "label": "NARRATOR",
+  "text": "Another voice out of the hiss, without much power behind it. You have two questions before it fades. Choose with care."
+ },
+ {
+  "key": "ae7c2ef2",
+  "label": "NARRATOR",
+  "text": "The frequency has been empty for hours. Now it is not. There is battery for two questions, and then you are on your own."
+ },
+ {
+  "key": "9600d254",
+  "label": "NARRATOR",
+  "text": "Somebody new, somewhere dark, on a battery that is nearly flat. There is time for three questions. Ask for lines that will cross."
+ },
+ {
+  "key": "ae3ae590",
+  "label": "NARRATOR",
+  "text": "Another voice out of the hiss, without much power behind it. You have three questions before it fades. Choose with care."
+ },
+ {
+  "key": "87b8a0d8",
+  "label": "NARRATOR",
+  "text": "The frequency has been empty for hours. Now it is not. There is battery for three questions, and then you are on your own."
+ },
+ {
+  "key": "a78849b2",
+  "label": "NARRATOR",
+  "text": "Somebody new, somewhere dark, on a battery that is nearly flat. There is time for four questions. Ask for lines that will cross."
+ },
+ {
+  "key": "35b7b108",
+  "label": "NARRATOR",
+  "text": "Another voice out of the hiss, without much power behind it. You have four questions before it fades. Choose with care."
+ },
+ {
+  "key": "04955768",
+  "label": "NARRATOR",
+  "text": "The frequency has been empty for hours. Now it is not. There is battery for four questions, and then you are on your own."
+ },
+ {
+  "key": "8a2fc116",
+  "label": "NARRATOR",
+  "text": "One stranger today, and every operator on the night shift is hearing the same call. There is time for two questions, and one position to send."
+ },
+ {
+  "key": "c96ac6dd",
+  "label": "NARRATOR",
+  "text": "The same voice is on every desk in the world tonight. You have two questions, one position, and no second try."
+ },
+ {
+  "key": "8d78f828",
+  "label": "NARRATOR",
+  "text": "One stranger today, and every operator on the night shift is hearing the same call. There is time for three questions, and one position to send."
+ },
+ {
+  "key": "0309726f",
+  "label": "NARRATOR",
+  "text": "The same voice is on every desk in the world tonight. You have three questions, one position, and no second try."
+ },
+ {
+  "key": "6152f943",
+  "label": "NARRATOR",
+  "text": "That was the last of their battery. What you have is what you have."
+ },
+ {
+  "key": "b23ebad7",
+  "label": "NARRATOR",
+  "text": "The signal fades into the hiss. Whatever you asked in time is all you will get."
+ },
+ {
+  "key": "415c4ff8",
+  "label": "NARRATOR",
+  "text": "The ship that picks Divya up offers to leave the broken mast behind. She makes them bring it."
+ },
+ {
+  "key": "8168379d",
+  "label": "NARRATOR",
+  "text": "They search for hours. Divya hears the engine long before anyone sees her torch."
+ },
+ {
+  "key": "a8f06ea8",
+  "label": "NARRATOR",
+  "text": "The search goes to empty water. Divya rigs a sail from a bed sheet, and a tanker sights it four days later."
+ },
+ {
+  "key": "f14e4b4e",
+  "label": "NARRATOR",
+  "text": "The crew find Prakash asleep with a book on his chest. His daughter is on the phone before he is on the deck."
+ },
+ {
+  "key": "d0b72f5b",
+  "label": "NARRATOR",
+  "text": "It takes them a while to spot him. By then Prakash has made tea for everyone."
+ },
+ {
+  "key": "31c6866f",
+  "label": "NARRATOR",
+  "text": "Nobody comes. Prakash finds a shipping lane by himself, and tells his daughter the wind was poor."
+ },
+ {
+  "key": "973e5328",
+  "label": "NARRATOR",
+  "text": "Four friends climb aboard, still arguing. One of them carries a chart she is holding upside down."
+ },
+ {
+  "key": "6064eb45",
+  "label": "NARRATOR",
+  "text": "They shout themselves hoarse before the ship turns. It is the first thing they have agreed on all week."
+ },
+ {
+  "key": "7fd6bf90",
+  "label": "NARRATOR",
+  "text": "With no word from you, they put it to the vote again. The fourth plan works, and they reach land not speaking."
+ },
+ {
+  "key": "1bf36d94",
+  "label": "NARRATOR",
+  "text": "A salvage tug takes Lantern in tow. The pump gives out as they enter harbour, and Suresh keeps it on his shelf."
+ },
+ {
+  "key": "bc5fa3ac",
+  "label": "NARRATOR",
+  "text": "The tug finds them low in the water. Another hour, and there would have been less to find."
+ },
+ {
+  "key": "59c0a1e1",
+  "label": "NARRATOR",
+  "text": "The tug finds nothing. Suresh and the pump keep each other going until a fishing fleet comes by."
+ },
+ {
+  "key": "db1b67b7",
+  "label": "NARRATOR",
+  "text": "Ritu steps across to the rescue boat with her passport, her cat and the saucepan."
+ },
+ {
+  "key": "48e8bcc2",
+  "label": "NARRATOR",
+  "text": "They find her by the sound of the saucepan, which she has been beating like a drum."
+ },
+ {
+  "key": "67e1943b",
+  "label": "NARRATOR",
+  "text": "The boat goes to the wrong place. Ritu stops the leak with a mattress and most of a jar of peanut butter."
+ },
+ {
+  "key": "adbc22fe",
+  "label": "NARRATOR",
+  "text": "They offer Leela a lift. She takes a new phone and two mangoes, and rows on."
+ },
+ {
+  "key": "93102156",
+  "label": "NARRATOR",
+  "text": "Leela rows the last stretch herself. When she arrives, they applaud."
+ },
+ {
+  "key": "2aab49e6",
+  "label": "NARRATOR",
+  "text": "No boat, no phone. Leela rows on, and comes ashore weeks later, at a wedding."
+ },
+ {
+  "key": "32926a7a",
+  "label": "NARRATOR",
+  "text": "Nikhil is lifted off by a container ship. He leaves the seller one star."
+ },
+ {
+  "key": "322c8e20",
+  "label": "NARRATOR",
+  "text": "The flare does turn out to be a candle. They find him anyway, by the singing."
+ },
+ {
+  "key": "b565cda1",
+  "label": "NARRATOR",
+  "text": "They search the wrong sea. Nikhil drifts into a fishing village, where he now sells boats, honestly."
+ },
+ {
+  "key": "c5d11c9e",
+  "label": "NARRATOR",
+  "text": "The doctor says the cook will be fine by Friday. Mohan has finished the railings by Thursday."
+ },
+ {
+  "key": "0216370d",
+  "label": "NARRATOR",
+  "text": "The doctor arrives late, and finds the cook sitting up and giving orders about soup."
+ },
+ {
+  "key": "d1dd3b86",
+  "label": "NARRATOR",
+  "text": "No doctor finds them. The cook gets better on his own soup, and Mohan is made first mate."
+ },
+ {
+  "key": "37c75d17",
+  "label": "NARRATOR",
+  "text": "A naval launch takes Kavya off the boat. She checks the fire one more time before she goes."
+ },
+ {
+  "key": "0abbbd2b",
+  "label": "NARRATOR",
+  "text": "The plane makes three passes before it sees her. By then Kavya has painted the deck orange."
+ },
+ {
+  "key": "bb05e0b1",
+  "label": "NARRATOR",
+  "text": "The planes look elsewhere. Kavya rewires one battery to one light, and a cargo ship sees it blink."
+ },
+ {
+  "key": "e8f777d6",
+  "label": "NARRATOR",
+  "text": "Tara sails in exactly where she said she would. She tells him the truth on their tenth anniversary."
+ },
+ {
+  "key": "7860b13f",
+  "label": "NARRATOR",
+  "text": "A patrol boat leads them in. He thinks it is an escort. She lets him."
+ },
+ {
+  "key": "dcd26046",
+  "label": "NARRATOR",
+  "text": "They arrive six days late, in another country. He says it is the best surprise he has ever had."
+ },
+ {
+  "key": "e4483eda",
+  "label": "NARRATOR",
+  "text": "Heron comes home under tow with a full hold. Imran buys a round for a cousin nobody has met."
+ },
+ {
+  "key": "eaac62cb",
+  "label": "NARRATOR",
+  "text": "The tow finds them by the pots. It is the best noise anyone has made all week."
+ },
+ {
+  "key": "d3b33df6",
+  "label": "NARRATOR",
+  "text": "No tow comes. Imran takes the engine apart on deck, finds a crab in it, and drives home."
+ },
+ {
+  "key": "e47c4fc0",
+  "label": "NARRATOR",
+  "text": "Meenakshi is back in her classroom on Monday. Lesson one is now called: anyone can be lost."
+ },
+ {
+  "key": "0aa134d4",
+  "label": "NARRATOR",
+  "text": "She gives you a pass, with a note about neatness."
+ },
+ {
+  "key": "60fb2e14",
+  "label": "NARRATOR",
+  "text": "She finds herself in the end, by the method in chapter nine of her own book."
+ },
+ {
+  "key": "903e3509",
+  "label": "NARRATOR",
+  "text": "Arjun is winched off the raft. The raft, having made its point, stays afloat for another year."
+ },
+ {
+  "key": "85608261",
+  "label": "NARRATOR",
+  "text": "Rafts are hard to see. They find Arjun when he stands up and waves the coat hanger."
+ },
+ {
+  "key": "b9806e44",
+  "label": "NARRATOR",
+  "text": "The raft takes him where it likes, which turns out to be a very good beach."
+ },
+ {
+  "key": "ca9a8b39",
+  "label": "NARRATOR",
+  "text": "The leg mends. Anita learns to navigate from a man on a sofa, who has opinions."
+ },
+ {
+  "key": "478f3a2e",
+  "label": "NARRATOR",
+  "text": "The doctor reaches them late. Her patient has set the leg himself, and set it well."
+ },
+ {
+  "key": "9e912c6e",
+  "label": "NARRATOR",
+  "text": "Anita gets him home herself, in nine days, on his directions. He says she could have done it in eight."
+ },
+ {
+  "key": "89fc3fd7",
+  "label": "NARRATOR",
+  "text": "Barnacle and her crane go home together, on a shorter rope."
+ },
+ {
+  "key": "ca1c6c24",
+  "label": "NARRATOR",
+  "text": "They find the crane first. It is easier to see, and it does not complain."
+ },
+ {
+  "key": "944e0d2c",
+  "label": "NARRATOR",
+  "text": "They search for both, and see neither. The crane comes ashore on its own. Balu says it always was the clever one."
+ },
+ {
+  "key": "e9201945",
+  "label": "NARRATOR",
+  "text": "Naina comes home with forty hours of tape. On one of them, faintly, there is you."
+ },
+ {
+  "key": "1157df55",
+  "label": "NARRATOR",
+  "text": "They find her in the end by asking the whales. That is how Naina tells it."
+ },
+ {
+  "key": "76f55822",
+  "label": "NARRATOR",
+  "text": "Naina stays with the whales until they pass a coast. She says they knew where it was all along."
+ },
+ {
+  "key": "255794f8",
+  "label": "NARRATOR",
+  "text": "Kunal finishes second, of three. He frames the chart with your cross on it."
+ },
+ {
+  "key": "a8eb07ac",
+  "label": "NARRATOR",
+  "text": "He corrects course late, and finishes fifth. He says he let them through."
+ },
+ {
+  "key": "6104907c",
+  "label": "NARRATOR",
+  "text": "Kunal crosses a finish line at last. It belongs to a different race, which he wins."
+ },
+ {
+  "key": "024f3e53",
+  "label": "NARRATOR",
+  "text": "Pearl is towed in. Shreya hangs the wheel over her front door."
+ },
+ {
+  "key": "70b0960f",
+  "label": "NARRATOR",
+  "text": "They catch up with her at last. It is hard to follow a boat that does not know where it is going."
+ },
+ {
+  "key": "d3df3bd2",
+  "label": "NARRATOR",
+  "text": "Shreya steers for a week with an oar and a cupboard door, and docks perfectly."
+ },
+ {
+  "key": "77cf6c97",
+  "label": "NARRATOR",
+  "text": "The skipper recovers with eleven people checking his pulse. He says he has never been so frightened."
+ },
+ {
+  "key": "280558f7",
+  "label": "NARRATOR",
+  "text": "Eleven torches can be seen a long way off, once somebody is looking in the right place."
+ },
+ {
+  "key": "be0b4e46",
+  "label": "NARRATOR",
+  "text": "By the time anyone finds them the skipper is well, and nine of the nurses can sail."
+ },
+ {
+  "key": "235eeab5",
+  "label": "NARRATOR",
+  "text": "Rohit delivers the boat one day late. The owner is so relieved that he forgets to shout."
+ },
+ {
+  "key": "b051a93b",
+  "label": "NARRATOR",
+  "text": "Rohit finds the right coast, and the wrong harbour. The owner comes to him."
+ },
+ {
+  "key": "912b1164",
+  "label": "NARRATOR",
+  "text": "The boat arrives three weeks late with a beard growing on it, and so does Rohit."
+ },
+ {
+  "key": "e647b27b",
+  "label": "NARRATOR",
+  "text": "Osprey rolls over quietly ten minutes after the last of them has stepped off."
+ },
+ {
+  "key": "9a13fcae",
+  "label": "NARRATOR",
+  "text": "The rescue boat comes in very slowly. So does everybody’s breathing."
+ },
+ {
+  "key": "b36d7ac3",
+  "label": "NARRATOR",
+  "text": "They sit perfectly still for two days, until a trawler comes by. Pooja still does not like sneezing."
+ },
+ {
+  "key": "e6d721f1",
+  "label": "NARRATOR",
+  "text": "Ramesh fixes the rescue ship’s engine on the way home. He is offered a job, and takes it."
+ },
+ {
+  "key": "4dac9bd9",
+  "label": "NARRATOR",
+  "text": "The ship breaks down on its way to him. Ramesh rows across and mends it."
+ },
+ {
+  "key": "41e80745",
+  "label": "NARRATOR",
+  "text": "Nobody finds him for a fortnight. Ramesh says it was the best holiday he has ever had, and that he will not take another."
+ },
+ {
+  "key": "672e5434",
+  "label": "NARRATOR",
+  "text": "Smita and her boat are collected separately, and are now on speaking terms."
+ },
+ {
+  "key": "29647663",
+  "label": "NARRATOR",
+  "text": "They search the empty boat for some time before anybody thinks to look behind it."
+ },
+ {
+  "key": "15c71318",
+  "label": "NARRATOR",
+  "text": "Smita climbs back aboard, puts the raft away, sails home, and mentions it to no one."
+ },
+ {
+  "key": "8b2bb217",
+  "label": "NARRATOR",
+  "text": "Usha is brought home safely. She has started taking lessons in maps."
+ },
+ {
+  "key": "b1232563",
+  "label": "NARRATOR",
+  "text": "They are late finding her. She has been telling him about her day."
+ },
+ {
+  "key": "a411b1a0",
+  "label": "NARRATOR",
+  "text": "The search goes elsewhere. Usha looks through his old notebooks, finds the page she needs, and follows it home."
+ },
+ {
+  "key": "067bd107",
+  "label": "NARRATOR",
+  "text": "The supply ship brings a proper radio. The duck stays on the bridge, by popular demand."
+ },
+ {
+  "key": "ac87ed3c",
+  "label": "NARRATOR",
+  "text": "They follow the duck. It is in the official report as an unidentified signal."
+ },
+ {
+  "key": "d96145fa",
+  "label": "NARRATOR",
+  "text": "No ship finds them. They keep the station going all season with the duck, and nobody ashore says a word."
+ },
+ {
+  "key": "cd0a482a",
+  "label": "NARRATOR",
+  "text": "The two boats are tied together all the way home. Isha does not let go of the rope."
+ },
+ {
+  "key": "7687f0e8",
+  "label": "NARRATOR",
+  "text": "They find her, and then her brother, who had not noticed that he was lost."
+ },
+ {
+  "key": "a08eee8e",
+  "label": "NARRATOR",
+  "text": "The ship finds neither. Her brother does, by morning, and asks what all the noise was about."
+ },
+ {
+  "key": "08f10c6a",
+  "label": "NARRATOR",
+  "text": "The captain wakes to find a ship alongside. He tells everyone he had it in hand."
+ },
+ {
+  "key": "f793e204",
+  "label": "NARRATOR",
+  "text": "The captain wakes before help arrives. They have a long talk, mostly about waking people."
+ },
+ {
+  "key": "a29a4c40",
+  "label": "NARRATOR",
+  "text": "Farhan wakes him in the end. The captain looks out, says a word Farhan does not know, and turns the boat around."
+ },
+ {
+  "key": "7209f2e9",
+  "label": "NARRATOR",
+  "text": "Konkan is guided into port. Four thousand and six chickens are counted off."
+ },
+ {
+  "key": "532b1904",
+  "label": "NARRATOR",
+  "text": "They follow the noise for the last part. It is not hard."
+ },
+ {
+  "key": "11d4c0d3",
+  "label": "NARRATOR",
+  "text": "No one finds him. Harish reaches port a week late, and has eaten nothing but eggs."
+ },
+ {
+  "key": "2e6f84a1",
+  "label": "NARRATOR",
+  "text": "Nineteen children come home as heroes. The one who pressed the buttons wants to be a pilot."
+ },
+ {
+  "key": "0d6b8f1c",
+  "label": "NARRATOR",
+  "text": "Nineteen children shouting is not on any chart, but it turns the ship around."
+ },
+ {
+  "key": "88209e13",
+  "label": "NARRATOR",
+  "text": "The children work it out among themselves, with a globe and a piece of string. Their teacher gives the string a gold star."
+ },
+ {
+  "key": "3ba375f2",
+  "label": "NARRATOR",
+  "text": "Deepak climbs aboard and says nothing at all for an hour. It is worse than shouting."
+ },
+ {
+  "key": "3610a8c5",
+  "label": "NARRATOR",
+  "text": "They reach him late, with a towel and an apology. He takes the towel."
+ },
+ {
+  "key": "073c6f51",
+  "label": "NARRATOR",
+  "text": "The boat never does find him. Deepak finds the boat, which says a good deal about the boat."
+ },
+ {
+  "key": "e22c880f",
+  "label": "NARRATOR",
+  "text": "Gauri’s radio dies as she steps off the boat. She says it was being polite."
+ },
+ {
+  "key": "d4d2805d",
+  "label": "NARRATOR",
+  "text": "The radio goes first. They cover the last stretch in silence, calling her name."
+ },
+ {
+  "key": "5459a2a9",
+  "label": "NARRATOR",
+  "text": "The radio goes, and the search with it. Gauri bails until the leak gives up before she does."
+ },
+ {
+  "key": "c4fb05a6",
+  "label": "NARRATOR",
+  "text": "Padma crosses the line to a brass band. Her time is a record that is expected to stand."
+ },
+ {
+  "key": "4b027a76",
+  "label": "NARRATOR",
+  "text": "She misses the finish, turns round, and does it again properly."
+ },
+ {
+  "key": "380f2078",
+  "label": "NARRATOR",
+  "text": "Padma sails past the finish without seeing it, and goes round the world. She is the first in her class."
+ },
+ {
+  "key": "a4212faa",
+  "label": "NARRATOR",
+  "text": "Sameer is brought down gently. He has since taken up chess."
+ },
+ {
+  "key": "35d12731",
+  "label": "NARRATOR",
+  "text": "It is an odd search. Nobody had thought to look up."
+ },
+ {
+  "key": "ceb1fbe5",
+  "label": "NARRATOR",
+  "text": "The gust that took him out takes him home again. No one at the beach believes a word of it."
+ },
+ {
+  "key": "4ad4f4dd",
+  "label": "NARRATOR",
+  "text": "The passengers are collected, the ferry is collected, and Rekha is given a very large tip."
+ },
+ {
+  "key": "d650b86f",
+  "label": "NARRATOR",
+  "text": "It takes them two tries to board. The tea is still hot, and Rekha is still counting cups."
+ },
+ {
+  "key": "dfac72e9",
+  "label": "NARRATOR",
+  "text": "Rekha finds the starter, and then the harbour. The route is now named after her."
+ },
+ {
+  "key": "9dffcf0b",
+  "label": "NARRATOR",
+  "text": "George tells the story of the fish for the rest of his life. It is the only fish in his stories that does not get bigger."
+ },
+ {
+  "key": "cb69e26b",
+  "label": "NARRATOR",
+  "text": "They catch up when the fish stops for a rest. George thanks them both."
+ },
+ {
+  "key": "43bda912",
+  "label": "NARRATOR",
+  "text": "The fish tows him to within sight of a lighthouse, and lets go."
+ },
+ {
+  "key": "1d30857e",
+  "label": "NARRATOR",
+  "text": "The rescue boat simply waits, and Tern comes round to meet it."
+ },
+ {
+  "key": "45bf8572",
+  "label": "NARRATOR",
+  "text": "It takes a few laps to get a rope across. Everybody is dizzy."
+ },
+ {
+  "key": "e2f60f2b",
+  "label": "NARRATOR",
+  "text": "Neha frees the rudder with a frying pan, and sails home in a line so straight that people remark on it."
+ },
+ {
+  "key": "ff7ef975",
+  "label": "NARRATOR",
+  "text": "The birthday card arrives on time. It smells faintly of the sea."
+ },
+ {
+  "key": "bc1115d0",
+  "label": "NARRATOR",
+  "text": "The card is a day late. Joseph delivers it himself, and stays for cake."
+ },
+ {
+  "key": "b01305a5",
+  "label": "NARRATOR",
+  "text": "The boat goes to the wrong place. Joseph paddles in on a mail sack, four days late, with every letter."
+ },
+ {
+  "key": "cef3c0a2",
+  "label": "NARRATOR",
+  "text": "Her twelfth novel is dedicated to a stranger on the radio. The stars in it are all in the right places."
+ },
+ {
+  "key": "20250ec7",
+  "label": "NARRATOR",
+  "text": "They reach Vasudha at the end of a chapter. She asks them to wait."
+ },
+ {
+  "key": "54943fbc",
+  "label": "NARRATOR",
+  "text": "No one comes, so Vasudha writes herself a ship. A real one arrives a day later, not nearly as well drawn."
+ },
+ {
+  "key": "f5b93986",
+  "label": "NARRATOR",
+  "text": "The cat is given a tin of sardines. Varun is given a talking-to."
+ },
+ {
+  "key": "f721d250",
+  "label": "NARRATOR",
+  "text": "It takes the ship three passes to find them. The cat sleeps through all of it."
+ },
+ {
+  "key": "d7e5c4be",
+  "label": "NARRATOR",
+  "text": "They drift ashore together. The cat has a house there now, and Varun visits."
+ },
+ {
+  "key": "9fcc8791",
+  "label": "NARRATOR",
+  "text": "Thomas is brought into his own old harbour, giving instructions all the way."
+ },
+ {
+  "key": "7cadafeb",
+  "label": "NARRATOR",
+  "text": "The young pilot is late, and hears about it in detail."
+ },
+ {
+  "key": "aa9d6e41",
+  "label": "NARRATOR",
+  "text": "Nobody finds the old pilot. He comes in by himself, at night, in fog, and parks beautifully."
  }
 ]

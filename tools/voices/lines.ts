@@ -5,16 +5,17 @@
  */
 import { writeFileSync } from 'node:fs';
 import { allAsks, buildUniverse, drill, HOMES, LEVELS, WHYS } from '../../src/story.ts';
+import { narratorLines } from '../../src/callers.ts';
 import { voiceKey } from '../../src/voicekey.ts';
 import { allParts } from '../../src/voiceparts.ts';
 
 const NARRATOR = 'NARRATOR'; // the same label src/sound.ts looks narration up under
 const YOUR_VOICES = ['a', 'b']; // and the player's two voices: YOU~a, YOU~b
 
-const out = new Map<string, { key: string; label: string; text: string }>();
-const add = (label: string, text: string) => {
+const out = new Map<string, { key: string; label: string; text: string; mood?: string }>();
+const add = (label: string, text: string, mood?: string) => {
   const key = voiceKey(label, text);
-  out.set(key, { key, label, text });
+  out.set(key, { key, label, text, ...(mood ? { mood } : {}) });
 };
 const stories = [drill().story];
 // Every profile choice, at the standard level on the first route.
@@ -52,7 +53,9 @@ for (const s of stories) {
 // What the player can ask in The Watch.
 for (const text of allAsks()) for (const v of YOUR_VOICES) add(`YOU~${v}`, text);
 // The phrases, digits and station names that run-time lines are joined from, per voice.
-for (const { voice, bit } of allParts()) add(`~${voice}`, bit);
+for (const { voice, bit, mood } of allParts()) add(`~${voice}`, bit, mood);
+// What the narrator says about the strangers of The Watch and the daily signal.
+for (const text of narratorLines()) add(NARRATOR, text);
 
 // `--check` compares the script with the recordings instead of writing the list.
 if (process.argv.includes('--check')) {

@@ -14,6 +14,8 @@ import { dailyBrag, dailyCard, dailyDone, localDay, recordDaily } from './daily'
 import { forgetSignal, initCompose, isTesting, openSharedLink, placeCaller, showCompose } from './compose';
 import { notebook, renderNotebook, toggleNotebook, whenUnpinned } from './notebook';
 import { closeSoundPanel } from './soundpanel';
+import { LAST_WORDS } from './callers';
+import { workingOf } from './working';
 import {
   type Line,
   type Mark,
@@ -1037,10 +1039,11 @@ function playScript() {
   // The narrator also reads how the last chapter went, and later what came of this one.
   // Everything that may be said in this chapter, fetched now so none of it arrives late: the call, how the last
   // chapter went, what the caller throws in while you work, what they say at the end, and what came of it.
-  const theirs = chapter.script.find((l) => l.who === 'voice')?.label ?? '';
+  const { label: theirs = '', as } = chapter.script.find((l) => l.who === 'voice') ?? {};
   const extra = [...(chapter.onTheLine?.plotted ?? []), chapter.onTheLine?.idle, chapter.onTheLine?.land, chapter.onTheLine?.hurry, ...Object.values(chapter.heard ?? {})]
     .filter((t): t is string => !!t)
-    .map((text): Line => ({ who: 'voice', label: theirs, text }));
+    .map((text): Line => ({ who: 'voice', label: theirs, text, as }));
+  if (chapter.asks) extra.push(...(chapter.asks.reply ? [chapter.asks.reply] : []), ...chapter.asks.options.map((o) => o.answer), ...Object.values(LAST_WORDS).map(aside));
   sound.preload([...lines, ...extra, ...(recap ? [aside(recap)] : []), ...Object.values(chapter.outcome).map(aside)]);
   let i = 0;
   let skipping = false;
@@ -1137,6 +1140,18 @@ function putLine(idx: number) {
 }
 
 // ------------------------------------------------------------------ asking (The Watch)
+/** Say something as soon as whoever is speaking has finished. Anything newer takes its place. */
+let queued = 0;
+function afterTalk(f: () => void) {
+  clearTimeout(queued);
+  const mine = chapter;
+  const wait = () => {
+    if (chapter !== mine || phase() !== 'play') return;
+    if (sound.talking()) queued = window.setTimeout(wait, 150);
+    else f();
+  };
+  queued = window.setTimeout(wait, 350);
+}
 let askTimer = 0;
 /** When you walked away from a caller with battery left: it kept draining while you were gone. */
 let askAway: { key: string; at: number } | null = null;
@@ -1168,7 +1183,14 @@ function openAsks() {
     say(o.answer);
     return o.answer;
   };
-  for (const i of kept?.asked ?? []) if (a.options[i]) answer(i);
+  /** Once, after the first answer: they were not sure anybody was there. */
+  const greet = (aloud: boolean) => {
+    if (!a.reply || state.asked.length !== 1) return;
+    const l = a.reply;
+    say(l);
+    if (aloud) afterTalk(() => onAir(l, sound.line(l.who, l.label ?? '', l.text, l.as)));
+  };
+  for (const i of kept?.asked ?? []) if (a.options[i]) answer(i), greet(false);
   askedCount = state.asked.length;
   const left = () => a.budget - state.asked.length;
   const pill = $('#ask-pill');
@@ -1179,6 +1201,7 @@ function openAsks() {
     persist();
     foot.innerHTML = '';
     say({ who: 'narrator', text });
+    afterTalk(() => sound.line('narrator', '', text));
   };
   if (!left() || state.secs <= 0) {
     foot.innerHTML = '';
@@ -1208,9 +1231,10 @@ function openAsks() {
       const l = answer(Number(btn.dataset.ask));
       askedCount = state.asked.length;
       onAir(l, sound.line(l.who, l.label ?? '', l.text, l.as));
+      greet(true);
       persist();
       if (left()) show();
-      else close('That was the last of their battery. What you have is what you have.');
+      else close(LAST_WORDS.spent);
     }),
   );
   askTimer = window.setInterval(() => {
@@ -1226,7 +1250,7 @@ function openAsks() {
     state.secs--;
     if (state.secs % 5 === 0) persist();
     if (state.secs > 0) show();
-    else close('The signal fades into the hiss. Whatever you asked in time is all you will get.');
+    else close(LAST_WORDS.faded);
   }, 1000);
 }
 
@@ -1529,7 +1553,8 @@ sendBtn.addEventListener('click', () => {
     if (chapter !== told || phase() !== 'result') return;
     const theirs = told.heard?.[grade];
     // Their own voice first, if they have something to say; then the narrator.
-    if (theirs) onAir({ who: 'voice', text: theirs }, sound.line('voice', told.script.find((l) => l.who === 'voice')?.label ?? '', theirs));
+    const them = told.script.find((l) => l.who === 'voice');
+    if (theirs) onAir({ who: 'voice', text: theirs }, sound.line('voice', them?.label ?? '', theirs, them?.as));
     // The narrator waits until they have actually finished, however long their line took to arrive.
     const narrate = () => {
       if (chapter !== told || phase() !== 'result') return;
@@ -1540,6 +1565,9 @@ sendBtn.addEventListener('click', () => {
   }, 1300);
 
   const last = chapter.n === story.chapters.length;
+  // A miss is worth more if you can see why: the lines as they should have been, over your own.
+  const why = grade === 'fix' ? null : workingOf(chapter, plots, sOn.checked ? Number(sTime.value) : null);
+  if (why) view.showWorking(why.steps.flatMap((s) => s.plot ?? []));
   const box = $('#script');
   box.insertAdjacentHTML(
     'beforeend',
@@ -1550,9 +1578,12 @@ sendBtn.addEventListener('click', () => {
       <span class="v-km">${fmtKm(km - penalty)} from the true position${penalty ? `, plus ${penalty} km for ${hintsUsed === 1 ? 'a hint' : `${hintsUsed} hints`}` : ''}</span>
     </div>
     <p class="line line-narrator outcome">${gloss(esc(chapter.outcome[grade]), termsSeen)}</p>
+    ${why ? `<div class="working"><span>What the clues said</span><p>${esc(why.sum)}</p><ul>${why.steps.map((s) => `<li class="${s.unasked ? 'unasked' : s.ok ? 'ok' : 'off'}">${esc(s.text)}${s.note ? `<em>${esc(s.note)}</em>` : ''}</li>`).join('')}</ul><p class="key"><i></i>drawn on the map</p><button class="btn sm" id="why-map">See it on the map</button></div>` : ''}
     <p class="logged">${!replaying || better ? `Logged in your notebook: ${esc(chapter.fixName)}, ${fmtPos(chapter.truth)}` : 'Your earlier fix was better, and stands.'}</p>`,
   );
-  box.scrollTo({ top: box.scrollHeight, behavior: 'smooth' });
+  // The verdict stays in view, with the explanation under it.
+  box.scrollTo({ top: why ? box.querySelector<HTMLElement>('.verdict')!.offsetTop - box.offsetTop - 12 : box.scrollHeight, behavior: 'smooth' });
+  $('#why-map')?.addEventListener('click', () => setPanel('map'));
   let label = last ? 'Close the case' : `Chapter ${chapter.n + 1} →`;
   let go = () => (last ? showEnding(true) : startChapter(chapter.n));
   if (replaying) {

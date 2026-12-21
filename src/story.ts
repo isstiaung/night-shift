@@ -114,7 +114,7 @@ export interface Chapter {
    * Clues that are not given: the player has to ask for them, and can only ask for
    * `budget` of them before `seconds` run out. Used by The Watch.
    */
-  asks?: { budget: number; seconds: number; options: Ask[] };
+  asks?: { budget: number; seconds: number; options: Ask[]; /** What the caller says after the first answer. */ reply?: Line };
 }
 
 /** One question the player can put on the air, and what comes back. */
@@ -124,6 +124,8 @@ export interface Ask {
   /** What the player says. */
   you: string;
   answer: Line;
+  /** One of the clues that together fix the position. The others help, or do not. */
+  key?: boolean;
 }
 
 export interface Story {
@@ -178,6 +180,7 @@ export const DIK = st('dik', 'Dikson', 80.55, 73.51);
 
 
 import { LEVELS, type Level } from './cases';
+import { dailyOpening, strangerAt, watchOpening, type Caller } from './callers';
 export { buildUniverse, HOMES, WHYS, LEVELS, type Persona, type Level, type Variant } from './cases';
 
 /** `leniency` scales the error thresholds: above 1 is more forgiving. */
@@ -247,31 +250,38 @@ export function clueLines(sig: Signal, idx: number): Line[] {
   const prev = sig.ch[idx - 1];
   const day = dayOf(ch);
   const who = (sig.f || 'Unknown').toUpperCase();
-  const voice = (text: string): Line => ({ who: 'voice', label: who, text, ...(sig.v ? { as: `caller-${sig.v}` } : {}) });
+  const voice = (text: string, ...marks: Mark[]): Line => ({ who: 'voice', label: who, text, ...(sig.v ? { as: `caller-${sig.v}` } : {}), ...(marks.length ? { marks } : {}) });
   return ch.c.map((c): Line => {
     if (c.k === 'b' || c.k === 'r') {
       const s = station(c.s)!;
-      if (c.k === 'r') return voice(`By my estimate I am ${Math.round(distanceKm(s.at, ch.p))} kilometres from ${s.name}.`);
+      const km = Math.round(distanceKm(s.at, ch.p));
+      if (c.k === 'r') return voice(`By my estimate I am ${km} kilometres from ${s.name}.`, { k: 'r', from: s.id, km, show: `${km} kilometres` });
+      const said = brg(s.at, ch.p, c.e);
       return {
         who: 'station',
         label: s.name.toUpperCase(),
         text: c.e
-          ? `Something in the static. Bearing ${brg(s.at, ch.p, c.e)}, give or take three degrees.`
-          : `We hear them. Bearing ${brg(s.at, ch.p)} from us.`,
+          ? `Something in the static. Bearing ${said}, give or take three degrees.`
+          : `We hear them. Bearing ${said} from us.`,
+        marks: [{ k: 'b', from: s.id, deg: Number(said), show: said, ...(c.e ? { spread: 3 } : {}) }],
       };
     }
     if (c.k === 's') {
       const m = sunEventMinute(day, ch.p, c.w);
-      return voice(m < 0 || m >= 1440 ? `There is no sun${c.w} here today.` : `Sun${c.w} here was at ${hhmm(m)} GMT.`);
+      if (m < 0 || m >= 1440) return voice(`There is no sun${c.w} here today.`);
+      return voice(`Sun${c.w} here was at ${hhmm(m)} GMT.`, { k: 't', minute: m, show: hhmm(m) });
     }
     if (c.k === 'x') {
       const alt = sunAltitude(at(day, c.m), ch.p);
       return voice(
         `At ${hhmm(c.m)} GMT the sun stood ${Math.abs(alt).toFixed(1)} degrees ${alt >= 0 ? 'above' : 'below'} the horizon.`,
+        { k: 'x', minute: c.m, alt: +alt.toFixed(1), show: `${Math.abs(alt).toFixed(1)} degrees` },
       );
     }
+    const run = prev ? Math.round(distanceKm(prev.p, ch.p)) : 0;
+    const way = prev ? brg(prev.p, ch.p) : '';
     return prev
-      ? voice(`Since my last position I have run ${Math.round(distanceKm(prev.p, ch.p))} kilometres on a heading of ${brg(prev.p, ch.p)}.`)
+      ? voice(`Since my last position I have run ${run} kilometres on a heading of ${way}.`, { k: 'r', from: 'prev', km: run, show: `${run} kilometres` }, { k: 'b', from: 'prev', deg: Number(way), show: way })
       : voice('I have no last position to reckon from.');
   });
 }
@@ -444,7 +454,6 @@ function mulberry32(seed: number) {
   };
 }
 
-const WATCH_CALLS = ['Pelican', 'Konkan', 'Nilgiri', 'Heron', 'Tern', 'Chilika', 'Jasmine', 'Reef', 'Pearl', 'Dolphin', 'Seagull', 'Monsoon'];
 /**
  * What the player says when asking for a clue in The Watch. They carry no caller name or time,
  * so there are few enough of them to record in the player's own voice.
@@ -458,6 +467,7 @@ export const ASK = {
 /** Every question the player can put in The Watch. */
 export const allAsks = () => [...STATIONS.flatMap((s) => [ASK.bearing(s.name), ASK.far(s.name)]), ASK.sun('rise'), ASK.sun('set'), ASK.sight];
 
+/** What a ship in trouble says in Open water. The Watch and the daily signal have callers of their own (callers.ts). */
 export const WATCH_TROUBLE = [
   'Lost the mast and the antenna with it. This handheld radio is all I have.',
   'The chart screen is a black rectangle. Paper charts went overboard an hour ago.',
@@ -583,7 +593,9 @@ export function watchStory(level: number, attempt: number, skill: Level = 'opera
     tier: tierOf(level, skill),
     cycle: Math.floor((level - 1) / (WATCH_TIERS.length * 2)),
     skill,
-    opening: (n) => `Night ${level} on the watch. Somebody new, somewhere dark, on a battery that is nearly flat. There is time for ${n} questions. Ask for lines that will cross.`,
+    opening: (n) => watchOpening(level, n),
+    // Another signal for the same night is another person.
+    caller: strangerAt(level + attempt * 7),
   });
 }
 
@@ -609,7 +621,8 @@ export function dailyStory(day: string): Story {
     cycle: 0,
     skill: 'operator',
     day,
-    opening: (q) => `Signal ${n}. One stranger today, and every operator on the night shift is hearing the same call. There is time for ${q} questions, and one position to send.`,
+    opening: (q) => dailyOpening(n, q),
+    caller: strangerAt(n - 1),
   });
 }
 
@@ -623,10 +636,11 @@ interface Stranger {
   skill: Level;
   /** The date they are lost on. Left out, it is drawn like everything else. */
   day?: string;
-  opening: (questions: string) => string;
+  opening: (questions: number) => string;
+  caller: Caller;
 }
 /** Somebody lost at sea, with enough clues to find them and battery for only some of the questions. */
-function stranger({ id, title, chapter, seed, tier, cycle, skill, day, opening }: Stranger): Story {
+function stranger({ id, title, chapter, seed, tier, cycle, skill, day, opening, caller }: Stranger): Story {
   const rng = mulberry32(seed);
   const pick = <T,>(xs: T[]) => xs[Math.floor(rng() * xs.length)];
 
@@ -692,6 +706,7 @@ function stranger({ id, title, chapter, seed, tier, cycle, skill, day, opening }
     // What else could be asked: the next stations out, and whatever the sun offers.
     // An apprentice has battery for one question more than is needed; a veteran has fewer spare questions to choose from.
     const needed = clues.length;
+    const keys = new Set(clues);
     const spare = skill === 'veteran' ? 1 : 2;
     const taken = new Set(clues.flatMap((c) => (c.k === 'b' || c.k === 'r' ? [c.s] : [])));
     const more: Clue[] = [];
@@ -707,16 +722,15 @@ function stranger({ id, title, chapter, seed, tier, cycle, skill, day, opening }
       [clues[i], clues[j]] = [clues[j], clues[i]];
     }
 
-    const call = pick(WATCH_CALLS);
     const story = signalStory(id, {
       t: title,
-      f: call,
+      f: caller.call,
       by: 'the watch',
       ch: [
         {
           t: chapter,
-          i: pick(WATCH_TROUBLE),
-          w: `${call} to night shift: position received. We are on our way home.`,
+          i: caller.trouble,
+          w: '',
           p,
           d: date,
           c: clues,
@@ -725,17 +739,21 @@ function stranger({ id, title, chapter, seed, tier, cycle, skill, day, opening }
       ],
     });
     const ch = story.chapters[0];
+    // Everything they say is in their own voice, wherever it is written.
+    const as = `caller-${caller.voice}`;
+    for (const l of ch.script) if (l.who === 'voice') l.as = as;
     const answers = ch.script.slice(2);
     ch.script = [
       {
         who: 'narrator',
-        text: opening(['no', 'one', 'two', 'three', 'four'][budget]),
+        text: opening(budget),
       },
       ch.script[1],
     ];
     ch.asks = {
       budget,
       seconds: 60 + 35 * budget,
+      reply: { who: 'voice', label: caller.call.toUpperCase(), text: caller.reply, as },
       options: clues.map((c, i) => {
         const name = c.k === 'b' || c.k === 'r' ? station(c.s)!.name : '';
         const [q, you] =
@@ -748,11 +766,11 @@ function stranger({ id, title, chapter, seed, tier, cycle, skill, day, opening }
                 : c.k === 'x'
                   ? [`Ask for their ${hhmm(c.m)} sun sight`, ASK.sight]
                   : ['', ''];
-        return { q, you, answer: answers[i] };
+        return { q, you, answer: answers[i], key: keys.has(c) };
       }),
     };
-    // Nobody sent this one, so nobody is waiting to gloat.
-    ch.outcome.lost = 'Wrong water. The search finds nothing, and the frequency stays empty for the rest of the night.';
+    ch.heard = caller.heard;
+    ch.outcome = caller.outcome;
     // Everyone on the watch is in a small boat.
     story.craft = 'boat';
     return story;
@@ -792,8 +810,8 @@ export function drill(): Drill {
     script: [
       { who: 'narrator', text: 'Your first night on the desk. Before anyone trusts you with a real call, the Andaman station wants to see you find something that is not in danger.' },
       { who: 'station', label: 'ANDAMAN RADIO', text: 'This is Anjali, Andaman Radio. Welcome to the night shift. There is a weather buoy adrift in the Bay of Bengal. It has a beacon. Find it for me.' },
-      { who: 'station', label: 'ANDAMAN RADIO', text: `From here the beacon is on a bearing of ${String(steps[0].deg).padStart(3, '0')}.` },
-      { who: 'station', label: 'KOCHI', text: `Kochi has it too. Bearing ${String(steps[1].deg).padStart(3, '0')} from us.` },
+      { who: 'station', label: 'ANDAMAN RADIO', text: `From here the beacon is on a bearing of ${String(steps[0].deg).padStart(3, '0')}.`, marks: [{ k: 'b', from: PBL.id, deg: steps[0].deg, show: String(steps[0].deg).padStart(3, '0') }] },
+      { who: 'station', label: 'KOCHI', text: `Kochi has it too. Bearing ${String(steps[1].deg).padStart(3, '0')} from us.`, marks: [{ k: 'b', from: kochi.id, deg: steps[1].deg, show: String(steps[1].deg).padStart(3, '0') }] },
       { who: 'you', label: 'YOU', text: 'Two bearings. Stand by.' },
     ],
     outcome: {

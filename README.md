@@ -217,6 +217,9 @@ miss resets the streak and gives you a different signal for the same night. Nigh
 N is the same signal for every player, so the result screen has **Copy my result**:
 a three-line summary (night, distance off, streak) to paste to a friend.
 
+The callers are forty people with their own boats, troubles and endings (`src/callers.ts`). You meet all of them
+before anyone calls twice.
+
 ### The daily signal
 
 One generated call a day, the same for every player, at [#/daily](https://nightshift.isstiaung.me/#/daily).
@@ -300,6 +303,8 @@ src/main.ts       flow: screens, chapters, clock and hints, the plotting desk, t
 src/save.ts       the save: what is in it, old versions, and checking one that came from a link
 src/world.ts      the cases as this player has them, and what is done or unlocked
 src/compose.ts    making a case, sharing it, opening other people's links
+src/callers.ts    the forty strangers of The Watch and the daily signal, and what the narrator says of them
+src/working.ts    after a miss: which lines the clues gave, and what was different about yours
 src/daily.ts      the daily signal's tally, card and shareable result
 src/notebook.ts   the notebook panel
 src/soundpanel.ts the sound button and faders
@@ -384,7 +389,7 @@ Every voice is computer-generated. No actors were recorded.
 - The voices, the narrator included, are machine-generated: Sarvam's Bulbul v4 for the Indian cast
   and the narrator, ElevenLabs v4 for the foreign stations. Each take was checked by transcribing it back, which confirms the words but not
   the accent or the acting. The cast was chosen by ear from samples; nobody has listened to every line.
-  The narrator does not read anything in The Watch, the daily signal, Open water or player-made cases.
+  The narrator does not read anything in Open water or player-made cases.
 - The foreign station operators are ElevenLabs library voices cloned from speakers with the accent of
   the place. Reykjavík is a Nordic voice: the library has no Icelandic one.
 - Bulbul cannot make a man sound alarmed, so the man caller in The Watch is tense and controlled.

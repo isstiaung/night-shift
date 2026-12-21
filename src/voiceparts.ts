@@ -7,11 +7,14 @@
  * This file is the single description of how a line breaks into pieces. The game uses
  * it to play them; tools/voices/lines.ts uses it to list what must be recorded.
  */
+import { callerLines, type Mood } from './callers';
 import { STATIONS, WATCH_TROUBLE } from './story';
 import { voiceKey } from './voicekey';
 
 /** People calling in, and the operators who take bearings on them. */
 export const CALLERS = ['caller-a', 'caller-b'];
+/** The strangers of The Watch and the daily signal are cast by name in callers.ts, from these. */
+const ALL_CALLERS = [...CALLERS, 'caller-c', 'caller-d', 'caller-e', 'caller-f'];
 export const OPERATORS = ['operator-a', 'operator-b'];
 
 /** The same name always gets the same voice. */
@@ -57,8 +60,10 @@ export function parts(who: string, label: string, text: string, as?: string): { 
   }
   if (who !== 'voice') return null;
   // A case's author can say which voice their caller has; otherwise the name decides.
-  const voice = as && CALLERS.includes(as) ? as : cast(label, CALLERS);
+  const voice = as && ALL_CALLERS.includes(as) ? as : cast(label, CALLERS);
   if (WATCH_TROUBLE.includes(text) || Object.values(NEAR).includes(text)) return { voice, bits: [text] };
+  // A stranger's own words are recorded once, in their voice only.
+  if (OWN.get(text) === voice) return { voice, bits: [text] };
   for (const [re, f] of CALLER) {
     const m = text.match(re);
     if (!m) continue;
@@ -77,9 +82,10 @@ export const NEAR = {
 };
 
 const TEN = '0123456789'.split('');
+/** What only the two voices of Open water say. */
+const OPEN_WATER_BITS = [...WATCH_TROUBLE, ...Object.values(NEAR)];
+/** The clue phrases, which every caller needs. */
 const CALLER_BITS = [
-  ...WATCH_TROUBLE,
-  ...Object.values(NEAR),
   'Sunrise here was at', 'Sunset here was at', 'GMT.',
   'There is no sunrise here today.', 'There is no sunset here today.',
   'At', 'GMT the sun stood', 'point', 'degrees above the horizon.', 'degrees below the horizon.',
@@ -91,6 +97,8 @@ const CALLER_BITS = [
 ];
 const OPERATOR_BITS = ['We hear them. Bearing', 'from us.', 'Something in the static. Bearing', 'give or take three degrees.', ...TEN];
 const FIXED = new Set(CALLER_BITS);
+/** A stranger's own words, and whose voice they are in. */
+const OWN = new Map(callerLines().map((l) => [l.text, l.voice]));
 
 /**
  * Ordinary radio traffic for Open water: what a ship says when nothing is wrong.
@@ -120,9 +128,11 @@ export const CHATTER: [voice: string, text: string][] = [
 ];
 
 /** Every piece that has to exist as a recording, for each voice. */
-export function allParts(): { voice: string; bit: string }[] {
+export function allParts(): { voice: string; bit: string; mood?: Mood }[] {
   return [
-    ...CALLERS.flatMap((voice) => CALLER_BITS.map((bit) => ({ voice, bit }))),
+    ...CALLERS.flatMap((voice) => OPEN_WATER_BITS.map((bit) => ({ voice, bit }))),
+    ...ALL_CALLERS.flatMap((voice) => CALLER_BITS.map((bit) => ({ voice, bit }))),
+    ...callerLines().map((l) => ({ voice: l.voice, bit: l.text, mood: l.mood })),
     ...OPERATORS.flatMap((voice) => OPERATOR_BITS.map((bit) => ({ voice, bit }))),
     ...CHATTER.map(([voice, bit]) => ({ voice, bit })),
   ];

@@ -846,6 +846,78 @@ body:not([data-phase='board']) .board {
     opacity: 1;
   }
 }
+.working {
+  margin: 4px 0 12px;
+  padding: 12px 14px;
+  border: 1px dashed rgba(255, 243, 196, 0.35);
+  border-radius: 10px;
+  font-size: 13.5px;
+}
+.working > span {
+  font: 10.5px/1 var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #fff3c4;
+}
+.working p {
+  margin: 8px 0;
+  color: var(--ink);
+}
+.working ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.working li {
+  position: relative;
+  padding: 3px 0 3px 20px;
+  color: var(--ink-2);
+}
+.working li::before {
+  position: absolute;
+  left: 0;
+  content: '✓';
+  color: var(--ink-3);
+}
+.working li.off {
+  color: var(--ink);
+}
+.working li.off::before {
+  content: '×';
+  color: #ff8a8d;
+}
+.working em {
+  display: block;
+  font-style: normal;
+  color: #ff9ea0;
+}
+.working li.unasked::before {
+  content: '·';
+}
+.working li.unasked em {
+  color: var(--ink-3);
+}
+.working .key {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 0 0;
+  font: 11px/1.4 var(--mono);
+  color: var(--ink-3);
+}
+.working .key i {
+  width: 26px;
+  border-top: 2px dashed #fff3c4;
+}
+#why-map {
+  display: none;
+}
+@media (max-width: 899px) {
+  #why-map {
+    display: block;
+    margin-top: 10px;
+  }
+}
 .logged {
   margin: 0;
   font: 11px/1.5 var(--mono);

@@ -16,14 +16,16 @@ in `.gitignore`. A fresh clone plays its voices from the bucket; the bucket allo
 - **Narration:** every narrator line in the built-in cases, plus each chapter's recap and outcome,
   under the label `NARRATOR`, with no radio effect.
 - **Recorded whole:** every radio line in the five built-in cases and the radio check, under every profile choice.
-- **Recorded as pieces:** The Watch and the clue lines of player-made cases. Their text is built at run time
+- **Recorded as pieces:** the clue lines of The Watch, the daily signal and of player-made cases. Their text is built at run time
   from set phrases, digits and station names, so each piece is recorded once per voice and the game joins them.
   `src/voiceparts.ts` defines the pieces; labels beginning `~` in `lines.json` are pieces.
 - **Your own lines:** the player's lines in the built-in cases and the questions they can ask in
   The Watch, once in each voice the player can choose (labels `YOU~a`, `YOU~b`).
 - **Ship chatter:** the lines of ordinary traffic in Open water (`CHATTER` in `src/voiceparts.ts`).
+- **Strangers:** the forty callers of The Watch and the daily signal (`src/callers.ts`), each in one of six voices,
+  and what the narrator says before and after them. `lines.json` carries how a line should sound as `mood`.
 - **Endings:** every ending of the built-in cases, read by the narrator.
-- **Not recorded:** the narrator's lines in The Watch and the daily signal, the numbers station (tones) and free text a player writes.
+- **Not recorded:** the numbers station (tones) and free text a player writes.
 
 A recording is found by a hash of the speaker label and the exact text (`src/voicekey.ts`).
 **Changing a line's text, or a position that changes a bearing or time in it, orphans its recording**:
@@ -66,7 +68,7 @@ The game hears new recordings only once they are uploaded. To hear them first, s
 compares each file with the bucket's copy and uploads only what differs. Files are cached for a day, so a
 re-recorded line reaches players within a day.
 
-Useful flags for `bulbul.py`: name roles to limit the run (`bulbul.py NARRATOR SHANTA`), `--force` to
+Useful flags for `bulbul.py`: `--limit=2` to hear a voice before recording all of it, name roles to limit the run (`bulbul.py NARRATOR SHANTA`), `--force` to
 record the named roles again, `--weak` to retake anything that read back badly.
 
 ## Casting and delivery
@@ -81,7 +83,9 @@ Bulbul has no emotion setting, tags or prompt. Delivery comes from three things,
 - **How the line is written.** Short broken sentences and `!` read as urgency. A slow pace with a lowered
   pitch reads as sultry, whatever the words; avoid it.
 
-There is no alarmed man in Bulbul. The man caller is tense and controlled instead.
+There is no alarmed man in Bulbul. The man caller is tense and controlled instead. Among the
+strangers in `src/callers.ts`, frightened callers are Simran's (`caller-a`) and the other five voices are
+written calm: give a new caller words that suit the voice.
 
 Short pieces (digits, "kilometres from Lisbon.") are recorded in a plain style at an unhurried pace:
 a fragment that starts mid-sentence is swallowed at speed.

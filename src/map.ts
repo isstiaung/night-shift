@@ -51,6 +51,8 @@ export const PLOT_COLORS = ['#5ee6d0', '#ffb547', '#c9a0ff', '#ff8fa3', '#8fd3ff
 
 type FC = GeoJSON.FeatureCollection;
 const empty = (): FC => ({ type: 'FeatureCollection', features: [] });
+/** The colour of the lines shown after a miss. */
+const WORKING = '#fff3c4';
 const multiLine = (parts: LngLat[][], props: Record<string, unknown> = {}): GeoJSON.Feature => ({
   type: 'Feature',
   properties: props,
@@ -95,7 +97,7 @@ function above(line: LngLat[]): LngLat[][] {
 interface PolarLine {
   pts: LngLat[];
   color: string;
-  style: 'plot' | 'edge' | 'trail' | 'error' | 'ruler' | 'grid';
+  style: 'plot' | 'edge' | 'working' | 'trail' | 'error' | 'ruler' | 'grid';
 }
 
 /** Roughly where the Arctic pack ice ends in June, as [longitude, latitude] round the pole. */
@@ -213,7 +215,7 @@ export class StoryMap {
     });
     this.indiaView();
     this.atlas();
-    for (const id of ['grid', 'dusk', 'night', 'terminator', 'subsolar', 'weather', 'arms', 'flash', 'winds', 'trail', 'trail-pts', 'plots', 'cross', 'ruler', 'error']) {
+    for (const id of ['grid', 'dusk', 'night', 'terminator', 'subsolar', 'weather', 'arms', 'flash', 'winds', 'trail', 'trail-pts', 'plots', 'working', 'cross', 'ruler', 'error']) {
       m.addSource(id, { type: 'geojson', data: empty() });
     }
     // The dark half of the world, always there and only just: the way an airline's live map shows it.
@@ -414,6 +416,16 @@ export class StoryMap {
       filter: ['==', ['get', 'edge'], true],
       paint: { 'line-color': ['get', 'color'], 'line-width': 1.2, 'line-opacity': 0.75, 'line-dasharray': [2, 3] },
     });
+    // After a miss: the lines the clues really gave, over the player's own.
+    for (const edge of [true, false])
+      m.addLayer({
+        id: edge ? 'working-edge' : 'working',
+        type: 'line',
+        source: 'working',
+        filter: edge ? ['==', ['get', 'edge'], true] : whole,
+        layout: { 'line-cap': 'round', 'line-join': 'round' },
+        paint: { 'line-color': WORKING, 'line-width': edge ? 1 : 2.4, 'line-opacity': edge ? 0.5 : 0.95, 'line-dasharray': [3, 2.5] },
+      });
     m.addLayer({
       id: 'ruler',
       type: 'line',
@@ -594,6 +606,7 @@ export class StoryMap {
     this.set('error', empty());
     this.polarLines.error = [];
     this.polarNote = null;
+    this.showWorking(null);
     this.setPlots([]);
     this.setSun(null);
     this.setTrail([]);
@@ -851,6 +864,21 @@ export class StoryMap {
     this.cross();
   }
 
+  /** The lines the clues really gave, drawn over the player's, which fade back. Null takes them away. */
+  showWorking(lines: Plot[] | null) {
+    const far = (p: Plot, side = 0): LngLat[] => {
+      const line: LngLat[] = [];
+      if (p.kind === 'bearing') for (let km = 0; km <= 19500; km += 100) line.push(destination(p.from, p.deg + side, km));
+      else for (let b = 0; b <= 360; b += 1) line.push(destination(p.center, b, p.km));
+      return line;
+    };
+    const drawn = (lines ?? []).flatMap((p) => [{ pts: far(p), edge: false }, ...(p.kind === 'bearing' && p.spread ? [-p.spread, p.spread].map((s) => ({ pts: far(p, s), edge: true })) : [])]);
+    this.set('working', { type: 'FeatureCollection', features: drawn.map((l) => multiLine(splitAntimeridian(l.pts).flatMap(below), l.edge ? { edge: true } : {})) });
+    this.polarLines.working = drawn.flatMap((l) => above(l.pts).map((pts) => ({ pts, color: WORKING, style: l.edge ? ('edge' as const) : ('working' as const) })));
+    if (this.map.getLayer('plots')) this.map.setPaintProperty('plots', 'line-opacity', lines?.length ? 0.45 : 1);
+    this.drawPolar();
+  }
+
   /** Mark every place where two plotted lines, or a line and the day / night line, cross. */
   private cross() {
     const all = this.sunLine.length ? [...this.curves, this.sunLine] : this.curves;
@@ -1010,6 +1038,7 @@ export class StoryMap {
       if (!d) continue;
       if (l.style === 'plot') svg += `<path d="${d}" stroke="${l.color}" stroke-width="9" opacity="0.16"/><path d="${d}" stroke="${l.color}" stroke-width="2"/>`;
       else if (l.style === 'edge') svg += `<path d="${d}" stroke="${l.color}" stroke-width="1.2" opacity="0.75" stroke-dasharray="4 6"/>`;
+      else if (l.style === 'working') svg += `<path d="${d}" stroke="${l.color}" stroke-width="2.4" stroke-dasharray="7 6"/>`;
       else if (l.style === 'ruler') svg += `<path d="${d}" stroke="#fff" stroke-width="1.6" stroke-dasharray="4 4"/>`;
       else if (l.style === 'grid') svg += `<path d="${d}" stroke="#8fa3c8" stroke-width="0.7" opacity="0.3"/>`;
       else if (l.style === 'trail') svg += `<path d="${d}" stroke="#ffd9a0" stroke-width="2.2" opacity="0.8" stroke-dasharray="1.4 4.4"/>`;

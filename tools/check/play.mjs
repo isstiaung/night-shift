@@ -267,6 +267,19 @@ part(async () => { const p = await open(null, '#/daily'); const nums = async () 
   check('the board says it is done for today', /next call comes in/.test(await p.locator('#daily-btn').innerText()));
   await p.evaluate(() => { location.hash = '#/daily'; }); await p.waitForTimeout(800); check('it cannot be sent twice', (await p.evaluate(() => document.body.dataset.phase)) === 'board' && !p.errs.length, p.errs[0] ?? ''); await p.close(); });
 
+// 15. after a miss, the lines the clues gave are drawn and the slip is named; after a good fix they are not
+part(async () => { const p = await open({ drill: { chapter: 1, results: [R(10, 'fix')] } }, '#/case/hornbill', undefined, { level: 'operator' }); await showAll(p);
+  const [rey, lis] = await p.evaluate(() => { const at = (n) => [...document.querySelectorAll('#b-from option')].find((o) => o.textContent.startsWith(n)).value; return [at('Reykjav'), at('Lisbon')]; });
+  const said = await p.evaluate(() => [...document.querySelectorAll('#script .line-station')].map((l) => l.textContent.match(/\b(\d{3})\b/)?.[1]).filter(Boolean).map(Number));
+  await p.selectOption('#b-from', rey); await p.fill('#b-deg', String((said[0] + 180) % 360)); await p.click('#b-add'); await p.selectOption('#b-from', lis); await p.fill('#b-deg', String(said[1])); await p.click('#b-add');
+  await clickAt(p, [20, 0]); await p.waitForTimeout(300); await p.click('#send-btn'); await p.waitForTimeout(1200);
+  const rows = await p.locator('.working li').allInnerTexts(); check('after a miss, the slip is named', rows.length === 2 && /opposite way/.test(rows[0]) && !/\n/.test(rows[1]), rows.join(' | ').replace(/\n/g, ' '));
+  check('and the true lines are on the map', (await p.evaluate(() => window.__map.getSource('working').serialize().data.features?.length)) === 2 && !p.errs.length, p.errs[0] ?? ''); await p.close(); });
+part(async () => { const p = await open({ drill: { chapter: 1, results: [R(10, 'fix')] } }, '#/daily'); await showAll(p); await p.click('.ask >> nth=0'); await p.waitForTimeout(400);
+  check('the caller answers for themselves after the first question', (await p.locator('#script .line-voice').count()) >= 2);
+  const truth = await p.evaluate(() => window.__nightShift.chapter().truth); await clickAt(p, truth); await p.waitForTimeout(300); await p.click('#send-btn'); await p.waitForTimeout(1200);
+  check('after a good fix there is nothing to explain, and they are heard', (await p.locator('.verdict.v-fix').count()) === 1 && !(await p.locator('.working').count()) && (await p.locator('#script .line-voice.aside').count()) === 1 && !p.errs.length, p.errs[0] ?? ''); await p.close(); });
+
 /** --only WORD: just the parts whose code mentions it. */
 const only = process.argv.includes('--only') ? process.argv[process.argv.indexOf('--only') + 1] : '';
 if (only) parts.splice(0, parts.length, ...parts.filter((run) => String(run).includes(only)));
