@@ -202,7 +202,8 @@ part(async () => { const done = allDone(); done.kestrel = { chapter: 4, results:
   await p.waitForTimeout(500); for (let i = 0; i < 3; i++) { await p.click('#script', { position: { x: 200, y: 520 } }); await p.waitForTimeout(300); }
   check('a station that is speaking sends rings out on the map, and the caller’s come in', (await p.locator('.place.air-out, .place.air-in').count()) >= 1);
   await showAll(p); await p.waitForTimeout(900); const arms = () => p.evaluate(() => JSON.stringify(window.__map.getSource('arms').serialize().data.features.map((f) => f.geometry.coordinates[5])));
-  const a1 = await arms(); await p.waitForTimeout(600); const a2 = await arms(); check('the cyclone has arms, and they turn', JSON.parse(a1).length === 3 && a1 !== a2);
+  const a1 = await arms(); let a2 = a1; for (let i = 0; i < 20 && a2 === a1; i++) { await p.waitForTimeout(600); a2 = await arms(); } // a slow machine may not draw a frame in 600 ms
+  check('the cyclone has arms, and they turn', JSON.parse(a1).length === 3 && a1 !== a2);
   const dusk = () => p.evaluate(() => window.__map.getSource('dusk').serialize().data.features.length);
   const before = await dusk(); await p.evaluate(() => { const s = document.querySelector('#s-time'); s.value = '840'; s.dispatchEvent(new Event('input', { bubbles: true })); }); await p.waitForTimeout(1200);
   check('the soft night appears once the sun clock is set, not before', before === 0 && (await dusk()) === 3, `${before} then ${await dusk()}`);
