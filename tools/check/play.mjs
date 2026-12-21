@@ -166,9 +166,9 @@ part(async () => { const p = await open(allDone(), '#/case/hornbill'); await p.w
 // 8. the clock at zero with nothing marked; the Pole Star line
 part(async () => { const done = allDone(); done.kestrel = { chapter: 4, results: Array(4).fill(R(40, 'fix')) };
   const p = await (await browser.newContext({ viewport: { width: 1440, height: 900 } })).newPage(); p.errs = []; p.on('pageerror', (e) => p.errs.push(String(e)));
-  await p.addInitScript((sv) => localStorage.setItem('night-shift:v2', sv), JSON.stringify({ ...save(done, { level: 'operator' }), sits: { 'kestrel:5:operator:0': { hints: 1, secs: 4 } } }));
+  await p.addInitScript((sv) => localStorage.setItem('night-shift:v2', sv), JSON.stringify({ ...save(done, { level: 'operator' }), sits: { 'kestrel:5:operator:0': { hints: 1, secs: 12 } } }));
   await p.goto(URL + '#/case/hornbill', { waitUntil: 'commit' }); await p.waitForTimeout(2600); await showAll(p);
-  check('time left and hints taken survive leaving the chapter', /· 0:0[1-4]$/.test((await p.textContent('#clock')) ?? '') && (await p.locator('#script .note.hint').count()) === 1, await p.textContent('#clock'));
+  check('time left and hints taken survive leaving the chapter', /· 0:(0[1-9]|1[0-2])$/.test((await p.textContent('#clock')) ?? '') && (await p.locator('#script .note.hint').count()) === 1, await p.textContent('#clock'));
   await p.waitForTimeout(6500);
   const v = (await p.locator('.verdict').innerText().catch(() => '')).replace(/\n/g, ' ');
   check('at zero with nothing marked, the chart centre is sent', v.length > 0 && (await p.evaluate(() => document.body.dataset.phase)) === 'result' && !p.errs.length, v || 'no verdict'); await p.close(); });
@@ -227,7 +227,8 @@ for (const [w, h] of [[1024, 700], [1280, 800], [1440, 900], [1920, 1080], [390,
 // 12. Open water: a walkthrough the first time
 part(async () => { const p = await open({ drill: { chapter: 1, results: [R(10, 'fix')] } }, '#/open-water'); await p.waitForTimeout(1500);
   check('the first visit to Open water is a walkthrough', await p.isVisible('#lv-coach') && /Step 1 of 6/.test((await p.textContent('#lv-coach-step')) ?? ''), await p.textContent('#lv-coach-step'));
-  for (let i = 0; i < 80 && !/Step 2/.test((await p.textContent('#lv-coach-step')) ?? ''); i++) await p.waitForTimeout(500);
+  // The shift moves at most half a second a frame, so on a machine that draws slowly it takes longer than it says.
+  for (let i = 0; i < 300 && !/Step 2/.test((await p.textContent('#lv-coach-step')) ?? ''); i++) await p.waitForTimeout(500);
   check('when the ship goes quiet the coach says to pick a station', /Pick a station/.test((await p.textContent('#lv-coach-title')) ?? ''), await p.textContent('#lv-coach-title'));
   const batt = () => p.evaluate(() => window.__live.ships.find((s) => s.state === 'quiet')?.battery); const b1 = await batt(); await p.waitForTimeout(1500);
   check('in the walkthrough the battery does not run down', b1 !== undefined && (await batt()) === b1, `${b1} then ${await batt()}`);
