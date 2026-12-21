@@ -89,13 +89,14 @@ part(async () => { const p = await open(allDone(), '#/board'); const at = () => 
   await p.goBack(); await p.waitForTimeout(800); check('Back returns to the board', (await at()) === '#/board|board', await at());
   await p.evaluate(() => { location.hash = '#/nonsense'; }); await p.waitForTimeout(800); check('a made-up address opens the board', (await at()) === '#/board|board', await at());
   check('no page errors while moving around', !p.errs.length, p.errs[0] ?? ''); await p.close(); });
-// 5. borders: nothing from the base map inside the two regions, at four distances
-part(async () => { const p = await open(null); let left = 0;
-  for (const [center, zoom, box] of [[[76.5, 34.6], 1.5, [73.6, 33.0, 79.8, 36.3]], [[76.5, 34.6], 3, [73.6, 33.0, 79.8, 36.3]], [[76.5, 34.6], 4.5, [73.6, 33.0, 79.8, 36.3]], [[76.5, 34.6], 7, [73.6, 33.0, 79.8, 36.3]], [[94.5, 28], 3, [92.2, 27.2, 96.6, 28.6]], [[94.5, 28], 6, [92.2, 27.2, 96.6, 28.6]]]) {
+// 5. borders: nothing from the base map inside the two regions, at several distances, those between the map's own zoom steps too
+part(async () => { const p = await open(null); const left = [];
+  for (const [center, zoom, box] of [[[76.5, 34.6], 1.5, [73.6, 33.0, 79.8, 36.3]], [[76.5, 34.6], 3, [73.6, 33.0, 79.8, 36.3]], [[76.5, 34.6], 4.5, [73.6, 33.0, 79.8, 36.3]], [[76.5, 34.6], 5.4, [73.6, 33.0, 79.8, 36.3]], [[76.5, 34.6], 7, [73.6, 33.0, 79.8, 36.3]], [[94.5, 28], 3, [92.2, 27.2, 96.6, 28.6]], [[94.5, 28], 5.4, [92.2, 27.2, 96.6, 28.6]], [[94.5, 28], 6, [92.2, 27.2, 96.6, 28.6]]]) {
     await p.evaluate(([c, z]) => window.__map.jumpTo({ center: c, zoom: z, padding: { top: 0, bottom: 0, left: 0, right: 0 } }), [center, zoom]); await p.waitForTimeout(3500);
-    left += await p.evaluate((bx) => { const m = window.__map; const L = m.getStyle().layers.filter((l) => l.type === 'line' && l['source-layer'] === 'boundary' && !/"admin_level"\],4/.test(JSON.stringify(l.filter)));
-      const a = m.project([bx[0], bx[3]]), c = m.project([bx[2], bx[1]]); return m.queryRenderedFeatures([[a.x, a.y], [c.x, c.y]], { layers: L.map((l) => l.id) }).length; }, box); }
-  check('no base-map border inside Jammu and Kashmir or Arunachal Pradesh', left === 0, `${left} found`);
+    left.push(...await p.evaluate((bx) => { const m = window.__map; const L = m.getStyle().layers.filter((l) => l.type === 'line' && l['source-layer'] === 'boundary' && !/"admin_level"\],4/.test(JSON.stringify(l.filter)));
+      const a = m.project([bx[0], bx[3]]), c = m.project([bx[2], bx[1]]); return m.queryRenderedFeatures([[a.x, a.y], [c.x, c.y]], { layers: L.map((l) => l.id) }).map((f) => { const cs = f.geometry.coordinates.flat(f.geometry.type === 'MultiLineString' ? 1 : 0), xs = cs.map((q) => q[0]), ys = cs.map((q) => q[1]), o = m.getCenter();
+        return `${f.layer.id} ${JSON.stringify(f.properties)} lng ${Math.min(...xs).toFixed(2)} to ${Math.max(...xs).toFixed(2)}, lat ${Math.min(...ys).toFixed(2)} to ${Math.max(...ys).toFixed(2)}, seen from ${o.lng.toFixed(1)},${o.lat.toFixed(1)} zoom ${m.getZoom().toFixed(2)}, tiles ${m.areTilesLoaded() ? 'loaded' : 'loading'}`; }); }, box)); }
+  check('no base-map border inside Jammu and Kashmir or Arunachal Pradesh', !left.length, `${left.length} found ${left.slice(0, 3).join(' | ')}`);
   check('the India-view border layers are present', await p.evaluate(() => !!window.__map.getLayer('india-view') && !!window.__map.getLayer('borders-world'))); await p.close(); });
 
 // 6. the desk: rough bearings, crossing dots, ruler, grid, hints, hear again, the clock, rescue, playing again
