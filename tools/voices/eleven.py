@@ -1,6 +1,7 @@
 """
-Records the foreign station operators with ElevenLabs, each in a voice from its library that was
-cloned from a real speaker with the accent of the place. Checks every take by transcribing it back.
+Records the foreign station operators and the callers with ElevenLabs. Each station is a voice from its
+library cloned from a real speaker with the accent of the place; each caller is an Indian voice that can
+act, told how to say every line by directions.ts. Checks every take by transcribing it back.
 
   python tools/voices/eleven.py [LABEL ...] [--force]      # default: every station in VOICES
 
@@ -12,10 +13,11 @@ British. Asking a built-in voice to put an accent on works a little for Norwegia
 for Portuguese. The accent has to be in the voice.
 """
 import base64, json, os, sys, tempfile, time, urllib.request, urllib.error
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from faster_whisper import WhisperModel
 sys.path.insert(0, str(Path(__file__).parent))
-from bulbul import GOOD, HERE, OUT, ROOT, finish, score, spoken, write_index
+from bulbul import GOOD, HERE, OUT, ROOT, finish, quiet_ends, score, spoken, write_index
 
 API = "https://api.elevenlabs.io/v1"
 MODEL = "eleven_v4"  # the latest speech model; no falling back to older ones
@@ -29,6 +31,13 @@ VOICES = {
     "HOBART": ("IKne3meq5aSn9XLyUdCD", "Charlie, Australian (a built-in voice)"),
     # Ishaan, on the yacht Tern: an Indian voice that can sound frightened, which Bulbul's men cannot.
     "TERN": ("bUTE2M5LdnqaUCd5tJB3", "Vihan, Indian"),
+    # The callers of The Watch, the daily signal and Open water. Indian voices that can act; approved by ear.
+    "~caller-a-2": ("TR2HFBrIppQT4AeYb9za", "Kriti, Indian, frightened"),
+    "~caller-b-2": ("ZmeWjOc9G7GA2H2hVQnI", "Ranbir M, Indian"),
+    "~caller-c-2": ("17cum4YqukEcj2pUa0hd", "Sahana, Indian, older"),
+    "~caller-d-2": ("LrnwgcdTLxc99sutUxGU", "Shiv, Indian, elderly"),
+    "~caller-e-2": ("m8ysB8KEJV5BeYQnOtWN", "Noor, Indian, dry"),
+    "~caller-f-2": ("HobRzuqtLputbKAXOdTj", "Harsh, Indian, young"),
 }
 
 
@@ -55,6 +64,7 @@ def call(path: str, body: dict, raw=False):
 
 # How a role is to be played. Said to the model in square brackets; it is not spoken.
 DIRECTION = {"TERN": "[frightened, breathless, urgent] "}
+direction = lambda l: f"[{l['how']}] " if l.get("how") else DIRECTION.get(l["label"], "")
 
 
 def synth(text: str, voice_id: str, direction: str = "") -> tuple[bytes, str]:
@@ -71,15 +81,20 @@ if __name__ == "__main__":
     mpath = HERE / "manifest.json"
     manifest = json.loads(mpath.read_text())
     todo = [l for l in lines if l["label"] in want and l["label"] in VOICES
-            and (force or not ((OUT / f"{l['key']}.mp3").exists() and str(manifest["lines"].get(l["key"], {}).get("model", "")).startswith("eleven")))]
+            and (force or not ((OUT / f"{l['key']}.mp3").exists() and str(manifest["lines"].get(l["key"], {}).get("model", "")).startswith("eleven")
+                              and manifest["lines"][l["key"]].get("voice") == VOICES[l["label"]][0]))]
     print(f"{len(todo)} lines to record, {sum(len(l['text']) for l in todo)} characters", flush=True)
     ears = WhisperModel("small.en", device="cpu", compute_type="int8")
     tmp = Path(tempfile.mkdtemp())
+    # First takes are fetched a few at a time, ahead of the checking.
+    pool = ThreadPoolExecutor(3)
+    first = [pool.submit(synth, l["text"], VOICES[l["label"]][0], direction(l)) for l in todo]
     for i, l in enumerate(todo, 1):
+        piece = l["label"].startswith("~")
         vid, who = VOICES[l["label"]]
         best = None
-        for _ in range(3):  # each call is a fresh performance
-            audio, model = synth(l["text"], vid, DIRECTION.get(l["label"], ""))
+        for n in range(3):  # each call is a fresh performance
+            audio, model = synth(l["text"], vid, direction(l)) if n else first[i - 1].result()
             src = tmp / "t.mp3"
             src.write_bytes(audio)
             segs, _ = ears.transcribe(str(src), beam_size=5)
@@ -89,9 +104,10 @@ if __name__ == "__main__":
             if s >= GOOD: break
         s, heard, audio, model = best
         src.write_bytes(audio)
-        dur = finish(src, OUT / f"{l['key']}.mp3", clean=False)
-        manifest["cast"][l["label"]] = f"ElevenLabs: {who}"
+        dur = finish(src, OUT / f"{l['key']}.mp3", clean=False, piece=piece)
+        if not piece: manifest["cast"][l["label"]] = f"ElevenLabs: {who}"
         manifest["lines"][l["key"]] = {"label": l["label"], "voice": vid, "model": model, "score": round(s, 3), "seconds": round(dur, 2), "text": l["text"], "heard": heard}
+        if piece: manifest["lines"][l["key"]]["quiet"] = quiet_ends(OUT / f"{l['key']}.mp3", dur)
         mpath.write_text(json.dumps(manifest, indent=1, ensure_ascii=False) + "\n")
         print(f"[{i}/{len(todo)}] {l['label']} ({model}) {s:.2f} {dur:.1f}s{'' if s >= GOOD else '  <-- CHECK: «' + heard + '»'}", flush=True)
     write_index(manifest)

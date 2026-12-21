@@ -23,7 +23,7 @@ in `.gitignore`. A fresh clone plays its voices from the bucket; the bucket allo
   The Watch, once in each voice the player can choose (labels `YOU~a`, `YOU~b`).
 - **Ship chatter:** the lines of ordinary traffic in Open water (`CHATTER` in `src/voiceparts.ts`).
 - **Strangers:** the forty callers of The Watch and the daily signal (`src/callers.ts`), each in one of six voices,
-  and what the narrator says before and after them. `lines.json` carries how a line should sound as `mood`.
+  and what the narrator says before and after them. How each line is said is in `directions.ts`.
 - **Endings:** every ending of the built-in cases, read by the narrator.
 - **Not recorded:** the numbers station (tones) and free text a player writes.
 
@@ -35,8 +35,8 @@ the line falls back to synthetic chatter (or silence, for the narrator) until it
 
 | Tool | Service | Roles |
 | --- | --- | --- |
-| `bulbul.py` | Sarvam **Bulbul v4** (`bulbul:v4-flash`), Indian English | Narrator, every Indian character and station, the callers and ships |
-| `eleven.py` | **ElevenLabs** (`eleven_v4`, voices from its Voice Library) | The foreign station operators, each with the accent of the place |
+| `bulbul.py` | Sarvam **Bulbul v4** (`bulbul:v4-flash`), Indian English | Narrator, every Indian character and station, and half the ship chatter |
+| `eleven.py` | **ElevenLabs** (`eleven_v4`, voices from its Voice Library) | The foreign station operators, each with the accent of the place; Ishaan on the yacht; and every caller in The Watch, the daily signal and Open water |
 
 Both send the text of each line to the service. Keys go in `.env` at the repo root, which git ignores:
 `SARVAM_API_KEY` and `ELEVENLABS_API_KEY`. ElevenLabs needs a paid plan to design voices and for a commercial licence.
@@ -57,7 +57,7 @@ Then:
 ```sh
 npx tsx tools/voices/lines.ts          # list every recordable line -> lines.json
 python tools/voices/bulbul.py          # record what is missing or cast differently
-python tools/voices/eleven.py          # the foreign stations
+python tools/voices/eleven.py          # the foreign stations and the callers
 npm run voices:check                   # confirm nothing is left without a recording
 node tools/voices/upload.mjs           # put new and changed recordings online
 ```
@@ -78,14 +78,15 @@ Bulbul has no emotion setting, tags or prompt. Delivery comes from three things,
 - **Which voice and style.** `CAST` maps a role to a Bulbul voice. A voice's style suffix is its delivery.
   The Hindi `news` styles are the only ones with alarm in them, and they speak English well, so a character
   in danger uses one. `role()` picks per line: Meera is `shreya_hi_news` when in danger and
-  `shreya_hi_conversational` otherwise; the woman caller is one voice (Simran) in three styles.
+  `shreya_hi_conversational` otherwise.
 - **Pace and pitch.** `CALM`, `ALARM` and `JOY` are the presets.
 - **How the line is written.** Short broken sentences and `!` read as urgency. A slow pace with a lowered
   pitch reads as sultry, whatever the words; avoid it.
 
-There is no alarmed man in Bulbul. The man caller is tense and controlled instead. Among the
-strangers in `src/callers.ts`, frightened callers are Simran's (`caller-a`) and the other five voices are
-written calm: give a new caller words that suit the voice.
+There is no alarmed man in Bulbul, and its Hindi styles bend English words over a longer part ("mast" came out
+as "measte"). Its suspense styles sound bored in conversation. So the callers are ElevenLabs voices, which take
+a direction in square brackets for every line: `directions.ts` says how each one is said. A new caller needs a
+row there, or `lines.ts` stops. The short pieces of a clue have no direction, so that they match when joined.
 
 Short pieces (digits, "kilometres from Lisbon.") are recorded in a plain style at an unhurried pace:
 a fragment that starts mid-sentence is swallowed at speed.

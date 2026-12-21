@@ -27,7 +27,6 @@ import os
 LATHA = os.environ.get("LATHA", "sanchita_en_insurance")  # set LATHA=<voice> to audition another
 CALM = dict(pace=1.0, pitch=0.0, temperature=0.6)
 ALARM = dict(pace=1.15, pitch=0.1, temperature=1.0)
-JOY = dict(pace=1.15, pitch=0.2, temperature=1.0)
 CAST = {
     "NARRATOR": dict(speaker="shubh_en_narration_gentle", clean=True, pace=1.1, pitch=0.0, temperature=0.6),
     "SHANTA": dict(speaker="zarina_en_conversation", **CALM),
@@ -44,15 +43,14 @@ CAST = {
     # Bulbul has no frightened man.
     "DOCTOR": dict(speaker="shabana_en_edtech", **CALM),
     "BANYAN": dict(speaker="rohan_en_recovery", **CALM),
-    # The foreign stations are recorded by eleven.py, in voices with the accent of the place.
+    # The foreign stations are recorded by eleven.py, in voices with the accent of the place, and so are all the
+    # callers (~caller-a-2 to f-2): Bulbul cannot be told how to say a line, and theirs need acting.
     "~operator-a": dict(speaker="nachiket_en_ads", **CALM),
     "~operator-b": dict(speaker="neha_en_customer", **CALM),
     # The player, in the voice they chose on the board: a woman or a man.
     "YOU~a": dict(speaker="aparna_en_companion", **CALM),
     "YOU~b": dict(speaker="deven_en_conversation", **CALM),
 }
-# The callers in The Watch and Open water. One person each, in more than one style of the same voice.
-RELIEF = ("I can hear the plane", "Flare away", "You are right over us")
 # Meera has one voice in two styles: the news style when she is in danger, the conversational one otherwise.
 # Latha is plain-spoken, and worn down once the boat is adrift: a little slower and lower for those lines.
 # Not much: a slow pace with a low pitch is what made an earlier voice for her sound sultry.
@@ -64,42 +62,12 @@ MEERA_ALARM = ("Any station", "It is black to the south", "There is a boat down 
                "Still nothing but haze", "I am flying circles", "Land? I wish!", "The fuel light has come on",
                "The lightning is getting closer", "Three stations and none", "Night shift! Are you still there", "Land? There is only black water",
                "The storm is closing in", "West. Out over", "West it is", "Into that?", "I see you! I see you", "Over here! Over here")
-CHATTER = set(re.findall(r"\['(?:caller|operator)-[ab]', '((?:[^'\\]|\\.)*)'\]", (ROOT / "src" / "voiceparts.ts").read_text()))
-# The strangers of The Watch and the daily signal (src/callers.ts) say how they feel; lines.json carries it as `mood`.
-# Only Simran (caller-a) has a frightened style. The others are cast for character: an unhurried older woman, a dry
-# older man, a bright younger woman and a cheerful young man.
-STRANGERS = {
-    "~caller-c": "chandrika_en_stories",
-    "~caller-d": "rustom_en_suspense",
-    "~caller-e": "shalini_en_companion",
-    "~caller-f": "sunny_en_social",
-}
-SHORT = lambda t: len(t) < 40 and not t.endswith(("!", "?"))  # the set phrases, digits and station names a clue is joined from
 
-
-def role(label: str, text: str, mood: str | None = None):
-    if label in STRANGERS:
-        if not mood: return dict(speaker=STRANGERS[label], pace=0.95, pitch=0.0, temperature=0.4)  # the pieces of a clue
-        return dict(speaker=STRANGERS[label], **(JOY | dict(pace=1.05, pitch=0.1) if mood == "joy" else CALM))
-    if mood and label == "~caller-a":
-        return dict(speaker="simran_hi_social_excited", **JOY) if mood == "joy" else dict(speaker="simran_hi_news_breaking", **ALARM)
-    if mood and label == "~caller-b":
-        return dict(speaker="varun_en_ads", pace=1.05, pitch=0.1, temperature=0.9) if mood == "joy" else dict(speaker="varun_en_suspense", **CALM)
+def role(label: str, text: str):
     if label == "CORAL STAR" and text.startswith(LATHA_GRIM): return dict(speaker=LATHA, pace=0.9, pitch=-0.08, temperature=0.45)
     if label == "HORNBILL":
         if text.startswith(MEERA_ALARM): return dict(speaker="shreya_hi_news", **ALARM)
         return dict(speaker="shreya_hi_conversational", pace=1.0, pitch=0.0, temperature=0.7)
-    if label == "~caller-a":  # a woman: alarmed when in trouble
-        if text in CHATTER: return dict(speaker="simran_en_conversation", **CALM)
-        if text.startswith(RELIEF): return dict(speaker="simran_hi_social_excited", **JOY)
-        # A fragment that starts mid-sentence is swallowed at speed: say those plainly, in the same voice.
-        if SHORT(text): return dict(speaker="simran_en_conversation", pace=0.95, pitch=0.0, temperature=0.4)
-        return dict(speaker="simran_hi_news_breaking", **ALARM)
-    if label == "~caller-b":  # a man: tense but controlled. Bulbul has no alarmed man.
-        # Relief in the brighter style of the same voice: the suspense style is too throaty for it.
-        if text.startswith(RELIEF): return dict(speaker="varun_en_ads", pace=1.1, pitch=0.15, temperature=0.9)
-        if SHORT(text): return dict(speaker="varun_en_suspense", pace=0.95, pitch=0.0, temperature=0.4)
-        return dict(speaker="varun_en_suspense", pace=1.1 if text not in CHATTER else 1.0, pitch=0.0, temperature=0.8)
     return CAST.get(label)
 
 DIGITS = "zero one two three four five six seven eight nine".split()
@@ -261,7 +229,7 @@ if __name__ == "__main__":
     todo = []
     limit = next((int(a[8:]) for a in sys.argv if a.startswith("--limit=")), 0)  # stop after this many: to hear a voice first
     for l in lines:
-        r = role(l["label"], l["text"], l.get("mood"))
+        r = role(l["label"], l["text"])
         if not r or (want and l["label"] not in want): continue
         old = manifest["lines"].get(l["key"], {})
         if (OUT / f"{l['key']}.mp3").exists() and old.get("voice") == r["speaker"] and old.get("model") == MODEL and not (weak and old.get("score", 1) < GOOD) and not force: continue

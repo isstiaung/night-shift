@@ -7,7 +7,7 @@
  * This file is the single description of how a line breaks into pieces. The game uses
  * it to play them; tools/voices/lines.ts uses it to list what must be recorded.
  */
-import { callerLines, type Mood } from './callers';
+import { callerLines } from './callers';
 import { STATIONS, WATCH_TROUBLE } from './story';
 import { voiceKey } from './voicekey';
 
@@ -20,7 +20,12 @@ export const OPERATORS = ['operator-a', 'operator-b'];
 /** The same name always gets the same voice. */
 const cast = (label: string, voices: string[]) => voices[parseInt(voiceKey(label, ''), 16) % voices.length];
 
-export const partKey = (voice: string, bit: string) => voiceKey(`~${voice}`, bit);
+/**
+ * The name a voice's pieces are filed under. The callers were recast, and recordings are cached for a day:
+ * a new name keeps anyone from hearing the old voice and the new one in the same sentence.
+ */
+export const filedAs = (voice: string) => (voice.startsWith('caller') ? `~${voice}-2` : `~${voice}`);
+export const partKey = (voice: string, bit: string) => voiceKey(filedAs(voice), bit);
 
 const digits = (s: string) => s.replace(/\D/g, '').split('');
 /** A station name is recorded inside its phrase: a name on its own cannot be checked and sounds clipped. */
@@ -128,11 +133,11 @@ export const CHATTER: [voice: string, text: string][] = [
 ];
 
 /** Every piece that has to exist as a recording, for each voice. */
-export function allParts(): { voice: string; bit: string; mood?: Mood }[] {
+export function allParts(): { voice: string; bit: string }[] {
   return [
     ...CALLERS.flatMap((voice) => OPEN_WATER_BITS.map((bit) => ({ voice, bit }))),
     ...ALL_CALLERS.flatMap((voice) => CALLER_BITS.map((bit) => ({ voice, bit }))),
-    ...callerLines().map((l) => ({ voice: l.voice, bit: l.text, mood: l.mood })),
+    ...callerLines().map((l) => ({ voice: l.voice, bit: l.text })),
     ...OPERATORS.flatMap((voice) => OPERATOR_BITS.map((bit) => ({ voice, bit }))),
     ...CHATTER.map(([voice, bit]) => ({ voice, bit })),
   ];

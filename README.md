@@ -358,8 +358,8 @@ The game shows these under **Credits**, on the title screen and in the Guide.
 Made by [Sainath](https://isstiaung.me), while he was on a flight back to India.
 
 - **Built with** [Claude](https://claude.com), by Anthropic: the code, the writing and the puzzles.
-- **The narrator, the cast and the callers:** [Sarvam AI](https://www.sarvam.ai), Bulbul v4.
-- **The station operators abroad:** [ElevenLabs](https://elevenlabs.io), Eleven v4, with voices from its Voice Library.
+- **The narrator and the cast:** [Sarvam AI](https://www.sarvam.ai), Bulbul v4.
+- **The callers, and the station operators abroad:** [ElevenLabs](https://elevenlabs.io), Eleven v4, with voices from its Voice Library.
 - **The globe:** [MapLibre GL JS](https://maplibre.org). Tiles from [OpenFreeMap](https://openfreemap.org),
   © [OpenMapTiles](https://openmaptiles.org), data © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors.
 - **Borders and shaded relief:** [Natural Earth](https://www.naturalearthdata.com).
@@ -387,12 +387,11 @@ Every voice is computer-generated. No actors were recorded.
   tested in the Safari and Chrome engines with iPhone 14 and Pixel 7 profiles,
   not on physical devices.
 - The voices, the narrator included, are machine-generated: Sarvam's Bulbul v4 for the Indian cast
-  and the narrator, ElevenLabs v4 for the foreign stations. Each take was checked by transcribing it back, which confirms the words but not
+  and the narrator, ElevenLabs v4 for the foreign stations and the callers of The Watch, the daily signal and Open water. Each take was checked by transcribing it back, which confirms the words but not
   the accent or the acting. The cast was chosen by ear from samples; nobody has listened to every line.
   The narrator does not read anything in Open water or player-made cases.
 - The foreign station operators are ElevenLabs library voices cloned from speakers with the accent of
   the place. Reykjavík is a Nordic voice: the library has no Icelandic one.
-- Bulbul cannot make a man sound alarmed, so the man caller in The Watch is tense and controlled.
 - Lines in The Watch and in player-made cases are joined from recorded phrases and
   digits, so they sound more clipped than the built-in cases. Free text a player
   writes is not spoken: it plays as synthetic radio chatter.

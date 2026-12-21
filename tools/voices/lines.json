@@ -4215,2539 +4215,2560 @@
   "text": "Read me that sun sight."
  },
  {
-  "key": "3f13aacf",
-  "label": "~caller-a",
+  "key": "3fbf9d70",
+  "label": "~caller-a-2",
   "text": "Lost the mast and the antenna with it. This handheld radio is all I have.",
-  "mood": "alarm"
+  "how": "frightened, breathless, shouting over wind"
  },
  {
-  "key": "6f0bf3eb",
-  "label": "~caller-a",
-  "text": "The chart screen is a black rectangle. Paper charts went overboard an hour ago."
+  "key": "6ff69d6c",
+  "label": "~caller-a-2",
+  "text": "The chart screen is a black rectangle. Paper charts went overboard an hour ago.",
+  "how": "frightened, urgent, over wind"
  },
  {
-  "key": "936dc6ac",
-  "label": "~caller-a",
-  "text": "Fuel for forty minutes and no idea which way the coast is."
+  "key": "1033244d",
+  "label": "~caller-a-2",
+  "text": "Fuel for forty minutes and no idea which way the coast is.",
+  "how": "frightened, urgent, over wind"
  },
  {
-  "key": "57b3484e",
-  "label": "~caller-a",
-  "text": "Lightning took every instrument on the panel. The compass is spinning."
+  "key": "58dd0b87",
+  "label": "~caller-a-2",
+  "text": "Lightning took every instrument on the panel. The compass is spinning.",
+  "how": "frightened, urgent, over wind"
  },
  {
-  "key": "9ebce626",
-  "label": "~caller-a",
-  "text": "We hit something in the night. Taking water slowly. I need a position for the coastguard."
+  "key": "ec0fc019",
+  "label": "~caller-a-2",
+  "text": "We hit something in the night. Taking water slowly. I need a position for the coastguard.",
+  "how": "frightened, urgent, over wind"
  },
  {
-  "key": "70acaf3b",
-  "label": "~caller-a",
-  "text": "I am not in trouble yet. I would like to keep it that way. Where am I?"
+  "key": "8dfd85e6",
+  "label": "~caller-a-2",
+  "text": "I am not in trouble yet. I would like to keep it that way. Where am I?",
+  "how": "frightened, urgent, over wind"
  },
  {
-  "key": "70cd25c4",
-  "label": "~caller-a",
-  "text": "Engine quit. Drifting. The crew think I know where we are. I do not."
+  "key": "0e3d0fed",
+  "label": "~caller-a-2",
+  "text": "Engine quit. Drifting. The crew think I know where we are. I do not.",
+  "how": "frightened, urgent, over wind"
  },
  {
-  "key": "16ac1afc",
-  "label": "~caller-a",
-  "text": "Solo, three weeks out, and the last of the electronics died at dawn."
+  "key": "ac86a0e1",
+  "label": "~caller-a-2",
+  "text": "Solo, three weeks out, and the last of the electronics died at dawn.",
+  "how": "frightened, urgent, over wind"
  },
  {
-  "key": "c1f32f81",
-  "label": "~caller-a",
-  "text": "I can hear the plane. I can hear the plane!"
+  "key": "3295d2ba",
+  "label": "~caller-a-2",
+  "text": "I can hear the plane. I can hear the plane!",
+  "how": "overjoyed, shouting"
  },
  {
-  "key": "96af8da1",
-  "label": "~caller-a",
-  "text": "Flare away. Look for our flare!"
+  "key": "10314f4a",
+  "label": "~caller-a-2",
+  "text": "Flare away. Look for our flare!",
+  "how": "overjoyed, shouting"
  },
  {
-  "key": "8533d864",
-  "label": "~caller-a",
-  "text": "You are right over us. We can see you!"
+  "key": "eb9d481d",
+  "label": "~caller-a-2",
+  "text": "You are right over us. We can see you!",
+  "how": "overjoyed, shouting"
  },
  {
-  "key": "085ff79a",
-  "label": "~caller-b",
-  "text": "Lost the mast and the antenna with it. This handheld radio is all I have."
+  "key": "87a95ac1",
+  "label": "~caller-b-2",
+  "text": "Lost the mast and the antenna with it. This handheld radio is all I have.",
+  "how": "frightened, breathless, shouting over wind"
  },
  {
-  "key": "88746682",
-  "label": "~caller-b",
-  "text": "The chart screen is a black rectangle. Paper charts went overboard an hour ago."
+  "key": "52a8b461",
+  "label": "~caller-b-2",
+  "text": "The chart screen is a black rectangle. Paper charts went overboard an hour ago.",
+  "how": "frightened, urgent, over wind"
  },
  {
-  "key": "bae18efb",
-  "label": "~caller-b",
-  "text": "Fuel for forty minutes and no idea which way the coast is."
+  "key": "6a09655a",
+  "label": "~caller-b-2",
+  "text": "Fuel for forty minutes and no idea which way the coast is.",
+  "how": "frightened, urgent, over wind"
  },
  {
-  "key": "471f6f35",
-  "label": "~caller-b",
-  "text": "Lightning took every instrument on the panel. The compass is spinning."
+  "key": "0b3e9564",
+  "label": "~caller-b-2",
+  "text": "Lightning took every instrument on the panel. The compass is spinning.",
+  "how": "frightened, urgent, over wind"
  },
  {
-  "key": "eee4c2f3",
-  "label": "~caller-b",
-  "text": "We hit something in the night. Taking water slowly. I need a position for the coastguard."
+  "key": "2f810f70",
+  "label": "~caller-b-2",
+  "text": "We hit something in the night. Taking water slowly. I need a position for the coastguard.",
+  "how": "frightened, urgent, over wind"
  },
  {
-  "key": "0db15500",
-  "label": "~caller-b",
-  "text": "I am not in trouble yet. I would like to keep it that way. Where am I?"
+  "key": "3c6e422d",
+  "label": "~caller-b-2",
+  "text": "I am not in trouble yet. I would like to keep it that way. Where am I?",
+  "how": "frightened, urgent, over wind"
  },
  {
-  "key": "ac5ef397",
-  "label": "~caller-b",
-  "text": "Engine quit. Drifting. The crew think I know where we are. I do not."
+  "key": "688045fe",
+  "label": "~caller-b-2",
+  "text": "Engine quit. Drifting. The crew think I know where we are. I do not.",
+  "how": "frightened, urgent, over wind"
  },
  {
-  "key": "1c3c0a93",
-  "label": "~caller-b",
-  "text": "Solo, three weeks out, and the last of the electronics died at dawn."
+  "key": "b502cbd6",
+  "label": "~caller-b-2",
+  "text": "Solo, three weeks out, and the last of the electronics died at dawn.",
+  "how": "frightened, urgent, over wind"
  },
  {
-  "key": "79b8d680",
-  "label": "~caller-b",
-  "text": "I can hear the plane. I can hear the plane!"
+  "key": "d5c9f24f",
+  "label": "~caller-b-2",
+  "text": "I can hear the plane. I can hear the plane!",
+  "how": "overjoyed, shouting"
  },
  {
-  "key": "6f1126c4",
-  "label": "~caller-b",
-  "text": "Flare away. Look for our flare!"
+  "key": "7af5ff83",
+  "label": "~caller-b-2",
+  "text": "Flare away. Look for our flare!",
+  "how": "overjoyed, shouting"
  },
  {
-  "key": "ae81e8bb",
-  "label": "~caller-b",
-  "text": "You are right over us. We can see you!"
+  "key": "aea819fa",
+  "label": "~caller-b-2",
+  "text": "You are right over us. We can see you!",
+  "how": "overjoyed, shouting"
  },
  {
-  "key": "ca87eb17",
-  "label": "~caller-a",
+  "key": "24a8b15c",
+  "label": "~caller-a-2",
   "text": "Sunrise here was at"
  },
  {
-  "key": "b0929832",
-  "label": "~caller-a",
+  "key": "87cfa123",
+  "label": "~caller-a-2",
   "text": "Sunset here was at"
  },
  {
-  "key": "175f3bb2",
-  "label": "~caller-a",
+  "key": "0f94ec07",
+  "label": "~caller-a-2",
   "text": "GMT."
  },
  {
-  "key": "2c67a551",
-  "label": "~caller-a",
+  "key": "9b9c811e",
+  "label": "~caller-a-2",
   "text": "There is no sunrise here today."
  },
  {
-  "key": "69cf5f22",
-  "label": "~caller-a",
+  "key": "bc97b017",
+  "label": "~caller-a-2",
   "text": "There is no sunset here today."
  },
  {
-  "key": "2c299ba1",
-  "label": "~caller-a",
+  "key": "cc707274",
+  "label": "~caller-a-2",
   "text": "At"
  },
  {
-  "key": "cfed5b1e",
-  "label": "~caller-a",
+  "key": "49bddaa5",
+  "label": "~caller-a-2",
   "text": "GMT the sun stood"
  },
  {
-  "key": "f9963a0a",
-  "label": "~caller-a",
+  "key": "d47d7975",
+  "label": "~caller-a-2",
   "text": "point"
  },
  {
-  "key": "b4bab102",
-  "label": "~caller-a",
+  "key": "b908c04b",
+  "label": "~caller-a-2",
   "text": "degrees above the horizon."
  },
  {
-  "key": "deff6d9a",
-  "label": "~caller-a",
+  "key": "f7b785f7",
+  "label": "~caller-a-2",
   "text": "degrees below the horizon."
  },
  {
-  "key": "c7c80f3c",
-  "label": "~caller-a",
+  "key": "53dfeaef",
+  "label": "~caller-a-2",
   "text": "By my estimate I am"
  },
  {
-  "key": "f1788a57",
-  "label": "~caller-a",
+  "key": "42ff85f0",
+  "label": "~caller-a-2",
   "text": "Since my last position I have run"
  },
  {
-  "key": "8b780c9c",
-  "label": "~caller-a",
+  "key": "b9cb4999",
+  "label": "~caller-a-2",
   "text": "kilometres on a heading of"
  },
  {
-  "key": "4b78bf1e",
-  "label": "~caller-a",
+  "key": "4591fad1",
+  "label": "~caller-a-2",
   "text": "I have no last position to reckon from."
  },
  {
-  "key": "23cd1efd",
-  "label": "~caller-a",
+  "key": "3956cce8",
+  "label": "~caller-a-2",
   "text": "kilometres from Reykjavík."
  },
  {
-  "key": "b28cea30",
-  "label": "~caller-a",
+  "key": "6ce07753",
+  "label": "~caller-a-2",
   "text": "kilometres from Lisbon."
  },
  {
-  "key": "e96af086",
-  "label": "~caller-a",
+  "key": "06bd6fa5",
+  "label": "~caller-a-2",
   "text": "kilometres from Longyearbyen."
  },
  {
-  "key": "61fc86e5",
-  "label": "~caller-a",
+  "key": "8af5522e",
+  "label": "~caller-a-2",
   "text": "kilometres from Dikson."
  },
  {
-  "key": "07f949b2",
-  "label": "~caller-a",
+  "key": "a143697f",
+  "label": "~caller-a-2",
   "text": "kilometres from Andaman Radio."
  },
  {
-  "key": "8a958649",
-  "label": "~caller-a",
+  "key": "c3a53828",
+  "label": "~caller-a-2",
   "text": "kilometres from Singapore."
  },
  {
-  "key": "3696328e",
-  "label": "~caller-a",
+  "key": "750e8a43",
+  "label": "~caller-a-2",
   "text": "kilometres from Perth."
  },
  {
-  "key": "b0487aff",
-  "label": "~caller-a",
+  "key": "9e5c381e",
+  "label": "~caller-a-2",
   "text": "kilometres from Kochi."
  },
  {
-  "key": "115508d4",
-  "label": "~caller-a",
+  "key": "dee82629",
+  "label": "~caller-a-2",
   "text": "kilometres from Colombo."
  },
  {
-  "key": "ef5df270",
-  "label": "~caller-a",
+  "key": "b0060d53",
+  "label": "~caller-a-2",
   "text": "kilometres from Mumbai."
  },
  {
-  "key": "720ef2cb",
-  "label": "~caller-a",
+  "key": "13357d48",
+  "label": "~caller-a-2",
   "text": "kilometres from St. John's."
  },
  {
-  "key": "3968fa4e",
-  "label": "~caller-a",
+  "key": "cfe209ef",
+  "label": "~caller-a-2",
   "text": "kilometres from Dakar."
  },
  {
-  "key": "f988c40c",
-  "label": "~caller-a",
+  "key": "b62bb2f5",
+  "label": "~caller-a-2",
   "text": "kilometres from Cape Town."
  },
  {
-  "key": "5f1858d1",
-  "label": "~caller-a",
+  "key": "75a5e43c",
+  "label": "~caller-a-2",
   "text": "kilometres from Nairobi."
  },
  {
-  "key": "7902a880",
-  "label": "~caller-a",
+  "key": "cd2dac8b",
+  "label": "~caller-a-2",
   "text": "kilometres from Tahiti."
  },
  {
-  "key": "5493227f",
-  "label": "~caller-a",
+  "key": "76373828",
+  "label": "~caller-a-2",
   "text": "kilometres from Honolulu."
  },
  {
-  "key": "328342f7",
-  "label": "~caller-a",
+  "key": "97670b96",
+  "label": "~caller-a-2",
   "text": "kilometres from Anchorage."
  },
  {
-  "key": "8c8e458a",
-  "label": "~caller-a",
+  "key": "86140677",
+  "label": "~caller-a-2",
   "text": "kilometres from Halifax."
  },
  {
-  "key": "22a6f5be",
-  "label": "~caller-a",
+  "key": "433bec37",
+  "label": "~caller-a-2",
   "text": "kilometres from Miami."
  },
  {
-  "key": "bfc9d45e",
-  "label": "~caller-a",
+  "key": "2b0a536d",
+  "label": "~caller-a-2",
   "text": "kilometres from Lima."
  },
  {
-  "key": "d2d60c93",
-  "label": "~caller-a",
+  "key": "c9d81e2a",
+  "label": "~caller-a-2",
   "text": "kilometres from Ushuaia."
  },
  {
-  "key": "a0f86b3d",
-  "label": "~caller-a",
+  "key": "55f30dea",
+  "label": "~caller-a-2",
   "text": "kilometres from Recife."
  },
  {
-  "key": "52ce6be9",
-  "label": "~caller-a",
+  "key": "eec457dc",
+  "label": "~caller-a-2",
   "text": "kilometres from Tokyo."
  },
  {
-  "key": "12b8a256",
-  "label": "~caller-a",
+  "key": "12a22acd",
+  "label": "~caller-a-2",
   "text": "kilometres from Auckland."
  },
  {
-  "key": "7ff94f53",
-  "label": "~caller-a",
+  "key": "7eeaa550",
+  "label": "~caller-a-2",
   "text": "kilometres from Hobart."
  },
  {
-  "key": "44a47a6c",
-  "label": "~caller-a",
+  "key": "ba2c9bcb",
+  "label": "~caller-a-2",
   "text": "0"
  },
  {
-  "key": "45a47bff",
-  "label": "~caller-a",
+  "key": "b92c9a38",
+  "label": "~caller-a-2",
   "text": "1"
  },
  {
-  "key": "46a47d92",
-  "label": "~caller-a",
+  "key": "bc2c9ef1",
+  "label": "~caller-a-2",
   "text": "2"
  },
  {
-  "key": "47a47f25",
-  "label": "~caller-a",
+  "key": "bb2c9d5e",
+  "label": "~caller-a-2",
   "text": "3"
  },
  {
-  "key": "40a47420",
-  "label": "~caller-a",
+  "key": "be2ca217",
+  "label": "~caller-a-2",
   "text": "4"
  },
  {
-  "key": "41a475b3",
-  "label": "~caller-a",
+  "key": "bd2ca084",
+  "label": "~caller-a-2",
   "text": "5"
  },
  {
-  "key": "42a47746",
-  "label": "~caller-a",
+  "key": "c02ca53d",
+  "label": "~caller-a-2",
   "text": "6"
  },
  {
-  "key": "43a478d9",
-  "label": "~caller-a",
+  "key": "bf2ca3aa",
+  "label": "~caller-a-2",
   "text": "7"
  },
  {
-  "key": "4ca48704",
-  "label": "~caller-a",
+  "key": "b22c8f33",
+  "label": "~caller-a-2",
   "text": "8"
  },
  {
-  "key": "4da48897",
-  "label": "~caller-a",
+  "key": "b12c8da0",
+  "label": "~caller-a-2",
   "text": "9"
  },
  {
-  "key": "de03afba",
-  "label": "~caller-b",
+  "key": "0c5a194d",
+  "label": "~caller-b-2",
   "text": "Sunrise here was at"
  },
  {
-  "key": "1809d531",
-  "label": "~caller-b",
+  "key": "88ad29a0",
+  "label": "~caller-b-2",
   "text": "Sunset here was at"
  },
  {
-  "key": "25c5ff0d",
-  "label": "~caller-b",
+  "key": "293a8cb8",
+  "label": "~caller-b-2",
   "text": "GMT."
  },
  {
-  "key": "28b5fedc",
-  "label": "~caller-b",
+  "key": "49ce3d8f",
+  "label": "~caller-b-2",
   "text": "There is no sunrise here today."
  },
  {
-  "key": "9d174f55",
-  "label": "~caller-b",
+  "key": "bb59df88",
+  "label": "~caller-b-2",
   "text": "There is no sunset here today."
  },
  {
-  "key": "b4f7386a",
-  "label": "~caller-b",
+  "key": "93898257",
+  "label": "~caller-b-2",
   "text": "At"
  },
  {
-  "key": "a8c20dc7",
-  "label": "~caller-b",
+  "key": "ff2bfb80",
+  "label": "~caller-b-2",
   "text": "GMT the sun stood"
  },
  {
-  "key": "3f594857",
-  "label": "~caller-b",
+  "key": "9647ead4",
+  "label": "~caller-b-2",
   "text": "point"
  },
  {
-  "key": "8b84e8a9",
-  "label": "~caller-b",
+  "key": "4ff37d28",
+  "label": "~caller-b-2",
   "text": "degrees above the horizon."
  },
  {
-  "key": "5f5fe85d",
-  "label": "~caller-b",
+  "key": "4e29bd98",
+  "label": "~caller-b-2",
   "text": "degrees below the horizon."
  },
  {
-  "key": "9bab48f1",
-  "label": "~caller-b",
+  "key": "f804d2be",
+  "label": "~caller-b-2",
   "text": "By my estimate I am"
  },
  {
-  "key": "3ea12866",
-  "label": "~caller-b",
+  "key": "778b5075",
+  "label": "~caller-b-2",
   "text": "Since my last position I have run"
  },
  {
-  "key": "37bb20c7",
-  "label": "~caller-b",
+  "key": "943c65ea",
+  "label": "~caller-b-2",
   "text": "kilometres on a heading of"
  },
  {
-  "key": "69a62f2b",
-  "label": "~caller-b",
+  "key": "40b370b0",
+  "label": "~caller-b-2",
   "text": "I have no last position to reckon from."
  },
  {
-  "key": "3a964602",
-  "label": "~caller-b",
+  "key": "b46b91df",
+  "label": "~caller-b-2",
   "text": "kilometres from Reykjavík."
  },
  {
-  "key": "2fa85b05",
-  "label": "~caller-b",
+  "key": "c5eef9ea",
+  "label": "~caller-b-2",
   "text": "kilometres from Lisbon."
  },
  {
-  "key": "212e56ff",
-  "label": "~caller-b",
+  "key": "f64486f0",
+  "label": "~caller-b-2",
   "text": "kilometres from Longyearbyen."
  },
  {
-  "key": "8f3245e0",
-  "label": "~caller-b",
+  "key": "a984735f",
+  "label": "~caller-b-2",
   "text": "kilometres from Dikson."
  },
  {
-  "key": "15e6a0cd",
-  "label": "~caller-b",
+  "key": "ee76b190",
+  "label": "~caller-b-2",
   "text": "kilometres from Andaman Radio."
  },
  {
-  "key": "185c705a",
-  "label": "~caller-b",
+  "key": "beb24c93",
+  "label": "~caller-b-2",
   "text": "kilometres from Singapore."
  },
  {
-  "key": "292c084d",
-  "label": "~caller-b",
+  "key": "11d5bdd8",
+  "label": "~caller-b-2",
   "text": "kilometres from Perth."
  },
  {
-  "key": "8dc696f8",
-  "label": "~caller-b",
+  "key": "ca36e699",
+  "label": "~caller-b-2",
   "text": "kilometres from Kochi."
  },
  {
-  "key": "a1665cbb",
-  "label": "~caller-b",
+  "key": "859a92ee",
+  "label": "~caller-b-2",
   "text": "kilometres from Colombo."
  },
  {
-  "key": "f8d3f879",
-  "label": "~caller-b",
+  "key": "225c2cd6",
+  "label": "~caller-b-2",
   "text": "kilometres from Mumbai."
  },
  {
-  "key": "85465c96",
-  "label": "~caller-b",
+  "key": "e4881ee9",
+  "label": "~caller-b-2",
   "text": "kilometres from St. John's."
  },
  {
-  "key": "1d96b965",
-  "label": "~caller-b",
+  "key": "720150e4",
+  "label": "~caller-b-2",
   "text": "kilometres from Dakar."
  },
  {
-  "key": "6159cb93",
-  "label": "~caller-b",
+  "key": "e945f2fa",
+  "label": "~caller-b-2",
   "text": "kilometres from Cape Town."
  },
  {
-  "key": "8adaa6f2",
-  "label": "~caller-b",
+  "key": "187238f7",
+  "label": "~caller-b-2",
   "text": "kilometres from Nairobi."
  },
  {
-  "key": "d6cbb515",
-  "label": "~caller-b",
+  "key": "3ec3963a",
+  "label": "~caller-b-2",
   "text": "kilometres from Tahiti."
  },
  {
-  "key": "d0d59886",
-  "label": "~caller-b",
+  "key": "ba3970dd",
+  "label": "~caller-b-2",
   "text": "kilometres from Honolulu."
  },
  {
-  "key": "5a918fa0",
-  "label": "~caller-b",
+  "key": "3dc1bc09",
+  "label": "~caller-b-2",
   "text": "kilometres from Anchorage."
  },
  {
-  "key": "1a28cf81",
-  "label": "~caller-b",
+  "key": "a1226904",
+  "label": "~caller-b-2",
   "text": "kilometres from Halifax."
  },
  {
-  "key": "9db9b2ed",
-  "label": "~caller-b",
+  "key": "c979341c",
+  "label": "~caller-b-2",
   "text": "kilometres from Miami."
  },
  {
-  "key": "1a4a1d8f",
-  "label": "~caller-b",
+  "key": "a62eff70",
+  "label": "~caller-b-2",
   "text": "kilometres from Lima."
  },
  {
-  "key": "821ebaec",
-  "label": "~caller-b",
+  "key": "4648f375",
+  "label": "~caller-b-2",
   "text": "kilometres from Ushuaia."
  },
  {
-  "key": "dd9892e0",
-  "label": "~caller-b",
+  "key": "212a65f3",
+  "label": "~caller-b-2",
   "text": "kilometres from Recife."
  },
  {
-  "key": "f1af04b6",
-  "label": "~caller-b",
+  "key": "6f08aa83",
+  "label": "~caller-b-2",
   "text": "kilometres from Tokyo."
  },
  {
-  "key": "b225e5db",
-  "label": "~caller-b",
+  "key": "d748cbfc",
+  "label": "~caller-b-2",
   "text": "kilometres from Auckland."
  },
  {
-  "key": "7ef67546",
-  "label": "~caller-b",
+  "key": "9d139071",
+  "label": "~caller-b-2",
   "text": "kilometres from Hobart."
  },
  {
-  "key": "2042a19d",
-  "label": "~caller-b",
+  "key": "f9e48756",
+  "label": "~caller-b-2",
   "text": "0"
  },
  {
-  "key": "1f42a00a",
-  "label": "~caller-b",
+  "key": "fae488e9",
+  "label": "~caller-b-2",
   "text": "1"
  },
  {
-  "key": "1e429e77",
-  "label": "~caller-b",
+  "key": "f7e48430",
+  "label": "~caller-b-2",
   "text": "2"
  },
  {
-  "key": "1d429ce4",
-  "label": "~caller-b",
+  "key": "f8e485c3",
+  "label": "~caller-b-2",
   "text": "3"
  },
  {
-  "key": "1c429b51",
-  "label": "~caller-b",
+  "key": "fde48da2",
+  "label": "~caller-b-2",
   "text": "4"
  },
  {
-  "key": "1b4299be",
-  "label": "~caller-b",
+  "key": "fee48f35",
+  "label": "~caller-b-2",
   "text": "5"
  },
  {
-  "key": "1a42982b",
-  "label": "~caller-b",
+  "key": "fbe48a7c",
+  "label": "~caller-b-2",
   "text": "6"
  },
  {
-  "key": "19429698",
-  "label": "~caller-b",
+  "key": "fce48c0f",
+  "label": "~caller-b-2",
   "text": "7"
  },
  {
-  "key": "18429505",
-  "label": "~caller-b",
+  "key": "01e493ee",
+  "label": "~caller-b-2",
   "text": "8"
  },
  {
-  "key": "17429372",
-  "label": "~caller-b",
+  "key": "02e49581",
+  "label": "~caller-b-2",
   "text": "9"
  },
  {
-  "key": "e6cbebf9",
-  "label": "~caller-c",
+  "key": "7dc2049a",
+  "label": "~caller-c-2",
   "text": "Sunrise here was at"
  },
  {
-  "key": "39e1246c",
-  "label": "~caller-c",
+  "key": "a2013611",
+  "label": "~caller-c-2",
   "text": "Sunset here was at"
  },
  {
-  "key": "df6c3f14",
-  "label": "~caller-c",
+  "key": "34b3b8ed",
+  "label": "~caller-c-2",
   "text": "GMT."
  },
  {
-  "key": "b5999293",
-  "label": "~caller-c",
+  "key": "08edf63c",
+  "label": "~caller-c-2",
   "text": "There is no sunrise here today."
  },
  {
-  "key": "407260ac",
-  "label": "~caller-c",
+  "key": "9d30a9b5",
+  "label": "~caller-c-2",
   "text": "There is no sunset here today."
  },
  {
-  "key": "fb9f7a4b",
-  "label": "~caller-c",
+  "key": "649465ca",
+  "label": "~caller-c-2",
   "text": "At"
  },
  {
-  "key": "a62d479c",
-  "label": "~caller-c",
+  "key": "7a46aa27",
+  "label": "~caller-c-2",
   "text": "GMT the sun stood"
  },
  {
-  "key": "9e0d02e0",
-  "label": "~caller-c",
+  "key": "b6c649f7",
+  "label": "~caller-c-2",
   "text": "point"
  },
  {
-  "key": "60ada844",
-  "label": "~caller-c",
+  "key": "314423c9",
+  "label": "~caller-c-2",
   "text": "degrees above the horizon."
  },
  {
-  "key": "40a3a5fc",
-  "label": "~caller-c",
+  "key": "0fd8747d",
+  "label": "~caller-c-2",
   "text": "degrees below the horizon."
  },
  {
-  "key": "73c4a36a",
-  "label": "~caller-c",
+  "key": "2556db11",
+  "label": "~caller-c-2",
   "text": "By my estimate I am"
  },
  {
-  "key": "4f93e261",
-  "label": "~caller-c",
+  "key": "6fad0c86",
+  "label": "~caller-c-2",
   "text": "Since my last position I have run"
  },
  {
-  "key": "dc82e766",
-  "label": "~caller-c",
+  "key": "92969d67",
+  "label": "~caller-c-2",
   "text": "kilometres on a heading of"
  },
  {
-  "key": "cce844ac",
-  "label": "~caller-c",
+  "key": "0eb3848b",
+  "label": "~caller-c-2",
   "text": "I have no last position to reckon from."
  },
  {
-  "key": "f7f8e203",
-  "label": "~caller-c",
+  "key": "3643b262",
+  "label": "~caller-c-2",
   "text": "kilometres from Reykjavík."
  },
  {
-  "key": "2fa04bb6",
-  "label": "~caller-c",
+  "key": "db3a3465",
+  "label": "~caller-c-2",
   "text": "kilometres from Lisbon."
  },
  {
-  "key": "a759580c",
-  "label": "~caller-c",
+  "key": "29d6b7df",
+  "label": "~caller-c-2",
   "text": "kilometres from Longyearbyen."
  },
  {
-  "key": "6f2ef5eb",
-  "label": "~caller-c",
+  "key": "f4f430c0",
+  "label": "~caller-c-2",
   "text": "kilometres from Dikson."
  },
  {
-  "key": "927a40ec",
-  "label": "~caller-c",
+  "key": "dface66d",
+  "label": "~caller-c-2",
   "text": "kilometres from Andaman Radio."
  },
  {
-  "key": "beb95f4f",
-  "label": "~caller-c",
+  "key": "79decaba",
+  "label": "~caller-c-2",
   "text": "kilometres from Singapore."
  },
  {
-  "key": "55e48034",
-  "label": "~caller-c",
+  "key": "21328e2d",
+  "label": "~caller-c-2",
   "text": "kilometres from Perth."
  },
  {
-  "key": "53545fcd",
-  "label": "~caller-c",
+  "key": "c660cb58",
+  "label": "~caller-c-2",
   "text": "kilometres from Kochi."
  },
  {
-  "key": "b3d7efa2",
-  "label": "~caller-c",
+  "key": "5720cd1b",
+  "label": "~caller-c-2",
   "text": "kilometres from Colombo."
  },
  {
-  "key": "117d98e2",
-  "label": "~caller-c",
+  "key": "b2579bd9",
+  "label": "~caller-c-2",
   "text": "kilometres from Mumbai."
  },
  {
-  "key": "6b772b35",
-  "label": "~caller-c",
+  "key": "e7795eb6",
+  "label": "~caller-c-2",
   "text": "kilometres from St. John's."
  },
  {
-  "key": "929e6ad8",
-  "label": "~caller-c",
+  "key": "3a69cfc5",
+  "label": "~caller-c-2",
   "text": "kilometres from Dakar."
  },
  {
-  "key": "dba73f9e",
-  "label": "~caller-c",
+  "key": "6472e6b3",
+  "label": "~caller-c-2",
   "text": "kilometres from Cape Town."
  },
  {
-  "key": "ab66a713",
-  "label": "~caller-c",
+  "key": "c31049d2",
+  "label": "~caller-c-2",
   "text": "kilometres from Nairobi."
  },
  {
-  "key": "d560949e",
-  "label": "~caller-c",
+  "key": "3f0808f5",
+  "label": "~caller-c-2",
   "text": "kilometres from Tahiti."
  },
  {
-  "key": "624bbaf9",
-  "label": "~caller-c",
+  "key": "6b0d9066",
+  "label": "~caller-c-2",
   "text": "kilometres from Honolulu."
  },
  {
-  "key": "915c07f5",
-  "label": "~caller-c",
+  "key": "be8e5300",
+  "label": "~caller-c-2",
   "text": "kilometres from Anchorage."
  },
  {
-  "key": "00177ab0",
-  "label": "~caller-c",
+  "key": "525e7261",
+  "label": "~caller-c-2",
   "text": "kilometres from Halifax."
  },
  {
-  "key": "2b8f47f8",
-  "label": "~caller-c",
+  "key": "bd07324d",
+  "label": "~caller-c-2",
   "text": "kilometres from Miami."
  },
  {
-  "key": "2b264de4",
-  "label": "~caller-c",
+  "key": "f64cabef",
+  "label": "~caller-c-2",
   "text": "kilometres from Lima."
  },
  {
-  "key": "5c4db691",
-  "label": "~caller-c",
+  "key": "d1693f4c",
+  "label": "~caller-c-2",
   "text": "kilometres from Ushuaia."
  },
  {
-  "key": "cf937a8f",
-  "label": "~caller-c",
+  "key": "435a7dc0",
+  "label": "~caller-c-2",
   "text": "kilometres from Recife."
  },
  {
-  "key": "e6160de7",
-  "label": "~caller-c",
+  "key": "e2430a16",
+  "label": "~caller-c-2",
   "text": "kilometres from Tokyo."
  },
  {
-  "key": "1d4bfad0",
-  "label": "~caller-c",
+  "key": "7b0edd3b",
+  "label": "~caller-c-2",
   "text": "kilometres from Auckland."
  },
  {
-  "key": "d5c9e735",
-  "label": "~caller-c",
+  "key": "e732c926",
+  "label": "~caller-c-2",
   "text": "kilometres from Hobart."
  },
  {
-  "key": "31bfa5da",
-  "label": "~caller-c",
+  "key": "7afbc8bd",
+  "label": "~caller-c-2",
   "text": "0"
  },
  {
-  "key": "32bfa76d",
-  "label": "~caller-c",
+  "key": "79fbc72a",
+  "label": "~caller-c-2",
   "text": "1"
  },
  {
-  "key": "2fbfa2b4",
-  "label": "~caller-c",
+  "key": "78fbc597",
+  "label": "~caller-c-2",
   "text": "2"
  },
  {
-  "key": "30bfa447",
-  "label": "~caller-c",
+  "key": "77fbc404",
+  "label": "~caller-c-2",
   "text": "3"
  },
  {
-  "key": "2dbf9f8e",
-  "label": "~caller-c",
+  "key": "76fbc271",
+  "label": "~caller-c-2",
   "text": "4"
  },
  {
-  "key": "2ebfa121",
-  "label": "~caller-c",
+  "key": "75fbc0de",
+  "label": "~caller-c-2",
   "text": "5"
  },
  {
-  "key": "2bbf9c68",
-  "label": "~caller-c",
+  "key": "74fbbf4b",
+  "label": "~caller-c-2",
   "text": "6"
  },
  {
-  "key": "2cbf9dfb",
-  "label": "~caller-c",
+  "key": "73fbbdb8",
+  "label": "~caller-c-2",
   "text": "7"
  },
  {
-  "key": "29bf9942",
-  "label": "~caller-c",
+  "key": "72fbbc25",
+  "label": "~caller-c-2",
   "text": "8"
  },
  {
-  "key": "2abf9ad5",
-  "label": "~caller-c",
+  "key": "71fbba92",
+  "label": "~caller-c-2",
   "text": "9"
  },
  {
-  "key": "2af2557c",
-  "label": "~caller-d",
+  "key": "93e10093",
+  "label": "~caller-d-2",
   "text": "Sunrise here was at"
  },
  {
-  "key": "3c663fc3",
-  "label": "~caller-d",
+  "key": "1099d2ae",
+  "label": "~caller-d-2",
   "text": "Sunset here was at"
  },
  {
-  "key": "fd78aea7",
-  "label": "~caller-d",
+  "key": "d9c65c8e",
+  "label": "~caller-d-2",
   "text": "GMT."
  },
  {
-  "key": "604a83be",
-  "label": "~caller-d",
+  "key": "5aed2565",
+  "label": "~caller-d-2",
   "text": "There is no sunrise here today."
  },
  {
-  "key": "911df7b7",
-  "label": "~caller-d",
+  "key": "65cee156",
+  "label": "~caller-d-2",
   "text": "There is no sunset here today."
  },
  {
-  "key": "846d1714",
-  "label": "~caller-d",
+  "key": "475fb4f5",
+  "label": "~caller-d-2",
   "text": "At"
  },
  {
-  "key": "f233a645",
-  "label": "~caller-d",
+  "key": "2d1d3a5a",
+  "label": "~caller-d-2",
   "text": "GMT the sun stood"
  },
  {
-  "key": "c4b7ecd5",
-  "label": "~caller-d",
+  "key": "e9ce37c6",
+  "label": "~caller-d-2",
   "text": "point"
  },
  {
-  "key": "69a93b2b",
-  "label": "~caller-d",
+  "key": "94fe7dce",
+  "label": "~caller-d-2",
   "text": "degrees above the horizon."
  },
  {
-  "key": "7c0461d7",
-  "label": "~caller-d",
+  "key": "3c1425ae",
+  "label": "~caller-d-2",
   "text": "degrees below the horizon."
  },
  {
-  "key": "e18f594f",
-  "label": "~caller-d",
+  "key": "a013aed8",
+  "label": "~caller-d-2",
   "text": "By my estimate I am"
  },
  {
-  "key": "c639d250",
-  "label": "~caller-d",
+  "key": "62798e63",
+  "label": "~caller-d-2",
   "text": "Since my last position I have run"
  },
  {
-  "key": "d7084f79",
-  "label": "~caller-d",
+  "key": "c3cbb858",
+  "label": "~caller-d-2",
   "text": "kilometres on a heading of"
  },
  {
-  "key": "8c3d1d71",
-  "label": "~caller-d",
+  "key": "5fdbfa3a",
+  "label": "~caller-d-2",
   "text": "I have no last position to reckon from."
  },
  {
-  "key": "71f96688",
-  "label": "~caller-d",
+  "key": "6bb07fd1",
+  "label": "~caller-d-2",
   "text": "kilometres from Reykjavík."
  },
  {
-  "key": "b40caff3",
-  "label": "~caller-d",
+  "key": "21151e5c",
+  "label": "~caller-d-2",
   "text": "kilometres from Lisbon."
  },
  {
-  "key": "d65fe6c5",
-  "label": "~caller-d",
+  "key": "b84e3a32",
+  "label": "~caller-d-2",
   "text": "kilometres from Longyearbyen."
  },
  {
-  "key": "eb6e3fce",
-  "label": "~caller-d",
+  "key": "00670e01",
+  "label": "~caller-d-2",
   "text": "kilometres from Dikson."
  },
  {
-  "key": "e3d7b3df",
-  "label": "~caller-d",
+  "key": "6f0639fe",
+  "label": "~caller-d-2",
   "text": "kilometres from Andaman Radio."
  },
  {
-  "key": "4fc561c8",
-  "label": "~caller-d",
+  "key": "21373a85",
+  "label": "~caller-d-2",
   "text": "kilometres from Singapore."
  },
  {
-  "key": "aa513b63",
-  "label": "~caller-d",
+  "key": "9423073a",
+  "label": "~caller-d-2",
   "text": "kilometres from Perth."
  },
  {
-  "key": "fae5e2be",
-  "label": "~caller-d",
+  "key": "862e3043",
+  "label": "~caller-d-2",
   "text": "kilometres from Kochi."
  },
  {
-  "key": "c8487a49",
-  "label": "~caller-d",
+  "key": "5b0c7d48",
+  "label": "~caller-d-2",
   "text": "kilometres from Colombo."
  },
  {
-  "key": "ba8701f3",
-  "label": "~caller-d",
+  "key": "5cd8c43c",
+  "label": "~caller-d-2",
   "text": "kilometres from Mumbai."
  },
  {
-  "key": "a837f728",
-  "label": "~caller-d",
+  "key": "79bc9d67",
+  "label": "~caller-d-2",
   "text": "kilometres from St. John's."
  },
  {
-  "key": "2c6bb48f",
-  "label": "~caller-d",
+  "key": "6b93d2b2",
+  "label": "~caller-d-2",
   "text": "kilometres from Dakar."
  },
  {
-  "key": "3efaee55",
-  "label": "~caller-d",
+  "key": "94194d90",
+  "label": "~caller-d-2",
   "text": "kilometres from Cape Town."
  },
  {
-  "key": "3362255c",
-  "label": "~caller-d",
+  "key": "875fea8d",
+  "label": "~caller-d-2",
   "text": "kilometres from Nairobi."
  },
  {
-  "key": "fef59aab",
-  "label": "~caller-d",
+  "key": "c93e2fd4",
+  "label": "~caller-d-2",
   "text": "kilometres from Tahiti."
  },
  {
-  "key": "95aa7448",
-  "label": "~caller-d",
+  "key": "dda0f4db",
+  "label": "~caller-d-2",
   "text": "kilometres from Honolulu."
  },
  {
-  "key": "500a6eb6",
-  "label": "~caller-d",
+  "key": "ec8f6ff3",
+  "label": "~caller-d-2",
   "text": "kilometres from Anchorage."
  },
  {
-  "key": "edd84e97",
-  "label": "~caller-d",
+  "key": "49e7be26",
+  "label": "~caller-d-2",
   "text": "kilometres from Halifax."
  },
  {
-  "key": "787e9d57",
-  "label": "~caller-d",
+  "key": "ccfb81ea",
+  "label": "~caller-d-2",
   "text": "kilometres from Miami."
  },
  {
-  "key": "dd37228d",
-  "label": "~caller-d",
+  "key": "49aac4d2",
+  "label": "~caller-d-2",
   "text": "kilometres from Lima."
  },
  {
-  "key": "079395ca",
-  "label": "~caller-d",
+  "key": "f6b4a04f",
+  "label": "~caller-d-2",
   "text": "kilometres from Ushuaia."
  },
  {
-  "key": "e2eda20a",
-  "label": "~caller-d",
+  "key": "3e499fb9",
+  "label": "~caller-d-2",
   "text": "kilometres from Recife."
  },
  {
-  "key": "d045507c",
-  "label": "~caller-d",
+  "key": "f7d42f6d",
+  "label": "~caller-d-2",
   "text": "kilometres from Tokyo."
  },
  {
-  "key": "20bfe06d",
-  "label": "~caller-d",
+  "key": "1348265a",
+  "label": "~caller-d-2",
   "text": "kilometres from Auckland."
  },
  {
-  "key": "096ad070",
-  "label": "~caller-d",
+  "key": "407a0557",
+  "label": "~caller-d-2",
   "text": "kilometres from Hobart."
  },
  {
-  "key": "ed5d9aab",
-  "label": "~caller-d",
+  "key": "b04fbbc0",
+  "label": "~caller-d-2",
   "text": "0"
  },
  {
-  "key": "ec5d9918",
-  "label": "~caller-d",
+  "key": "b14fbd53",
+  "label": "~caller-d-2",
   "text": "1"
  },
  {
-  "key": "ef5d9dd1",
-  "label": "~caller-d",
+  "key": "b24fbee6",
+  "label": "~caller-d-2",
   "text": "2"
  },
  {
-  "key": "ee5d9c3e",
-  "label": "~caller-d",
+  "key": "b34fc079",
+  "label": "~caller-d-2",
   "text": "3"
  },
  {
-  "key": "f15da0f7",
-  "label": "~caller-d",
+  "key": "b44fc20c",
+  "label": "~caller-d-2",
   "text": "4"
  },
  {
-  "key": "f05d9f64",
-  "label": "~caller-d",
+  "key": "b54fc39f",
+  "label": "~caller-d-2",
   "text": "5"
  },
  {
-  "key": "f35da41d",
-  "label": "~caller-d",
+  "key": "b64fc532",
+  "label": "~caller-d-2",
   "text": "6"
  },
  {
-  "key": "f25da28a",
-  "label": "~caller-d",
+  "key": "b74fc6c5",
+  "label": "~caller-d-2",
   "text": "7"
  },
  {
-  "key": "e55d8e13",
-  "label": "~caller-d",
+  "key": "b84fc858",
+  "label": "~caller-d-2",
   "text": "8"
  },
  {
-  "key": "e45d8c80",
-  "label": "~caller-d",
+  "key": "b94fc9eb",
+  "label": "~caller-d-2",
   "text": "9"
  },
  {
-  "key": "4b337853",
-  "label": "~caller-e",
+  "key": "5e91a180",
+  "label": "~caller-e-2",
   "text": "Sunrise here was at"
  },
  {
-  "key": "9741d56e",
-  "label": "~caller-e",
+  "key": "92598f57",
+  "label": "~caller-e-2",
   "text": "Sunset here was at"
  },
  {
-  "key": "1af2ab4e",
-  "label": "~caller-e",
+  "key": "a5d3d6db",
+  "label": "~caller-e-2",
   "text": "GMT."
  },
  {
-  "key": "d0ea6ca5",
-  "label": "~caller-e",
+  "key": "9bc650ba",
+  "label": "~caller-e-2",
   "text": "There is no sunrise here today."
  },
  {
-  "key": "3332f796",
-  "label": "~caller-e",
+  "key": "78ac8a33",
+  "label": "~caller-e-2",
   "text": "There is no sunset here today."
  },
  {
-  "key": "5d1c3635",
-  "label": "~caller-e",
+  "key": "ad1de320",
+  "label": "~caller-e-2",
   "text": "At"
  },
  {
-  "key": "2e22cb1a",
-  "label": "~caller-e",
+  "key": "649b1989",
+  "label": "~caller-e-2",
   "text": "GMT the sun stood"
  },
  {
-  "key": "c1503206",
-  "label": "~caller-e",
+  "key": "e73ff989",
+  "label": "~caller-e-2",
   "text": "point"
  },
  {
-  "key": "045de00e",
-  "label": "~caller-e",
+  "key": "4838cc3f",
+  "label": "~caller-e-2",
   "text": "degrees above the horizon."
  },
  {
-  "key": "70eadcee",
-  "label": "~caller-e",
+  "key": "4cc2da33",
+  "label": "~caller-e-2",
   "text": "degrees below the horizon."
  },
  {
-  "key": "a6a39b18",
-  "label": "~caller-e",
+  "key": "a1bc2fd3",
+  "label": "~caller-e-2",
   "text": "By my estimate I am"
  },
  {
-  "key": "08072fa3",
-  "label": "~caller-e",
+  "key": "a76a0e34",
+  "label": "~caller-e-2",
   "text": "Since my last position I have run"
  },
  {
-  "key": "baa5f698",
-  "label": "~caller-e",
+  "key": "b6deca4d",
+  "label": "~caller-e-2",
   "text": "kilometres on a heading of"
  },
  {
-  "key": "24d5a17a",
-  "label": "~caller-e",
+  "key": "541d53d5",
+  "label": "~caller-e-2",
   "text": "I have no last position to reckon from."
  },
  {
-  "key": "e4e35091",
-  "label": "~caller-e",
+  "key": "e6a4c2c4",
+  "label": "~caller-e-2",
   "text": "kilometres from Reykjavík."
  },
  {
-  "key": "ae0d761c",
-  "label": "~caller-e",
+  "key": "7d1ef007",
+  "label": "~caller-e-2",
   "text": "kilometres from Lisbon."
  },
  {
-  "key": "eda935f2",
-  "label": "~caller-e",
+  "key": "2ac20fa9",
+  "label": "~caller-e-2",
   "text": "kilometres from Longyearbyen."
  },
  {
-  "key": "63a67dc1",
-  "label": "~caller-e",
+  "key": "0dd791e2",
+  "label": "~caller-e-2",
   "text": "kilometres from Dikson."
  },
  {
-  "key": "a867d53e",
-  "label": "~caller-e",
+  "key": "d0158c03",
+  "label": "~caller-e-2",
   "text": "kilometres from Andaman Radio."
  },
  {
-  "key": "ca613a45",
-  "label": "~caller-e",
+  "key": "ed38aa9c",
+  "label": "~caller-e-2",
   "text": "kilometres from Singapore."
  },
  {
-  "key": "e0b44ffa",
-  "label": "~caller-e",
+  "key": "c02c3517",
+  "label": "~caller-e-2",
   "text": "kilometres from Perth."
  },
  {
-  "key": "4dc82b03",
-  "label": "~caller-e",
+  "key": "6015d0ba",
+  "label": "~caller-e-2",
   "text": "kilometres from Kochi."
  },
  {
-  "key": "f40f5e08",
-  "label": "~caller-e",
+  "key": "a6cd25f5",
+  "label": "~caller-e-2",
   "text": "kilometres from Colombo."
  },
  {
-  "key": "6c4e00fc",
-  "label": "~caller-e",
+  "key": "ebc93527",
+  "label": "~caller-e-2",
   "text": "kilometres from Mumbai."
  },
  {
-  "key": "511c1aa7",
-  "label": "~caller-e",
+  "key": "a56b24cc",
+  "label": "~caller-e-2",
   "text": "kilometres from St. John's."
  },
  {
-  "key": "b5aab272",
-  "label": "~caller-e",
+  "key": "d60b5d7b",
+  "label": "~caller-e-2",
   "text": "kilometres from Dakar."
  },
  {
-  "key": "407dd9d0",
-  "label": "~caller-e",
+  "key": "c21142d1",
+  "label": "~caller-e-2",
   "text": "kilometres from Cape Town."
  },
  {
-  "key": "dbb7de4d",
-  "label": "~caller-e",
+  "key": "81f0c740",
+  "label": "~caller-e-2",
   "text": "kilometres from Nairobi."
  },
  {
-  "key": "3faa1694",
-  "label": "~caller-e",
+  "key": "21b08147",
+  "label": "~caller-e-2",
   "text": "kilometres from Tahiti."
  },
  {
-  "key": "dde1299b",
-  "label": "~caller-e",
+  "key": "eae2e86c",
+  "label": "~caller-e-2",
   "text": "kilometres from Honolulu."
  },
  {
-  "key": "f6e63eb3",
-  "label": "~caller-e",
+  "key": "5d3259ea",
+  "label": "~caller-e-2",
   "text": "kilometres from Anchorage."
  },
  {
-  "key": "a0ba1ae6",
-  "label": "~caller-e",
+  "key": "4626818b",
+  "label": "~caller-e-2",
   "text": "kilometres from Halifax."
  },
  {
-  "key": "94957caa",
-  "label": "~caller-e",
+  "key": "625a514b",
+  "label": "~caller-e-2",
   "text": "kilometres from Miami."
  },
  {
-  "key": "fbb8af92",
-  "label": "~caller-e",
+  "key": "ef0e7039",
+  "label": "~caller-e-2",
   "text": "kilometres from Lima."
  },
  {
-  "key": "774ba50f",
-  "label": "~caller-e",
+  "key": "3ac9d22e",
+  "label": "~caller-e-2",
   "text": "kilometres from Ushuaia."
  },
  {
-  "key": "a1890f79",
-  "label": "~caller-e",
+  "key": "ed60356e",
+  "label": "~caller-e-2",
   "text": "kilometres from Recife."
  },
  {
-  "key": "1826672d",
-  "label": "~caller-e",
+  "key": "8726cfc8",
+  "label": "~caller-e-2",
   "text": "kilometres from Tokyo."
  },
  {
-  "key": "e12d131a",
-  "label": "~caller-e",
+  "key": "56cd96f9",
+  "label": "~caller-e-2",
   "text": "kilometres from Auckland."
  },
  {
-  "key": "a13f0c17",
-  "label": "~caller-e",
+  "key": "de2f472c",
+  "label": "~caller-e-2",
   "text": "kilometres from Hobart."
  },
  {
-  "key": "6ec63480",
-  "label": "~caller-e",
+  "key": "19ed8397",
+  "label": "~caller-e-2",
   "text": "0"
  },
  {
-  "key": "6fc63613",
-  "label": "~caller-e",
+  "key": "18ed8204",
+  "label": "~caller-e-2",
   "text": "1"
  },
  {
-  "key": "70c637a6",
-  "label": "~caller-e",
+  "key": "1bed86bd",
+  "label": "~caller-e-2",
   "text": "2"
  },
  {
-  "key": "71c63939",
-  "label": "~caller-e",
+  "key": "1aed852a",
+  "label": "~caller-e-2",
   "text": "3"
  },
  {
-  "key": "72c63acc",
-  "label": "~caller-e",
+  "key": "15ed7d4b",
+  "label": "~caller-e-2",
   "text": "4"
  },
  {
-  "key": "73c63c5f",
-  "label": "~caller-e",
+  "key": "14ed7bb8",
+  "label": "~caller-e-2",
   "text": "5"
  },
  {
-  "key": "74c63df2",
-  "label": "~caller-e",
+  "key": "17ed8071",
+  "label": "~caller-e-2",
   "text": "6"
  },
  {
-  "key": "75c63f85",
-  "label": "~caller-e",
+  "key": "16ed7ede",
+  "label": "~caller-e-2",
   "text": "7"
  },
  {
-  "key": "76c64118",
-  "label": "~caller-e",
+  "key": "11ed76ff",
+  "label": "~caller-e-2",
   "text": "8"
  },
  {
-  "key": "77c642ab",
-  "label": "~caller-e",
+  "key": "10ed756c",
+  "label": "~caller-e-2",
   "text": "9"
  },
  {
-  "key": "44fec7f6",
-  "label": "~caller-f",
+  "key": "50671651",
+  "label": "~caller-f-2",
   "text": "Sunrise here was at"
  },
  {
-  "key": "4aeaccfd",
-  "label": "~caller-f",
+  "key": "f4196ac4",
+  "label": "~caller-f-2",
   "text": "Sunset here was at"
  },
  {
-  "key": "9a8176c9",
-  "label": "~caller-f",
+  "key": "c7b56f0c",
+  "label": "~caller-f-2",
   "text": "GMT."
  },
  {
-  "key": "3938b050",
-  "label": "~caller-f",
+  "key": "f889659b",
+  "label": "~caller-f-2",
   "text": "There is no sunrise here today."
  },
  {
-  "key": "8c82fd19",
-  "label": "~caller-f",
+  "key": "6d570d94",
+  "label": "~caller-f-2",
   "text": "There is no sunset here today."
  },
  {
-  "key": "db6195ae",
-  "label": "~caller-f",
+  "key": "0007dee3",
+  "label": "~caller-f-2",
   "text": "At"
  },
  {
-  "key": "bf8ca803",
-  "label": "~caller-f",
+  "key": "24eaf094",
+  "label": "~caller-f-2",
   "text": "GMT the sun stood"
  },
  {
-  "key": "8f8db9a3",
-  "label": "~caller-f",
+  "key": "dc1698f8",
+  "label": "~caller-f-2",
   "text": "point"
  },
  {
-  "key": "ae37ce55",
-  "label": "~caller-f",
+  "key": "15bbd3ec",
+  "label": "~caller-f-2",
   "text": "degrees above the horizon."
  },
  {
-  "key": "76836481",
-  "label": "~caller-f",
+  "key": "44383374",
+  "label": "~caller-f-2",
   "text": "degrees below the horizon."
  },
  {
-  "key": "3f17e60d",
-  "label": "~caller-f",
+  "key": "14188ba2",
+  "label": "~caller-f-2",
   "text": "By my estimate I am"
  },
  {
-  "key": "85b842b2",
-  "label": "~caller-f",
+  "key": "02a1c0d9",
+  "label": "~caller-f-2",
   "text": "Since my last position I have run"
  },
  {
-  "key": "88d21683",
-  "label": "~caller-f",
+  "key": "21d2798e",
+  "label": "~caller-f-2",
   "text": "kilometres on a heading of"
  },
  {
-  "key": "31cf3307",
-  "label": "~caller-f",
+  "key": "355fccc4",
+  "label": "~caller-f-2",
   "text": "I have no last position to reckon from."
  },
  {
-  "key": "59c088d6",
-  "label": "~caller-f",
+  "key": "18eb5fab",
+  "label": "~caller-f-2",
   "text": "kilometres from Reykjavík."
  },
  {
-  "key": "5f457f31",
-  "label": "~caller-f",
+  "key": "d04523be",
+  "label": "~caller-f-2",
   "text": "kilometres from Lisbon."
  },
  {
-  "key": "d175c5eb",
-  "label": "~caller-f",
+  "key": "174a5334",
+  "label": "~caller-f-2",
   "text": "kilometres from Longyearbyen."
  },
  {
-  "key": "75a48f5c",
-  "label": "~caller-f",
+  "key": "904069b3",
+  "label": "~caller-f-2",
   "text": "kilometres from Dikson."
  },
  {
-  "key": "5029c1d9",
-  "label": "~caller-f",
+  "key": "7a27f454",
+  "label": "~caller-f-2",
   "text": "kilometres from Andaman Radio."
  },
  {
-  "key": "60c844f6",
-  "label": "~caller-f",
+  "key": "b9438d57",
+  "label": "~caller-f-2",
   "text": "kilometres from Singapore."
  },
  {
-  "key": "5f279c79",
-  "label": "~caller-f",
+  "key": "d81c3dfc",
+  "label": "~caller-f-2",
   "text": "kilometres from Perth."
  },
  {
-  "key": "c06e68ec",
-  "label": "~caller-f",
+  "key": "49249425",
+  "label": "~caller-f-2",
   "text": "kilometres from Kochi."
  },
  {
-  "key": "31a2262f",
-  "label": "~caller-f",
+  "key": "ca39b04a",
+  "label": "~caller-f-2",
   "text": "kilometres from Colombo."
  },
  {
-  "key": "72150c85",
-  "label": "~caller-f",
+  "key": "94c9df5a",
+  "label": "~caller-f-2",
   "text": "kilometres from Mumbai."
  },
  {
-  "key": "6fce9192",
-  "label": "~caller-f",
+  "key": "f812ff8d",
+  "label": "~caller-f-2",
   "text": "kilometres from St. John's."
  },
  {
-  "key": "8c96f1e9",
-  "label": "~caller-f",
+  "key": "4d117260",
+  "label": "~caller-f-2",
   "text": "kilometres from Dakar."
  },
  {
-  "key": "0fac3097",
-  "label": "~caller-f",
+  "key": "7e83fdd6",
+  "label": "~caller-f-2",
   "text": "kilometres from Cape Town."
  },
  {
-  "key": "4f19810e",
-  "label": "~caller-f",
+  "key": "8d0372cb",
+  "label": "~caller-f-2",
   "text": "kilometres from Nairobi."
  },
  {
-  "key": "25f88519",
-  "label": "~caller-f",
+  "key": "4f989ed6",
+  "label": "~caller-f-2",
   "text": "kilometres from Tahiti."
  },
  {
-  "key": "8fb85452",
-  "label": "~caller-f",
+  "key": "0a4175a1",
+  "label": "~caller-f-2",
   "text": "kilometres from Honolulu."
  },
  {
-  "key": "ea7e7eac",
-  "label": "~caller-f",
+  "key": "34a49f7d",
+  "label": "~caller-f-2",
   "text": "kilometres from Anchorage."
  },
  {
-  "key": "6433028d",
-  "label": "~caller-f",
+  "key": "d69c05c8",
+  "label": "~caller-f-2",
   "text": "kilometres from Halifax."
  },
  {
-  "key": "e65429b9",
-  "label": "~caller-f",
+  "key": "45d636f0",
+  "label": "~caller-f-2",
   "text": "kilometres from Miami."
  },
  {
-  "key": "b649ae03",
-  "label": "~caller-f",
+  "key": "9b93ed7c",
+  "label": "~caller-f-2",
   "text": "kilometres from Lima."
  },
  {
-  "key": "4e600528",
-  "label": "~caller-f",
+  "key": "f76fdf69",
+  "label": "~caller-f-2",
   "text": "kilometres from Ushuaia."
  },
  {
-  "key": "42e6d2ec",
-  "label": "~caller-f",
+  "key": "2677b227",
+  "label": "~caller-f-2",
   "text": "kilometres from Recife."
  },
  {
-  "key": "23235fca",
-  "label": "~caller-f",
+  "key": "24ff17df",
+  "label": "~caller-f-2",
   "text": "kilometres from Tokyo."
  },
  {
-  "key": "2671125f",
-  "label": "~caller-f",
+  "key": "ea3a19e8",
+  "label": "~caller-f-2",
   "text": "kilometres from Auckland."
  },
  {
-  "key": "9f59e5ba",
-  "label": "~caller-f",
+  "key": "2c582a3d",
+  "label": "~caller-f-2",
   "text": "kilometres from Hobart."
  },
  {
-  "key": "ccdf8e31",
-  "label": "~caller-f",
+  "key": "5c4cedc2",
+  "label": "~caller-f-2",
   "text": "0"
  },
  {
-  "key": "cbdf8c9e",
-  "label": "~caller-f",
+  "key": "5d4cef55",
+  "label": "~caller-f-2",
   "text": "1"
  },
  {
-  "key": "cadf8b0b",
-  "label": "~caller-f",
+  "key": "5a4cea9c",
+  "label": "~caller-f-2",
   "text": "2"
  },
  {
-  "key": "c9df8978",
-  "label": "~caller-f",
+  "key": "5b4cec2f",
+  "label": "~caller-f-2",
   "text": "3"
  },
  {
-  "key": "d0df947d",
-  "label": "~caller-f",
+  "key": "584ce776",
+  "label": "~caller-f-2",
   "text": "4"
  },
  {
-  "key": "cfdf92ea",
-  "label": "~caller-f",
+  "key": "594ce909",
+  "label": "~caller-f-2",
   "text": "5"
  },
  {
-  "key": "cedf9157",
-  "label": "~caller-f",
+  "key": "564ce450",
+  "label": "~caller-f-2",
   "text": "6"
  },
  {
-  "key": "cddf8fc4",
-  "label": "~caller-f",
+  "key": "574ce5e3",
+  "label": "~caller-f-2",
   "text": "7"
  },
  {
-  "key": "c4df8199",
-  "label": "~caller-f",
+  "key": "644cfa5a",
+  "label": "~caller-f-2",
   "text": "8"
  },
  {
-  "key": "c3df8006",
-  "label": "~caller-f",
+  "key": "654cfbed",
+  "label": "~caller-f-2",
   "text": "9"
  },
  {
-  "key": "eaf5bafd",
-  "label": "~caller-a",
+  "key": "b4ae33fe",
+  "label": "~caller-a-2",
   "text": "You can hear me? I have been talking to this thing for an hour!",
-  "mood": "alarm"
+  "how": "disbelief, close to tears"
  },
  {
-  "key": "506605f3",
-  "label": "~caller-a",
+  "key": "03331d86",
+  "label": "~caller-a-2",
   "text": "A light! There is a light on the water, and it is coming straight at me!",
-  "mood": "joy"
+  "how": "overjoyed, shouting"
  },
  {
-  "key": "623e4a7b",
-  "label": "~caller-a",
+  "key": "ab845840",
+  "label": "~caller-a-2",
   "text": "I can see a searchlight. It is going the wrong way. Over here! Over here!",
-  "mood": "alarm"
+  "how": "desperate, shouting"
  },
  {
-  "key": "be1d8e23",
-  "label": "~caller-d",
+  "key": "298dce66",
+  "label": "~caller-d-2",
   "text": "I am seventy-one, I am quite comfortable, and I have no idea where I am. My daughter must not hear about this.",
-  "mood": "calm"
+  "how": "elderly, cheerful, a little sheepish"
  },
  {
-  "key": "e87eb733",
-  "label": "~caller-d",
+  "key": "16e4effc",
+  "label": "~caller-d-2",
   "text": "Thank you. You have a kind voice. Please do not tell my daughter.",
-  "mood": "calm"
+  "how": "charmed, conspiratorial"
  },
  {
-  "key": "edb4d19b",
-  "label": "~caller-d",
+  "key": "e330e5e2",
+  "label": "~caller-d-2",
   "text": "Yes, yes, I see them. Tell them I am only resting.",
-  "mood": "joy"
+  "how": "casual, pretending to be fine"
  },
  {
-  "key": "3493089b",
-  "label": "~caller-d",
+  "key": "abdecba8",
+  "label": "~caller-d-2",
   "text": "There is a ship, but it has stopped a long way off. I will wave my hat.",
-  "mood": "calm"
+  "how": "cheerful, sheepish"
  },
  {
-  "key": "dc6b27af",
-  "label": "~caller-e",
+  "key": "1a76e3be",
+  "label": "~caller-e-2",
   "text": "All four of us are fine. The boat is fine. The person who was navigating has been asked to stop.",
-  "mood": "calm"
+  "how": "exasperated, dry, amused"
  },
  {
-  "key": "a76d9f1d",
-  "label": "~caller-e",
+  "key": "429693f4",
+  "label": "~caller-e-2",
   "text": "We took a vote. You are the navigator now.",
-  "mood": "calm"
+  "how": "dry, mock serious"
  },
  {
-  "key": "ef7cdb73",
-  "label": "~caller-e",
+  "key": "ac545e24",
+  "label": "~caller-e-2",
   "text": "They are here! Nobody say a word about the chart. Nobody.",
-  "mood": "joy"
+  "how": "excited, hissing a warning"
  },
  {
-  "key": "7a6cb404",
-  "label": "~caller-e",
+  "key": "f3652001",
+  "label": "~caller-e-2",
   "text": "We can see a ship. It cannot see us. Everybody shout on three.",
-  "mood": "calm"
+  "how": "excited, organising people"
  },
  {
-  "key": "a12d21dd",
-  "label": "~caller-b",
+  "key": "65343862",
+  "label": "~caller-b-2",
   "text": "Engine room is flooded. The pump is holding. I am not going to say that twice, in case it hears me.",
-  "mood": "calm"
+  "how": "tense, exhausted, joking to stay calm"
  },
  {
-  "key": "3a5b252a",
-  "label": "~caller-b",
+  "key": "89eb939f",
+  "label": "~caller-b-2",
   "text": "Good. Keep talking. It is better than listening to the pump.",
-  "mood": "calm"
+  "how": "grateful, tired"
  },
  {
-  "key": "8d2cfc9e",
-  "label": "~caller-b",
+  "key": "0fc41d35",
+  "label": "~caller-b-2",
   "text": "I see her lights. You can stop now, pump. You did well.",
-  "mood": "joy"
+  "how": "huge relief, tender"
  },
  {
-  "key": "5b90b2b1",
-  "label": "~caller-b",
+  "key": "84b8c256",
+  "label": "~caller-b-2",
   "text": "There is a ship out there, but she is passing us. Bring her round, please. Quickly.",
-  "mood": "calm"
+  "how": "urgent, tense"
  },
  {
-  "key": "dc593697",
-  "label": "~caller-a",
+  "key": "af28294c",
+  "label": "~caller-a-2",
   "text": "We hit something and the floor is wet! I need to tell the coastguard where I am, and I do not know!",
-  "mood": "alarm"
+  "how": "panicking, breathless"
  },
  {
-  "key": "8378dfcd",
-  "label": "~caller-a",
+  "key": "dfe25d4e",
+  "label": "~caller-a-2",
   "text": "Please hurry. I am bailing with a saucepan!",
-  "mood": "alarm"
+  "how": "panicking, out of breath"
  },
  {
-  "key": "d413e3e0",
-  "label": "~caller-a",
+  "key": "901944a7",
+  "label": "~caller-a-2",
   "text": "They are alongside! They have a real pump! Oh, thank you!",
-  "mood": "joy"
+  "how": "overjoyed, breathless"
  },
  {
-  "key": "48860724",
-  "label": "~caller-a",
+  "key": "5271ad6f",
+  "label": "~caller-a-2",
   "text": "I can hear an engine. I cannot see anyone. Keep looking, please keep looking!",
-  "mood": "alarm"
+  "how": "desperate, pleading"
  },
  {
-  "key": "9bfd2375",
-  "label": "~caller-c",
+  "key": "2904ad24",
+  "label": "~caller-c-2",
   "text": "I have been rowing for two months. The satellite phone went over the side this morning. I watched it go.",
-  "mood": "calm"
+  "how": "weary, wry, voice hoarse from silence"
  },
  {
-  "key": "534807b5",
-  "label": "~caller-c",
+  "key": "b3a9fcfe",
+  "label": "~caller-c-2",
   "text": "It is strange to be answered. I usually do both voices.",
-  "mood": "calm"
+  "how": "quiet wonder"
  },
  {
-  "key": "2c75e244",
-  "label": "~caller-c",
+  "key": "f1ec793d",
+  "label": "~caller-c-2",
   "text": "There is a boat. I have forgotten what one does with one’s face.",
-  "mood": "joy"
+  "how": "amazed, laughing softly"
  },
  {
-  "key": "944878b4",
-  "label": "~caller-c",
+  "key": "6162f435",
+  "label": "~caller-c-2",
   "text": "I see a boat, a small one, a long way off. I can row to it. Of course I can row to it.",
-  "mood": "calm"
+  "how": "tired but determined"
  },
  {
-  "key": "fb7429e6",
-  "label": "~caller-f",
+  "key": "2c9ea291",
+  "label": "~caller-f-2",
   "text": "Okay, so, I bought this boat on the internet. I am starting to think the reviews were not real.",
-  "mood": "calm"
+  "how": "nervous, talking too fast, embarrassed"
  },
  {
-  "key": "75be3a54",
-  "label": "~caller-f",
+  "key": "61c2eeaf",
+  "label": "~caller-f-2",
   "text": "Is there a number I should have called? Is this the number?",
-  "mood": "calm"
+  "how": "anxious, hopeful"
  },
  {
-  "key": "df90af5b",
-  "label": "~caller-f",
+  "key": "7a17103c",
+  "label": "~caller-f-2",
   "text": "That is a very big ship. That is a very big ship, and it is for me!",
-  "mood": "joy"
+  "how": "awestruck, thrilled"
  },
  {
-  "key": "859cd124",
-  "label": "~caller-f",
+  "key": "88111b77",
+  "label": "~caller-f-2",
   "text": "They are close! I would fire a flare, but I think it is a candle.",
-  "mood": "calm"
+  "how": "nervous, embarrassed"
  },
  {
-  "key": "98f5f7ab",
-  "label": "~caller-d",
+  "key": "27e4bc08",
+  "label": "~caller-d-2",
   "text": "Our cook is unwell and our captain is the cook. So I am the captain. I was hired to paint the railings.",
-  "mood": "calm"
+  "how": "worried, apologetic, out of his depth"
  },
  {
-  "key": "353d98e6",
-  "label": "~caller-d",
+  "key": "54f4a4f7",
+  "label": "~caller-d-2",
   "text": "I wrote that down. I am writing everything down. Is that what captains do?",
-  "mood": "calm"
+  "how": "earnest, scribbling notes"
  },
  {
-  "key": "2c11d763",
-  "label": "~caller-d",
+  "key": "4cf23bf6",
+  "label": "~caller-d-2",
   "text": "The doctor is climbing aboard now. I saluted. I hope that was right.",
-  "mood": "joy"
+  "how": "proud, relieved"
  },
  {
-  "key": "fe8ba705",
-  "label": "~caller-d",
+  "key": "8848be8a",
+  "label": "~caller-d-2",
   "text": "They radioed. They are near, but not near enough. The cook is asking for soup. That must be good.",
-  "mood": "calm"
+  "how": "anxious, hopeful"
  },
  {
-  "key": "b4b6c6eb",
-  "label": "~caller-a",
+  "key": "4514cdba",
+  "label": "~caller-a-2",
   "text": "There is smoke below! The fire is out, I think it is out, but the whole panel is gone!",
-  "mood": "alarm"
+  "how": "terrified, coughing, breathless"
  },
  {
-  "key": "4387a926",
-  "label": "~caller-a",
+  "key": "a9c92b79",
+  "label": "~caller-a-2",
   "text": "It is out. I checked again. It is out. Keep asking me things!",
-  "mood": "alarm"
+  "how": "shaky, holding on"
  },
  {
-  "key": "d0800d5b",
-  "label": "~caller-a",
+  "key": "16e80e5a",
+  "label": "~caller-a-2",
   "text": "I can see you! I can see all of you! It is out, the fire is out, I am all right!",
-  "mood": "joy"
+  "how": "sobbing with relief"
  },
  {
-  "key": "49e664b9",
-  "label": "~caller-a",
+  "key": "dd0026ba",
+  "label": "~caller-a-2",
   "text": "There is a plane! It turned away. No, wait. Turn back! Turn back!",
-  "mood": "alarm"
+  "how": "screaming at a plane, desperate"
  },
  {
-  "key": "6eb584db",
-  "label": "~caller-e",
+  "key": "ba1e7c9c",
+  "label": "~caller-e-2",
   "text": "I am on my honeymoon. My husband is below, and he thinks we are nearly there. Please help me be nearly there.",
-  "mood": "calm"
+  "how": "whispering, urgent, trying not to laugh"
  },
  {
-  "key": "d2873d4d",
-  "label": "~caller-e",
+  "key": "fe953750",
+  "label": "~caller-e-2",
   "text": "Whisper, if you can. He is making breakfast.",
-  "mood": "calm"
+  "how": "whispering"
  },
  {
-  "key": "e8889f8e",
-  "label": "~caller-e",
+  "key": "db93b8f3",
+  "label": "~caller-e-2",
   "text": "We are here! I mean, of course we are here. I said we would be, darling.",
-  "mood": "joy"
+  "how": "bright, covering up a lie"
  },
  {
-  "key": "50594557",
-  "label": "~caller-e",
+  "key": "262d640a",
+  "label": "~caller-e-2",
   "text": "He has seen the ship, and he is asking why it is looking for us. I have to go.",
-  "mood": "calm"
+  "how": "panicked whisper"
  },
  {
-  "key": "63f1df47",
-  "label": "~caller-b",
+  "key": "525adc90",
+  "label": "~caller-b-2",
   "text": "Fishing boat. Five men. Engine quit, and we have been drifting since. The others think I know where we are.",
-  "mood": "calm"
+  "how": "gruff, worried, keeping his voice down"
  },
  {
-  "key": "616e9bcf",
-  "label": "~caller-b",
+  "key": "4717a7be",
+  "label": "~caller-b-2",
   "text": "I told them you are my cousin. Stay on the line, cousin.",
-  "mood": "calm"
+  "how": "gruff, amused"
  },
  {
-  "key": "8228ab23",
-  "label": "~caller-b",
+  "key": "1ae3f778",
+  "label": "~caller-b-2",
   "text": "A boat from our own harbour! They are throwing us a rope, and a great many insults.",
-  "mood": "joy"
+  "how": "laughing, delighted"
  },
  {
-  "key": "99da56c9",
-  "label": "~caller-b",
+  "key": "474da542",
+  "label": "~caller-b-2",
   "text": "We hear a horn. Far off. The boys are banging pots.",
-  "mood": "calm"
+  "how": "hopeful, calling out"
  },
  {
-  "key": "19175b90",
-  "label": "~caller-c",
+  "key": "add5dcbf",
+  "label": "~caller-c-2",
   "text": "I teach navigation. I would be grateful if this conversation went no further.",
-  "mood": "calm"
+  "how": "crisp, mortified, dignified"
  },
  {
-  "key": "8655d0fb",
-  "label": "~caller-c",
+  "key": "b95bba78",
+  "label": "~caller-c-2",
   "text": "That is the question I would have asked. Go on.",
-  "mood": "calm"
+  "how": "impressed despite herself"
  },
  {
-  "key": "9cf12f34",
-  "label": "~caller-c",
+  "key": "4ff9542b",
+  "label": "~caller-c-2",
   "text": "Within sight of my mast. Full marks. I mean that.",
-  "mood": "joy"
+  "how": "warm, delighted, crisp"
  },
  {
-  "key": "0cb218ce",
-  "label": "~caller-c",
+  "key": "a9191adf",
+  "label": "~caller-c-2",
   "text": "You are close. Show your working, and we shall say no more about it.",
-  "mood": "calm"
+  "how": "stern teacher, amused"
  },
  {
-  "key": "81aa00d1",
-  "label": "~caller-f",
+  "key": "6a4851e0",
+  "label": "~caller-f-2",
   "text": "So the good news is, the raft works. It really floats! The bad news is, it goes wherever it likes.",
-  "mood": "calm"
+  "how": "cheerful, overconfident"
  },
  {
-  "key": "e0da2488",
-  "label": "~caller-f",
+  "key": "53ed7be5",
+  "label": "~caller-f-2",
   "text": "Wait, let me hold the aerial. It is a coat hanger. It was a coat hanger.",
-  "mood": "calm"
+  "how": "flustered, fumbling"
  },
  {
-  "key": "994e8bfb",
-  "label": "~caller-f",
+  "key": "dcc298f6",
+  "label": "~caller-f-2",
   "text": "They came! They want to know who built it. I said a company.",
-  "mood": "joy"
+  "how": "triumphant, laughing"
  },
  {
-  "key": "445bfc86",
-  "label": "~caller-f",
+  "key": "755f6515",
+  "label": "~caller-f-2",
   "text": "I can see a mast! They are looking everywhere except down here.",
-  "mood": "calm"
+  "how": "excited, frustrated"
  },
  {
-  "key": "b4a73be7",
-  "label": "~caller-a",
+  "key": "508cb16e",
+  "label": "~caller-a-2",
   "text": "My father has fallen, he is awake, his leg is broken! He was the one who knew where we were!",
-  "mood": "alarm"
+  "how": "panicking, talking very fast"
  },
  {
-  "key": "d63b2bb3",
-  "label": "~caller-a",
+  "key": "5f36f1e4",
+  "label": "~caller-a-2",
   "text": "He says thank you. He says do not talk so fast. That was to me!",
-  "mood": "alarm"
+  "how": "flustered, out of breath"
  },
  {
-  "key": "8e504a35",
-  "label": "~caller-a",
+  "key": "1c7fd72a",
+  "label": "~caller-a-2",
   "text": "The doctor is here! He is telling her how to do her job. He is all right!",
-  "mood": "joy"
+  "how": "laughing and crying with relief"
  },
  {
-  "key": "d03393a4",
-  "label": "~caller-a",
+  "key": "51959f9b",
+  "label": "~caller-a-2",
   "text": "They are lowering a boat, but they are so far off! He says to be patient. I am not patient!",
-  "mood": "alarm"
+  "how": "frantic, impatient"
  },
  {
-  "key": "87379b2a",
-  "label": "~caller-d",
+  "key": "de15c4c1",
+  "label": "~caller-d-2",
   "text": "Tug, with a tow. I mean, tug. The tow has gone. It is a very large crane, and I would like it back.",
-  "mood": "calm"
+  "how": "deadpan, embarrassed"
  },
  {
-  "key": "1a9c7479",
-  "label": "~caller-d",
+  "key": "50fd3f6c",
+  "label": "~caller-d-2",
   "text": "If you see a crane going past your window, that one is mine.",
-  "mood": "calm"
+  "how": "deadpan"
  },
  {
-  "key": "6ced87b2",
-  "label": "~caller-d",
+  "key": "2d8af07d",
+  "label": "~caller-d-2",
   "text": "Both of us found! The crane had only gone round the back.",
-  "mood": "joy"
+  "how": "delighted, booming"
  },
  {
-  "key": "e9d12b61",
-  "label": "~caller-d",
+  "key": "f8d06600",
+  "label": "~caller-d-2",
   "text": "They found the crane. Very good. Now, if somebody could find me.",
-  "mood": "calm"
+  "how": "patient, sarcastic"
  },
  {
-  "key": "8a84db32",
-  "label": "~caller-e",
+  "key": "31ebdfd7",
+  "label": "~caller-e-2",
   "text": "I came out to record whales. I followed them. I stopped looking at the map, and I would do it again.",
-  "mood": "calm"
+  "how": "dreamy, unrepentant"
  },
  {
-  "key": "9a2930b5",
-  "label": "~caller-e",
+  "key": "523a92aa",
+  "label": "~caller-e-2",
   "text": "Shh. Sorry, not you. There is one right under the boat.",
-  "mood": "calm"
+  "how": "whispering, thrilled"
  },
  {
-  "key": "29f85ded",
-  "label": "~caller-e",
+  "key": "e4d53da6",
+  "label": "~caller-e-2",
   "text": "There is a ship. The whales have gone very quiet. I think they are looking at it too.",
-  "mood": "joy"
+  "how": "hushed, amused"
  },
  {
-  "key": "dcd4537d",
-  "label": "~caller-e",
+  "key": "a851804e",
+  "label": "~caller-e-2",
   "text": "I can hear a propeller in the headphones. It is close, but it is not coming closer.",
-  "mood": "calm"
+  "how": "quiet, concentrating"
  },
  {
-  "key": "71aabccc",
-  "label": "~caller-b",
+  "key": "5f929a01",
+  "label": "~caller-b-2",
   "text": "I am in a race. I may be winning it. I may also be in the wrong ocean.",
-  "mood": "calm"
+  "how": "competitive, out of breath, cocky"
  },
  {
-  "key": "ad14a0f8",
-  "label": "~caller-b",
+  "key": "481d7727",
+  "label": "~caller-b-2",
   "text": "Do the others sound worried? They should sound worried.",
-  "mood": "calm"
+  "how": "cocky, hopeful"
  },
  {
-  "key": "9c565e1e",
-  "label": "~caller-b",
+  "key": "aacbc7a3",
+  "label": "~caller-b-2",
   "text": "Position received. Second place! Second! Do you know how many started?",
-  "mood": "joy"
+  "how": "ecstatic, boasting"
  },
  {
-  "key": "16897874",
-  "label": "~caller-b",
+  "key": "b8a9d903",
+  "label": "~caller-b-2",
   "text": "That is not quite right, but it is better than mine. Turning now.",
-  "mood": "calm"
+  "how": "rueful, hurried"
  },
  {
-  "key": "2558a64c",
-  "label": "~caller-a",
+  "key": "5c59beb5",
+  "label": "~caller-a-2",
   "text": "The wheel just came off in my hand! I am holding it! It is not attached to anything!",
-  "mood": "alarm"
+  "how": "panicking, incredulous"
  },
  {
-  "key": "044177bf",
-  "label": "~caller-a",
+  "key": "c40e4400",
+  "label": "~caller-a-2",
   "text": "I put it back on. It fell off again. Ask me something else!",
-  "mood": "alarm"
+  "how": "exasperated panic"
  },
  {
-  "key": "3809ab01",
-  "label": "~caller-a",
+  "key": "82b9931a",
+  "label": "~caller-a-2",
   "text": "They have thrown me a line! I am still holding the wheel! I cannot seem to put it down!",
-  "mood": "joy"
+  "how": "overjoyed, laughing at herself"
  },
  {
-  "key": "7efb4d71",
-  "label": "~caller-a",
+  "key": "d44cbffe",
+  "label": "~caller-a-2",
   "text": "They are going past! I am steering at them, but I am not steering anything!",
-  "mood": "alarm"
+  "how": "frantic, shouting"
  },
  {
-  "key": "5a0caae7",
-  "label": "~caller-c",
+  "key": "d66700b0",
+  "label": "~caller-c-2",
   "text": "We are eleven nurses on a hired boat. The skipper has a fever. He is in very good hands, but nobody is driving.",
-  "mood": "calm"
+  "how": "brisk, worried, in charge"
  },
  {
-  "key": "0961c9cb",
-  "label": "~caller-c",
+  "key": "b7ab62a0",
+  "label": "~caller-c-2",
   "text": "His temperature is coming down. Ours is going up.",
-  "mood": "calm"
+  "how": "brisk, dry"
  },
  {
-  "key": "3e0d1d4b",
-  "label": "~caller-c",
+  "key": "0df22bf4",
+  "label": "~caller-c-2",
   "text": "They have a doctor aboard! We have told him where to stand.",
-  "mood": "joy"
+  "how": "triumphant, brisk"
  },
  {
-  "key": "0c9faca5",
-  "label": "~caller-c",
+  "key": "675ae414",
+  "label": "~caller-c-2",
   "text": "Something is out there. Eleven torches, girls. All together.",
-  "mood": "calm"
+  "how": "rallying a group, excited"
  },
  {
-  "key": "79a8f14d",
-  "label": "~caller-f",
+  "key": "223e2486",
+  "label": "~caller-f-2",
   "text": "I am delivering this boat to a man who thinks it arrives tomorrow. It does not arrive tomorrow.",
-  "mood": "calm"
+  "how": "nervous, dreading trouble"
  },
  {
-  "key": "415f1b25",
-  "label": "~caller-f",
+  "key": "37fddbe4",
+  "label": "~caller-f-2",
   "text": "Between you and me, how angry do people get about boats?",
-  "mood": "calm"
+  "how": "conspiratorial, worried"
  },
  {
-  "key": "02c682b6",
-  "label": "~caller-f",
+  "key": "7e8fba2b",
+  "label": "~caller-f-2",
   "text": "Oh, that is land! That is the actual land! He is standing on it. He is looking at his watch.",
-  "mood": "joy"
+  "how": "overjoyed, then dread"
  },
  {
-  "key": "f59970f8",
-  "label": "~caller-f",
+  "key": "6441d79f",
+  "label": "~caller-f-2",
   "text": "I think I see the harbour. I have thought that twice today.",
-  "mood": "calm"
+  "how": "doubtful, tired"
  },
  {
-  "key": "0c7a9f5d",
-  "label": "~caller-a",
+  "key": "58e00e60",
+  "label": "~caller-a-2",
   "text": "The keel is gone! We are upright, I do not know how we are upright. Nobody is allowed to sneeze!",
-  "mood": "alarm"
+  "how": "terrified, barely breathing, hushed"
  },
  {
-  "key": "5014c160",
-  "label": "~caller-a",
+  "key": "9bffe075",
+  "label": "~caller-a-2",
   "text": "Nobody move! Sorry. Not you. You carry on!",
-  "mood": "alarm"
+  "how": "tense, snapping, then sorry"
  },
  {
-  "key": "819f59c1",
-  "label": "~caller-a",
+  "key": "7d181c74",
+  "label": "~caller-a-2",
   "text": "They are taking us off, one at a time! Slowly! Slowly! We are off!",
-  "mood": "joy"
+  "how": "shaking with relief"
  },
  {
-  "key": "30485c3f",
-  "label": "~caller-a",
+  "key": "c04baa52",
+  "label": "~caller-a-2",
   "text": "They cannot see us, and I do not dare to wave! Tell them left. Our left!",
-  "mood": "alarm"
+  "how": "terrified whisper"
  },
  {
-  "key": "e16ba65d",
-  "label": "~caller-d",
+  "key": "80723fd4",
+  "label": "~caller-d-2",
   "text": "I retired yesterday. This was to be my first quiet week. Do you know, it is extremely quiet.",
-  "mood": "calm"
+  "how": "elderly, bored, friendly"
  },
  {
-  "key": "77c2fda9",
-  "label": "~caller-d",
+  "key": "4988c120",
+  "label": "~caller-d-2",
   "text": "You are at work, I suppose? I miss it already.",
-  "mood": "calm"
+  "how": "wistful, friendly"
  },
  {
-  "key": "111207da",
-  "label": "~caller-d",
+  "key": "40e4261f",
+  "label": "~caller-d-2",
   "text": "A ship, and they are short of an engineer. I said I would have a look.",
-  "mood": "joy"
+  "how": "delighted to be useful"
  },
  {
-  "key": "55f5951f",
-  "label": "~caller-d",
+  "key": "1b92bb5c",
+  "label": "~caller-d-2",
   "text": "They have stopped near by. I can hear that engine from here. It wants a new belt.",
-  "mood": "calm"
+  "how": "interested, expert"
  },
  {
-  "key": "9dd79154",
-  "label": "~caller-e",
+  "key": "1d5d0e57",
+  "label": "~caller-e-2",
   "text": "I am in the life raft. The boat is still here. I think I got into the raft too early.",
-  "mood": "calm"
+  "how": "mortified, small voice"
  },
  {
-  "key": "8107af36",
-  "label": "~caller-e",
+  "key": "2e7f57fd",
+  "label": "~caller-e-2",
   "text": "It is right there. It is looking at me.",
-  "mood": "calm"
+  "how": "mortified"
  },
  {
-  "key": "594b38e4",
-  "label": "~caller-e",
+  "key": "fda62f6b",
+  "label": "~caller-e-2",
   "text": "They asked which one to rescue. I said both, please. I am very embarrassed.",
-  "mood": "joy"
+  "how": "relieved, embarrassed"
  },
  {
-  "key": "438b4507",
-  "label": "~caller-e",
+  "key": "750621ee",
+  "label": "~caller-e-2",
   "text": "They have found my boat! I am not on my boat! I am the small orange thing!",
-  "mood": "calm"
+  "how": "indignant, shouting"
  },
  {
-  "key": "6eb0183a",
-  "label": "~caller-c",
+  "key": "220f87b7",
+  "label": "~caller-c-2",
   "text": "I came out here to scatter my husband’s ashes. He would laugh at this. He always did the maps.",
-  "mood": "calm"
+  "how": "gentle, sad, smiling"
  },
  {
-  "key": "585ebabf",
-  "label": "~caller-c",
+  "key": "43cf4f98",
+  "label": "~caller-c-2",
   "text": "He would have liked you. He liked anyone who asked questions.",
-  "mood": "calm"
+  "how": "fond, wistful"
  },
  {
-  "key": "c500ba44",
-  "label": "~caller-c",
+  "key": "061665e1",
+  "label": "~caller-c-2",
   "text": "I can see them coming. You can stop laughing now, Vijay.",
-  "mood": "joy"
+  "how": "tearful, smiling"
  },
  {
-  "key": "db070141",
-  "label": "~caller-c",
+  "key": "e83dab36",
+  "label": "~caller-c-2",
   "text": "They are not quite here. That is all right. We were never on time for anything.",
-  "mood": "calm"
+  "how": "gentle, patient"
  },
  {
-  "key": "ab9c5f00",
-  "label": "~caller-b",
+  "key": "b0bc73f1",
+  "label": "~caller-b-2",
   "text": "Weather ship, relief crew. The first crew left in the only boat with a working radio. We have theirs. It is a toy.",
-  "mood": "calm"
+  "how": "fed up, military, deadpan"
  },
  {
-  "key": "a39c2eef",
-  "label": "~caller-b",
+  "key": "db7da11c",
+  "label": "~caller-b-2",
   "text": "It has a button that makes duck noises. I will try not to press it.",
-  "mood": "calm"
+  "how": "deadpan, weary"
  },
  {
-  "key": "711eeeda",
-  "label": "~caller-b",
+  "key": "10e69c27",
+  "label": "~caller-b-2",
   "text": "Supply ship in sight. Request permission to throw this radio into the sea.",
-  "mood": "joy"
+  "how": "gleeful, formal"
  },
  {
-  "key": "328117ed",
-  "label": "~caller-b",
+  "key": "5c805602",
+  "label": "~caller-b-2",
   "text": "We hear their horn. We have answered with the duck.",
-  "mood": "calm"
+  "how": "weary, deadpan"
  },
  {
-  "key": "19120687",
-  "label": "~caller-a",
+  "key": "84b61490",
+  "label": "~caller-a-2",
   "text": "My brother is in the other boat, and I cannot see his light any more! We were side by side!",
-  "mood": "alarm"
+  "how": "terrified for her brother, crying"
  },
  {
-  "key": "7890338c",
-  "label": "~caller-a",
+  "key": "e8e72503",
+  "label": "~caller-a-2",
   "text": "Do you have him too? Is he calling you? Please ask!",
-  "mood": "alarm"
+  "how": "begging"
  },
  {
-  "key": "c6606d98",
-  "label": "~caller-a",
+  "key": "b091cb21",
+  "label": "~caller-a-2",
   "text": "They have him! They have both of us! He was asleep! He was asleep!",
-  "mood": "joy"
+  "how": "furious with relief, half laughing"
  },
  {
-  "key": "3a7290ee",
-  "label": "~caller-a",
+  "key": "151aad0b",
+  "label": "~caller-a-2",
   "text": "There is one ship and two of us! Go to him first! No, wait, you do not know where he is!",
-  "mood": "alarm"
+  "how": "frantic, torn"
  },
  {
-  "key": "b52711f3",
-  "label": "~caller-f",
+  "key": "ba983c12",
+  "label": "~caller-f-2",
   "text": "My captain fell asleep and I did not want to wake him. That was, I think, three days ago. He sleeps a lot.",
-  "mood": "calm"
+  "how": "whispering, guilty"
  },
  {
-  "key": "f17bd886",
-  "label": "~caller-f",
+  "key": "e68cb66b",
+  "label": "~caller-f-2",
   "text": "Should I wake him? What if he asks where we are?",
-  "mood": "calm"
+  "how": "anxious whisper"
  },
  {
-  "key": "e2ba29bf",
-  "label": "~caller-f",
+  "key": "c8b52f62",
+  "label": "~caller-f-2",
   "text": "We are found! He is awake. I told him everything went to plan.",
-  "mood": "joy"
+  "how": "bright, lying badly"
  },
  {
-  "key": "0ba565c6",
-  "label": "~caller-f",
+  "key": "4efae793",
+  "label": "~caller-f-2",
   "text": "He is up. He is looking at the chart. He is looking at me.",
-  "mood": "calm"
+  "how": "whispering, dread"
  },
  {
-  "key": "8c8bfae5",
-  "label": "~caller-d",
+  "key": "5c67d17e",
+  "label": "~caller-d-2",
   "text": "I am carrying four thousand chickens, and the refrigeration on the compass has failed. The compass, not the chickens. I am tired.",
-  "mood": "calm"
+  "how": "exhausted, at the end of his patience"
  },
  {
-  "key": "00de4c5f",
-  "label": "~caller-d",
+  "key": "719a7e9e",
+  "label": "~caller-d-2",
   "text": "Can you hear them? I can always hear them.",
-  "mood": "calm"
+  "how": "weary, resigned"
  },
  {
-  "key": "8aca43de",
-  "label": "~caller-d",
+  "key": "7471928b",
+  "label": "~caller-d-2",
   "text": "Help has arrived. They have asked what the smell is. Everybody asks.",
-  "mood": "joy"
+  "how": "relieved, resigned"
  },
  {
-  "key": "219a5a2d",
-  "label": "~caller-d",
+  "key": "1d57d84a",
+  "label": "~caller-d-2",
   "text": "They are upwind of us. They will find us soon enough.",
-  "mood": "calm"
+  "how": "dry, weary"
  },
  {
-  "key": "62010daa",
-  "label": "~caller-e",
+  "key": "eeded04b",
+  "label": "~caller-e-2",
   "text": "School trip. Nineteen children. One of them has been pressing buttons. I know which one.",
-  "mood": "calm"
+  "how": "strained patience, tired teacher"
  },
  {
-  "key": "1ebc3635",
-  "label": "~caller-e",
+  "key": "99ad170e",
+  "label": "~caller-e-2",
   "text": "They would all like to say hello. No. No, sit down. Sit down.",
-  "mood": "calm"
+  "how": "losing control of a class"
  },
  {
-  "key": "0b6d4300",
-  "label": "~caller-e",
+  "key": "2ec161b5",
+  "label": "~caller-e-2",
   "text": "Everyone, wave to the nice ship! Not with that. Put that down.",
-  "mood": "joy"
+  "how": "cheerful, then stern"
  },
  {
-  "key": "58ce1fd4",
-  "label": "~caller-e",
+  "key": "3f3e4329",
+  "label": "~caller-e-2",
   "text": "We can see them, and they cannot see us. Children, this is when you may shout.",
-  "mood": "calm"
+  "how": "giving permission, excited"
  },
  {
-  "key": "d77f8a17",
-  "label": "~caller-b",
+  "key": "af54c3e6",
+  "label": "~caller-b-2",
   "text": "I dive for a living. I came up, and the boat was not there. I am in the dinghy. I will be having a word with them.",
-  "mood": "calm"
+  "how": "icy calm, annoyed"
  },
  {
-  "key": "8355c388",
-  "label": "~caller-b",
+  "key": "f006227f",
+  "label": "~caller-b-2",
   "text": "No, I am not cold. I am annoyed. It keeps you warm.",
-  "mood": "calm"
+  "how": "annoyed, proud"
  },
  {
-  "key": "7efb14ce",
-  "label": "~caller-b",
+  "key": "78660a99",
+  "label": "~caller-b-2",
   "text": "Here they come. All smiles. Give me one minute with them, please.",
-  "mood": "joy"
+  "how": "quietly furious, relieved"
  },
  {
-  "key": "bb563b49",
-  "label": "~caller-b",
+  "key": "a1126fb2",
+  "label": "~caller-b-2",
   "text": "I see the boat. They are looking on the wrong side of it. They always do.",
-  "mood": "calm"
+  "how": "annoyed, sarcastic"
  },
  {
-  "key": "8aa9e532",
-  "label": "~caller-a",
+  "key": "20e0a935",
+  "label": "~caller-a-2",
   "text": "I am taking on water, and the batteries are under it! If I stop talking, that is why!",
-  "mood": "alarm"
+  "how": "panicking, racing against time"
  },
  {
-  "key": "7d7d5a3e",
-  "label": "~caller-a",
+  "key": "8a6b8af7",
+  "label": "~caller-a-2",
   "text": "Still here! Still talking! Ask me the next one, quickly!",
-  "mood": "alarm"
+  "how": "breathless, urgent"
  },
  {
-  "key": "d81d260a",
-  "label": "~caller-a",
+  "key": "02e17ecd",
+  "label": "~caller-a-2",
   "text": "You did it! They are here, and the radio is still working! It is still working!",
-  "mood": "joy"
+  "how": "ecstatic, disbelieving"
  },
  {
-  "key": "93152302",
-  "label": "~caller-a",
+  "key": "234de64d",
+  "label": "~caller-a-2",
   "text": "I can see their lights! They have stopped! Why have they stopped?",
-  "mood": "alarm"
+  "how": "confused, pleading"
  },
  {
-  "key": "39d7489c",
-  "label": "~caller-c",
+  "key": "b0b33c29",
+  "label": "~caller-c-2",
   "text": "This is the slowest boat in the race, and I am its captain. The race ended last month. Nobody has told me where.",
-  "mood": "calm"
+  "how": "elderly, serene, amused"
  },
  {
-  "key": "11db6ba8",
-  "label": "~caller-c",
+  "key": "b001e305",
+  "label": "~caller-c-2",
   "text": "No hurry, dear. That is rather our policy.",
-  "mood": "calm"
+  "how": "serene, teasing"
  },
  {
-  "key": "8d204225",
-  "label": "~caller-c",
+  "key": "53e7cd20",
+  "label": "~caller-c-2",
   "text": "They have put the finish line back up! For me! Oh, you silly, lovely people.",
-  "mood": "joy"
+  "how": "moved, laughing"
  },
  {
-  "key": "029f6252",
-  "label": "~caller-c",
+  "key": "7c2ad333",
+  "label": "~caller-c-2",
   "text": "I see flags, a long way over there. I shall be with them by teatime. Some teatime.",
-  "mood": "calm"
+  "how": "unhurried, content"
  },
  {
-  "key": "4a7c5eb6",
-  "label": "~caller-f",
+  "key": "d289280f",
+  "label": "~caller-f-2",
   "text": "I was kite-surfing. There was a gust. I would rather not say how big a gust.",
-  "mood": "calm"
+  "how": "sheepish, windswept, shouting a little"
  },
  {
-  "key": "c3ed99d5",
-  "label": "~caller-f",
+  "key": "1af9103c",
+  "label": "~caller-f-2",
   "text": "Yes, I am still attached to it. That is sort of the problem.",
-  "mood": "calm"
+  "how": "sheepish"
  },
  {
-  "key": "a91d9130",
-  "label": "~caller-f",
+  "key": "d4d16d09",
+  "label": "~caller-f-2",
   "text": "Helicopter! It is a helicopter! Please tell them to mind the kite!",
-  "mood": "joy"
+  "how": "thrilled, shouting"
  },
  {
-  "key": "e8267fba",
-  "label": "~caller-f",
+  "key": "1ddf9539",
+  "label": "~caller-f-2",
   "text": "They flew right under me. Under me!",
-  "mood": "calm"
+  "how": "indignant, shouting"
  },
  {
-  "key": "e1f7e77a",
-  "label": "~caller-e",
+  "key": "1e637feb",
+  "label": "~caller-e-2",
   "text": "I run the tea stall on this ferry. Everyone else got off to look at a sandbank, and the ferry left. With me.",
-  "mood": "calm"
+  "how": "bemused, practical"
  },
  {
-  "key": "13bf6b75",
-  "label": "~caller-e",
+  "key": "448c417e",
+  "label": "~caller-e-2",
   "text": "I have put the kettle on. It seemed like the thing to do.",
-  "mood": "calm"
+  "how": "cheerful, practical"
  },
  {
-  "key": "68aad717",
-  "label": "~caller-e",
+  "key": "04c33130",
+  "label": "~caller-e-2",
   "text": "They are aboard! I am charging the crew double.",
-  "mood": "joy"
+  "how": "triumphant, cheeky"
  },
  {
-  "key": "00c8b2c5",
-  "label": "~caller-e",
+  "key": "e26289f4",
+  "label": "~caller-e-2",
   "text": "They are going by! They cannot see me, but I am sure they can smell the tea.",
-  "mood": "calm"
+  "how": "indignant, amused"
  },
  {
-  "key": "f1c68b24",
-  "label": "~caller-d",
+  "key": "9373410d",
+  "label": "~caller-d-2",
   "text": "Small boat. Large fish. I hooked him yesterday. He is in charge now.",
-  "mood": "calm"
+  "how": "awed, tired, elderly fisherman"
  },
  {
-  "key": "8ab69468",
-  "label": "~caller-d",
+  "key": "6db31943",
+  "label": "~caller-d-2",
   "text": "He has slowed down to listen, I think. Go on.",
-  "mood": "calm"
+  "how": "hushed, hopeful"
  },
  {
-  "key": "3e753c71",
-  "label": "~caller-d",
+  "key": "5f30701e",
+  "label": "~caller-d-2",
   "text": "I see you. I have cut the line. He looked back, I swear he looked back.",
-  "mood": "joy"
+  "how": "moved, quiet awe"
  },
  {
-  "key": "f86cc540",
-  "label": "~caller-d",
+  "key": "8609a767",
+  "label": "~caller-d-2",
   "text": "A boat, over there. We are going the other way. It is not up to me.",
-  "mood": "calm"
+  "how": "resigned, amused"
  },
  {
-  "key": "fae88ca6",
-  "label": "~caller-a",
+  "key": "de94fe9d",
+  "label": "~caller-a-2",
   "text": "The rudder has jammed and we are going in circles! Very big circles! I only just worked it out!",
-  "mood": "alarm"
+  "how": "alarmed, dizzy, realising"
  },
  {
-  "key": "c5b2263d",
-  "label": "~caller-a",
+  "key": "069852cc",
+  "label": "~caller-a-2",
   "text": "We are coming round again! I have seen this wave before!",
-  "mood": "alarm"
+  "how": "exasperated, dizzy"
  },
  {
-  "key": "cf61409f",
-  "label": "~caller-a",
+  "key": "34b14784",
+  "label": "~caller-a-2",
   "text": "They are waiting for us at the edge of the circle! That is so clever! That was you!",
-  "mood": "joy"
+  "how": "delighted, amazed"
  },
  {
-  "key": "1e484336",
-  "label": "~caller-a",
+  "key": "f13f3fb1",
+  "label": "~caller-a-2",
   "text": "They keep arriving where we just were! Tell them to stay still!",
-  "mood": "alarm"
+  "how": "frustrated, shouting"
  },
  {
-  "key": "d9b21525",
-  "label": "~caller-b",
+  "key": "3d1a81c0",
+  "label": "~caller-b-2",
   "text": "I fly mail. I came down on the water, very gently, thank you. The letters are dry. I am not.",
-  "mood": "calm"
+  "how": "gruff, wet, proud"
  },
  {
-  "key": "d9b5b6c5",
-  "label": "~caller-b",
+  "key": "185432dc",
+  "label": "~caller-b-2",
   "text": "There is a birthday card in here for tomorrow. I would like it to get there.",
-  "mood": "calm"
+  "how": "gentle, gruff"
  },
  {
-  "key": "07f3db21",
-  "label": "~caller-b",
+  "key": "68e6266e",
+  "label": "~caller-b-2",
   "text": "Boat alongside. Letters first. Then me.",
-  "mood": "joy"
+  "how": "brisk, relieved"
  },
  {
-  "key": "68302a83",
-  "label": "~caller-b",
+  "key": "d1a925e2",
+  "label": "~caller-b-2",
   "text": "I see a boat, going away. The card says she is turning six. Try again, please.",
-  "mood": "calm"
+  "how": "disappointed, insistent"
  },
  {
-  "key": "08597c83",
-  "label": "~caller-c",
+  "key": "a6e1f98a",
+  "label": "~caller-c-2",
   "text": "I have written eleven novels about the sea. This is my first time on it. It is not how I described it.",
-  "mood": "calm"
+  "how": "theatrical, rattled, amused at herself"
  },
  {
-  "key": "5ac97906",
-  "label": "~caller-c",
+  "key": "bdbef3d1",
+  "label": "~caller-c-2",
   "text": "Oh, that is good. May I use that?",
-  "mood": "calm"
+  "how": "delighted, taking notes"
  },
  {
-  "key": "045693d0",
-  "label": "~caller-c",
+  "key": "d2414781",
+  "label": "~caller-c-2",
   "text": "A ship came out of the dark. I would never have dared to write that.",
-  "mood": "joy"
+  "how": "awestruck"
  },
  {
-  "key": "cf37c887",
-  "label": "~caller-c",
+  "key": "bad655c2",
+  "label": "~caller-c-2",
   "text": "So near, and yet. No. I shall find a better way of putting it.",
-  "mood": "calm"
+  "how": "theatrical disappointment"
  },
  {
-  "key": "7addf857",
-  "label": "~caller-f",
+  "key": "ddae74d6",
+  "label": "~caller-f-2",
   "text": "I am the ship’s cat’s person. The ship is fine, I am in the small boat. The cat jumped, so I jumped.",
-  "mood": "calm"
+  "how": "sheepish, fond"
  },
  {
-  "key": "4812e0d6",
-  "label": "~caller-f",
+  "key": "b96bdfe7",
+  "label": "~caller-f-2",
   "text": "She is asleep on the chart. I cannot move her. You know how it is.",
-  "mood": "calm"
+  "how": "whispering, fond"
  },
  {
-  "key": "0ae79080",
-  "label": "~caller-f",
+  "key": "2b87593f",
+  "label": "~caller-f-2",
   "text": "They have us both! She walked aboard as though she had called them herself.",
-  "mood": "joy"
+  "how": "laughing, relieved"
  },
  {
-  "key": "2baa4df5",
-  "label": "~caller-f",
+  "key": "9018d68c",
+  "label": "~caller-f-2",
   "text": "I see the ship! I would stand up, but she has only just got comfortable.",
-  "mood": "calm"
+  "how": "whispering, torn"
  },
  {
-  "key": "88e6aaa4",
-  "label": "~caller-d",
+  "key": "ac2277cf",
+  "label": "~caller-d-2",
   "text": "I was a harbour pilot for forty years. I have brought in thousands of ships. Kindly bring in one.",
-  "mood": "calm"
+  "how": "elderly, commanding, proud"
  },
  {
-  "key": "fdc46079",
-  "label": "~caller-d",
+  "key": "7d1c7762",
+  "label": "~caller-d-2",
   "text": "Slowly and clearly. Very good. You have done this before.",
-  "mood": "calm"
+  "how": "approving, stern"
  },
  {
-  "key": "41acde33",
-  "label": "~caller-d",
+  "key": "6832fd0e",
+  "label": "~caller-d-2",
   "text": "There is the pilot boat. I trained that boy. Look at him, he is far too close.",
-  "mood": "joy"
+  "how": "grumbling, fond"
  },
  {
-  "key": "41439080",
-  "label": "~caller-d",
+  "key": "0ef61f5b",
+  "label": "~caller-d-2",
   "text": "He has missed me. I shall have to speak to whoever trained him. Ah.",
-  "mood": "calm"
+  "how": "indignant, then sheepish"
  },
  {
   "key": "002ace19",
@@ -6890,14 +6911,16 @@
   "text": "9"
  },
  {
-  "key": "beb78def",
-  "label": "~caller-a",
-  "text": "All quiet here. The sea is flat and the tea is hot."
+  "key": "e01a2cd4",
+  "label": "~caller-a-2",
+  "text": "All quiet here. The sea is flat and the tea is hot.",
+  "how": "relaxed, chatting on the radio"
  },
  {
-  "key": "b1993a27",
-  "label": "~caller-b",
-  "text": "Cook says it is fish curry again. Third night running."
+  "key": "74f4377a",
+  "label": "~caller-b-2",
+  "text": "Cook says it is fish curry again. Third night running.",
+  "how": "relaxed, chatting on the radio"
  },
  {
   "key": "16044991",
@@ -6910,9 +6933,10 @@
   "text": "The barometer is dropping. I do not like the look of that sky."
  },
  {
-  "key": "1eb8252b",
-  "label": "~caller-b",
-  "text": "Engine room reports all normal. Steady as she goes."
+  "key": "d2bb33c8",
+  "label": "~caller-b-2",
+  "text": "Engine room reports all normal. Steady as she goes.",
+  "how": "relaxed, chatting on the radio"
  },
  {
   "key": "66937a7a",
@@ -6920,9 +6944,10 @@
   "text": "Has anybody got the cricket score? We lost the signal at tea."
  },
  {
-  "key": "4611fafe",
-  "label": "~caller-a",
-  "text": "Routine check. All well on board, nothing to report."
+  "key": "c10e538b",
+  "label": "~caller-a-2",
+  "text": "Routine check. All well on board, nothing to report.",
+  "how": "relaxed, chatting on the radio"
  },
  {
   "key": "cf9874df",
@@ -6930,9 +6955,10 @@
   "text": "The swell is building from the south west. We are securing the deck."
  },
  {
-  "key": "3d985b11",
-  "label": "~caller-a",
-  "text": "We have dolphins on the bow. The whole crew is out watching."
+  "key": "a679ab20",
+  "label": "~caller-a-2",
+  "text": "We have dolphins on the bow. The whole crew is out watching.",
+  "how": "relaxed, chatting on the radio"
  },
  {
   "key": "ef9c0aa6",
@@ -6940,9 +6966,10 @@
   "text": "The moon is up. You could read a chart by it tonight."
  },
  {
-  "key": "dcc17649",
-  "label": "~caller-b",
-  "text": "Changing the watch now. Good night to anyone listening."
+  "key": "9ace2476",
+  "label": "~caller-b-2",
+  "text": "Changing the watch now. Good night to anyone listening.",
+  "how": "relaxed, chatting on the radio"
  },
  {
   "key": "c238efce",
@@ -6955,14 +6982,16 @@
   "text": "Radar shows weather ahead. We are altering course to go around it."
  },
  {
-  "key": "8f3360ea",
-  "label": "~caller-a",
-  "text": "Somebody tell the chief his music is too loud again."
+  "key": "481c4a5b",
+  "label": "~caller-a-2",
+  "text": "Somebody tell the chief his music is too loud again.",
+  "how": "relaxed, chatting on the radio"
  },
  {
-  "key": "b6327239",
-  "label": "~caller-b",
-  "text": "Cargo is secure. We are making good speed for home."
+  "key": "6b712bea",
+  "label": "~caller-b-2",
+  "text": "Cargo is secure. We are making good speed for home.",
+  "how": "relaxed, chatting on the radio"
  },
  {
   "key": "17ed521d",
@@ -6970,9 +6999,10 @@
   "text": "Is that lightning to the north? I am counting the seconds."
  },
  {
-  "key": "e8de8ef3",
-  "label": "~caller-a",
-  "text": "Night shift, this is a friendly ship. Just saying hello."
+  "key": "a1745a7e",
+  "label": "~caller-a-2",
+  "text": "Night shift, this is a friendly ship. Just saying hello.",
+  "how": "relaxed, chatting on the radio"
  },
  {
   "key": "dbac1669",
@@ -6985,9 +7015,10 @@
   "text": "The stars are out. The second mate is practising with the sextant."
  },
  {
-  "key": "5d1aca6e",
-  "label": "~caller-b",
-  "text": "Nothing out here but us and the dark. All well."
+  "key": "29083191",
+  "label": "~caller-b-2",
+  "text": "Nothing out here but us and the dark. All well.",
+  "how": "relaxed, chatting on the radio"
  },
  {
   "key": "80a98b96",
