@@ -1,5 +1,5 @@
 /**
- * Plays the game in a headless browser and reports what broke. Run before a release:
+ * Plays the game at the old desk (?old) in a headless browser and reports what broke. Run before a release:
  *
  *   node tools/check/play.mjs            # starts its own dev server
  *
@@ -12,7 +12,8 @@ import { AsyncLocalStorage } from 'node:async_hooks';
 import { spawn } from 'node:child_process';
 import { chromium } from 'playwright-core';
 
-const PORT = 5197, URL = `http://localhost:${PORT}/`;
+// The desk, where numbers are typed in, is at ?old. Playing by hand on the globe is checked by hands.mjs.
+const PORT = 5197, URL = `http://localhost:${PORT}/?old`;
 const server = spawn('npx', ['vite', '--port', String(PORT), '--strictPort'], { stdio: 'ignore' });
 const stop = () => server.kill();
 process.on('exit', stop);
@@ -63,6 +64,10 @@ for (const [id, slug, n] of CASES) for (let ch = 0; ch < n; ch++) { const level 
   check(`${slug} chapter ${ch + 1} opens`, lines >= 3 && title.includes(`chapter ${ch + 1}`) && !p.errs.length, `${lines} lines${p.errs.length ? ' ' + p.errs[0] : ''}`);
   await p.close();
 }); }
+// 1b. opened from a link with the sound on, a call rings until it is answered: browsers play nothing before the first touch
+part(async () => { for (const hash of ['#/case/hornbill', '#/daily']) { const p = await open({ ...allDone(), kestrel: { chapter: 0, results: [] } }, hash, undefined, { sound: true });
+  const before = await p.locator('#script .line').count(); const rings = await p.isVisible('#answer-btn'); await p.keyboard.press('Enter'); await p.waitForTimeout(900);
+  check(`${hash} waits to be answered when sound is on`, rings && !before && (await p.locator('#script .line').count()) > 0 && !(await p.isVisible('#answer-btn')) && !p.errs.length, p.errs[0] ?? ''); await p.close(); } });
 // 2. the radio check, solved from what is said
 part(async () => { const p = await open(null, '#/radio-check'); await p.waitForTimeout(1500);
   for (let i = 0; i < 6 && (await p.isVisible('#tour-next').catch(() => false)); i++) { await p.click('#tour-next'); await p.waitForTimeout(250); }

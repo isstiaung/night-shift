@@ -85,15 +85,30 @@ A first-time player starts with the **Radio check**: a two-minute guided signal
 (one buoy, two bearings) with a coach that follows what you do. It can be skipped
 from the title screen, replayed from the board, and does not count towards rank.
 
-The very first call opens with a five-step walkthrough that points at each part of
-the screen. It can be skipped, and replayed from the Guide.
-
 The people on the radio speak, and a narrator reads the story between their lines.
 The **Sound** button has separate volume sliders for voices and for static and
 beeps, plus a mute; the settings are remembered.
 Clicking the logbook cuts the speaker short and moves on to the next line.
 
-Read the logbook on the left. Use the plotting desk on the right:
+Read the logbook on the left, and play on the globe itself:
+
+| Pull… | And you get… | When the story gives you… |
+| --- | --- | --- |
+| a line out of a **station** | a direction | "Bearing 219 from us" |
+| the small **ring** beside a place | a distance (there is a speed × time calculator) | "Four and a half hours at 460 kilometres an hour" |
+| **sunset**, **sunrise** or the **sun** | the time that was so, there | "The sun is on the horizon, 18:56 GMT" |
+| the **sextant**, once the sun is at the right time | how high the sun stands, seen from there | "At midnight GMT the sun stood 22.8 degrees up" |
+| the **Pole Star** | how far north that is | "The Pole Star is 6.4 degrees above the sea" |
+
+Stop on the number you were told; for an Apprentice it catches there. Tap where the lines cross, then
+hold down on the mark to send it. In the daily signal and The Watch, tap a station to ask what it hears.
+Everything can be done from the keyboard: Tab to a station or a handle, arrow keys to move it (Shift for
+bigger steps, Delete to clear it), X to mark a crossing, Enter to send.
+
+### The plotting desk
+
+The first version of the game had a desk where the numbers were typed in. It is still there: add `?old`
+to the address, or use the link in the Guide. Its very first call opens with a five-step walkthrough.
 
 | Instrument | Draws | When the story gives you… |
 | --- | --- | --- |
@@ -117,14 +132,14 @@ the distance-ring tool), and plain meanings for the words on the radio: GMT, bea
 fix, heading, sextant and the rest. In the logbook those words have a dotted
 underline: point at one for its meaning, or click it to open the Guide there.
 
-### At the desk
+### Good to know
 
-- **Rough bearings.** When a station says "give or take three degrees", put the 3 in the ± box. The
+- **Rough bearings.** When a station says "give or take three degrees" (at the desk, put the 3 in the ± box) the
   bearing is drawn with two dashed edges, and the caller is between them.
 - **Crossing dots.** Where two of your lines cross, or a line crosses the day / night line, there is
   a white dot. A click near it puts your mark exactly on it.
-- **Measure.** Click two points for the distance and bearing between them.
-- **Grid.** Latitude and longitude every ten degrees.
+- **Measure** (at the desk). Click two points for the distance and bearing between them.
+- **Grid** (at the desk). Latitude and longitude every ten degrees.
 - **Hear it again.** Every spoken line has a small ▸ beside it.
 - **Hints.** Once the call has been heard, a hint is on offer: first a nudge, then the working.
   Each one adds 30 km to your error.
@@ -383,7 +398,7 @@ Every voice is computer-generated. No actors were recorded.
 - Place names are the weakest recordings: the checker hears "Recife" and "Dikson" back as something else.
 - Pinned lines keep the text they had when pinned. If a case's wording changes in
   a later version, old pins show the old wording.
-- On phones the game shows one panel at a time (Story / Desk / Map tabs). This was
+- On phones the game shows one panel at a time (Story and Map tabs, and Desk with `?old`). This was
   tested in the Safari and Chrome engines with iPhone 14 and Pixel 7 profiles,
   not on physical devices.
 - The voices, the narrator included, are machine-generated: Sarvam's Bulbul v4 for the Indian cast

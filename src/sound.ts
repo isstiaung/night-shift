@@ -145,12 +145,30 @@ function squelch(at: number, dur = 0.07, gain = 0.12) {
 const VOICE_BASE: string = import.meta.env.VITE_VOICE_BASE || 'https://voice.nightshift.isstiaung.me/';
 
 const clips = new Map<string, Promise<AudioBuffer | null>>();
-function clip(key: string): Promise<AudioBuffer | null> {
+/** Recordings fetched before there was any sound to play them with, or waiting to be. */
+const files = new Map<string, Promise<ArrayBuffer>>();
+function file(key: string, priority: 'high' | 'low' = 'high'): Promise<ArrayBuffer> {
+  let f = files.get(key);
+  if (!f) {
+    f = fetch(`${VOICE_BASE}${key}.mp3`, { priority }).then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error(String(r.status)))));
+    files.set(key, f);
+    f.catch(() => files.delete(key));
+  }
+  return f;
+}
+/** Fetch the first words of a call before the player has touched anything: sound itself has to wait for that. */
+export function ahead(lines: { who: string; label?: string; text: string; as?: string }[]) {
+  if (enabled) for (const l of lines) for (const k of recording(l.who, l.label ?? '', l.text, l.as)?.keys ?? []) file(k).catch(() => {});
+}
+function clip(key: string, priority: 'high' | 'low' = 'high'): Promise<AudioBuffer | null> {
   let c = clips.get(key);
   if (!c) {
-    c = fetch(`${VOICE_BASE}${key}.mp3`)
-      .then((r) => (r.ok ? r.arrayBuffer() : Promise.reject()))
-      .then((b) => ctx!.decodeAudioData(b))
+    c = file(key, priority)
+      .then((b) => {
+        // Decoding takes the bytes away, so they are not kept.
+        files.delete(key);
+        return ctx!.decodeAudioData(b);
+      })
       .catch(() => {
         // Do not remember a failure: the next time the line comes up, try again.
         clips.delete(key);
@@ -202,8 +220,18 @@ export function preload(lines: { who: string; label?: string; text: string; as?:
   // Decoded audio is large (a whole case is well over 100 MB), so keep only this chapter's
   // whole lines. The short pieces that run-time lines are joined from stay: they are reused.
   for (const k of clips.keys()) if (!wanted.has(k) && !QUIET.has(k)) clips.delete(k);
-  for (const k of wanted) void clip(k);
+  // In the order they will be heard, a few at a time: asked for all at once, the opening words of a call had
+  // to share the line with twenty others, and on a slow connection came too late to be said.
+  const mine = ++fetching;
+  const queue = [...wanted];
+  const next = async (): Promise<void> => {
+    for (let k = queue.shift(); k && mine === fetching; k = queue.shift()) await clip(k, k === first ? 'high' : 'low');
+  };
+  const first = queue[0];
+  if (first) void clip(first).then(() => Promise.all([next(), next(), next()]));
 }
+/** Goes up with each chapter, so that the last one's queue stops. */
+let fetching = 0;
 
 /** The output of the chatter being played now, so it can be cut short. */
 let chatter: GainNode | null = null;
@@ -311,7 +339,7 @@ let speaking: { srcs: AudioBufferSourceNode[]; gain: GainNode; bed?: GainNode | 
 let turn = 0;
 /** Until when (audio clock) a recording holds the floor, counting the time it takes to load. */
 let floorUntil = 0;
-const LOAD_PATIENCE = 6;
+const LOAD_PATIENCE = 12;
 
 /** Is there a recording for this line? */
 export const hasVoice = (who: string, label: string, text: string, as?: string) => !!recording(who, label, text, as);
@@ -356,7 +384,7 @@ function speak(rec: { keys: string[]; gaps: number[]; seconds: number }, onAir =
   busyUntil = ctx.currentTime + rec.seconds + 0.3;
   const giveUp = ctx.currentTime + LOAD_PATIENCE;
   floorUntil = giveUp;
-  void Promise.all(rec.keys.map(clip)).then((bufs) => {
+  void Promise.all(rec.keys.map((k) => clip(k))).then((bufs) => {
     if (!ctx || !voiceBus || mine !== turn) return;
     // Missing, or so late that the script has moved on: stay silent rather than talk over it.
     if (!enabled || bufs.some((b) => !b) || ctx.currentTime > giveUp) {

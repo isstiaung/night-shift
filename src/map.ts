@@ -170,6 +170,7 @@ export class StoryMap {
       pitchWithRotate: false,
     });
     this.map.touchZoomRotate.disableRotation();
+    this.restBetween();
     this.ready = new Promise((resolve) => this.map.once('style.load', () => resolve()));
     this.map.on('style.load', () => this.install());
 
@@ -193,12 +194,50 @@ export class StoryMap {
     this.map.on('render', () => this.drawPolar());
 
     this.map.on('click', (e) => {
-      const p = this.snap([e.lngLat.lng, e.lngLat.lat]);
-      if (this.rulerOn) return this.measure(p);
-      if (!this.pinEnabled) return;
-      this.setPin(p);
-      this.onPin(p);
+      this.markAt([e.lngLat.lng, e.lngLat.lat]);
     });
+  }
+  /** Until when the globe is drawn as fast as the screen allows. */
+  private awakeUntil = performance.now() + 4000;
+  private drifting = false;
+  private wake(ms = 700) {
+    this.awakeUntil = Math.max(this.awakeUntil, performance.now() + ms);
+  }
+  /**
+   * There is always something crossing the background, and each time it moves the map works out where every
+   * label goes again, redrawing the whole globe at full speed while it does. Left alone that never ends: a
+   * hundred redraws a second with nobody there. So when only the background is moving, redraws are spaced
+   * out; a touch, a turn of the globe or anything new on the chart has it back at full speed at once.
+   */
+  private restBetween() {
+    const m = this.map;
+    const redraw = m.triggerRepaint.bind(m);
+    let last = 0;
+    let timer = 0;
+    const go = () => {
+      clearTimeout(timer);
+      timer = 0;
+      last = performance.now();
+      redraw();
+    };
+    m.triggerRepaint = () => {
+      const now = performance.now();
+      const gap = now < this.awakeUntil || m.isMoving() ? 0 : this.drifting ? 33 : document.body.dataset.phase === 'live' ? 66 : 125;
+      if (now - last >= gap) go();
+      else timer ||= window.setTimeout(go, gap - (now - last));
+    };
+    m.on('move', () => this.drifting || this.wake());
+    const box = m.getCanvasContainer();
+    for (const t of ['pointerdown', 'wheel', 'touchstart', 'keydown'] as const) box.addEventListener(t, () => this.wake(), { capture: true, passive: true });
+    box.addEventListener('pointermove', (e) => e.buttons && this.wake(), { capture: true, passive: true });
+  }
+  /** Put the mark here, or on the crossing it is close to. */
+  markAt(at: LngLat) {
+    const p = this.snap(at);
+    if (this.rulerOn) return this.measure(p);
+    if (!this.pinEnabled) return;
+    this.setPin(p);
+    this.onPin(p);
   }
 
   private install() {
@@ -590,6 +629,8 @@ export class StoryMap {
   }
 
   private set(id: string, data: GeoJSON.GeoJSON) {
+    // The turning of a cyclone and the slow growth of a caller's reach are background too.
+    if (!['arms', 'flash', 'reach', 'reach-name'].includes(id)) this.wake();
     (this.map.getSource(id) as GeoJSONSource | undefined)?.setData(data);
   }
 
@@ -708,8 +749,11 @@ export class StoryMap {
       for (let d = 0; d <= 360; d += 2) ring.push(destination(r.from, d, km));
       this.set('reach', { type: 'FeatureCollection', features: splitAntimeridian(ring).map((part) => ({ type: 'Feature' as const, properties: { label: r.label }, geometry: { type: 'LineString' as const, coordinates: part } })) });
     };
-    // First drawn where it is, then eased outwards a little each second as the clock ticks.
-    if (!this.reachNow || STILL) {
+    // The clock ticks every second, but the ring grows by a pixel in several: leave it until there is something to see.
+    const px = Math.abs(r.km - this.reachNow) / (40075 / (512 * 2 ** this.map.getZoom()));
+    if (this.reachNow && px < 0.4) return;
+    // A step too small to notice is taken at once; a real jump is eased.
+    if (!this.reachNow || STILL || px < 2) {
       this.reachNow = r.km;
       return draw(r.km);
     }
@@ -808,7 +852,8 @@ export class StoryMap {
     this.placeMarkers = places.map((p) => {
       const el = document.createElement('div');
       el.className = `place place-${p.kind}`;
-      el.innerHTML = '<span class="air"><i></i><i></i><i></i></span><span class="place-dot"></span><span class="m-label"></span>';
+      el.dataset.place = p.id;
+      el.innerHTML = '<span class="air"><i></i><i></i><i></i></span><span class="place-dot"></span><span class="m-label"></span><span class="grip-ring" title="Stretch a ring"></span>';
       el.querySelector('.m-label')!.textContent = p.name;
       return new maplibregl.Marker({ element: el, anchor: 'center' }).setLngLat(p.at).addTo(this.map);
     });
@@ -824,7 +869,7 @@ export class StoryMap {
   private padding() {
     return innerWidth < 900
       ? { top: 110, bottom: 70, left: 0, right: 0 } // phones show one panel at a time; leave room for the fix bar and tabs
-      : { top: 0, bottom: 0, left: 420, right: 320 };
+      : { top: 0, bottom: 0, left: 420, right: document.body.classList.contains('hands') ? 0 : 320 };
   }
   private fitZoom(z: number) {
     return innerWidth < 900 ? z - 1 : z;
@@ -1086,6 +1131,11 @@ export class StoryMap {
     this.set('subsolar', { type: 'Feature', properties: {}, geometry: { type: 'Point', coordinates: [s.lng, s.lat] } });
   }
 
+  /** The day / night line as it is drawn now. */
+  nightEdge = () => this.sunLine;
+  crossPoints = () => this.crossed;
+  pinElement = () => this.pin.getElement();
+
   setPin(p: LngLat | null) {
     if (!p) this.pin.remove();
     else this.pin.setLngLat(p).addTo(this.map);
@@ -1140,8 +1190,11 @@ export class StoryMap {
   drift(): () => void {
     let on = true;
     let last = performance.now();
+    this.drifting = true;
     const tick = (now: number) => {
       if (!on) return;
+      // Thirty steps a second: it turns three degrees in one.
+      if (now - last < 32) return void requestAnimationFrame(tick);
       if (!this.map.isMoving()) {
         const c = this.map.getCenter();
         this.map.jumpTo({ center: [c.lng + (now - last) * 0.003, c.lat] });
@@ -1150,6 +1203,8 @@ export class StoryMap {
       requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);
-    return () => (on = false);
+    return () => {
+      on = this.drifting = false;
+    };
   }
 }

@@ -1,5 +1,5 @@
 import './style.css';
-import { bearing, destination, distanceKm, fmtKm, hhmm, R_KM, sunPosition, type LngLat } from './geo';
+import { bearing, destination, distanceKm, fmtKm, hhmm, R_KM, sunPosition, wrapLng, type LngLat } from './geo';
 import { PLOT_COLORS, StoryMap, type Plot, type TrailPoint } from './map';
 import { freshMemory, startLive, type LiveMemory } from './live';
 import * as sound from './sound';
@@ -16,6 +16,7 @@ import { notebook, renderNotebook, toggleNotebook, whenUnpinned } from './notebo
 import { closeSoundPanel } from './soundpanel';
 import { LAST_WORDS } from './callers';
 import { workingOf } from './working';
+import { HANDS, inHands, initHands } from './hands';
 import {
   type Line,
   type Mark,
@@ -536,6 +537,8 @@ function openStory(id: string) {
 // ------------------------------------------------------------------ phone panels
 /** On small screens only one of story / desk / map is shown at a time. */
 function setPanel(m: 'story' | 'desk' | 'map') {
+  // With hands on the globe, the globe is the desk.
+  if (HANDS && m === 'desk') m = 'map';
   document.body.dataset.m = m;
   document.querySelectorAll<HTMLElement>('#mtabs [data-m]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.m === m)));
 }
@@ -554,6 +557,8 @@ $('#ask-pill').addEventListener('click', () => setPanel('story'));
  */
 function coach() {
   const el = $('#coach');
+  // The coach talks about the desk; with hands on the globe there is a line of its own (handTip).
+  if (handsOn()) return void (el.hidden = true);
   // The radio check, or a newcomer's first real call: two stations, two bearings, read off the chapter's own marks.
   const firstCall = coaching && story.id === 'kestrel' && chapter.n === 1;
   const said = firstCall
@@ -768,12 +773,12 @@ function offerHint() {
   const cost = playLevel === 'apprentice' ? 0 : HINT_KM;
   // Hints taken before leaving the chapter are still taken, and still on the page.
   for (let n = 0; n < Math.min(hintsUsed, hints.length); n++)
-    $('#script').insertAdjacentHTML('beforeend', `<div class="note hint"><span>Hint ${n + 1} of ${hints.length}</span>${esc(hints[n])}</div>`);
+    $('#script').insertAdjacentHTML('beforeend', `<div class="note hint"><span>Hint ${n + 1} of ${hints.length}</span>${esc(inHands(hints[n]))}</div>`);
   if (hintsUsed >= hints.length) return;
   $('#log-foot').innerHTML = `<button class="btn ghost wide" id="hint-btn">${cost ? `Stuck? Take a hint (adds ${cost} km)` : 'Stuck? Take a hint'}</button>`;
   $('#hint-btn').addEventListener('click', () => {
     const box = $('#script');
-    box.insertAdjacentHTML('beforeend', `<div class="note hint"><span>Hint ${hintsUsed + 1} of ${hints.length}</span>${esc(hints[hintsUsed])}</div>`);
+    box.insertAdjacentHTML('beforeend', `<div class="note hint"><span>Hint ${hintsUsed + 1} of ${hints.length}</span>${esc(inHands(hints[hintsUsed]))}</div>`);
     box.scrollTo({ top: box.scrollHeight, behavior: 'smooth' });
     hintsUsed++;
     keepSit();
@@ -798,11 +803,19 @@ function lit(idx: number, html: string): string {
     const found = new RegExp(`${show.split(/\s+/).filter(Boolean).map((w) => tags + quote(w) + tags).join('\\s+')}(?![^<]*>)`).exec(html);
     // A match that starts or ends part-way into a glossary button would leave half of it behind.
     if (!found || (found[0].match(/<button/g) ?? []).length !== (found[0].match(/<\/button>/g) ?? []).length) return;
-    html = `${html.slice(0, found.index)}<button class="mark" data-mark="${idx}:${j}" title="Put this on the desk">${show}</button>${html.slice(found.index + found[0].length)}`;
+    html = `${html.slice(0, found.index)}<button class="mark" data-mark="${idx}:${j}" title="${HANDS ? 'Show me what to pull' : 'Put this on the desk'}">${show}</button>${html.slice(found.index + found[0].length)}`;
   });
   return html;
 }
 function loadMark(m: Mark) {
+  // No desk to put it on: point at what to take hold of instead.
+  if (handsOn()) {
+    setPanel('map');
+    const el = document.querySelector(m.k === 'b' ? `[data-place="${m.from}"]` : m.k === 'r' ? `[data-place="${m.from}"] .grip-ring` : m.k === 'p' ? '.grip-star' : m.k === 't' ? '.grip-dusk' : m.k === 'x' && sunSet ? '.grip-sight' : '.grip-noon');
+    el?.classList.add('hand-here');
+    setTimeout(() => el?.classList.remove('hand-here'), 2400);
+    return;
+  }
   const flash = (sel: string, note: string) => {
     setPanel('desk');
     const tool = $(sel);
@@ -988,6 +1001,11 @@ function startChapter(i: number) {
   }
 
   setPhase('play');
+  document.body.classList.toggle('hands', HANDS);
+  openCalc(false);
+  for (const el of calcIn) el.value = '';
+  calcOut.textContent = 'speed × time';
+  document.body.classList.toggle('can-ring', handsHas('ring'));
   setPanel('story');
   sound.setBed(true);
   sound.setScene(chapter.scene ?? story.scene ?? null);
@@ -1001,13 +1019,30 @@ function startChapter(i: number) {
   setRuler(false);
   setupDesk();
   // The very first call waits while a newcomer is shown round the screen.
-  if (!save.profile.toured && !hasProgress()) {
+  if (!handsOn() && !save.profile.toured && !hasProgress()) {
     save.profile.toured = true;
     persist();
     $('#script').innerHTML = '';
     const mine = chapter;
     startTour(() => chapter === mine && phase() === 'play' && playScript());
-  } else playScript();
+  } else if (sound.isOn() && navigator.userActivation && !navigator.userActivation.hasBeenActive) answerFirst();
+  else playScript();
+}
+
+/**
+ * Opened from a link or a refresh. Browsers allow no sound until the page has been touched, and a call
+ * that began by itself would say its first words in silence: so it rings, and starts when it is answered.
+ */
+function answerFirst() {
+  const mine = chapter;
+  sound.ahead(chapter.script.slice(0, 2));
+  $('#script').innerHTML = '';
+  $('#log-foot').innerHTML = '<button class="btn wide" id="answer-btn">Answer the call</button>';
+  $('#answer-btn').addEventListener('click', () => {
+    sound.unlock();
+    if (chapter === mine && phase() === 'play') playScript();
+  });
+  $('#answer-btn').focus({ preventScroll: true });
 }
 
 /** Your own lines are signed with your callsign once you have one. */
@@ -1051,10 +1086,15 @@ function playScript() {
     if (i >= lines.length) {
       // The coach is already saying this, in the middle of the call: no need for a note as well.
       if (chapter.lesson && !(coaching && story.id === 'kestrel' && chapter.n === 1)) {
-        box.insertAdjacentHTML('beforeend', `<div class="note"><span>Field note</span>${chapter.lesson}</div>`);
+        box.insertAdjacentHTML('beforeend', `<div class="note"><span>Field note</span>${inHands(chapter.lesson)}</div>`);
       }
       call.to('heard');
       $('#all-btn')?.remove();
+      // On a phone the story covers the globe, and the globe is where it is played.
+      if (handsOn()) {
+        box.insertAdjacentHTML('beforeend', '<button type="button" class="btn wide to-globe">Go to the globe</button>');
+        box.querySelector('.to-globe')!.addEventListener('click', () => setPanel('map'));
+      }
       offerHint();
       startClock();
       listenForSilence();
@@ -1134,9 +1174,10 @@ function putLine(idx: number) {
   const sayBtn = sound.hasVoice(l.who, l.label ?? '', l.text, l.as) ? `<button class="say-btn" data-say="${idx}" title="Hear this again" aria-label="Hear this again">▸</button>` : '';
   box.insertAdjacentHTML(
     'beforeend',
-    `<p class="line line-${l.who}">${l.label ? `<span class="who">${esc(youLabel(l))}${sayBtn}${pinBtn}</span>` : sayBtn}${lit(idx, gloss(esc(l.text), termsSeen))}</p>`,
+    `<p class="line line-${l.who}" data-line="${idx}">${l.label ? `<span class="who">${esc(youLabel(l))}${sayBtn}${pinBtn}</span>` : sayBtn}${lit(idx, gloss(esc(l.text), termsSeen))}</p>`,
   );
   box.scrollTo({ top: box.scrollHeight, behavior: 'smooth' });
+  handTip();
 }
 
 // ------------------------------------------------------------------ asking (The Watch)
@@ -1331,6 +1372,7 @@ function setupDesk() {
   bDeg.value = bSpread.value = rKm.value = xAlt.value = pAlt.value = '';
   $('#mark-note').hidden = true;
   sOn.checked = false;
+  handTip();
   sunSet = false;
   sunAt = 720;
   sTime.value = '720';
@@ -1342,6 +1384,7 @@ function setupDesk() {
 function renderPlots() {
   view.setPlots(plots);
   coach();
+  handTip();
   $('#plots').innerHTML = plots
     .map(
       (p, i) => `<li style="--c:${PLOT_COLORS[i % PLOT_COLORS.length]}"><i></i><span>${esc(p.label)}</span>
@@ -1440,6 +1483,7 @@ function sweepSun(to: number) {
     // Until the player sets the clock, the map does not pretend to know what time it is out there.
     view.setAmbient(sunSet ? when : null);
     view.setSun(sOn.checked ? when : null);
+    hands?.place();
     if (t < 1) sunFrame = requestAnimationFrame(draw);
   };
   draw(t0);
@@ -1479,6 +1523,7 @@ $('#s-plus').addEventListener('click', () => nudge(1));
 function renderFix() {
   $('#fix-read').textContent = pin ? fmtPos(pin) : MARK_HINT;
   $('#fix-read').classList.toggle('has', !!pin);
+  handTip();
   sendBtn.disabled = !pin;
 }
 view.onPin = (p) => {
@@ -1492,6 +1537,199 @@ view.onPin = (p) => {
   // Marked on dry land, when they are looking at water: they will say so.
   if (phase() === 'play' && isLand(p[0], p[1]) && !isLand(chapter.truth[0], chapter.truth[1])) lineSays('land');
 };
+
+// ------------------------------------------------------------------ hands on the globe (?old in the address has the desk instead)
+/** Everything a chapter can need, said or asked for. */
+const allMarks = () => [...chapter.script, ...(chapter.asks?.options.map((o) => o.answer) ?? [])].flatMap((l) => l.marks ?? []);
+/** A stranger's tools are always all of them: go by what they can actually tell you. */
+const handsHas = (t: 'ring' | 'sun' | 'edge' | 'star') =>
+  t === 'ring'
+    ? chapter.asks ? allMarks().some((m) => m.k === 'r') : chapter.tools.includes(t)
+    : heardMarks().some((m) => (t === 'sun' ? 'minute' in m : t === 'edge' ? m.k === 't' : m.k === 'p'));
+/** Heights measured by hand are kept as rings on the chart, named by the minute they were measured at. */
+const handSights = () => plots.flatMap((p) => (p.kind === 'ring' && p.id.startsWith('h-x-') ? [{ minute: Number(p.id.slice(4)), alt: 90 - (p.km * 180) / (Math.PI * R_KM) }] : []));
+const altKm = (alt: number) => ((90 - alt) * Math.PI * R_KM) / 180;
+const putPlot = (p: Plot) => (plots = [...plots.filter((q) => q.id !== p.id), p]);
+
+const handsOn = () => document.body.classList.contains('hands');
+const tipEl = Object.assign(document.createElement('div'), { className: 'hand-tip' });
+if (HANDS) document.body.append(tipEl);
+/** Speed × time, on the globe: the answer stays in sight while the ring is being stretched. */
+const calcEl = Object.assign(document.createElement('div'), { className: 'hand-calc' });
+calcEl.innerHTML = `<button type="button" class="btn sm" aria-expanded="false">Work out a distance</button>
+  <div hidden><input id="hc-v" type="number" min="0" step="any" inputmode="decimal" placeholder="speed" aria-label="Speed in kilometres an hour" /> km/h for
+  <input id="hc-h" type="number" min="0" step="any" inputmode="decimal" placeholder="0" aria-label="Hours" /> h
+  <input id="hc-m" type="number" min="0" max="59" step="1" inputmode="numeric" placeholder="0" aria-label="Minutes" /> min
+  <output>speed × time</output></div>`;
+const [calcBtn, calcBox] = [...calcEl.children] as [HTMLButtonElement, HTMLElement];
+const calcOut = calcEl.querySelector('output')!;
+const calcIn = [...calcEl.querySelectorAll('input')];
+function openCalc(on: boolean) {
+  calcBox.hidden = !on;
+  calcBtn.setAttribute('aria-expanded', String(on));
+  calcBtn.textContent = on ? 'Close' : 'Work out a distance';
+}
+calcBtn.addEventListener('click', () => {
+  openCalc(!!calcBox.hidden);
+  if (!calcBox.hidden) calcIn[0].focus();
+});
+calcEl.addEventListener('input', () => {
+  const [v, h, m] = calcIn.map((el) => Number(el.value) || 0);
+  const km = v * (h + m / 60);
+  calcOut.textContent = km > 0 ? `= ${fmtKm(Math.round(km))}` : 'speed × time';
+});
+// Either way of playing, one click from the other.
+{
+  const li = document.createElement('li');
+  const a = Object.assign(document.createElement('a'), { href: HANDS ? '?old' : location.pathname, textContent: HANDS ? 'Type the numbers in instead' : 'Play with your hands on the globe instead' });
+  a.addEventListener('click', () => (a.href = a.href.split('#')[0] + location.hash));
+  li.append(a, HANDS ? ', on the plotting desk this game first had. The stories and your progress are the same.' : ': pull the lines out of the stations. The stories and your progress are the same.');
+  $('#guide .g-know').prepend(li);
+}
+if (HANDS) {
+  document.body.append(calcEl);
+  // The guide is written for the desk.
+  $('#guide .g-steps li:nth-child(2)').innerHTML = '<b>Pull.</b> Drag a line out of a station, stretch the small ring beside a place, or pull the sun, the sextant or the Pole Star across the Earth. Stop on the number you were told. Or press Tab to reach one, and move it with the arrow keys.';
+  $('#guide .g-steps li:nth-child(4)').innerHTML = $('#guide .g-steps li:nth-child(4)').innerHTML.replace('<b>Transmit.</b>', '<b>Send.</b> Hold down on your mark.');
+  for (const li of document.querySelectorAll('#guide .g-know li')) {
+    if (li.textContent!.startsWith('Measure gives')) li.remove();
+    // Only the one that needs it: writing it again takes away what listens to the others.
+    if (li.innerHTML.includes('right instrument')) li.innerHTML = li.innerHTML.replace('a tap puts one into the right instrument', 'a tap shows you what to pull, which then catches on the right number');
+  }
+}
+// Taking hold of a station is as good a first touch as any: let the sound start. (hands.ts keeps the event to itself.)
+if (HANDS) addEventListener('pointerdown', () => sound.unlock(), true);
+/** A distance too short to draw at this height. */
+const tinyRing = (said: Mark[]) => said.some((m) => m.k === 'r' && m.km / (40075 / (512 * 2 ** view.map.getZoom())) < 30);
+function handTip() {
+  if (!HANDS || !chapter) return;
+  const has = (k: string) => plots.some((p) => p.kind === k);
+  const spoken = heardMarks();
+  hands?.place();
+  calcEl.classList.toggle('on', handsOn() && phase() === 'play' && spoken.some((m) => m.k === 'r'));
+  // Somebody has mentioned the sun: from now on it can be taken hold of.
+  if (handsOn() && phase() === 'play' && !sOn.checked && handsHas('sun')) {
+    sOn.checked = true;
+    updateSun();
+  }
+  // Somebody's first call: say exactly what to do, one station at a time.
+  const next = hasProgress() ? undefined : spoken.find((m) => m.k === 'b' && !plots.some((p) => p.kind === 'bearing' && p.fromId === m.from));
+  tipEl.textContent = pin
+    ? 'Hold down on the mark to send it'
+    : next?.k === 'b'
+      ? `Drag a line out of ${chapter.places.find((p) => p.id === next.from)?.name ?? 'the station'}, and stop at ${String(next.deg).padStart(3, '0')}°`
+    : spoken.some((m) => m.k === 'b') && !has('bearing')
+      ? 'Pull a line out of a station'
+      : spoken.some((m) => m.k === 'r') && !has('ring')
+        ? tinyRing(spoken) ? 'Zoom in, then stretch the small ring beside a place' : 'Stretch the small ring beside a place'
+        : spoken.some((m) => m.k === 'p') && !plots.some((p) => p.id === 'h-p')
+          ? 'Pull the Pole Star to where it stands that high'
+        : spoken.some((m) => m.k === 'x') && !sunSet
+          ? 'Pull the sun to the time you were told'
+        : spoken.filter((m) => m.k === 'x').length > handSights().length
+          ? handSights().length ? 'Now the sun at the other time, and the sextant again' : 'Now pull the sextant to where the sun stood that high'
+        : spoken.some((m) => 'minute' in m) && !sunSet
+          ? 'Pull sunset, sunrise or the sun to where it was'
+          : chapter.asks && !plots.length
+            ? 'Tap a station to ask what it hears'
+            : plots.length
+              ? 'Tap where they cross'
+              : '';
+}
+/** What has been said so far, from the lines on the screen. */
+function heardMarks(): Mark[] {
+  const said = [...document.querySelectorAll<HTMLElement>('#script [data-line]')].map((el) => Number(el.dataset.line));
+  return said.flatMap((i) => chapter.script[i]?.marks ?? []);
+}
+function sunNow(minute: number) {
+  cancelAnimationFrame(sunFrame);
+  sunSet = sOn.checked = true;
+  sunAt = minute;
+  sTime.value = String(minute);
+  const when = sunTime();
+  view.setAmbient(when);
+  view.setSun(when);
+}
+const hands = HANDS
+  ? initHands({
+      view,
+      on: () => handsOn() && phase() === 'play' && !tourOpen(),
+      places: () => chapter.places,
+      day: () => chapter.day,
+      has: handsHas,
+      heard: heardMarks,
+      catches: () => playLevel === 'apprentice',
+      stay: () => renderPlots(),
+      timeSet: () => sunSet,
+      sightsTold: () => heardMarks().filter((m) => m.k === 'x').length,
+      sights: handSights,
+      sight: ({ minute, alt }, done) => {
+        const sun = sunPosition(new Date(chapter.day.getTime() + minute * 60000));
+        putPlot({ id: `h-x-${minute}`, kind: 'ring', label: `Sun ${alt.toFixed(1)}° at ${hhmm(minute)} GMT`, center: [sun.lng, sun.lat], km: altKm(alt) });
+        settle(done);
+      },
+      dropSight: (minute) => {
+        plots = plots.filter((p) => p.id !== `h-x-${minute}`);
+        view.setPlots(plots);
+      },
+      star: () => {
+        const p = plots.find((p) => p.id === 'h-p');
+        return p?.kind === 'ring' ? 90 - (p.km * 180) / (Math.PI * R_KM) : null;
+      },
+      setStar: (alt, done) => {
+        putPlot({ id: 'h-p', kind: 'ring', label: `Pole Star ${alt.toFixed(1)}°`, center: [0, 90], km: altKm(alt) });
+        settle(done);
+      },
+      dropStar: () => {
+        plots = plots.filter((p) => p.id !== 'h-p');
+        view.setPlots(plots);
+      },
+      line: (from, deg, spread, done) => {
+        plots = plots.filter((p) => !(p.kind === 'bearing' && p.fromId === from.id));
+        plots.push({ id: `h-b-${from.id}`, kind: 'bearing', fromId: from.id, label: `${from.name} ${String(deg).padStart(3, '0')}°`, from: from.at, deg, ...(spread ? { spread } : {}) });
+        settle(done);
+      },
+      ring: (from, km, done) => {
+        plots = plots.filter((p) => p.id !== `h-r-${from.id}`);
+        plots.push({ id: `h-r-${from.id}`, kind: 'ring', label: `${from.name} · ${fmtKm(km)}`, center: from.at, km });
+        settle(done);
+      },
+      drop: (from, kind) => {
+        plots = plots.filter((p) => p.id !== `h-${kind === 'ring' ? 'r' : 'b'}-${from.id}`);
+        renderPlots();
+      },
+      drawn: (from, kind) => {
+        const p = plots.find((p) => p.id === `h-${kind === 'ring' ? 'r' : 'b'}-${from.id}`);
+        return p ? (p.kind === 'ring' ? p.km : p.deg) : null;
+      },
+      minute: () => sunAt,
+      sun: (minute, done) => {
+        sunNow(minute);
+        // At their noon the sun is due north or south of them: a line from pole to pole, through the sun.
+        const noonLine = heardMarks().some((m) => m.k === 'n');
+        if (noonLine) putPlot({ id: 'h-n', kind: 'ring', label: `Noon at ${hhmm(minute)} GMT`, center: [wrapLng(sunPosition(sunTime()).lng + 90), 0], km: (Math.PI * R_KM) / 2 });
+        if (noonLine) return settle(done);
+        if (done) sound.plot(), handTip();
+      },
+      tap: (from) => {
+        const i = chapter.asks?.options.findIndex((o) => o.answer.marks?.some((m) => 'from' in m && m.from === from.id)) ?? -1;
+        const ask = document.querySelector<HTMLButtonElement>(`[data-ask="${i}"]`);
+        if (!ask) return false;
+        // Asked already: the button is off, and tapping again does nothing.
+        ask.click();
+        handTip();
+        return true;
+      },
+      send: () => sendBtn.click(),
+      click: () => sound.tick(),
+    })
+  : null;
+function settle(done: boolean) {
+  if (!done) return view.setPlots(plots);
+  sound.plot();
+  renderPlots();
+  lineSays('plotted');
+}
 
 // ------------------------------------------------------------------ transmit
 sendBtn.addEventListener('click', () => {
@@ -1736,7 +1974,8 @@ document.addEventListener('click', (e) => {
 });
 initGuide({
   // Not during a Watch call: the caller's battery keeps draining.
-  canTour: () => ['play', 'result'].includes(phase()) && !chapter?.asks,
+  // The tour shows people round the desk.
+  canTour: () => !HANDS && ['play', 'result'].includes(phase()) && !chapter?.asks,
   canRing: () => phase() === 'play' && chapter.tools.includes('ring'),
   onTour: () => coach(),
   setPanel,
@@ -1746,6 +1985,13 @@ initGuide({
   },
   useRing: (km) => {
     if (phase() !== 'play') return;
+    if (handsOn()) {
+      toggleGuide(false);
+      setPanel('map');
+      openCalc(true);
+      calcOut.textContent = `= ${fmtKm(km)}`;
+      return;
+    }
     setPanel('desk');
     rKm.value = String(km);
     rKm.focus();
