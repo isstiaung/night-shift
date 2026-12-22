@@ -65,9 +65,12 @@ for (const [id, slug, n] of CASES) for (let ch = 0; ch < n; ch++) { const level 
   await p.close();
 }); }
 // 1b. opened from a link with the sound on, a call rings until it is answered: browsers play nothing before the first touch
-part(async () => { for (const hash of ['#/case/hornbill', '#/daily']) { const p = await open({ ...allDone(), kestrel: { chapter: 0, results: [] } }, hash, undefined, { sound: true });
-  const before = await p.locator('#script .line').count(); const rings = await p.isVisible('#answer-btn'); await p.keyboard.press('Enter'); await p.waitForTimeout(900);
-  check(`${hash} waits to be answered when sound is on`, rings && !before && (await p.locator('#script .line').count()) > 0 && !(await p.isVisible('#answer-btn')) && !p.errs.length, p.errs[0] ?? ''); await p.close(); } });
+// (Playwright's own look at a page counts as a touch, so the page is told when it has really been touched.)
+part(async () => { for (const hash of ['#/case/hornbill', '#/daily']) { const p = await (await browser.newContext({ viewport: { width: 1440, height: 900 } })).newPage(); const errs = []; p.on('pageerror', (e) => errs.push(String(e)));
+  await p.addInitScript((sv) => { localStorage.setItem('night-shift:v2', sv); let touched = false; addEventListener('keydown', () => (touched = true), true); Object.defineProperty(navigator, 'userActivation', { value: { get hasBeenActive() { return touched; }, get isActive() { return touched; } } }); }, JSON.stringify(save({ ...allDone(), kestrel: { chapter: 0, results: [] } }, { sound: true })));
+  await p.goto(URL + hash, { waitUntil: 'commit' }); const rings = await p.waitForSelector('#answer-btn', { timeout: 60000 }).then(() => true, () => false);
+  const before = await p.locator('#script .line').count(); await p.keyboard.press('Enter'); await p.waitForTimeout(1500);
+  check(`${hash} waits to be answered when sound is on`, rings && !before && (await p.locator('#script .line').count()) > 0 && !(await p.isVisible('#answer-btn')) && !errs.length, errs[0] ?? ''); await p.close(); } });
 // 2. the radio check, solved from what is said
 part(async () => { const p = await open(null, '#/radio-check'); await p.waitForTimeout(1500);
   for (let i = 0; i < 6 && (await p.isVisible('#tour-next').catch(() => false)); i++) { await p.click('#tour-next'); await p.waitForTimeout(250); }

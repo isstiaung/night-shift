@@ -72,6 +72,8 @@ export interface HandsHost {
   drop: (from: Place, kind: 'bearing' | 'ring') => void;
   minute: () => number;
   sun: (minute: number, done: boolean) => void;
+  /** Everything told so far has been drawn: a tap is a mark now, even on top of a station. */
+  ready: () => boolean;
   /** Tapped, not dragged. False if there was nothing to ask it. */
   tap: (from: Place) => boolean;
   /** A drag was cut short: keep what is drawn. */
@@ -82,7 +84,7 @@ export interface HandsHost {
 
 /** Something in the sky whose height is being measured. A sight with no minute yet is a new one. */
 type Sky = { what: 'star'; moved: boolean } | { what: 'sight'; minute: number | null; el: HTMLElement; moved: boolean };
-type Held = { what: 'bearing' | 'ring'; from: Place; moved: boolean } | { what: Edge | 'noon'; moved: boolean } | Sky;
+type Held = { what: 'bearing' | 'ring'; from: Place; moved: boolean; /** Has it been clear of the station yet? */ out?: boolean } | { what: Edge | 'noon'; moved: boolean } | Sky;
 /** The two edges of night: where the sun is going down, and where it is coming up. */
 type Edge = 'dusk' | 'dawn';
 
@@ -101,6 +103,10 @@ export function initHands(h: HandsHost) {
   let caught = '';
   let frame = 0;
   let quietUntil = 0;
+  /** The finger or button that is holding on. Any other is ignored until it lets go. */
+  let holder = -1;
+  /** Which handle last set the time: a height of the sun goes with the sun, not with a sunset. */
+  let timedBy: 'sun' | 'edge' = 'edge';
 
   const local = (e: PointerEvent) => {
     const r = box.getBoundingClientRect();
@@ -279,8 +285,12 @@ export function initHands(h: HandsHost) {
       const { from, what } = held;
       const home = seen(from.at);
       const at = local(e);
+      const near = !!home && Math.hypot(home.x - at.x, home.y - at.y) < (what === 'ring' ? 12 : 20);
+      // A wobble on the spot is not a pull, and must not undo one.
+      if (near && !held.out) return;
+      held.out = true;
       // Brought back to where it started: let go of it.
-      if (home && Math.hypot(home.x - at.x, home.y - at.y) < (what === 'ring' ? 12 : 20)) {
+      if (near) {
         h.drop(from, what);
         catchOn('');
         say(e, 'let go', `to clear ${from.name}`, false);
@@ -314,6 +324,7 @@ export function initHands(h: HandsHost) {
     const said = spoken.find((m) => 'minute' in m && (m.k === 't') === (held!.what !== 'noon') && apart(m.minute, raw) <= 9);
     const minute = said && 'minute' in said ? said.minute : raw;
     catchOn(said ? `t${minute}` : '');
+    timedBy = held.what === 'noon' ? 'sun' : 'edge';
     h.sun(minute, done);
     const at = local(e);
     if (held.what !== 'noon') put(edges[held.what], at.x, at.y);
@@ -325,13 +336,25 @@ export function initHands(h: HandsHost) {
     say(e, hhmm(minute), held.what === 'dusk' ? 'GMT, sunset here' : held.what === 'dawn' ? 'GMT, sunrise here' : 'GMT, sun overhead', !!said);
   }
 
+  /**
+   * The minute a height belongs to. It keeps its own, unless the sun has since been moved to another time and
+   * there is no height left to measure there: then the time was being put right, and it is measured again.
+   */
+  const timeOf = (minute: number | null): number => {
+    const now = wrapMin(h.minute());
+    const all = h.sights();
+    if (minute === null) return now;
+    if (timedBy !== 'sun' || now === minute || all.length < h.sightsTold() || all.some((s) => s.minute === now)) return minute;
+    h.dropSight(minute);
+    return now;
+  };
   /** The sextant and the Pole Star: how high it stands in the sky, seen from the ground under the hand. */
   function height(e: PointerEvent, it: Sky, p: LngLat, spoken: Mark[], done: boolean) {
     const at = local(e);
     const el = it.what === 'star' ? star : it.el;
     put(el, at.x, at.y);
     if (it.what === 'sight' && it.minute === null && !h.timeSet()) return say(e, 'What time?', 'pull the sun to the time first', false);
-    const minute = it.what === 'sight' ? (it.minute ?? wrapMin(h.minute())) : 0;
+    const minute = it.what === 'sight' ? (it.minute = timeOf(it.minute)) : 0;
     const ground = map.project(p);
     const off = Math.hypot(ground.x - at.x, ground.y - at.y) > 14;
     const raw = 90 - distanceKm(it.what === 'star' ? [0, 90] : sunAt(minute), p) / KM_PER_DEG;
@@ -352,6 +375,9 @@ export function initHands(h: HandsHost) {
 
   function take(e: PointerEvent, what: Held) {
     held = what;
+    holder = e.pointerId;
+    // An arrow key's last word must not land on top of this.
+    clearTimeout(settling);
     start = { x: e.clientX, y: e.clientY };
     caught = '';
     map.dragPan.disable();
@@ -382,7 +408,7 @@ export function initHands(h: HandsHost) {
   box.addEventListener(
     'pointerdown',
     (e) => {
-      if (!h.on() || e.button || held) return;
+      if (!h.on() || e.button || e.ctrlKey || held) return;
       const el = e.target as HTMLElement;
       if (el.closest('.pin-send')) return;
       // The sun's handles ride about, and can come to rest on a station: a press right on the station is for the station.
@@ -390,6 +416,9 @@ export function initHands(h: HandsHost) {
       const s = beneath && seen(beneath.at);
       if (beneath && s && Math.hypot(s.x - local(e).x, s.y - local(e).y) < 10) return take(e, { what: 'bearing', from: beneath, moved: false });
       const spot = el.closest<HTMLElement>('[data-place]');
+      // Faded, round the far side: there is no pulling a line out of that.
+      const own = spot && h.places().find((p) => p.id === spot.dataset.place);
+      if (own && !seen(own.at)) return;
       const ring = !!el.closest('.grip-ring');
       // Stations can lie nearly on top of each other: take the one the finger is closest to.
       const from = spot && (ring ? h.places().find((p) => p.id === spot.dataset.place) : nearest(e));
@@ -411,29 +440,42 @@ export function initHands(h: HandsHost) {
       if (h.on() && e.target === map.getCanvas()) map.getCanvas().style.cursor = onEdge(e) ? 'grab' : '';
       return;
     }
+    if (e.pointerId !== holder) return;
+    // Time ran out, or the chapter was left, with this still in hand.
+    if (!h.on()) return release(new FocusEvent('blur'));
     if (!held.moved && Math.hypot(e.clientX - start.x, e.clientY - start.y) < 7) return;
     held.moved = true;
     cancelAnimationFrame(frame);
     frame = requestAnimationFrame(() => follow(e, false));
   });
   const release = (e: PointerEvent | FocusEvent) => {
-    if (!held) return;
+    if (!held || (e instanceof PointerEvent && e.pointerId !== holder)) return;
     cancelAnimationFrame(frame);
     const was = held;
-    const up = e instanceof PointerEvent && e.type === 'pointerup' ? e : null;
+    const up = e instanceof PointerEvent && e.type === 'pointerup' && h.on() ? e : null;
     if (was.moved && up) follow(up, true);
     // Taken away (a call came in, the window lost focus): the line stays where it had got to.
-    else if (was.moved) h.stay();
+    else if (was.moved && h.on()) h.stay();
     held = null;
     read.hidden = true;
     // What was just let go of is what the arrow keys nudge.
-    if (was.moved) gripOf(was)?.focus({ preventScroll: true });
+    if (was.moved && h.on()) gripOf(was)?.focus({ preventScroll: true });
     map.dragPan.enable();
     document.body.classList.remove('holding');
     // The click that ends a drag is not a mark on the chart.
     quietUntil = performance.now() + 80;
-    // Pressed and let go: a question for the station, or else a mark on the chart, right there.
-    if (up && !was.moved && !(was.what === 'bearing' && h.tap(was.from)) && was.what !== 'ring') h.view.markAt(under(up));
+    // Pressed and let go. On a station: a question for it. A mark only if that is plainly what was meant: on
+    // a crossing, or with nothing left to draw. Otherwise the mark would cover the station, and be in the way.
+    if (up && (was.what === 'bearing' ? !was.out : !was.moved)) {
+      const at = local(up);
+      const crossing = h.view.crossPoints().some((p) => {
+        const s = seen(p);
+        return !!s && Math.hypot(s.x - at.x, s.y - at.y) < 14;
+      });
+      const el = was.what === 'bearing' || was.what === 'ring' ? null : gripOf(was);
+      if (was.what === 'bearing' || was.what === 'ring') !(was.what === 'bearing' && h.tap(was.from)) && (crossing || h.ready()) && h.view.markAt(under(up));
+      else if (el && !el.classList.contains('docked')) h.view.markAt(under(up));
+    }
     place();
   };
   addEventListener('pointerup', release);
@@ -473,12 +515,14 @@ export function initHands(h: HandsHost) {
       big = `${alt.toFixed(1)}°`;
     } else if (el.classList.contains('grip-sight')) {
       if (!h.timeSet()) return;
-      const minute = el.dataset.minute ? Number(el.dataset.minute) : wrapMin(h.minute());
-      const alt = Math.max(-90, Math.min(90, Math.round(((h.sights().find((s) => s.minute === minute)?.alt ?? 30) + by / 10) * 10) / 10));
+      const had = h.sights().find((s) => s.minute === Number(el.dataset.minute || -1))?.alt;
+      const minute = timeOf(el.dataset.minute ? Number(el.dataset.minute) : null);
+      const alt = Math.max(-90, Math.min(90, Math.round(((had ?? 30) + by / 10) * 10) / 10));
       set = (done) => h.sight({ minute, alt }, done);
       big = `${alt.toFixed(1)}°`;
     } else {
       const minute = wrapMin(h.minute() + by);
+      timedBy = el === noon ? 'sun' : 'edge';
       set = (done) => h.sun(minute, done);
       big = hhmm(minute);
     }
@@ -487,9 +531,10 @@ export function initHands(h: HandsHost) {
     const r = el.getBoundingClientRect();
     say(new PointerEvent('pointermove', { clientX: r.right, clientY: r.top }), big, 'arrow keys, Shift for bigger steps', false);
     clearTimeout(settling);
+    const here = h.places();
     settling = window.setTimeout(() => {
       read.hidden = !held;
-      if (h.on()) set(true);
+      if (h.on() && h.places() === here) set(true);
     }, 900);
   }
   read.setAttribute('aria-live', 'polite');
@@ -501,7 +546,8 @@ export function initHands(h: HandsHost) {
       const way = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key];
       const from = h.places().find((p) => p.id === el.closest<HTMLElement>('[data-place]')?.dataset.place);
       if (way) nudge(el, way * (e.shiftKey ? 10 : 1));
-      else if (e.key === 'Enter' && from && el.matches('[data-place]') && !h.view.pinElement().isConnected) h.tap(from);
+      // Never the key that sends: that one is for the mark itself, or for when nothing has the focus.
+      else if (e.key === 'Enter') from && el.matches('[data-place]') && !e.repeat && h.tap(from);
       else if (e.key === 'Delete' || e.key === 'Backspace') {
         clearTimeout(settling);
         read.hidden = true;
@@ -519,7 +565,10 @@ export function initHands(h: HandsHost) {
   addEventListener('keydown', (e) => {
     if (e.key.toLowerCase() !== 'x' || !h.on() || held || e.metaKey || e.ctrlKey || e.altKey || (e.target as HTMLElement).matches?.('input, select, textarea')) return;
     const all = h.view.crossPoints().filter((p) => seen(p));
-    if (all.length) h.view.markAt(all[(nth = (nth + 1) % all.length)]);
+    if (!all.length) return;
+    h.view.markAt(all[(nth = (nth + 1) % all.length)]);
+    // So that Enter sends it.
+    btn.focus({ preventScroll: true });
   });
 
   // ---- hold to send
@@ -531,14 +580,46 @@ export function initHands(h: HandsHost) {
     clearTimeout(holding);
     btn.classList.remove('on');
   };
+  /** The press on the mark now: held still it sends, moved it takes the mark along, and a tap puts it there. */
+  let press: { id: number; x: number; y: number; moved: boolean } | null = null;
   btn.addEventListener('pointerdown', (e) => {
     e.stopPropagation();
+    if (e.button || e.ctrlKey || press || !h.on()) return;
+    press = { id: e.pointerId, x: e.clientX, y: e.clientY, moved: false };
     btn.classList.add('on');
-    holding = window.setTimeout(() => (stop(), h.send()), 900);
+    holding = window.setTimeout(() => {
+      stop();
+      press = null;
+      h.send();
+    }, 900);
+  });
+  addEventListener('pointermove', (e) => {
+    if (!press || e.pointerId !== press.id) return;
+    if (!h.on()) return void (stop(), (press = null));
+    if (!press.moved && Math.hypot(e.clientX - press.x, e.clientY - press.y) < 8) return;
+    press.moved = true;
+    stop();
+    h.view.setPin(under(e));
+  });
+  for (const t of ['pointerup', 'pointercancel'] as const)
+    addEventListener(t, (e) => {
+      if (!press || e.pointerId !== press.id) return;
+      press = null;
+      stop();
+      if (h.on()) h.view.markAt(under(e));
+    });
+  btn.addEventListener('contextmenu', (e) => {
+    e.preventDefault();
+    stop();
+    press = null;
   });
   for (const t of ['mousedown', 'touchstart', 'click'] as const) btn.addEventListener(t, (e) => e.stopPropagation(), { passive: true });
-  for (const t of ['pointerup', 'pointerleave', 'pointercancel'] as const) btn.addEventListener(t, stop);
-  btn.addEventListener('keydown', (e) => e.key === 'Enter' && (e.stopPropagation(), h.send()));
+  btn.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter') return;
+    e.preventDefault();
+    e.stopPropagation();
+    if (!e.repeat) h.send();
+  });
 
   return { place };
 }

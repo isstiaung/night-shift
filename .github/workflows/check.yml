@@ -1,3 +1,5 @@
+# The browser checks (tools/check/play.mjs and hands.mjs) are run by hand before a release:
+# without a graphics card they take GitHub's machines over ten minutes.
 name: Check
 on:
   push: { branches: [main] }
@@ -19,31 +21,3 @@ jobs:
       - run: npm run build
       - name: Every chapter can be solved from what is said in it
         run: npx tsx tools/check/clues.ts
-  play:
-    runs-on: ubuntu-latest
-    timeout-minutes: 25
-    strategy:
-      fail-fast: false
-      matrix: { shard: [1, 2, 3, 4, 5, 6] }
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: { node-version-file: .node-version, cache: npm }
-      - run: npm ci
-      - run: npx playwright-core install --with-deps chromium
-      - name: Play the game in a browser
-        run: node tools/check/play.mjs --shard ${{ matrix.shard }}/6
-  hands:
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    strategy:
-      fail-fast: false
-      matrix: { shard: [1, 2, 3, 4, 5, 6, 7, 8] }
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: { node-version-file: .node-version, cache: npm }
-      - run: npm ci
-      - run: npx playwright-core install --with-deps chromium
-      - name: Solve every chapter by hand on the globe
-        run: node tools/check/hands.mjs --shard ${{ matrix.shard }}/8

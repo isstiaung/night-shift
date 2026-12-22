@@ -1138,6 +1138,8 @@ export class StoryMap {
 
   setPin(p: LngLat | null) {
     if (!p) this.pin.remove();
+    // Putting it on the map again would take it out of the hand that is dragging it.
+    else if (this.pin.getElement().isConnected) this.pin.setLngLat(p);
     else this.pin.setLngLat(p).addTo(this.map);
   }
 

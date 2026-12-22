@@ -558,7 +558,8 @@ $('#ask-pill').addEventListener('click', () => setPanel('story'));
 function coach() {
   const el = $('#coach');
   // The coach talks about the desk; with hands on the globe there is a line of its own (handTip).
-  if (handsOn()) return void (el.hidden = true);
+  // Nor before the call has been answered: it would be giving away what they are about to say.
+  if (handsOn() || document.querySelector('#answer-btn')) return void (el.hidden = true);
   // The radio check, or a newcomer's first real call: two stations, two bearings, read off the chapter's own marks.
   const firstCall = coaching && story.id === 'kestrel' && chapter.n === 1;
   const said = firstCall
@@ -1017,6 +1018,8 @@ function startChapter(i: number) {
     view.setGrid($<HTMLInputElement>('#grid-on').checked);
   });
   setRuler(false);
+  // The last call's lines go first: what can be pulled is judged by what has been said.
+  $('#script').innerHTML = '';
   setupDesk();
   // The very first call waits while a newcomer is shown round the screen.
   if (!handsOn() && !save.profile.toured && !hasProgress()) {
@@ -1549,7 +1552,8 @@ const handsHas = (t: 'ring' | 'sun' | 'edge' | 'star') =>
 /** Heights measured by hand are kept as rings on the chart, named by the minute they were measured at. */
 const handSights = () => plots.flatMap((p) => (p.kind === 'ring' && p.id.startsWith('h-x-') ? [{ minute: Number(p.id.slice(4)), alt: 90 - (p.km * 180) / (Math.PI * R_KM) }] : []));
 const altKm = (alt: number) => ((90 - alt) * Math.PI * R_KM) / 180;
-const putPlot = (p: Plot) => (plots = [...plots.filter((q) => q.id !== p.id), p]);
+/** In the same place in the list if it was there already: the handles go by that order. */
+const putPlot = (p: Plot) => (plots = plots.some((q) => q.id === p.id) ? plots.map((q) => (q.id === p.id ? p : q)) : [...plots, p]);
 
 const handsOn = () => document.body.classList.contains('hands');
 const tipEl = Object.assign(document.createElement('div'), { className: 'hand-tip' });
@@ -1599,8 +1603,10 @@ if (HANDS) {
 }
 // Taking hold of a station is as good a first touch as any: let the sound start. (hands.ts keeps the event to itself.)
 if (HANDS) addEventListener('pointerdown', () => sound.unlock(), true);
+const CROSS = 'Tap where they cross';
 /** A distance too short to draw at this height. */
 const tinyRing = (said: Mark[]) => said.some((m) => m.k === 'r' && m.km / (40075 / (512 * 2 ** view.map.getZoom())) < 30);
+let allDrawn = false;
 function handTip() {
   if (!HANDS || !chapter) return;
   const has = (k: string) => plots.some((p) => p.kind === k);
@@ -1628,13 +1634,16 @@ function handTip() {
           ? 'Pull the sun to the time you were told'
         : spoken.filter((m) => m.k === 'x').length > handSights().length
           ? handSights().length ? 'Now the sun at the other time, and the sextant again' : 'Now pull the sextant to where the sun stood that high'
+        : handSights().length && !spoken.some((m) => m.k === 't') && !handSights().some((s) => s.minute === Number(sTime.value))
+          ? 'The sun has moved: pull the sextant again'
         : spoken.some((m) => 'minute' in m) && !sunSet
           ? 'Pull sunset, sunrise or the sun to where it was'
           : chapter.asks && !plots.length
             ? 'Tap a station to ask what it hears'
             : plots.length
-              ? 'Tap where they cross'
+              ? CROSS
               : '';
+  allDrawn = tipEl.textContent === CROSS;
 }
 /** What has been said so far, from the lines on the screen. */
 function heardMarks(): Mark[] {
@@ -1660,6 +1669,7 @@ const hands = HANDS
       heard: heardMarks,
       catches: () => playLevel === 'apprentice',
       stay: () => renderPlots(),
+      ready: () => allDrawn,
       timeSet: () => sunSet,
       sightsTold: () => heardMarks().filter((m) => m.k === 'x').length,
       sights: handSights,
@@ -1669,8 +1679,9 @@ const hands = HANDS
         settle(done);
       },
       dropSight: (minute) => {
+        if (!plots.some((p) => p.id === `h-x-${minute}`)) return;
         plots = plots.filter((p) => p.id !== `h-x-${minute}`);
-        view.setPlots(plots);
+        renderPlots();
       },
       star: () => {
         const p = plots.find((p) => p.id === 'h-p');
@@ -1681,8 +1692,9 @@ const hands = HANDS
         settle(done);
       },
       dropStar: () => {
+        if (!plots.some((p) => p.id === 'h-p')) return;
         plots = plots.filter((p) => p.id !== 'h-p');
-        view.setPlots(plots);
+        renderPlots();
       },
       line: (from, deg, spread, done) => {
         plots = plots.filter((p) => !(p.kind === 'bearing' && p.fromId === from.id));
@@ -1712,11 +1724,10 @@ const hands = HANDS
         if (done) sound.plot(), handTip();
       },
       tap: (from) => {
-        const i = chapter.asks?.options.findIndex((o) => o.answer.marks?.some((m) => 'from' in m && m.from === from.id)) ?? -1;
-        const ask = document.querySelector<HTMLButtonElement>(`[data-ask="${i}"]`);
-        if (!ask) return false;
-        // Asked already: the button is off, and tapping again does nothing.
-        ask.click();
+        const about = (chapter.asks?.options ?? []).flatMap((o, i) => (o.answer.marks?.some((m) => 'from' in m && m.from === from.id) ? [document.querySelector<HTMLButtonElement>(`[data-ask="${i}"]`)] : [])).filter((b) => !!b);
+        if (!about.length) return false;
+        // The first thing it has not been asked yet; asked everything, a tap does nothing.
+        about.find((b) => !b.disabled)?.click();
         handTip();
         return true;
       },
@@ -1806,7 +1817,7 @@ sendBtn.addEventListener('click', () => {
 
   const last = chapter.n === story.chapters.length;
   // A miss is worth more if you can see why: the lines as they should have been, over your own.
-  const why = grade === 'fix' ? null : workingOf(chapter, plots, sOn.checked ? Number(sTime.value) : null);
+  const why = grade === 'fix' ? null : workingOf(chapter, plots, (HANDS ? sunSet : sOn.checked) ? Number(sTime.value) : null);
   if (why) view.showWorking(why.steps.flatMap((s) => s.plot ?? []));
   const box = $('#script');
   box.insertAdjacentHTML(

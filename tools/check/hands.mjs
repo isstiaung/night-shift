@@ -4,7 +4,7 @@
  *
  *   node tools/check/hands.mjs                 # everything, one page at a time
  *   node tools/check/hands.mjs --shard 1/8     # an eighth of it
- *   node tools/check/hands.mjs --only daily    # just the parts with that in their name
+ *   node tools/check/hands.mjs --only daily    # just the parts with that in their name (or several: 'a|b')
  */
 import { spawn } from 'node:child_process';
 import { chromium } from 'playwright-core';
@@ -41,13 +41,14 @@ async function open({ id = 'kestrel', ch = 0, level = 'operator', hash, phone = 
 const centre = (p, sel) => p.evaluate((sel) => { const e = document.querySelector(sel); const r = e?.getBoundingClientRect(); return r?.width ? [r.x + r.width / 2, r.y + r.height / 2] : null; }, sel);
 const station = (p, id) => centre(p, `[data-place="${id}"] .place-dot`);
 const reading = (p) => p.evaluate(() => { const e = document.querySelector('.hand-read'); return e.hidden ? { big: '', hit: false } : { big: e.firstElementChild.textContent, small: e.lastElementChild.textContent, hit: e.classList.contains('hit') }; });
+/** The number, once it has stopped changing: a slow machine is behind the hand. */
+const settled = async (p) => { let a = await reading(p); for (let i = 0; i < 20; i++) { await p.waitForTimeout(120); const b = await reading(p); if (b.big && b.big === a.big) return b; a = b; } return a; };
 /** Press, move, look at the number, let go. */
 async function pull(p, from, to) {
   await p.mouse.move(...from);
   await p.mouse.down();
   for (let i = 1; i <= 8; i++) { await p.mouse.move(from[0] + ((to[0] - from[0]) * i) / 8, from[1] + ((to[1] - from[1]) * i) / 8); await p.waitForTimeout(20); }
-  await p.waitForTimeout(150);
-  const r = await reading(p);
+  const r = await settled(p);
   await p.mouse.up();
   await p.waitForTimeout(200);
   return r;
@@ -117,7 +118,7 @@ async function solve(p, { id, ch, level }) {
   await p.waitForTimeout(350);
   await send(p);
   const got = await p.evaluate(([id, ch]) => [document.body.dataset.phase, JSON.parse(localStorage['night-shift:v2']).stories[id].results[ch]?.grade].join(), [id, ch]);
-  if (got !== 'result,fix') wrong.push(`ended ${got}`);
+  if (got !== 'result,fix') wrong.push(`ended ${got}, with ${await p.evaluate(([x, y]) => document.elementsFromPoint(x, y).slice(0, 3).map((e) => e.className || e.tagName).join(' / '), [t[0] + 3, t[1] + 2])} under the tap, marked ${await p.evaluate(() => window.nightShift.state().marked)}`);
   return wrong;
 }
 async function send(p) {
@@ -157,6 +158,26 @@ part('?old has the desk, and each links to the other', {}, async (p) => {
   const desk = () => p.isVisible('#desk'); const wrong = (await desk()) ? ['the desk shows on the globe version'] : []; const to = await link(); if (!to.includes('?old') || !to.includes('#/case/hornbill')) wrong.push(`link to ${to}`);
   await p.goto(`${URL}?old#/case/hornbill`); await p.waitForFunction(() => document.body.dataset.phase === 'play', null, { timeout: 90000 }); await p.waitForTimeout(1500); if (!(await desk())) wrong.push('no desk at ?old'); if ((await link()).includes('old')) wrong.push('no way back'); return wrong; });
 
+// Things players do that are not solving.
+const marked = (p) => p.evaluate(() => window.nightShift.state().marked);
+const phase = (p) => p.evaluate(() => document.body.dataset.phase);
+part('tapping a station first does not put the mark in its way', {}, async (p) => { const s = await station(p, 'lis'); await p.mouse.click(...s); await p.waitForTimeout(300); const m = await marked(p); const r = await pull(p, s, [s[0] - 200, s[1] - 120]); return [...(m ? ['it marked'] : []), ...(r.big ? [] : ['no line came out'])]; });
+part('the mark can be put right with a tap close by, and dragged', {}, async (p) => {
+  const wrong = [], pin = () => centre(p, '.pin-send'), off = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+  await p.mouse.click(900, 420); await p.waitForTimeout(300); const a = await pin();
+  await p.mouse.click(925, 430); await p.waitForTimeout(300); const b = await pin(); if (Math.abs(off(a, b) - 27) > 6) wrong.push(`a tap moved it ${off(a, b).toFixed(0)}px`);
+  await p.mouse.move(...b); await p.mouse.down(); await p.mouse.move(b[0] + 120, b[1] - 60, { steps: 8 }); await p.waitForTimeout(1100); await p.mouse.up(); await p.waitForTimeout(300);
+  if ((await phase(p)) !== 'play') return [...wrong, 'dragging it sent it']; const c = await pin(); if (Math.abs(off(b, c) - 134) > 10) wrong.push(`a drag moved it ${off(b, c).toFixed(0)}px`);
+  await p.mouse.move(...c); await p.mouse.down({ button: 'right' }); await p.waitForTimeout(1100); await p.mouse.up({ button: 'right' }); if ((await phase(p)) !== 'play') wrong.push('the right button sent it'); return wrong; });
+part('daily: Enter on a station asks, and never sends', { hash: '#/daily' }, async (p) => { const id = await p.evaluate(() => window.__nightShift.chapter().asks.options.flatMap((o) => o.answer.marks ?? []).find((m) => m.k === 'b').from); await p.mouse.click(900, 200); await p.waitForTimeout(300); const a = await p.locator('#script [data-line]').count(), m = await marked(p); await p.evaluate((id) => document.querySelector(`[data-place="${id}"]`).focus(), id); await p.keyboard.press('Enter'); await p.waitForTimeout(900); return [...(m ? [] : ['no mark to begin with']), ...((await phase(p)) === 'play' ? [] : ['it was sent']), ...((await p.locator('#script [data-line]').count()) > a ? [] : ['it did not ask'])]; });
+part('a second finger does not steer the line', { phone: true }, async (p) => { await p.locator('.to-globe').scrollIntoViewIfNeeded(); await p.locator('.to-globe').tap(); await p.waitForTimeout(1000); const cdp = await p.context().newCDPSession(p), s = await station(p, 'lis'); const t = (type, ...at) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: at.map(([x, y], id) => ({ x, y, id })) }); const one = [s[0] - 100, s[1] - 60];
+  await t('touchStart', s); await t('touchMove', [s[0] - 50, s[1] - 30]); await t('touchMove', one); const a = await settled(p); await t('touchStart', one, [60, 650]); await t('touchMove', one, [80, 600]); const b = await settled(p); await t('touchEnd'); await p.waitForTimeout(300); return a.big && a.big === b.big ? loose(p) : [`${a.big} became ${b.big}`]; });
+part('two heights of the sun: arrow keys stay on the one they are on', { id: 'vega', ch: 2 }, async (p) => { const x = (await clues(p)).filter((m) => m.k === 'x'); if (x.length < 2) return ['this chapter no longer has two']; for (const m of x) for (const k of [{ k: 'time', minute: m.minute }, m]) { const s = await spot(p, k), g = await centre(p, GRIP[k.k]); if (!s || !g) return [`no way to take ${k.k}`]; await pull(p, g, s.to); }
+  const all = () => p.evaluate(() => [...document.querySelectorAll('.grip-sight')].map((e) => e.dataset.minute).filter(Boolean).join()); const a = await all(); await p.evaluate(() => document.querySelector('.grip-sight[data-minute]:not([data-minute=""])').focus()); const on = () => p.evaluate(() => document.activeElement.dataset.minute), first = await on(); for (let i = 0; i < 4; i++) { await p.keyboard.press('ArrowRight'); await p.waitForTimeout(80); if ((await on()) !== first) return [`it went from ${first} to ${await on()}`]; } await p.waitForTimeout(1100); return (await all()) === a ? [] : [`${a} became ${await all()}`]; });
+part('a sextant reading at the wrong time is put right by moving the sun', { id: 'halcyon', ch: 1 }, async (p) => { const x = (await clues(p)).find((m) => m.k === 'x'); const take = async (k) => { const s = await spot(p, k), g = await centre(p, k.k === 'x' ? '.grip-sight' : GRIP[k.k]); if (!s || !g) throw new Error(`no way to take ${k.k}`); return pull(p, g, s.to); };
+  await take({ k: 'time', minute: x.minute - 60 }); await take({ ...x, minute: x.minute - 60 }); await take({ k: 'time', minute: x.minute }); const tip = await p.locator('.hand-tip').innerText(); await take(x); const got = await p.evaluate(() => [...document.querySelectorAll('.grip-sight')].map((e) => e.dataset.minute).filter(Boolean)); return got.length === 1 && Math.abs(got[0] - x.minute) <= 3 ? (tip.includes('sun has moved') ? [] : [`tip: ${tip}`]) : [`measured at ${got}, not ${x.minute}`]; });
+part('the next chapter starts with nothing from the last', { id: 'kestrel', ch: 1 }, async (p) => { await p.mouse.click(900, 300); await p.waitForTimeout(300); await send(p); await p.evaluate(() => { new MutationObserver(() => { if (document.body.dataset.phase === 'play' && !document.querySelectorAll('#script [data-line]').length && document.querySelector('#s-on')?.checked) window.early = 1; }).observe(document.body, { attributes: true, childList: true, subtree: true }); }); await p.click('#next-btn'); await p.waitForTimeout(2500); return [...((await phase(p)) === 'play' ? [] : [`phase ${await phase(p)}`]), ...((await p.evaluate(() => window.early)) ? ['the sun was on before anything was said'] : [])]; });
+
 // By keyboard and nothing else.
 for (const [id, ch] of [['kestrel', 0], ['kestrel', 2], ['halcyon', 1], ['lamp', 0]]) part(`${CASES[id][0]} ${ch + 1} solved from the keyboard`, { id, ch }, async (p) => {
   const tab = async (sel) => { for (let i = 0; i < 120; i++) { await p.keyboard.press('Tab'); if (await p.evaluate((s) => document.activeElement?.matches(s), sel)) return; } throw new Error(`Tab never reached ${sel}`); };
@@ -183,14 +204,14 @@ for (const [id, ch] of [['kestrel', 0], ['kestrel', 2], ['halcyon', 1]]) part(`$
     const s = await spot(p, m); if (!s) { wrong.push(`nowhere to take ${m.k}`); continue; }
     const a = m.k === 'b' ? await station(p, m.from) : await centre(p, m.k === 'r' ? `[data-place="${m.from}"] .grip-ring` : s.dawn ? GRIP.dawn : GRIP[m.k]); if (!a) { wrong.push(`no handle for ${m.k}`); continue; }
     await touch('touchStart', a); for (let i = 1; i <= 8; i++) { await touch('touchMove', [a[0] + ((s.to[0] - a[0]) * i) / 8, a[1] + ((s.to[1] - a[1]) * i) / 8]); await p.waitForTimeout(25); }
-    await p.waitForTimeout(150); const r = await reading(p); if (!(Math.abs(value(r.big) - want(m)) <= slack(m) * 2)) wrong.push(`${m.k} read ${r.big || 'nothing'}`); await touch('touchEnd'); await p.waitForTimeout(250);
+    const r = await settled(p); if (!(Math.abs(value(r.big) - want(m)) <= slack(m) * 2)) wrong.push(`${m.k} read ${r.big || 'nothing'}`); await touch('touchEnd'); await p.waitForTimeout(250);
   }
   const t = await p.evaluate(() => { const s = window.__map.project(window.__nightShift.chapter().truth); return [s.x, s.y]; }); await p.touchscreen.tap(...t); await p.waitForTimeout(500);
   const h = await centre(p, '.pin-send'); if (!h) return [...wrong, 'no mark']; await touch('touchStart', h); await p.waitForTimeout(1200); await touch('touchEnd'); await p.waitForTimeout(800);
   return (await p.evaluate(() => document.body.dataset.phase)) === 'result' ? wrong : [...wrong, 'it was not sent']; });
 
 const only = arg('--only'), [shard, shards] = (arg('--shard') || '1/1').split('/').map(Number);
-const mine = parts.filter((x) => x.name.includes(only)).filter((_, i) => i % shards === shard - 1);
+const mine = parts.filter((x) => only.split('|').some((o) => x.name.includes(o))).filter((_, i) => i % shards === shard - 1);
 if (!mine.length) { console.log('no parts to play'); process.exit(1); }
 async function play({ opts, run }) {
   let p;

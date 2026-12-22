@@ -3289,3 +3289,12 @@ body.hands[data-phase='play'] .hand-calc.on {
     margin: 14px 0 4px;
   }
 }
+/* The battery of a caller sits where the tip would. */
+@media (max-width: 899px) {
+  body.hands[data-phase='play']:has(#ask-pill:not([hidden])) .hand-tip:not(:empty) {
+    bottom: calc(172px + env(safe-area-inset-bottom));
+  }
+  body.hands[data-phase='play']:has(#ask-pill:not([hidden])) .hand-calc.on {
+    bottom: calc(228px + env(safe-area-inset-bottom));
+  }
+}
