@@ -16,8 +16,12 @@ project's online copy (see below).
 
 - **The build passes.** `npm run build` type-checks and builds.
 - **The checks pass.** `npx tsx tools/check/clues.ts` proves every chapter can be solved
-  from what is said in it. `node tools/check/play.mjs` plays the game in a headless browser
-  (run `npx playwright-core install chromium` once first). GitHub runs all of these on every pull request.
+  from what is said in it. GitHub runs this and the build on every pull request, and nothing
+  reaches `main` until they pass. That goes for the maintainer too.
+- **If you changed how the game plays, play it in a headless browser.** GitHub does not do this,
+  because it is slow there. Run `npx playwright-core install chromium` once, then
+  `node tools/check/hands.mjs` for the globe and `node tools/check/play.mjs` for the plotting desk
+  at `?old`. Both take `--only` to run just some of it.
 - **New or changed chapters follow [docs/WRITING-CASES.md](docs/WRITING-CASES.md).**
 - **Say what you tried it on.** Which device and browser, and whether sound was on.
 - **Comments say why, not what.**
