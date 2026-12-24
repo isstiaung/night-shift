@@ -21,7 +21,8 @@ The site at https://nightshift.isstiaung.me is a Cloudflare Worker named
 published from the maintainer's machine with Wrangler. Pushing to GitHub does not
 publish anything: Cloudflare is not connected to the repository.
 
-- Work lands on `main`. A push to `main` changes nothing on the live site.
+- Work reaches `main` through a pull request whose `build` check has passed; GitHub refuses a
+  direct push. Merging changes nothing on the live site.
 - To release, from the repo root:
 
   ```bash
