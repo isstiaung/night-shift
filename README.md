@@ -9,7 +9,7 @@ sunset, a speed and a time. You work out where they are with instruments drawn o
 a real 3D map of the Earth, and transmit a position. How close you get changes
 what happens to them.
 
-There are five built-in cases (17 chapters) that share characters, days and
+There are eight built-in cases (27 chapters) that share characters, days and
 clues; an endless mode that generates a new lost stranger every night; and a
 composer for making your own multi-chapter case and sending it to someone as a link.
 
