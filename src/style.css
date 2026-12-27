@@ -3177,6 +3177,9 @@ body.hands[data-phase='play'] .pin-send {
   background: none;
   cursor: pointer;
   touch-action: none;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
 }
 .pin-send i {
   position: absolute;
@@ -3199,11 +3202,18 @@ body.hands[data-phase='play'] .pin-send {
 }
 .pin-send span {
   position: absolute;
-  bottom: -22px;
+  top: calc(100% + 6px);
   white-space: nowrap;
   font: 600 12px var(--sans);
   color: var(--amber);
   text-shadow: 0 0 8px #000;
+}
+.pin-send b {
+  display: block;
+  margin-top: 1px;
+  font: 500 13px var(--mono);
+  color: #fff;
+  white-space: pre;
 }
 /* Above the sun and the stations: she may be right under one of them. */
 body.hands[data-phase='play'] .pin {
