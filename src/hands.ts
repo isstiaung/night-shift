@@ -9,6 +9,7 @@
  * still there for anyone who prefers it: ?old in the address.
  */
 import * as maplibregl from 'maplibre-gl';
+import { fmtPos } from './dom';
 import { R_KM, bearing, destination, distanceKm, fmtKm, hhmm, sunAltitude, sunPosition, type LngLat } from './geo';
 import type { StoryMap } from './map';
 import type { Mark, Place } from './story';
@@ -573,7 +574,9 @@ export function initHands(h: HandsHost) {
 
   // ---- hold to send
   const btn = Object.assign(document.createElement('button'), { className: 'pin-send', type: 'button' });
-  btn.innerHTML = '<i></i><span>hold to send</span>';
+  btn.innerHTML = '<i></i><span>hold to send<b></b></span>';
+  // The desk reads out the position above its button. With no desk, the mark says what it is about to send.
+  h.view.pinMoved = (p) => (btn.querySelector('b')!.textContent = fmtPos(p));
   h.view.pinElement().append(btn);
   let holding = 0;
   const stop = () => {
@@ -596,7 +599,8 @@ export function initHands(h: HandsHost) {
   addEventListener('pointermove', (e) => {
     if (!press || e.pointerId !== press.id) return;
     if (!h.on()) return void (stop(), (press = null));
-    if (!press.moved && Math.hypot(e.clientX - press.x, e.clientY - press.y) < 8) return;
+    // A thumb held down is never quite still.
+    if (!press.moved && Math.hypot(e.clientX - press.x, e.clientY - press.y) < (e.pointerType === 'mouse' ? 8 : 24)) return;
     press.moved = true;
     stop();
     h.view.setPin(under(e));
@@ -604,15 +608,17 @@ export function initHands(h: HandsHost) {
   for (const t of ['pointerup', 'pointercancel'] as const)
     addEventListener(t, (e) => {
       if (!press || e.pointerId !== press.id) return;
+      const { moved } = press;
       press = null;
       stop();
-      if (h.on()) h.view.markAt(under(e));
+      // Taken away by the phone rather than let go: the mark stays where it had got to.
+      if (h.on() && (t === 'pointerup' || moved)) h.view.markAt(t === 'pointerup' ? under(e) : h.view.pinAt());
     });
-  btn.addEventListener('contextmenu', (e) => {
-    e.preventDefault();
-    stop();
-    press = null;
-  });
+  // On a phone this is what holding down is, half a second in: no menu, and the hold goes on. (The right
+  // button of a mouse never starts one.)
+  btn.addEventListener('contextmenu', (e) => e.preventDefault());
+  // Nor may holding still on a station, before pulling, open a menu over it.
+  box.addEventListener('contextmenu', (e) => h.on() && (e as PointerEvent).pointerType !== 'mouse' && e.preventDefault());
   for (const t of ['mousedown', 'touchstart', 'click'] as const) btn.addEventListener(t, (e) => e.stopPropagation(), { passive: true });
   btn.addEventListener('keydown', (e) => {
     if (e.key !== 'Enter') return;

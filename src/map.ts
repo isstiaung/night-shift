@@ -1136,7 +1136,14 @@ export class StoryMap {
   crossPoints = () => this.crossed;
   pinElement = () => this.pin.getElement();
 
+  /** Told wherever the player's mark is put, or dragged through. */
+  pinMoved: (p: LngLat) => void = () => {};
+  pinAt = (): LngLat => {
+    const { lng, lat } = this.pin.getLngLat();
+    return [lng, lat];
+  };
   setPin(p: LngLat | null) {
+    if (p) this.pinMoved(p);
     if (!p) this.pin.remove();
     // Putting it on the map again would take it out of the hand that is dragging it.
     else if (this.pin.getElement().isConnected) this.pin.setLngLat(p);
