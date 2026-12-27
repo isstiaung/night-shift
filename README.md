@@ -13,6 +13,11 @@ There are eight built-in cases (27 chapters) that share characters, days and
 clues; an endless mode that generates a new lost stranger every night; and a
 composer for making your own multi-chapter case and sending it to someone as a link.
 
+https://github.com/user-attachments/assets/6ca6ed90-f133-4a76-bfb1-f5425f56511c
+
+*The first call: two bearings are pulled out across the globe by hand, and the mark is held down
+to send it. 38 seconds, no sound.*
+
 ## Run it
 
 Needs Node 22.12 or newer (20.19+ also works).
